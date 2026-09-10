@@ -1,6 +1,7 @@
-using UnityEngine;
-using UnityEditor;
 using GraphProcessor;
+using UnityEditor;
+using UnityEditor.Callbacks;
+using UnityEngine;
 
 // Code taken from https://github.com/alelievr/NodeGraphProcessor/wiki/Graph-Window-API
 public class TestGraphWindow : BaseGraphWindow
@@ -16,6 +17,21 @@ public class TestGraphWindow : BaseGraphWindow
         return graphWindow;
     }
 
+    [OnOpenAsset]
+    public static bool Test(int instanceID, int line)
+    {
+        // intercept the asset open action, and if the asset is a TestGraph, open an editor window for it
+        Object asset = EditorUtility.EntityIdToObject(instanceID);
+
+        if (asset is TestGraph)
+        {
+            // create a window instance, initialize the resulting window instance with the graph
+            Open().InitializeGraph((TestGraph)asset);
+        }
+
+        return true;
+    }
+
     protected override void InitializeWindow(BaseGraph graph)
     {
         // Set the window title
@@ -25,5 +41,6 @@ public class TestGraphWindow : BaseGraphWindow
         var graphView = new BaseGraphView(this);
 
         rootView.Add(graphView);
+
     }
 }

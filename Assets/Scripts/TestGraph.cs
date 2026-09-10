@@ -7,11 +7,5 @@ using UnityEngine;
 [System.Serializable]
 public class TestGraph : BaseGraph
 {
-    [OnOpenAsset]
-    public static bool Test(int instanceID, int line)
-    {
-        Debug.Log("huh?");
-
-        return true;
-    }
+   
 }
