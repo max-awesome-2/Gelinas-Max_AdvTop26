@@ -13,8 +13,27 @@ MonoBehaviour:
   m_Name: Test Graph
   m_EditorClassIdentifier: Assembly-CSharp::TestGraph
   serializedNodes: []
-  nodes: []
-  edges: []
+  nodes:
+  - rid: 1129636292723212361
+  - rid: 1129636292723212362
+  - rid: 1129636292723212363
+  edges:
+  - GUID: 9a187ac9-e913-4d32-b969-7f9074e1412e
+    owner: {fileID: 11400000}
+    inputNodeGUID: 44d5f070-43ee-4e2d-8c9b-d5023d4680d7
+    outputNodeGUID: 891dbadc-18e4-476c-93cc-11bac41e90e2
+    inputFieldName: prev
+    outputFieldName: next
+    inputPortIdentifier: 
+    outputPortIdentifier: 
+  - GUID: 28a0d09c-1aaa-433b-8337-88e4c8ba2c17
+    owner: {fileID: 11400000}
+    inputNodeGUID: 891dbadc-18e4-476c-93cc-11bac41e90e2
+    outputNodeGUID: 19415f87-ca09-4967-8ad5-33d994f3efa6
+    inputFieldName: prev
+    outputFieldName: next
+    inputPortIdentifier: 
+    outputPortIdentifier: 
   groups: []
   stackNodes: []
   pinnedElements: []
@@ -22,8 +41,55 @@ MonoBehaviour:
   serializedParameterList: []
   stickyNotes: []
   nodeInspectorReference: {fileID: 0}
-  position: {x: 33, y: 34, z: 0}
+  position: {x: 12, y: 143, z: 0}
   scale: {x: 0.7561437, y: 0.7561437, z: 1}
   references:
     version: 2
-    RefIds: []
+    RefIds:
+    - rid: 1129636292723212361
+      type: {class: StartNode, ns: , asm: Assembly-CSharp-Editor}
+      data:
+        nodeCustomName: 
+        GUID: 19415f87-ca09-4967-8ad5-33d994f3efa6
+        computeOrder: 0
+        position:
+          serializedVersion: 2
+          x: 171.04483
+          y: 204.5
+          width: 71
+          height: 75
+        expanded: 0
+        debug: 0
+        nodeLock: 0
+    - rid: 1129636292723212362
+      type: {class: TestNode, ns: , asm: Assembly-CSharp-Editor}
+      data:
+        nodeCustomName: 
+        GUID: 891dbadc-18e4-476c-93cc-11bac41e90e2
+        computeOrder: 1
+        position:
+          serializedVersion: 2
+          x: 329.77502
+          y: -25.355011
+          width: 112
+          height: 99
+        expanded: 0
+        debug: 0
+        nodeLock: 0
+        testInt: 0
+    - rid: 1129636292723212363
+      type: {class: TestNode, ns: , asm: Assembly-CSharp-Editor}
+      data:
+        nodeCustomName: 
+        GUID: 44d5f070-43ee-4e2d-8c9b-d5023d4680d7
+        computeOrder: 2
+        position:
+          serializedVersion: 2
+          x: 518.0675
+          y: 142.99998
+          width: 112
+          height: 99
+        expanded: 0
+        debug: 0
+        nodeLock: 0
+        testInt: 0
