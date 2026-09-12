@@ -99,3 +99,11 @@ public class TestNode : FlowNode
         next = this;
     }
 }
+
+[System.Serializable, NodeMenuItem("Custom/Create New Shot")]
+public class CreateNewShot : FlowNode
+{
+
+    [Output(name = "New Shot Flow", allowMultiple = false)]
+    public BaseNode newShotFlow;
+}
