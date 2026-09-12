@@ -7,10 +7,10 @@ using UnityEngine;
 public class TestGraphWindow : BaseGraphWindow
 {
     // Add the window in the editor menu
-    [MenuItem("Window/Test Graph")]
+    //[MenuItem("Window/Test Graph")]
     public static BaseGraphWindow Open()
     {
-        var graphWindow = GetWindow<TestGraphWindow>();
+        var graphWindow = GetWindow<TestGraphWindow>("Uhhh,", true, typeof(SceneView));
 
         graphWindow.Show();
 
@@ -18,7 +18,7 @@ public class TestGraphWindow : BaseGraphWindow
     }
 
     [OnOpenAsset]
-    public static bool Test(int instanceID, int line)
+    public static bool OnOpenAsset(int instanceID, int line)
     {
         // intercept the asset open action, and if the asset is a TestGraph, open an editor window for it
         Object asset = EditorUtility.EntityIdToObject(instanceID);
@@ -37,8 +37,9 @@ public class TestGraphWindow : BaseGraphWindow
         // Set the window title
         titleContent = new GUIContent("Test Graph");
 
-        // Here you can use the default BaseGraphView or a custom one (see section below)
-        var graphView = new BaseGraphView(this);
+        // add custom toolbar view
+        graphView = new TestGraphToolbarGraphView(this); // not sure what the role of a custom toolbar graph view might be as it's empty in the example
+        graphView.Add(new TestGraphToolbarView(graphView));
 
         rootView.Add(graphView);
 
