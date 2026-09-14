@@ -51,11 +51,15 @@ public class PinnedPreviewView : PinnedElementView
         previewSceneOpen = true;
 
         previewScene = EditorSceneManager.NewPreviewScene();
+        previewScene.name = "TEST PREVIEW SCENE";
 
         // retrieve template prefab and load an instance into the preview scene
-        //PrefabUtility.LoadPrefabContentsIntoPreviewScene(PREVIEW_SCENE_TEMPLATE_PREFAB_PATH, previewScene);
-        GameObject prefabInstance = GameObject.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(PREVIEW_SCENE_TEMPLATE_PREFAB_PATH));
-        TEST_spinningTriangle = prefabInstance.GetComponentInChildren<TestSpin>();
+
+        PrefabUtility.LoadPrefabContentsIntoPreviewScene(PREVIEW_SCENE_TEMPLATE_PREFAB_PATH, previewScene);
+
+        //GameObject prefabInstance = GameObject.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(PREVIEW_SCENE_TEMPLATE_PREFAB_PATH));
+
+        //TEST_spinningTriangle = prefabInstance.GetComponentInChildren<TestSpin>();
 
         //EditorSceneManager.MoveGameObjectToScene(prefabInstance, previewScene);
         // IT WORKS
@@ -73,6 +77,7 @@ public class PinnedPreviewView : PinnedElementView
         */
         previewCam = new EditorWindowCamera();
         EditorSceneManager.MoveGameObjectToScene(previewCam.camObject, previewScene);
+        Debug.Log(EditorSceneManager.IsPreviewSceneObject(previewCam.camObject));
 
     }
 
@@ -93,7 +98,10 @@ public class PinnedPreviewView : PinnedElementView
             previewCam.RenderAndDraw(rect);
 
             // also update the spinning triangle
-            TEST_spinningTriangle.TestUpdate();
+            if (TEST_spinningTriangle != null)
+            {
+                TEST_spinningTriangle.TestUpdate();
+            }
 
         } else
         {

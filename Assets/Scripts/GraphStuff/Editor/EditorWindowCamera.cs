@@ -20,8 +20,9 @@ public class EditorWindowCamera
     {
         m_camObject = EditorUtility.CreateGameObjectWithHideFlags("TempCam", HideFlags.HideAndDontSave);
         m_Camera = m_camObject.AddComponent<Camera>();
+        m_Camera.cameraType = CameraType.Preview;
         m_Transform = m_Camera.transform;
-        m_Camera.gameObject.SetActive(false);
+        m_Camera.gameObject.SetActive(true);
         m_Camera.clearFlags = CameraClearFlags.Color;
         m_Camera.backgroundColor = new Color(0, 0, 0, 1);
         m_RenderTexture = new RenderTexture(1, 1, 24);
@@ -63,7 +64,6 @@ public class EditorWindowCamera
     {
         if (Event.current.type == EventType.Repaint)
         {
-            Debug.Log("repaint");
             Render(aRect);
             Graphics.DrawTexture(aRect, m_RenderTexture);
         }

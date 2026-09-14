@@ -156,8 +156,8 @@ MonoBehaviour:
   pinnedElements:
   - position:
       serializedVersion: 2
-      x: 48
-      y: 270
+      x: 141
+      y: 249
       width: 235
       height: 311
     opened: 1
