@@ -1,12 +1,9 @@
 using UnityEngine;
 using GraphProcessor;
-using UnityEngine.Audio;
 using UnityEngine.UIElements;
-
-using UnityEditor.Experimental.SceneManagement;
 using UnityEngine.SceneManagement;
-using UnityEditor;
 using UnityEditor.SceneManagement;
+using UnityEditor;
 
 public class PinnedPreviewView : PinnedElementView
 {
@@ -55,29 +52,19 @@ public class PinnedPreviewView : PinnedElementView
 
         // retrieve template prefab and load an instance into the preview scene
 
-        PrefabUtility.LoadPrefabContentsIntoPreviewScene(PREVIEW_SCENE_TEMPLATE_PREFAB_PATH, previewScene);
+        //PrefabUtility.LoadPrefabContentsIntoPreviewScene(PREVIEW_SCENE_TEMPLATE_PREFAB_PATH, previewScene);
 
-        //GameObject prefabInstance = GameObject.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(PREVIEW_SCENE_TEMPLATE_PREFAB_PATH));
+        GameObject prefabInstance = GameObject.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(PREVIEW_SCENE_TEMPLATE_PREFAB_PATH));
 
-        //TEST_spinningTriangle = prefabInstance.GetComponentInChildren<TestSpin>();
+        TEST_spinningTriangle = prefabInstance.GetComponentInChildren<TestSpin>();
 
-        //EditorSceneManager.MoveGameObjectToScene(prefabInstance, previewScene);
-        // IT WORKS
+        EditorSceneManager.MoveGameObjectToScene(prefabInstance, previewScene);
 
-        // create camera
-        /*
-        GameObject camObject = EditorUtility.CreateGameObjectWithHideFlags("Preview Scene Camera", HideFlags.HideAndDontSave);
-        Camera c = camObject.AddComponent<Camera>();
-        c.cameraType = CameraType.Preview;
-        
-        // might be able to c.enabled = false and use .render to render manually... keep that in mind for later
-
-        // move the camera into the scene
-        EditorSceneManager.MoveGameObjectToScene(camObject, previewScene);
-        */
         previewCam = new EditorWindowCamera();
         EditorSceneManager.MoveGameObjectToScene(previewCam.camObject, previewScene);
-        Debug.Log(EditorSceneManager.IsPreviewSceneObject(previewCam.camObject));
+
+        // set camera's scene 
+        previewCam.camera.scene = previewScene;
 
     }
 

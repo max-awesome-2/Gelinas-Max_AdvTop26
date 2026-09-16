@@ -21,13 +21,12 @@ public class TestSpin : MonoBehaviour
 
     public void TestUpdate()
     {
-        print("SPINNING!!! " + deltaTime);
-        //transform.Rotate(Vector3.forward * spinSpeed * deltaTime);
+        transform.Rotate(Vector3.forward * spinSpeed * deltaTime);
 
         //transform.position = new Vector3(Mathf.Sin((float)EditorApplication.timeSinceStartup), 0, 0);
 
-        transform.localPosition = Random.insideUnitSphere * 10;
-        print("new position: " + transform.localPosition);
+        //transform.localPosition = Random.insideUnitSphere * 10;
+        //print("new position: " + transform.localPosition);
     }
 
     private float GetDeltaTime()
