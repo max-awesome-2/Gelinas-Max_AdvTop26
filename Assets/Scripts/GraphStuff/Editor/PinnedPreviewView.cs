@@ -32,8 +32,15 @@ public class PinnedPreviewView : PinnedElementView
         b = new Button(StopPreview) { name = "ActionButton", text = "Stop Preview" };
         content.Add(b);
 
+        content.style.flexDirection = FlexDirection.Column;
+        content.style.flexGrow = 1;
+        content.style.flexShrink = 0;
+
         // add IMGUI to render camera
         camContainer = new IMGUIContainer(RenderPreview);
+        camContainer.style.flexDirection = FlexDirection.Column;
+        camContainer.style.flexGrow = 1;
+        camContainer.style.flexShrink = 0;
         content.Add(camContainer);
     }
 
@@ -73,8 +80,8 @@ public class PinnedPreviewView : PinnedElementView
     /// </summary>
     void RenderPreview()
     {
-        //var rectSize = camContainer.worldBound.size;
-        Vector2 rectSize = new Vector2(200, 200);
+        var rectSize = camContainer.worldBound.size;
+        //Vector2 rectSize = new Vector2(200, 200);
         GUILayout.BeginArea(new Rect(0, 0, rectSize.x, rectSize.y));
         var rect = new Rect(Vector2.zero, new Vector2(rectSize.x, rectSize.y));
 
