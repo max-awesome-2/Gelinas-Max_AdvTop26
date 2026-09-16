@@ -16,6 +16,8 @@ public class PinnedPreviewView : PinnedElementView
 
     private bool previewSceneOpen = false;
 
+    private VisualElement camContainer;
+
     public PinnedPreviewView()
     {
         title = "Preview";
@@ -31,7 +33,7 @@ public class PinnedPreviewView : PinnedElementView
         content.Add(b);
 
         // add IMGUI to render camera
-        IMGUIContainer camContainer = new IMGUIContainer(IMGUICode);
+        camContainer = new IMGUIContainer(RenderPreview);
         content.Add(camContainer);
     }
 
@@ -51,15 +53,13 @@ public class PinnedPreviewView : PinnedElementView
         previewScene.name = "TEST PREVIEW SCENE";
 
         // retrieve template prefab and load an instance into the preview scene
-
-        //PrefabUtility.LoadPrefabContentsIntoPreviewScene(PREVIEW_SCENE_TEMPLATE_PREFAB_PATH, previewScene);
-
         GameObject prefabInstance = GameObject.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(PREVIEW_SCENE_TEMPLATE_PREFAB_PATH));
 
         TEST_spinningTriangle = prefabInstance.GetComponentInChildren<TestSpin>();
 
         EditorSceneManager.MoveGameObjectToScene(prefabInstance, previewScene);
 
+        // create the camera, move the gameobject to the scene, set its render scene to the preview scene
         previewCam = new EditorWindowCamera();
         EditorSceneManager.MoveGameObjectToScene(previewCam.camObject, previewScene);
 
@@ -69,15 +69,18 @@ public class PinnedPreviewView : PinnedElementView
     }
 
     /// <summary>
-    /// Spoofs the OnGUI function for our IMGUIContainer, since it's way harder (impossible?) to render camera rendertexture in 
+    /// Spoofs the OnGUI function for our IMGUIContainer, since it's way harder (impossible?) to render camera rendertexture to a rect in UI Toolkit
     /// </summary>
-    void IMGUICode()
+    void RenderPreview()
     {
-        GUILayout.BeginArea(new Rect(0, 0, 200, 200));
-        var rect = new Rect(Vector2.zero, new Vector2(200, 200));
+        //var rectSize = camContainer.worldBound.size;
+        Vector2 rectSize = new Vector2(200, 200);
+        GUILayout.BeginArea(new Rect(0, 0, rectSize.x, rectSize.y));
+        var rect = new Rect(Vector2.zero, new Vector2(rectSize.x, rectSize.y));
+
         rect.position = Vector2.zero;
         GUI.Box(rect, "");
-        rect = new RectOffset(20, 20, 20, 20).Remove(rect);
+        //rect = new RectOffset(20, 20, 20, 20).Remove(rect); // bizarre border syntax?
 
         if (previewSceneOpen)
         {

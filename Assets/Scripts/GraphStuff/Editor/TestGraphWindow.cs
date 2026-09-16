@@ -44,4 +44,16 @@ public class TestGraphWindow : BaseGraphWindow
         rootView.Add(graphView);
 
     }
+
+
+    /// <summary>
+    /// This actually is called every frame even in-editor! Who knew.
+    /// https://discussions.unity.com/t/repainting-an-editorwindow-when-its-not-the-current-focus/11838
+    /// </summary>
+    protected override void Update()
+    {
+        base.Update();
+
+        Repaint();
+    }
 }
