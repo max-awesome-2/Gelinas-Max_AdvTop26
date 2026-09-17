@@ -78,7 +78,7 @@ namespace GraphProcessor
 		/// <returns></returns>
 		public List< BaseStackNodeView >			stackNodeViews = new List< BaseStackNodeView >();
 
-		Dictionary< Type, PinnedElementView >		pinnedElements = new Dictionary< Type, PinnedElementView >();
+		protected Dictionary< Type, PinnedElementView >		pinnedElements = new Dictionary< Type, PinnedElementView >();
 
 		CreateNodeMenuWindow						createNodeMenu;
 

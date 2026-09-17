@@ -5,6 +5,7 @@ using UnityEngine;
 using System;
 using UnityEngine.Serialization;
 using UnityEngine.SceneManagement;
+using PlasticGui;
 
 namespace GraphProcessor
 {
@@ -32,7 +33,18 @@ namespace GraphProcessor
 		BreadthFirst,
 	}
 
-	[System.Serializable]
+    public class ContainsPinnedElementAttribute : Attribute
+    {
+        public Type pinnedElementType;
+
+        public ContainsPinnedElementAttribute(Type t)
+        {
+            pinnedElementType = t;
+        }
+    }
+
+
+    [System.Serializable]
 	public class BaseGraph : ScriptableObject, ISerializationCallbackReceiver
 	{
 		static readonly int			maxComputeOrderDepth = 1000;
@@ -418,11 +430,32 @@ namespace GraphProcessor
 		/// <returns>the pinned element</returns>
 		public PinnedElement OpenPinned(Type viewType)
 		{
+
 			var pinned = pinnedElements.Find(p => p.editorType.type == viewType);
 
 			if (pinned == null)
 			{
-				pinned = new PinnedElement(viewType);
+				// check if the viewtype has a defined containspinnedelement attribute
+				// also verify that the contained type inherits PinnedElement
+				// if so, get the type and create a pinnedelement of that type
+
+				Debug.Log("type: " + viewType.Name);
+
+				var attr = (ContainsPinnedElementAttribute) Attribute.GetCustomAttribute(viewType, typeof(ContainsPinnedElementAttribute));
+				Debug.Log("attr: " + attr);
+
+				if (attr != null && attr.pinnedElementType.IsSubclassOf(typeof(PinnedElement)))
+				{
+                    Debug.Log("CREATING CUSTOM PINNED ELEMENT");
+
+                    pinned = (PinnedElement) Activator.CreateInstance(attr.pinnedElementType, viewType);
+				} else
+				{
+                    // otherwise just create a regular pinnedelement
+                    pinned = new PinnedElement(viewType);
+					Debug.Log("CREATING BASIC PINNED ELEMENT");
+                }
+
 				pinnedElements.Add(pinned);
 			}
 			else
@@ -431,11 +464,12 @@ namespace GraphProcessor
 			return pinned;
 		}
 
-		/// <summary>
-		/// Closes a pinned element of type viewType
-		/// </summary>
-		/// <param name="viewType">type of the pinned element</param>
-		public void ClosePinned(Type viewType)
+
+        /// <summary>
+        /// Closes a pinned element of type viewType
+        /// </summary>
+        /// <param name="viewType">type of the pinned element</param>
+        public void ClosePinned(Type viewType)
 		{
 			var pinned = pinnedElements.Find(p => p.editorType.type == viewType);
 

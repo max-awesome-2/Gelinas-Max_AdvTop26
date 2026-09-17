@@ -137,5 +137,6 @@ namespace GraphProcessor
 		}
 
 		protected virtual void Destroy() {}
-	}
+
+    }
 }
