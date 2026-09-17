@@ -439,21 +439,15 @@ namespace GraphProcessor
 				// also verify that the contained type inherits PinnedElement
 				// if so, get the type and create a pinnedelement of that type
 
-				Debug.Log("type: " + viewType.Name);
-
 				var attr = (ContainsPinnedElementAttribute) Attribute.GetCustomAttribute(viewType, typeof(ContainsPinnedElementAttribute));
-				Debug.Log("attr: " + attr);
 
 				if (attr != null && attr.pinnedElementType.IsSubclassOf(typeof(PinnedElement)))
 				{
-                    Debug.Log("CREATING CUSTOM PINNED ELEMENT");
-
                     pinned = (PinnedElement) Activator.CreateInstance(attr.pinnedElementType, viewType);
 				} else
 				{
                     // otherwise just create a regular pinnedelement
                     pinned = new PinnedElement(viewType);
-					Debug.Log("CREATING BASIC PINNED ELEMENT");
                 }
 
 				pinnedElements.Add(pinned);
