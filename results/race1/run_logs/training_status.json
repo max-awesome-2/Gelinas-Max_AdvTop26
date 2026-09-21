@@ -1,0 +1,65 @@
+{
+    "RaceAgentBehaviour": {
+        "checkpoints": [
+            {
+                "steps": 7472,
+                "file_path": "results\\race1\\RaceAgentBehaviour\\RaceAgentBehaviour-7472.onnx",
+                "reward": null,
+                "creation_time": 1789968221.2671964,
+                "auxillary_file_paths": [
+                    "results\\race1\\RaceAgentBehaviour\\RaceAgentBehaviour-7472.pt"
+                ]
+            },
+            {
+                "steps": 14450,
+                "file_path": "results\\race1\\RaceAgentBehaviour\\RaceAgentBehaviour-14450.onnx",
+                "reward": 0.013157117047480174,
+                "creation_time": 1789968432.4075701,
+                "auxillary_file_paths": [
+                    "results\\race1\\RaceAgentBehaviour\\RaceAgentBehaviour-14450.pt"
+                ]
+            },
+            {
+                "steps": 30092,
+                "file_path": "results\\race1\\RaceAgentBehaviour\\RaceAgentBehaviour-30092.onnx",
+                "reward": -0.753333318978548,
+                "creation_time": 1789969080.5098462,
+                "auxillary_file_paths": [
+                    "results\\race1\\RaceAgentBehaviour\\RaceAgentBehaviour-30092.pt"
+                ]
+            },
+            {
+                "steps": 39274,
+                "file_path": "results\\race1\\RaceAgentBehaviour\\RaceAgentBehaviour-39274.onnx",
+                "reward": -0.13188885235124165,
+                "creation_time": 1789969292.5194302,
+                "auxillary_file_paths": [
+                    "results\\race1\\RaceAgentBehaviour\\RaceAgentBehaviour-39274.pt"
+                ]
+            },
+            {
+                "steps": 490345,
+                "file_path": "results\\race1\\RaceAgentBehaviour\\RaceAgentBehaviour-490345.onnx",
+                "reward": -0.9970832923427224,
+                "creation_time": 1789970780.2550757,
+                "auxillary_file_paths": [
+                    "results\\race1\\RaceAgentBehaviour\\RaceAgentBehaviour-490345.pt"
+                ]
+            }
+        ],
+        "final_checkpoint": {
+            "steps": 490345,
+            "file_path": "results\\race1\\RaceAgentBehaviour.onnx",
+            "reward": -0.9970832923427224,
+            "creation_time": 1789970780.2550757,
+            "auxillary_file_paths": [
+                "results\\race1\\RaceAgentBehaviour\\RaceAgentBehaviour-490345.pt"
+            ]
+        }
+    },
+    "metadata": {
+        "stats_format_version": "0.3.0",
+        "mlagents_version": "1.2.0.dev0",
+        "torch_version": "2.2.2+cu121"
+    }
+}

@@ -10,7 +10,7 @@ public class RaceAgent : Agent
     [SerializeField] ArticulationBody leftPaddle;
     [SerializeField] ArticulationBody rightPaddle;
 
-    [SerializeField] Transform goalTransform;
+    [SerializeField] Transform goalMarker;
 
     [Header("Parameters")]
 
@@ -40,6 +40,11 @@ public class RaceAgent : Agent
 
     private bool reachedGoalThisEpisode = false;
 
+    /// <summary>
+    /// The distance we were away from the goal last frame.
+    /// </summary>
+    private float distanceFromGoalLastFrame;
+
     public override void Initialize()
     {
         // called once when agent is created, handles setup
@@ -59,6 +64,10 @@ public class RaceAgent : Agent
         // reset everything on begin new episode
         // most important: reset rigidbody linear and angular velocity, rotation for both limbs and sphere
         ResetBodies();
+
+        reachedGoalThisEpisode = false;
+
+        distanceFromGoalLastFrame = Vector3.Distance(transform.position, goalMarker.position);
     }
 
     private void Update()
@@ -105,7 +114,8 @@ public class RaceAgent : Agent
 
     public override void OnActionReceived(ActionBuffers actions)
     {
-        // Continuous actions set rotation targets for paddle movement
+        #region Agent Movement
+        // The two continuous actions set rotation targets for paddle movement
         float leftPaddleTarget = actions.ContinuousActions[0]; // 0 - 1
         float rightPaddleTarget = actions.ContinuousActions[1]; // 0 - 1
 
@@ -116,11 +126,54 @@ public class RaceAgent : Agent
         drive = rightPaddle.xDrive;
         drive.target = Map(rightPaddleTarget, 0, 1, -90, 90);
         rightPaddle.xDrive = drive;
+        #endregion
+
+        // give a penalty each step to encourage faster & more efficient movement
+        AddReward(-1f / MaxStep);
+
+        float distanceFromGoalThisFrame = Vector3.Distance(transform.position, goalMarker.position);
+        
+        // add a small positive reward every frame that we get closer to the goal
+        // (this might not be necessary? test with and without)
+        if (distanceFromGoalThisFrame < distanceFromGoalLastFrame) AddReward(0.5f / MaxStep);
+        else
+        {
+            AddReward(-0.5f / MaxStep);
+        }
+
+        distanceFromGoalLastFrame = distanceFromGoalThisFrame;
+
+
+        // check if agent has reached the goal
+        if (Vector3.Distance(transform.position, goalMarker.position) < goalSuccessDistance)
+        {
+            OnReachedGoal();
+        }
     }
 
+    /// <summary>
+    ///  Called when the agent is in proximity to the goal location.
+    /// </summary>
+    private void OnReachedGoal()
+    {
+        // this bit is just to make sure this doesn't get called multiple times - probably not necessary...?
+        if (reachedGoalThisEpisode) return;
+
+        reachedGoalThisEpisode = true;
+
+        // add a large positive reward
+        AddReward(5);
+
+        // end the episode
+        EndEpisode();
+    }
+
+    /// <summary>
+    /// Maps a float value from an input range to an output range.
+    /// </summary>
     private float Map(float inValue, float inRangeMin, float inRangeMax, float outRangeMin, float outRangeMax)
     {
-        float ratio = Mathf.Clamp01((inValue - inRangeMin) / (inRangeMax / inRangeMin));
+        float ratio = Mathf.Clamp01((inValue - inRangeMin) / (inRangeMax - inRangeMin));
 
         return outRangeMin + (outRangeMax - outRangeMin) * ratio;
     }
@@ -134,7 +187,7 @@ public class RaceAgent : Agent
         // our current forward vector, and the direction from us to the target position
         // I'm hoping this will allow the agent to align itself
         sensor.AddObservation(transform.forward);
-        sensor.AddObservation(goalTransform.position - transform.position);
+        sensor.AddObservation(goalMarker.position - transform.position);
 
         // current orientations of the paddles
         // https://discussions.unity.com/t/what-does-jointvelocity-return/856859/2 
@@ -150,10 +203,10 @@ public class RaceAgent : Agent
 
     private void OnDrawGizmos()
     {
-        if (goalTransform != null)
+        if (goalMarker != null)
         {
             Gizmos.color = Color.green;
-            Gizmos.DrawWireSphere(goalTransform.position, 0.3f);
+            Gizmos.DrawWireSphere(goalMarker.position, 0.3f);
         }
     }
 }
