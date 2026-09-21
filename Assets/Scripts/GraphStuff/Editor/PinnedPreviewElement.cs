@@ -91,7 +91,7 @@ public class PinnedPreviewElement : PinnedElement
     {
         if (!previewSceneOpen)
         {
-            Debug.Log("Preview scene is not open.");
+            Debug.Log("Attempted to stop preview, but preview scene is not open.");
             return;
         }
 
@@ -106,5 +106,8 @@ public class PinnedPreviewElement : PinnedElement
         TEST_spinningTriangle = null;
     }
 
-
+    public override void DoCleanup()
+    {
+        if (previewSceneOpen) StopPreview();
+    }
 }

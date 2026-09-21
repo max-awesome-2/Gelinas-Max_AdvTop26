@@ -34,6 +34,16 @@ public class TestGraphWindow : BaseGraphWindow
 
     protected override void InitializeWindow(BaseGraph graph)
     {
+
+        Debug.Log("window initialized: " + graph.name);
+        if (graphView != null)
+        {
+            Debug.Log("GRAPH EXISTS - NEW GRAPH OPENED!");
+        } else
+        {
+            Debug.Log("No graph - OPENING FRESH");
+        }
+
         // Set the window title
         titleContent = new GUIContent("Test Graph");
 
@@ -41,8 +51,43 @@ public class TestGraphWindow : BaseGraphWindow
         graphView = new TestGraphToolbarGraphView(this); // not sure what the role of a custom toolbar graph view might be as it's empty in the example
         graphView.Add(new TestGraphToolbarView(graphView));
 
+       
+
         rootView.Add(graphView);
 
+    }
+
+    /// <summary>
+    /// Called when a graph is closed. All related cleanup (e.g. closing preview scene) should go in here.
+    /// </summary>
+    private void GraphCleanup()
+    {
+        if (graphView != null)
+        {
+            graphView.DoCleanup();
+            Debug.Log("ar");
+        }
+    }
+
+    protected override void OnDisable()
+    {
+        base.OnDisable();
+        Debug.Log("window disabled");
+
+        // on disable, set graphview to null so that we know that next time the window opens, it knows it's opening fresh
+
+        // notify graph view that window is closing, so we can dispose preview scenes etc.
+        GraphCleanup();
+
+        graphView = null;
+        graph = null;
+    }
+
+    protected override void OnEnable()
+    {
+        base.OnEnable();
+
+        Debug.Log("window enabled");
     }
 
 
@@ -54,6 +99,7 @@ public class TestGraphWindow : BaseGraphWindow
     {
         base.Update();
 
+        // TODO: only do this if there's something in our view which needs constant repainting, e.g. the preview scene is actve
         Repaint();
     }
 }

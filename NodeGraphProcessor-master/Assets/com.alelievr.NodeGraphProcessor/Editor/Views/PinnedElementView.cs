@@ -138,5 +138,14 @@ namespace GraphProcessor
 
 		protected virtual void Destroy() {}
 
+        #region Additional Methods
+        public void DoCleanup()
+        {
+            if (pinnedElement != null)
+            {
+                pinnedElement.DoCleanup();
+            }
+        }
+        #endregion
     }
 }

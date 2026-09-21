@@ -1413,6 +1413,19 @@ namespace GraphProcessor
 			graph.onGraphChanges -= GraphChangesCallback;
         }
 
+		#endregion
+
+		#region Additional Methods
+		/// <summary>
+		/// Called when the parent view is closed. Any cleanup should be handled here.
+		/// </summary>
+		public void DoCleanup()
+		{
+			foreach (var key in pinnedElements.Keys)
+			{
+				pinnedElements[key].DoCleanup();
+			}
+		}
         #endregion
     }
 }
