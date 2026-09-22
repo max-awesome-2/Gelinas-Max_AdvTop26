@@ -41,9 +41,9 @@ public class RaceAgent : Agent
     private bool reachedGoalThisEpisode = false;
 
     /// <summary>
-    /// The distance we were away from the goal last frame.
+    /// The closest distance to the goal achieved within this episode.
     /// </summary>
-    private float distanceFromGoalLastFrame;
+    private float closestDistanceReached;
 
     public override void Initialize()
     {
@@ -59,6 +59,7 @@ public class RaceAgent : Agent
 
     public override void OnEpisodeBegin()
     {
+        // this is called on the start of a new training 'episode' - an episode represents one 'attempt' of the agent to reach the goal
         base.OnEpisodeBegin();
 
         // reset everything on begin new episode
@@ -67,23 +68,9 @@ public class RaceAgent : Agent
 
         reachedGoalThisEpisode = false;
 
-        distanceFromGoalLastFrame = Vector3.Distance(transform.position, goalMarker.position);
+        closestDistanceReached = Vector3.Distance(transform.position, goalMarker.position);
     }
 
-    private void Update()
-    {
-        /*
-        if (Keyboard.current.bKey.wasPressedThisFrame)
-        {
-            // for testing purposes
-            ResetBodies();
-        }
-
-        print(leftPaddle.jointPosition[0]);
-        */
-
-      
-    }
 
     /// <summary>
     /// Resets the position, rotation and drive parameters of all connected bodies
@@ -114,6 +101,8 @@ public class RaceAgent : Agent
 
     public override void OnActionReceived(ActionBuffers actions)
     {
+        // this is called when the ML model sends a action instructions
+
         #region Agent Movement
         // The two continuous actions set rotation targets for paddle movement
         float leftPaddleTarget = actions.ContinuousActions[0]; // 0 - 1
@@ -131,21 +120,19 @@ public class RaceAgent : Agent
         // give a penalty each step to encourage faster & more efficient movement
         AddReward(-1f / MaxStep);
 
-        float distanceFromGoalThisFrame = Vector3.Distance(transform.position, goalMarker.position);
-        
-        // add a small positive reward every frame that we get closer to the goal
-        // (this might not be necessary? test with and without)
-        if (distanceFromGoalThisFrame < distanceFromGoalLastFrame) AddReward(0.5f / MaxStep);
-        else
-        {
-            AddReward(-0.5f / MaxStep);
-        }
+        float distanceFromGoal = Vector3.Distance(transform.position, goalMarker.position);
 
-        distanceFromGoalLastFrame = distanceFromGoalThisFrame;
+
+        // add a small positive reward every frame that we get closer to the goal
+        if (distanceFromGoal < closestDistanceReached)
+        {
+            AddReward(2f / MaxStep);
+            closestDistanceReached = distanceFromGoal;
+        }
 
 
         // check if agent has reached the goal
-        if (Vector3.Distance(transform.position, goalMarker.position) < goalSuccessDistance)
+        if (distanceFromGoal < goalSuccessDistance)
         {
             OnReachedGoal();
         }
@@ -184,10 +171,12 @@ public class RaceAgent : Agent
     public override void CollectObservations(VectorSensor sensor)
     {
 
-        // our current forward vector, and the direction from us to the target position
-        // I'm hoping this will allow the agent to align itself
-        sensor.AddObservation(transform.forward);
-        sensor.AddObservation(goalMarker.position - transform.position);
+        // The # of degrees between our forward vector and the direction from us to the goal (hoping this will suffice for orientation)
+        //sensor.AddObservation(Vector3.Angle(transform.forward, (goalMarker.position - transform.position).normalized));
+        sensor.AddObservation(transform.localRotation);
+
+        // The distance between us and the goal (hoping the model will train to associate minimizing this value with increased reward)
+        sensor.AddObservation((goalMarker.position - transform.position).magnitude); 
 
         // current orientations of the paddles
         // https://discussions.unity.com/t/what-does-jointvelocity-return/856859/2 
@@ -196,7 +185,7 @@ public class RaceAgent : Agent
         sensor.AddObservation(rightPaddle.jointPosition[0]);
 
         // our current movement velocity
-        sensor.AddObservation(ab.linearVelocity);
+        // sensor.AddObservation(ab.linearVelocity);
 
 
     }
