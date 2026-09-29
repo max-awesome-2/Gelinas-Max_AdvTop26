@@ -6,6 +6,7 @@ using UnityEngine.SceneManagement;
 using UnityEngine;
 using UnityEngine.UIElements;
 
+[System.Serializable]
 public class PinnedPreviewElement : PinnedElement
 {
     public PinnedPreviewElement(Type editorType) : base(editorType)

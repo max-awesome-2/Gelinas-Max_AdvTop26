@@ -64,21 +64,20 @@ public class TestGraphWindow : BaseGraphWindow
     {
         if (graphView != null)
         {
+            // pass the cleanup call to our graphView, which passes it to all nested pinned elements (e.g. the preview window)
             graphView.DoCleanup();
-            Debug.Log("ar");
         }
     }
 
     protected override void OnDisable()
     {
         base.OnDisable();
-        Debug.Log("window disabled");
 
-        // on disable, set graphview to null so that we know that next time the window opens, it knows it's opening fresh
 
         // notify graph view that window is closing, so we can dispose preview scenes etc.
         GraphCleanup();
 
+        // on disable, set graphview to null so that we know that next time the window opens, it knows it's opening fresh
         graphView = null;
         graph = null;
     }
@@ -87,7 +86,6 @@ public class TestGraphWindow : BaseGraphWindow
     {
         base.OnEnable();
 
-        Debug.Log("window enabled");
     }
 
 

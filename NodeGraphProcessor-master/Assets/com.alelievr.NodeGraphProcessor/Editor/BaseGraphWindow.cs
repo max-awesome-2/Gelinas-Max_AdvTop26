@@ -88,13 +88,11 @@ namespace GraphProcessor
 
 		public void InitializeGraph(BaseGraph graph)
 		{
-            Debug.Log("this graph: " + this.graph);
-            Debug.Log("incoming graph: " + graph);
-
 
             if (graph == this.graph)
 			{
-				Debug.Log("SAME GRAPH! not re-initializing");
+				// trying to open the same graph that is already open, so return
+				// this is necessary to check because, for some reason I don't fully understand, the GraphProcessor has code that initializes the window an additional time
 				return;
             }
 
@@ -114,7 +112,6 @@ namespace GraphProcessor
 				rootView.Remove(graphView);
 
 			//Initialize will provide the BaseGraphView
-			Debug.Log("Calling window initialize");
 			InitializeWindow(graph);
 
 			graphView = rootView.Children().FirstOrDefault(e => e is BaseGraphView) as BaseGraphView;
