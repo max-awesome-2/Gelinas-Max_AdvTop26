@@ -145,7 +145,7 @@ public class PlayerController : MonoBehaviour
         shotManager
         .CreateNewStack()
             .SetStackIdentifer(ConstructPowerTierStackIdentifier(0)) // this line is what identifies the stack as a given tier's shot pattern
-            .CreateNewSpawn_DOUBLE_INDENT(EntityType.Circle, "pl_t0_1", 1, 0)
+            .CreateNewSpawn(EntityType.Circle, "pl_t0_1", 1, 0)
                 .BindSpawnPositionToFunction((float val) =>
                 {
                     return new Vector2(-0.2f, 0.3f);
@@ -156,19 +156,19 @@ public class PlayerController : MonoBehaviour
                 .DoneSpawnDescription_UNINDENT()
                     .GotoStackByID("player_shot_definition_basic")
                     .SetColor(Color.yellow)
-                    .BackMeta_UNINDENT()
-            .Loop_INDENT(-1)
+                    .BackMeta()
+            .Loop(-1)
             .SpawnRatio(1)
             .PlaySound("player_shoot")
             .Wait(0.05f)
-            .EndLoop_UNINDENT()
+            .EndLoop()
             ;
 
         // define power tier 1 shot pattern
         shotManager
         .CreateNewStack()
             .SetStackIdentifer(ConstructPowerTierStackIdentifier(1))
-            .CreateNewSpawn_DOUBLE_INDENT(EntityType.Circle, "pl_t1_1", 1, 0)
+            .CreateNewSpawn(EntityType.Circle, "pl_t1_1", 1, 0)
                 .BindSpawnPositionToFunction((float val) =>
                 {
                     return new Vector2(-0.2f, 0.3f);
@@ -179,12 +179,12 @@ public class PlayerController : MonoBehaviour
                 .DoneSpawnDescription_UNINDENT()
                     .GotoStackByID("player_shot_definition_basic")
                     .SetColor(Color.yellow)
-                    .BackMeta_UNINDENT()
-            .Loop_INDENT(-1)
+                    .BackMeta()
+            .Loop(-1)
             .SpawnRatio(1)
             .PlaySound("player_shoot")
             .Wait(0.05f)
-            .EndLoop_UNINDENT()
+            .EndLoop()
             ;
 
         // bomb stack

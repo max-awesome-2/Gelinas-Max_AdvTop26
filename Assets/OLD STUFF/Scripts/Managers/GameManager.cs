@@ -95,7 +95,7 @@ public class GameManager : MonoBehaviour
             .SetSize(0.4f)
             .SetColor(Color.red)
             .GotoPrevStack()
-            .BackMeta_UNINDENT();
+            .BackMeta();
 
         activeEntityManager.CreateNewStack()
           .SetStackIdentifer(tag_enemy)
@@ -103,7 +103,7 @@ public class GameManager : MonoBehaviour
           .SetFacingDirection(180)
           .SetMaterialFloat("doWobble", 0) // enemies don't wobble
           .GotoPrevStack()
-          .BackMeta_UNINDENT();
+          .BackMeta();
 
         activeEntityManager.CreateNewStack()
            .GotoStackByID(tag_enemy)
@@ -111,7 +111,7 @@ public class GameManager : MonoBehaviour
           .SetSize(0.65f)
           .SetSprite("Fishe")
           .GotoPrevStack()
-          .BackMeta_UNINDENT();
+          .BackMeta();
 
         activeEntityManager.CreateNewStack()
           .GotoStackByID(tag_enemy)
@@ -119,7 +119,7 @@ public class GameManager : MonoBehaviour
          .SetSize(1.5f)
          .SetSprite("Fishe")
          .GotoPrevStack()
-         .BackMeta_UNINDENT();
+         .BackMeta();
 
 
         // variables used by all stages
@@ -144,18 +144,18 @@ public class GameManager : MonoBehaviour
                              // presuming we're spawning at the top of the screen, move down a few units then start shooting + moving forward
             .DriftRelative(new Vector2(0, -5), 1.5f)
             .WaitRandom(0.5f, 2f)
-            .Loop_INDENT(3)
-                .CreateNewSpawn_DOUBLE_INDENT(EntityType.Circle, "straight_shots_1", 1, 0)
+            .Loop(3)
+                .CreateNewSpawn(EntityType.Circle, "straight_shots_1", 1, 0)
                         .DoneSpawnDescription_UNINDENT()
                     .GotoStackByID(tag_basic_shot)
                     .FaceTowardsPlayer()
                     .VaryFloatBy(EntityFloatAttribute.facingDirection, 5, 10)
                     .SetSpeed(6)
-                    .BackMeta_UNINDENT()
+                    .BackMeta()
                 .SpawnCount(1)
-                .EndLoop_UNINDENT()
+                .EndLoop()
             .GotoPrevStack()
-        .BackMeta_UNINDENT();
+        .BackMeta();
 
 
 
@@ -166,7 +166,7 @@ public class GameManager : MonoBehaviour
         activeEntityManager
             .Wait(waitBeforeStageStart)
 
-            .CreateNewSpawn_DOUBLE_INDENT(EntityType.Circle, "enemy_line_1", 10, 0)
+            .CreateNewSpawn(EntityType.Circle, "enemy_line_1", 10, 0)
                     .BindSpawnPositionToFunction((System.Func<float, Vector2>)((float val) =>
                     {
                         return new Vector2(Utilities.Map(val, 0, 1, PlayAreaManager.leftBound + 1, PlayAreaManager.rightBound - 1), PlayAreaManager.topBound + 2);
@@ -177,13 +177,13 @@ public class GameManager : MonoBehaviour
                 .WaitRandom(0.5f, 2f)
                 .TweenSpeed(3, 1.5f)
                 .Wait(5)
-                .BackMeta_UNINDENT()
+                .BackMeta()
             .SpawnRatio(1)
 
             .Wait(3)
 
             // spawn big guy, moves slowly down center shooting shots
-            .SpawnOne_INDENT()
+            .SpawnOne()
                 .GotoStackByID(tag_big_enemy_skin)
                 .MakeKillable(20)
                 .SetPosition(0, PlayAreaManager.topBound + 3)
@@ -195,19 +195,19 @@ public class GameManager : MonoBehaviour
                         .DoneSpawnDescription_UNINDENT()
                     .GotoStackByID(tag_basic_shot)
                     .SetSpeed(5)
-                    .BackMeta_UNINDENT()
+                    .BackMeta()
                 // shoot in infinite loop
-                .Loop_INDENT(-1)
+                .Loop(-1)
                     .Wait(1.5f)
                     .SpawnRatio(1)
-                    .EndLoop_UNINDENT()
-                .BackMeta_UNINDENT()
+                    .EndLoop()
+                .BackMeta()
             //
 
             .Wait(5f)
 
                                  // spawn a bunch of dudes randomly
-            .CreateNewSpawn_DOUBLE_INDENT(EntityType.Circle, "random_guys", 20, 0)
+            .CreateNewSpawn(EntityType.Circle, "random_guys", 20, 0)
                     .Stagger(1)
                     .DoneSpawnDescription_UNINDENT()
                 .GotoStackByID(tag_basic_enemy_skin)
@@ -223,14 +223,14 @@ public class GameManager : MonoBehaviour
                     return Utilities.Map(Mathf.Sin(t * freq), -1, 1, 1, amplitude);
                 }, BindingCombine.Multiply))
                 .Wait(2)
-                    .CreateNewSpawn_DOUBLE_INDENT(EntityType.Circle, "straight_shots_2", 1, 0)
+                    .CreateNewSpawn(EntityType.Circle, "straight_shots_2", 1, 0)
                         .DoneSpawnDescription_UNINDENT()
                     .GotoStackByID(tag_basic_shot)
                     .VaryFloatBy(EntityFloatAttribute.facingDirection, 15, 30)
                     .SetSpeed(6)
-                    .BackMeta_UNINDENT()
+                    .BackMeta()
                 .SpawnCount(1)
-                .BackMeta_UNINDENT()
+                .BackMeta()
             .Wait(1f)
             .SpawnRatio(1)
             .Wait(6f)
@@ -241,7 +241,7 @@ public class GameManager : MonoBehaviour
             // at this point probably we're good for the midboss
 
             // spawn big guy, moves slowly down center shooting shots
-            .CreateNewSpawn_DOUBLE_INDENT(EntityType.Circle, "big_dude", 1, 0)
+            .CreateNewSpawn(EntityType.Circle, "big_dude", 1, 0)
                     .BindSpawnPositionToFunction((float t) => { return new Vector2(PlayAreaManager.leftBound * 0.5f, PlayAreaManager.topBound + 3); })
                     .SetMirrorMode(MirrorMode.yAxis)
                     .DoneSpawnDescription_UNINDENT()
@@ -256,15 +256,15 @@ public class GameManager : MonoBehaviour
                         .DoneSpawnDescription_UNINDENT()
                     .GotoStackByID(tag_basic_shot)
                     .SetSpeed(5)
-                    .BackMeta_UNINDENT()
+                    .BackMeta()
                 // shoot in infinite loop
-                .Loop_INDENT(-1)
+                .Loop(-1)
                     .Wait(1.5f)
                     .SpawnRatio(1)
-                    .EndLoop_UNINDENT()
+                    .EndLoop()
                 .Wait(30)
                 .Despawn()
-                .BackMeta_UNINDENT()
+                .BackMeta()
             .SpawnRatio(1)
             //
             ;
@@ -504,7 +504,7 @@ public class GameManager : MonoBehaviour
             .Fade(false, 0.15f, LeanTweenType.easeOutSine)
             .Wait(0.15f)
             .DespawnInstant()
-            .BackMeta_UNINDENT();
+            .BackMeta();
 
         // despawn sweep
         e.CreateNewStack()
@@ -513,7 +513,7 @@ public class GameManager : MonoBehaviour
                 return Utilities.Map(Vector2.Distance(ct.myPos, ct.playerPos), 0, Mathf.Max(ct.playAreaWidth, ct.playAreaHeight), 0.5f, 0); // take longer to despawn the closer we are to the player
             }))
             .GotoStackByID(EntityInstance.DESPAWN_STACK_IDENTIFIER)
-            .BackMeta_UNINDENT();
+            .BackMeta();
 
         // despawn bomb (from player outwards)
         e.CreateNewStack()
@@ -522,7 +522,7 @@ public class GameManager : MonoBehaviour
                 return Utilities.Map(Vector2.Distance(ct.myPos, ct.playerPos), 0, Mathf.Max(ct.playAreaWidth, ct.playAreaHeight), 0, 0.5f); // take longer to despawn the further we are from the player
             }))
             .GotoStackByID(EntityInstance.DESPAWN_STACK_IDENTIFIER)
-            .BackMeta_UNINDENT();
+            .BackMeta();
 
         e.CreateNewStack()
             .SetStackIdentifer(EntityInstance.BOSS_DEATH_STACK_IDENTIFIER)
@@ -530,15 +530,15 @@ public class GameManager : MonoBehaviour
             .DoParticles(ParticleType.BossDeathBuildup)
             .SetCollideable(false)
             .RemoveKillable()
-            .Loop_INDENT(7)
+            .Loop(7)
                 .PlaySound("boss_explode_buildup")
                 .Wait(0.2f)
-                .EndLoop_UNINDENT()
+                .EndLoop()
             .PlaySound("boss_explode")
             .DoParticles(ParticleType.BossKilled)
             .DoBossDeathEffects()
             .DespawnInstant()
-            .BackMeta_UNINDENT();
+            .BackMeta();
 
         return e;
     }

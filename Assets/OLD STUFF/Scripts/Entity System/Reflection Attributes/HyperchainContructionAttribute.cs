@@ -3,21 +3,23 @@ using UnityEngine;
 [System.AttributeUsage(System.AttributeTargets.Method)]
 public class HcConstructionAttribute : System.Attribute
 {
-    /// <summary>
-    /// Defines the type of block this function can chain off of.
-    /// This is straightforward to the compiler when writing HC code manually, 
-    /// but needs to be specified so that the block editor knows which functions to
-    /// display in the Create Block window.
-    /// </summary>
-    public ChainType chainType;
 
-    public HcConstructionAttribute(ChainType chainType)
+    public HcNodeOutputType outputType;
+    public HcNodeType nodeType;
+
+    public HcConstructionAttribute(HcNodeOutputType outputType = HcNodeOutputType.Flow, HcNodeType nodeType = HcNodeType.Construction)
     {
-        this.chainType = chainType;
+        this.outputType = outputType;
+        this.nodeType = nodeType;
     }
 }
 
-public enum ChainType
+public enum HcNodeOutputType
 {
-    Entity, EntitySpawn
+    Flow, FlowAndNewFlow, Creation
+}
+
+public enum HcNodeType
+{
+    Construction, SpawnModifier
 }

@@ -1,7 +1,6 @@
 using UnityEngine;
 using UnityEditor;
 using System.Reflection;
-using System.Linq;
 using System.IO;
 using System;
 using System.Threading.Tasks;
@@ -36,15 +35,12 @@ public class HCNodeClassGeneration
         // Generate the  file at the determined file path.
         string filePathToCreate = DetermineFilePath(HC_NODES_FILENAME, HC_NODES_FILEPATH);
 
+        // TODO: create folders along the path if they don't yet exist
+
         await GenerateHCNodeFile(filePathToCreate, "");
 
         // Refresh the Asset Database to update the Unity Editor with the file changes.
         AssetDatabase.Refresh();
-    }
-
-    private async Task ExecuteGeneration()
-    {
-
     }
 
     /// <summary>
@@ -55,20 +51,36 @@ public class HCNodeClassGeneration
     /// <returns>A task that represents the asynchronous operation of writing the file.</returns>
     private static async Task GenerateHCNodeFile(string filePath, string namespaceName)
     {
-        // Reflection is an API that gives you meta access to the code that already exists in the project.
-        // https://stackoverflow.com/a/3467796 - get all methods tagged with the specified attribute
-        Assembly assembly = Assembly.GetExecutingAssembly();
-        MethodInfo[] methods = assembly.GetTypes()
-                      .SelectMany(t => t.GetMethods())
-                      .Where(m => m.GetCustomAttributes(typeof(HcConstructionAttribute), false).Length > 0)
-                      .ToArray();
+        // Reflection is a builtin API that gives you meta access to the code that already exists in the project.
+        // https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/typecache/getmethodswithattribute - get all methods tagged with the specified attribute
+        var methods = TypeCache.GetMethodsWithAttribute<HcConstructionAttribute>();
+
+        string searchPattern = $"{HC_NODES_FILENAME}.cs";
+        string[] files = Directory.GetFiles(Application.dataPath, searchPattern, SearchOption.AllDirectories);
+
+        // Delete existing file if it is found.
+        foreach (string path in files)
+        {
+            File.Delete(path);
+        }
 
         // open up a file and set up a streamwriter - we'll use this to write our new classes
-        using FileStream fileStream = new FileStream(filePath, FileMode.Create, FileAccess.Write, FileShare.None, 4096, true);
+        using FileStream fileStream = new FileStream(filePath, FileMode.OpenOrCreate, FileAccess.Write, FileShare.None, 4096, true);
         using StreamWriter streamWriter = new StreamWriter(fileStream);
 
         try
         {
+
+            // add the using statements
+            // TODO: since this is supposed to support custom functions, the user is free to use types that need
+            // additional using statements, so we'll need to figure out a way to get these dependencies into our
+            // generated file
+            // for now just add the ones we know we'll need
+            await streamWriter.WriteLineAsync("using GraphProcessor;");
+
+            await streamWriter.WriteLineAsync("");
+
+
             bool hasNamespace = !string.IsNullOrEmpty(namespaceName);
 
             // if we have a namespace specified, define the namespace and open the brace
@@ -85,27 +97,23 @@ public class HCNodeClassGeneration
             foreach (MethodInfo method in methods)
             {
                 string methodName = method.Name;
+                string nodeName = MethodNameToNodeName(methodName);
 
                 // write a subclass of HCNode for this function
 
-                // add the using statements
-                // TODO: since this is supposed to support custom functions, the user is free to use types that need
-                // additional using statements, so we'll need to figure out a way to get these dependencies into our
-                // generated file
-                // for now just add the ones we know we'll need
-                await streamWriter.WriteLineAsync("using GraphProcessor;");
-
-                await streamWriter.WriteLineAsync("");
+                // start with the attribute tags
+                await streamWriter.WriteLineAsync(namespaceTab + $" [System.Serializable, NodeMenuItem(\"Hyperchain/{nodeName}\")]");
+               
 
 
-                // start with the class name
+                // then open the class definition
                 await streamWriter.WriteLineAsync(namespaceTab + $"public class {methodName}Node : HCNode");
                 await streamWriter.WriteLineAsync(namespaceTab + "{");
 
                 // override the node name and command name
                 await streamWriter.WriteLineAsync(namespaceTab + "\t" + $"public override string commandName => \"{methodName}\";");
                 await streamWriter.WriteLineAsync("");
-                await streamWriter.WriteLineAsync(namespaceTab + "\t" + $"public override string name => \"{MethodNameToNodeName(methodName)}\";");
+                await streamWriter.WriteLineAsync(namespaceTab + "\t" + $"public override string name => \"{nodeName}\";");
                 await streamWriter.WriteLineAsync("");
 
                 // now add ports for each parameter
@@ -114,12 +122,24 @@ public class HCNodeClassGeneration
                     // skip the EntityInstance parameter (this is for reasons having to do with how Hyperchain works)
                     if (param.ParameterType == typeof(EntityInstance)) continue;
 
+                    Type paramType = param.ParameterType;
+
+                    // TODO: maybe come up with a list of forbidden types (e.g. nested generics) and run some validation logic here
+
+                    // for now, if the argument is a DynamicParam<>, we need to extract the generic type and use that instead
+                    // TODO: delete DynamicParam from the project once we've replaced its functionality with live node parsing
+                    if (paramType.IsGenericType)
+                    {
+                        paramType = paramType.GenericTypeArguments[0];
+                    }
+
                     // add the attributes that identify the variable as a port
-                    await streamWriter.WriteLineAsync(namespaceTab + "\t" + $"[Input(name = \"{param.Name}\", allowMultiple = false), ShowAsDrawer];");
+                    await streamWriter.WriteLineAsync(namespaceTab + "\t" + $"[Input(name = \"{param.Name}\", allowMultiple = false), ShowAsDrawer]");
 
                     // add the variable declaration
-                    await streamWriter.WriteLineAsync(namespaceTab + "\t" + $"public {param.ParameterType.ToString()} {param.Name};");
-
+                    // Referenced https://stackoverflow.com/questions/907882/cast-a-property-to-its-actual-type-dynamically-using-reflection for converting default values - doesn't really work though - TODO figure out a better solution
+                    //await streamWriter.WriteLineAsync(namespaceTab + "\t" + $"public {paramType.ToString()} {param.Name}{ ((param.HasDefaultValue && param.DefaultValue != null) ? (" = " + Convert.ChangeType(param.DefaultValue, paramType)).ToString() : "") };");
+                    await streamWriter.WriteLineAsync(namespaceTab + "\t" + $"public {paramType.ToString()} {param.Name};");
                     await streamWriter.WriteLineAsync("");
 
 
@@ -138,7 +158,9 @@ public class HCNodeClassGeneration
                 await streamWriter.WriteLineAsync("}");
             }
 
-            Debug.Log($"Hyperchain node classes regenerated successfully at {filePath}");
+            streamWriter.Close();
+
+            Debug.Log($"{methods.Count} node classes generated successfully at {filePath}");
         }
         catch (Exception e)
         {
@@ -186,15 +208,14 @@ public class HCNodeClassGeneration
     /// <returns>The fully qualified path where the enum file will be created.</returns>
     private static string DetermineFilePath(string fileName, string path)
     {
-        string _path = "";
         if (!string.IsNullOrEmpty(path))
         {
             // Normalize the path to ensure it does not start with 'Assets' as Application.dataPath already includes it
             if (path.StartsWith("Assets/", StringComparison.OrdinalIgnoreCase))
             {
-                _path = path.Substring("Assets/".Length);
+                path = path.Substring("Assets/".Length);
             }
-            return Path.Combine(Application.dataPath, _path, $"{fileName}.cs");
+            return Path.Combine(Application.dataPath, path, $"{fileName}.cs");
         }
         else
         {
