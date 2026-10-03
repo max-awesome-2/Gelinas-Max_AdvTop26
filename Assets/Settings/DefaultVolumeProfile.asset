@@ -214,6 +214,43 @@ MonoBehaviour:
   texture:
     m_OverrideState: 1
     m_Value: {fileID: 0}
+--- !u!114 &-7513789263817085246
+MonoBehaviour:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a60f8c74d852c1c41aa00978e75e97fd, type: 3}
+  m_Name: FullScreenVolumePassVolumeComponent
+  m_EditorClassIdentifier: Assembly-CSharp::FullScreenVolumePass.FullScreenVolumePassVolumeComponent
+  active: 1
+  isEnabled:
+    m_OverrideState: 1
+    m_Value: 1
+  intensity:
+    m_OverrideState: 1
+    m_Value: 1
+  injectionPoint:
+    m_OverrideState: 1
+    m_Value: 0
+  requirements:
+    m_OverrideState: 1
+    m_Value: 0
+  fetchColorBuffer:
+    m_OverrideState: 1
+    m_Value: 1
+  bindDepthStencil:
+    m_OverrideState: 1
+    m_Value: 0
+  passMaterial:
+    m_OverrideState: 1
+    m_Value: {fileID: 0}
+  passIndex:
+    m_OverrideState: 1
+    m_Value: 0
 --- !u!114 &-6951754464447674219
 MonoBehaviour:
   m_ObjectHideFlags: 3
@@ -322,6 +359,9 @@ MonoBehaviour:
   highQualityFiltering:
     m_OverrideState: 1
     m_Value: 0
+  filter:
+    m_OverrideState: 1
+    m_Value: 0
   downscale:
     m_OverrideState: 1
     m_Value: 0
@@ -401,6 +441,22 @@ MonoBehaviour:
     m_OverrideState: 1
     m_Value: 1
   bladeRotation:
+    m_OverrideState: 1
+    m_Value: 0
+--- !u!114 &-1093471581231742300
+MonoBehaviour:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc66cb03fae574445a859f01cb908cd6, type: 3}
+  m_Name: IntensityEffectVolume
+  m_EditorClassIdentifier: Assembly-CSharp::IntensityEffectVolume
+  active: 1
+  intensity:
     m_OverrideState: 1
     m_Value: 0
 --- !u!114 &-1083910812058648046
@@ -506,6 +562,8 @@ MonoBehaviour:
   - {fileID: -8186968272690591729}
   - {fileID: -3978695733392391637}
   - {fileID: -1083910812058648046}
+  - {fileID: -1093471581231742300}
+  - {fileID: -7513789263817085246}
 --- !u!114 &156332030701414761
 MonoBehaviour:
   m_ObjectHideFlags: 3

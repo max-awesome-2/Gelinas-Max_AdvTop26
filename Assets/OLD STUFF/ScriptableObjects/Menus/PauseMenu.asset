@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c50604ff5701982409e401c7fc580fb8, type: 3}
+  m_Name: PauseMenu
+  m_EditorClassIdentifier: 
+  menuTitle: Pause
+  menuSubtitle: Time is stopped...
+  options:
+  - displayName: Return to Game
+    description: Just needed to relax for a second...
+    action: 2
+    subMenu: {fileID: 0}
+    floatAttribute: 0
+    controlsMap: {fileID: 0}
+    controlName: 
+  - displayName: Exit to Main menu
+    description: I'm outta here...
+    action: 1
+    subMenu: {fileID: 0}
+    floatAttribute: 0
+    controlsMap: {fileID: 0}
+    controlName: 
+  - displayName: Third Secret Option
+    description: What could it be...?
+    action: 0
+    subMenu: {fileID: 11400000, guid: 6e81fbddd10490945b3e45d62cc2fd8d, type: 2}
+    floatAttribute: 0
+    controlsMap: {fileID: 0}
+    controlName: 
+  - displayName: Settings
+    description: Change it up...
+    action: 0
+    subMenu: {fileID: 11400000, guid: c5cdd89ca9ac74b14a59877aa06a233e, type: 2}
+    floatAttribute: 0
+    controlsMap: {fileID: 0}
+    controlName: 

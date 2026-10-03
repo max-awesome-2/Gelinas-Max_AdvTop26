@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c50604ff5701982409e401c7fc580fb8, type: 3}
+  m_Name: Settings
+  m_EditorClassIdentifier: 
+  menuTitle: Settings
+  menuSubtitle: Parameters of the cosmos
+  options:
+  - displayName: Master Volume
+    description: Never loud enough...
+    action: 3
+    subMenu: {fileID: 0}
+    floatAttribute: 1
+    keybind: {fileID: 0}
+  - displayName: Music Volume
+    description: Blast them tunes...
+    action: 3
+    subMenu: {fileID: 0}
+    floatAttribute: 2
+    keybind: {fileID: 0}
+  - displayName: Sound Volume
+    description: Blast them sounds...
+    action: 3
+    subMenu: {fileID: 0}
+    floatAttribute: 3
+    keybind: {fileID: 0}
+  - displayName: Controls
+    description: Change them... Rearrange them...
+    action: 0
+    subMenu: {fileID: 11400000, guid: 4179551a0f9b14405adda458ca623172, type: 2}
+    floatAttribute: 0
+    keybind: {fileID: 0}

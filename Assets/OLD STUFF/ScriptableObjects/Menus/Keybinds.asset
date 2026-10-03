@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c50604ff5701982409e401c7fc580fb8, type: 3}
+  m_Name: Keybinds
+  m_EditorClassIdentifier: 
+  menuTitle: Controls
+  menuSubtitle: Rebind them as you please...
+  options:
+  - displayName: Reset Keybinds
+    description: Bring me back...
+    action: 5
+    subMenu: {fileID: 0}
+    floatAttribute: 0
+    keybind: {fileID: 0}
+  - displayName: Attack/Confirm
+    description: Shoot and say 'si'...
+    action: 4
+    subMenu: {fileID: 0}
+    floatAttribute: 0
+    keybind: {fileID: 1120369429361536294, guid: 6d7dae28ababa46d8ad16043d419374d, type: 3}
+  - displayName: Focus
+    description: Slow down there bud...
+    action: 4
+    subMenu: {fileID: 0}
+    floatAttribute: 0
+    keybind: {fileID: 7476244043514120974, guid: 6d7dae28ababa46d8ad16043d419374d, type: 3}
+  - displayName: Bomb
+    description: Make it go boom...
+    action: 4
+    subMenu: {fileID: 0}
+    floatAttribute: 0
+    keybind: {fileID: 8446400436308658678, guid: 6d7dae28ababa46d8ad16043d419374d, type: 3}
+  - displayName: Back/Cancel
+    description: Go back... Jack...
+    action: 4
+    subMenu: {fileID: 0}
+    floatAttribute: 0
+    keybind: {fileID: -89704916060578536, guid: 6d7dae28ababa46d8ad16043d419374d, type: 3}
+  - displayName: Skip
+    description: Dialogue too long...? Skip away...
+    action: 4
+    subMenu: {fileID: 0}
+    floatAttribute: 0
+    keybind: {fileID: -8357242998558732742, guid: 6d7dae28ababa46d8ad16043d419374d, type: 3}
+  - displayName: Pause/Unpause
+    description: Take a break... Or a nap...
+    action: 4
+    subMenu: {fileID: 0}
+    floatAttribute: 0
+    keybind: {fileID: -602430024164562002, guid: 6d7dae28ababa46d8ad16043d419374d, type: 3}
