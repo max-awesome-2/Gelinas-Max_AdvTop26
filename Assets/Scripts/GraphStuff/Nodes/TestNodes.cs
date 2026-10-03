@@ -7,6 +7,17 @@ using UnityEditor.Experimental.UIElements;
 using UnityEngine;
 using UnityEngine.UIElements;
 
+/// <summary>
+/// This is syntax provided by the package for creating port type conversions.
+/// Here I've defined int -> float and float -> int conversions so that the user can 
+/// connect int ports to float ports and vice versa, rather than having to run them
+/// through some kind of extra int -> float conversion node.
+/// 
+/// I'd really rather have only permitted int -> float conversions (since float -> int 
+/// could lead to data loss I'd rather make the player perform that conversion
+/// deliberately), but there's a bug in the package where everything crashes if
+/// you define a conversion one way but not the other way.
+/// </summary>
 public class CustomConvertions : ITypeAdapter
 {
     public static float ConvertIntToFloat(int from) => from;
@@ -18,14 +29,20 @@ public class CustomConvertions : ITypeAdapter
 /// </summary>
 public class FlowNode : BaseNode
 {
+    /// <summary>
+    /// The next node in the execution flow. Allow multiple is false because flow is one-way - only one node can be executing at a time.
+    /// </summary>
     [Output(name = " ", allowMultiple = false)]
     public FlowNode next;
 
+    /// <summary>
+    /// The previous node in the execution flow.
+    /// </summary>
     [Input(name = " ", allowMultiple = false)]
     public FlowNode prev;
 
     /// <summary>
-    /// Temporary variable for testing - gonna use it to ensure that I'm able to order the nodes in the order I want
+    /// Temporary variable for testing - gonna use it to ensure that I'm able to order the nodes in the order I want.
     /// </summary>
     [Input(name = "ID"), ShowAsDrawer]
     public int id;
@@ -35,6 +52,9 @@ public class FlowNode : BaseNode
 
 #region Constants
 
+/// <summary>
+/// A node that simply outputs a specified int.
+/// </summary>
 [System.Serializable, NodeMenuItem("Custom/Int Constant")]
 public class IntNode : BaseNode
 {
@@ -60,6 +80,10 @@ public class IntNode : BaseNode
 }
 
 /*
+// I'm keeping this code commented because it didn't quite work,
+// but I want to keep it around because I think the syntax may 
+// come in handy at some point.
+
 [NodeCustomEditor(typeof(IntNode))]
 public class IntNodeView : BaseNodeView
 {
@@ -82,6 +106,9 @@ public class IntNodeView : BaseNodeView
 }
 */
 
+/// <summary>
+/// A node that outputs a specified float value.
+/// </summary>
 [System.Serializable, NodeMenuItem("Custom/Float Constant")]
 public class FloatNode : BaseNode
 {
@@ -103,30 +130,11 @@ public class FloatNode : BaseNode
 
 }
 
-/*
-[NodeCustomEditor(typeof(FloatNode))]
-public class FloatNodeView : BaseNodeView
-{
-    public override void Enable()
-    {
-        var node = nodeTarget as FloatNode;
-
-        // have to use uitoolkit objects / functions to add fields to the node view 
-        FloatField i = new FloatField();
-
-        i.RegisterValueChangedCallback((v) => {
-
-            owner.RegisterCompleteObjectUndo("Updated Integer Constant node output");
-            node.value = v.newValue;
-
-        });
-
-        controlsContainer.Add(i);
-    }
-}
-*/
 #endregion
 
+/// <summary>
+/// The node that indicates the start of the graph.
+/// </summary>
 [System.Serializable, NodeMenuItem("Custom/Start")]
 public class StartNode : BaseNode
 {
@@ -137,6 +145,9 @@ public class StartNode : BaseNode
 
 }
 
+/// <summary>
+/// A test node that additionally contains an int input port. It doesn't actually do anything though.
+/// </summary>
 [System.Serializable, NodeMenuItem("Custom/Test Node")]
 public class TestNode : FlowNode
 {
@@ -149,6 +160,11 @@ public class TestNode : FlowNode
 
 }
 
+/// <summary>
+/// A test node that creates a second flow chain. In practice, this will apply for functions like Parallel,
+/// or CreateEntity where a the new flow chain will define the new behaviour, and the old flow chain
+/// will continue to describe the old behaviour.
+/// </summary>
 [System.Serializable, NodeMenuItem("Custom/FlowSplitNode")]
 public class FlowSplitNode : FlowNode
 {
@@ -159,6 +175,10 @@ public class FlowSplitNode : FlowNode
 }
 
 #region Math
+
+/// <summary>
+/// Adds the two input floats and outputs the sum.
+/// </summary>
 [System.Serializable, NodeMenuItem("Custom/Add")]
 public class AddNode : BaseNode
 {
@@ -180,6 +200,9 @@ public class AddNode : BaseNode
     }
 }
 
+/// <summary>
+/// Multiplies the two input floats and outputs the product.
+/// </summary>
 [System.Serializable, NodeMenuItem("Custom/Multiply")]
 public class MultiplyNode : BaseNode
 {
@@ -198,24 +221,6 @@ public class MultiplyNode : BaseNode
     protected override void Process()
     {
         product = a * b;
-    }
-}
-
-[System.Serializable, NodeMenuItem("Custom/Float To Int")]
-public class FloatToIntNode : BaseNode
-{
-
-    [Input(name = "Float", allowMultiple = false), ShowAsDrawer]
-    public float floatInput;
-
-    [Output(name = "Int", allowMultiple = true)]
-    public int intOutput;
-
-    public override string name => "Float To Int";
-
-    protected override void Process()
-    {
-        intOutput = (int)floatInput;
     }
 }
 
