@@ -357,6 +357,8 @@ public class EntityInstance : MonoBehaviour
      * Variables representing tangible aspects of this entity's behaviour.
      */
 
+    private bool isEditorInstance;
+
     private string poolName;
 
     private string startSpriteName;
@@ -578,8 +580,11 @@ public class EntityInstance : MonoBehaviour
         this.poolName = poolName;
     }
 
-    public void InitEntity(EntityManager manager, int stackIndex, int spawnIndex, int radialSymmetryIndex, bool doAutomaticSTUpdate = true)
+    public void InitEntity(EntityManager manager, int stackIndex, int spawnIndex, int radialSymmetryIndex, bool doAutomaticSTUpdate = true, bool isEditorInstance = false)
     {
+
+        this.isEditorInstance = isEditorInstance;
+
         this.doAutomaticSTUpdate = doAutomaticSTUpdate;
 
         GameManager.instance.OnEntitySpawned(this);
@@ -624,8 +629,31 @@ public class EntityInstance : MonoBehaviour
     }
 
 
-    // Update is called once per frame
-    void Update()
+    private void Update()
+    {
+
+        if (!isEditorInstance)
+        {
+            // if we're in play mode, update normally.
+            EntityUpdate();
+        }
+
+    }
+
+    private float GetDeltaTime()
+    {
+        return isEditorInstance ?  : Time.deltaTime;
+    }
+
+    private float GetTime()
+    {
+        return isEditorInstance ? : Time.deltaTime;
+    }
+
+    /// <summary>
+    /// Contains the behaviour that should be executed on update.
+    /// </summary>
+    void EntityUpdate()
     {
         if (!spawned) return;
          
