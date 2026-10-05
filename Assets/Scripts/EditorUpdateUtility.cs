@@ -3,9 +3,19 @@ using UnityEditor;
 
 public static class EditorUpdateUtility
 {
+    /// <summary>
+    /// The amount of time that has passed since the last time UpdateTime() was called.
+    /// </summary>
     public static float deltaTime;
-    public static float time;
 
+    /// <summary>
+    /// The amount of time that has passed since the utility began tracking time.
+    /// </summary>
+    public static float timeSinceStart;
+
+    /// <summary>
+    /// The absolute editor time that the utility started counting time at.
+    /// </summary>
     private static float startTime;
 
     /// <summary>
@@ -19,14 +29,30 @@ public static class EditorUpdateUtility
     private static bool initialEditorTimeSet = false;
 
     /// <summary>
-    /// Updates the public time and deltaTime values.
+    /// Caps the framerate at which the preview renders / updates.
     /// </summary>
-    /// <returns></returns>
-    public static void UpdateTime()
+    public static float PREVIEW_FRAMERATE_CAP = 60;
+
+    /// <summary>
+    /// The time accumulation value. Once this hits frameTime, it is consumed and a frame is rendered.
+    /// </summary>
+    private static float timeAccumulated = 0;
+
+    /// <summary>
+    /// The cached frame time, based on PREVIEW_FRAMERATE_CAP.
+    /// </summary>
+    private static float frameTime;
+
+
+    /// <summary>
+    /// Updates the public time and deltaTime values.
+    /// If a function is provided, calls it according to the provided framerate cap.
+    /// </summary>
+    public static void UpdateTime(System.Action<float, float> updateAction)
     {
         float currentEditorTime = (float)EditorApplication.timeSinceStartup - startTime;
 
-        time = currentEditorTime;
+        timeSinceStart = currentEditorTime;
 
         if (!initialEditorTimeSet)
         {
@@ -35,6 +61,19 @@ public static class EditorUpdateUtility
         }
 
         deltaTime = currentEditorTime - lastFrameEditorTime;
+        
+        timeAccumulated += deltaTime;
+
+        while (timeAccumulated >= frameTime)
+        {
+            if (updateAction != null)
+            {
+                updateAction(frameTime, timeSinceStart);
+            }
+
+            timeAccumulated -= frameTime;
+
+        }
 
         lastFrameEditorTime = currentEditorTime;
     }
@@ -46,6 +85,10 @@ public static class EditorUpdateUtility
     {
         startTime = (float)EditorApplication.timeSinceStartup;
         lastFrameEditorTime = 0;
+        timeAccumulated = 0;
+
+        // calculate and cache frametime
+        frameTime = 1 / PREVIEW_FRAMERATE_CAP;
     }
 
 }

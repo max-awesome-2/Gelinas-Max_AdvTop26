@@ -8,7 +8,6 @@ using UnityEditor;
 [ContainsPinnedElement(typeof(PinnedPreviewElement))]
 public class PinnedPreviewView : PinnedElementView
 {
-
     private VisualElement camContainer;
 
     public PinnedPreviewView()
@@ -18,7 +17,6 @@ public class PinnedPreviewView : PinnedElementView
 
     protected override void Initialize(BaseGraphView graphView)
     {
-
         Button b = new Button(StartPreview) { name = "ActionButton", text = "Start Preview" };
         content.Add(b);
 

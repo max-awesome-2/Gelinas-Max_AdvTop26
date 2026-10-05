@@ -1,11 +1,11 @@
 using GraphProcessor;
 using System;
+using System.Collections.Generic;
 using UnityEditor;
 using UnityEditor.SceneManagement;
-using UnityEngine.SceneManagement;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
-using System.Collections.Generic;
 
 [System.Serializable]
 public class PinnedPreviewElement : PinnedElement
@@ -37,7 +37,6 @@ public class PinnedPreviewElement : PinnedElement
 
     }
 
-
     public void StartPreview()
     {
         if (previewSceneOpen)
@@ -58,6 +57,7 @@ public class PinnedPreviewElement : PinnedElement
 
         TEST_spinningTriangle = prefabInstance.GetComponentInChildren<TestSpin>();
 
+
         EditorSceneManager.MoveGameObjectToScene(prefabInstance, previewScene);
 
         // create the camera, move the gameobject to the scene, set its render scene to the preview scene
@@ -67,30 +67,22 @@ public class PinnedPreviewElement : PinnedElement
         // set camera's scene 
         previewCam.camera.scene = previewScene;
 
-        // also, reset editor time tracking
+        // reset editor time tracking
         EditorUpdateUtility.ResetTime();
 
         // TODO: create pools, add all entities to the list
         updateables = new List<IUpdateable>();
+        updateables.Add(TEST_spinningTriangle);
 
     }
+
+
 
     /// <summary>
     /// Spoofs the OnGUI function for our IMGUIContainer, since it's way harder (impossible?) to render camera rendertexture to a rect in UI Toolkit
     /// </summary>
     public void RenderPreview(VisualElement camContainer)
     {
-        // Update editor time
-        // TODO: consider restricting editor update to 60fps since it seems to be uncapped rn
-        EditorUpdateUtility.UpdateTime();
-
-        // update all updateable entities
-        for (int i = updateables.Count - 1; i >= 0; i--)
-        {
-            // TODO: consider passing editor time into this function!
-            updateables[i].DoUpdateBehaviour();
-        }
-
         var rectSize = camContainer.worldBound.size;
         GUILayout.BeginArea(new Rect(0, 0, rectSize.x, rectSize.y));
         var rect = new Rect(Vector2.zero, new Vector2(rectSize.x, rectSize.y));
@@ -100,14 +92,20 @@ public class PinnedPreviewElement : PinnedElement
 
         if (previewSceneOpen)
         {
+            // Update editor time
+            EditorUpdateUtility.UpdateTime( (float deltaTime, float timeSinceStart) =>
+            {
+                // update all updateable entities
+                for (int i = updateables.Count - 1; i >= 0; i--)
+                {
+                    // TODO: consider passing editor time into this function!
+                    updateables[i].DoUpdateBehaviour(deltaTime, timeSinceStart);
+                }
+
+            });
+
             // render the camera view
             previewCam.RenderAndDraw(rect);
-
-            // also update the spinning triangle
-            if (TEST_spinningTriangle != null)
-            {
-                TEST_spinningTriangle.TestUpdate();
-            }
 
         }
         else
@@ -117,6 +115,7 @@ public class PinnedPreviewElement : PinnedElement
 
         GUILayout.EndArea();
     }
+
 
     public void StopPreview()
     {

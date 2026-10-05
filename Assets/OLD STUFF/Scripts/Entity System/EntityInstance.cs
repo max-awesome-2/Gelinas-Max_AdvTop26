@@ -635,36 +635,27 @@ public class EntityInstance : MonoBehaviour, IUpdateable
         if (!isEditorInstance)
         {
             // if we're in play mode, update normally.
-            EntityUpdate();
+            DoUpdateBehaviour(Time.deltaTime, Time.time);
         }
 
     }
 
-    /// <summary>
-    /// Returns the relevant deltaTime value for this instance.
-    /// </summary>
-    private float GetDeltaTime()
-    {
-        return isEditorInstance ? EditorUpdateUtility.deltaTime : Time.deltaTime;
-    }
+    // cached time & deltaTime from the last time that Update was called
+    private float deltaTime, timeSinceStart;
 
-    /// <summary>
-    /// Returns the relevant time value for this instance.
-    /// </summary>
-    /// <returns></returns>
-    private float GetTime()
-    {
-        return isEditorInstance ? EditorUpdateUtility.time : Time.time;
-    }
 
     /// <summary>
     /// Contains the behaviour that should be executed on update.
     /// </summary>
-    public void DoUpdateBehaviour()
+    public void DoUpdateBehaviour(float deltaTime, float timeSinceStart)
     {
+        // cache deltatime and time values for functions outside of the update function to use if they need 
+        this.deltaTime = deltaTime;
+        timeSinceSpawn = timeSinceStart;
+
         if (!spawned) return;
          
-        if (activeAnim != null && GetTime() > nextAnimFrameTimer)
+        if (activeAnim != null && timeSinceStart > nextAnimFrameTimer)
         {
             DisplayFrame(activeAnim, animFrameIndex + 1);
         }
@@ -675,7 +666,7 @@ public class EntityInstance : MonoBehaviour, IUpdateable
         }
 
         // increment time used as input for float func bindings
-        timeSinceSpawn += GetDeltaTime();
+        timeSinceSpawn += deltaTime;
 
         if (doAutomaticSTUpdate)
         {
@@ -699,7 +690,7 @@ public class EntityInstance : MonoBehaviour, IUpdateable
         movementDirection = ParseFinalAttributeValue(EntityFloatAttribute.movementDirection);
         facingDirection = ParseFinalAttributeValue(EntityFloatAttribute.facingDirection);
 
-        basePosition += movementVector * speed * GetDeltaTime();
+        basePosition += movementVector * speed * deltaTime;
 
         ComputePosition();
 
@@ -740,7 +731,7 @@ public class EntityInstance : MonoBehaviour, IUpdateable
             t = stackTraversals[i];
 
             // increment timer
-            t.t += GetDeltaTime();
+            t.t += deltaTime;
 
             // if timeOnly is true, don't execute - just increment the time variable
             if (timeOnly) continue;
@@ -1547,7 +1538,7 @@ public class EntityInstance : MonoBehaviour, IUpdateable
 
         }
 
-        nextAnimFrameTimer = GetTime() + activeAnim.oneFrameTime;
+        nextAnimFrameTimer = timeSinceSpawn + activeAnim.oneFrameTime;
 
     }
 
