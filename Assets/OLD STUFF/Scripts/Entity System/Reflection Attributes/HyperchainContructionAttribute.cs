@@ -4,17 +4,15 @@ using UnityEngine;
 public class HcConstructionAttribute : System.Attribute
 {
 
-    public HcNodeFlowOutputType outputType;
-    public HcNodeType nodeType;
+    public HcNodeOutputType outputType;
 
-    public HcConstructionAttribute(HcNodeFlowOutputType outputType = HcNodeFlowOutputType.Flow, HcNodeType nodeType = HcNodeType.Construction)
+    public HcConstructionAttribute(HcNodeOutputType outputType = HcNodeOutputType.Flow)
     {
         this.outputType = outputType;
-        this.nodeType = nodeType;
     }
 }
 
-public enum HcNodeFlowOutputType
+public enum HcNodeOutputType
 {
     /// <summary>
     /// This node has a single flow output.
@@ -24,10 +22,12 @@ public enum HcNodeFlowOutputType
     /// <summary>
     /// This node has two flow outputs.
     /// </summary>
-    FlowSplit
+    FlowSplit,
+
+    /// <summary>
+    /// This node has no flow output. Instead, its output can be slotted into the Modifiers input port on a CreateNewSpawn node.
+    /// </summary>
+    SpawnModifier
 }
 
-public enum HcNodeType
-{
-    Construction, SpawnModifier
-}
+

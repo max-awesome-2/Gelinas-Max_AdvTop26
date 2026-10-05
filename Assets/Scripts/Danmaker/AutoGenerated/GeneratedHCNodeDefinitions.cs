@@ -5,7 +5,7 @@ using GraphProcessor;
 // the [HcConstruction] attribute. See HCNodeClassGeneration.cs for more info.
 
  [System.Serializable, NodeMenuItem("Hyperchain/SetRotation")]
-public class SetRotationNode : HCNode
+public class SetRotationNode : HCFlowNode
 {
 	public override string commandName => "SetRotation";
 
@@ -20,7 +20,7 @@ public class SetRotationNode : HCNode
 }
 
  [System.Serializable, NodeMenuItem("Hyperchain/SetColor")]
-public class SetColorNode : HCNode
+public class SetColorNode : HCFlowNode
 {
 	public override string commandName => "SetColor";
 
@@ -32,7 +32,7 @@ public class SetColorNode : HCNode
 }
 
  [System.Serializable, NodeMenuItem("Hyperchain/Fade")]
-public class FadeNode : HCNode
+public class FadeNode : HCFlowNode
 {
 	public override string commandName => "Fade";
 
@@ -50,7 +50,7 @@ public class FadeNode : HCNode
 }
 
  [System.Serializable, NodeMenuItem("Hyperchain/SetMirrorSpawnMode")]
-public class SetMirrorSpawnModeNode : HCNode
+public class SetMirrorSpawnModeNode : HCSpawnModifierNode
 {
 	public override string commandName => "SetMirrorSpawnMode";
 
@@ -62,7 +62,7 @@ public class SetMirrorSpawnModeNode : HCNode
 }
 
  [System.Serializable, NodeMenuItem("Hyperchain/SetPortraitInfo")]
-public class SetPortraitInfoNode : HCNode
+public class SetPortraitInfoNode : HCFlowNode
 {
 	public override string commandName => "SetPortraitInfo";
 
@@ -83,7 +83,7 @@ public class SetPortraitInfoNode : HCNode
 }
 
  [System.Serializable, NodeMenuItem("Hyperchain/SetFacingDirection")]
-public class SetFacingDirectionNode : HCNode
+public class SetFacingDirectionNode : HCFlowNode
 {
 	public override string commandName => "SetFacingDirection";
 
@@ -95,7 +95,7 @@ public class SetFacingDirectionNode : HCNode
 }
 
  [System.Serializable, NodeMenuItem("Hyperchain/DoBossDeathEffects")]
-public class DoBossDeathEffectsNode : HCNode
+public class DoBossDeathEffectsNode : HCFlowNode
 {
 	public override string commandName => "DoBossDeathEffects";
 
@@ -104,7 +104,7 @@ public class DoBossDeathEffectsNode : HCNode
 }
 
  [System.Serializable, NodeMenuItem("Hyperchain/SetDestroyOnScreenExit")]
-public class SetDestroyOnScreenExitNode : HCNode
+public class SetDestroyOnScreenExitNode : HCFlowNode
 {
 	public override string commandName => "SetDestroyOnScreenExit";
 
@@ -134,7 +134,7 @@ public class ParallelNode : HCFlowSplitNode
 }
 
  [System.Serializable, NodeMenuItem("Hyperchain/SetIsPlayerProjectile")]
-public class SetIsPlayerProjectileNode : HCNode
+public class SetIsPlayerProjectileNode : HCFlowNode
 {
 	public override string commandName => "SetIsPlayerProjectile";
 
@@ -146,7 +146,7 @@ public class SetIsPlayerProjectileNode : HCNode
 }
 
  [System.Serializable, NodeMenuItem("Hyperchain/DespawnInstant")]
-public class DespawnInstantNode : HCNode
+public class DespawnInstantNode : HCFlowNode
 {
 	public override string commandName => "DespawnInstant";
 
@@ -155,7 +155,7 @@ public class DespawnInstantNode : HCNode
 }
 
  [System.Serializable, NodeMenuItem("Hyperchain/FaceTowardsPlayer")]
-public class FaceTowardsPlayerNode : HCNode
+public class FaceTowardsPlayerNode : HCFlowNode
 {
 	public override string commandName => "FaceTowardsPlayer";
 
@@ -164,7 +164,7 @@ public class FaceTowardsPlayerNode : HCNode
 }
 
  [System.Serializable, NodeMenuItem("Hyperchain/SetPlayerSafeguard")]
-public class SetPlayerSafeguardNode : HCNode
+public class SetPlayerSafeguardNode : HCSpawnModifierNode
 {
 	public override string commandName => "SetPlayerSafeguard";
 
@@ -176,7 +176,7 @@ public class SetPlayerSafeguardNode : HCNode
 }
 
  [System.Serializable, NodeMenuItem("Hyperchain/TweenFloatRelative")]
-public class TweenFloatRelativeNode : HCNode
+public class TweenFloatRelativeNode : HCFlowNode
 {
 	public override string commandName => "TweenFloatRelative";
 
@@ -197,7 +197,7 @@ public class TweenFloatRelativeNode : HCNode
 }
 
  [System.Serializable, NodeMenuItem("Hyperchain/SetDestroySpawnedEntitiesOnDeath")]
-public class SetDestroySpawnedEntitiesOnDeathNode : HCNode
+public class SetDestroySpawnedEntitiesOnDeathNode : HCFlowNode
 {
 	public override string commandName => "SetDestroySpawnedEntitiesOnDeath";
 
@@ -209,7 +209,7 @@ public class SetDestroySpawnedEntitiesOnDeathNode : HCNode
 }
 
  [System.Serializable, NodeMenuItem("Hyperchain/TweenSpeed")]
-public class TweenSpeedNode : HCNode
+public class TweenSpeedNode : HCFlowNode
 {
 	public override string commandName => "TweenSpeed";
 
@@ -227,7 +227,7 @@ public class TweenSpeedNode : HCNode
 }
 
  [System.Serializable, NodeMenuItem("Hyperchain/FreezeMovement")]
-public class FreezeMovementNode : HCNode
+public class FreezeMovementNode : HCFlowNode
 {
 	public override string commandName => "FreezeMovement";
 
@@ -236,7 +236,7 @@ public class FreezeMovementNode : HCNode
 }
 
  [System.Serializable, NodeMenuItem("Hyperchain/FaceTowardsLocation")]
-public class FaceTowardsLocationNode : HCNode
+public class FaceTowardsLocationNode : HCFlowNode
 {
 	public override string commandName => "FaceTowardsLocation";
 
@@ -248,7 +248,7 @@ public class FaceTowardsLocationNode : HCNode
 }
 
  [System.Serializable, NodeMenuItem("Hyperchain/SetMirrorSource")]
-public class SetMirrorSourceNode : HCNode
+public class SetMirrorSourceNode : HCSpawnModifierNode
 {
 	public override string commandName => "SetMirrorSource";
 
@@ -260,7 +260,7 @@ public class SetMirrorSourceNode : HCNode
 }
 
  [System.Serializable, NodeMenuItem("Hyperchain/SetDamage")]
-public class SetDamageNode : HCNode
+public class SetDamageNode : HCFlowNode
 {
 	public override string commandName => "SetDamage";
 
@@ -272,7 +272,7 @@ public class SetDamageNode : HCNode
 }
 
  [System.Serializable, NodeMenuItem("Hyperchain/PlaySound")]
-public class PlaySoundNode : HCNode
+public class PlaySoundNode : HCFlowNode
 {
 	public override string commandName => "PlaySound";
 
@@ -284,7 +284,7 @@ public class PlaySoundNode : HCNode
 }
 
  [System.Serializable, NodeMenuItem("Hyperchain/LoadSpawn")]
-public class LoadSpawnNode : HCNode
+public class LoadSpawnNode : HCFlowNode
 {
 	public override string commandName => "LoadSpawn";
 
@@ -296,7 +296,7 @@ public class LoadSpawnNode : HCNode
 }
 
  [System.Serializable, NodeMenuItem("Hyperchain/SetRotationMode")]
-public class SetRotationModeNode : HCNode
+public class SetRotationModeNode : HCFlowNode
 {
 	public override string commandName => "SetRotationMode";
 
@@ -308,7 +308,7 @@ public class SetRotationModeNode : HCNode
 }
 
  [System.Serializable, NodeMenuItem("Hyperchain/ResetSpawn")]
-public class ResetSpawnNode : HCNode
+public class ResetSpawnNode : HCFlowNode
 {
 	public override string commandName => "ResetSpawn";
 
@@ -317,7 +317,7 @@ public class ResetSpawnNode : HCNode
 }
 
  [System.Serializable, NodeMenuItem("Hyperchain/IncrementRadialOffset")]
-public class IncrementRadialOffsetNode : HCNode
+public class IncrementRadialOffsetNode : HCSpawnModifierNode
 {
 	public override string commandName => "IncrementRadialOffset";
 
@@ -329,7 +329,7 @@ public class IncrementRadialOffsetNode : HCNode
 }
 
  [System.Serializable, NodeMenuItem("Hyperchain/DistributeFloatByIndex")]
-public class DistributeFloatByIndexNode : HCNode
+public class DistributeFloatByIndexNode : HCFlowNode
 {
 	public override string commandName => "DistributeFloatByIndex";
 
@@ -347,7 +347,7 @@ public class DistributeFloatByIndexNode : HCNode
 }
 
  [System.Serializable, NodeMenuItem("Hyperchain/EndDialogue")]
-public class EndDialogueNode : HCNode
+public class EndDialogueNode : HCFlowNode
 {
 	public override string commandName => "EndDialogue";
 
@@ -356,7 +356,7 @@ public class EndDialogueNode : HCNode
 }
 
  [System.Serializable, NodeMenuItem("Hyperchain/SetAnim")]
-public class SetAnimNode : HCNode
+public class SetAnimNode : HCFlowNode
 {
 	public override string commandName => "SetAnim";
 
@@ -371,7 +371,7 @@ public class SetAnimNode : HCNode
 }
 
  [System.Serializable, NodeMenuItem("Hyperchain/SetRadialOffset")]
-public class SetRadialOffsetNode : HCNode
+public class SetRadialOffsetNode : HCSpawnModifierNode
 {
 	public override string commandName => "SetRadialOffset";
 
@@ -383,7 +383,7 @@ public class SetRadialOffsetNode : HCNode
 }
 
  [System.Serializable, NodeMenuItem("Hyperchain/Wait")]
-public class WaitNode : HCNode
+public class WaitNode : HCFlowNode
 {
 	public override string commandName => "Wait";
 
@@ -395,7 +395,7 @@ public class WaitNode : HCNode
 }
 
  [System.Serializable, NodeMenuItem("Hyperchain/SpawnRatio")]
-public class SpawnRatioNode : HCNode
+public class SpawnRatioNode : HCFlowNode
 {
 	public override string commandName => "SpawnRatio";
 
@@ -407,7 +407,7 @@ public class SpawnRatioNode : HCNode
 }
 
  [System.Serializable, NodeMenuItem("Hyperchain/PointAtPlayer")]
-public class PointAtPlayerNode : HCNode
+public class PointAtPlayerNode : HCSpawnModifierNode
 {
 	public override string commandName => "PointAtPlayer";
 
@@ -419,7 +419,7 @@ public class PointAtPlayerNode : HCNode
 }
 
  [System.Serializable, NodeMenuItem("Hyperchain/ClearOverlayPositionBindings")]
-public class ClearOverlayPositionBindingsNode : HCNode
+public class ClearOverlayPositionBindingsNode : HCFlowNode
 {
 	public override string commandName => "ClearOverlayPositionBindings";
 
@@ -431,7 +431,7 @@ public class ClearOverlayPositionBindingsNode : HCNode
 }
 
  [System.Serializable, NodeMenuItem("Hyperchain/ClearSymmetry")]
-public class ClearSymmetryNode : HCNode
+public class ClearSymmetryNode : HCFlowNode
 {
 	public override string commandName => "ClearSymmetry";
 
@@ -440,7 +440,7 @@ public class ClearSymmetryNode : HCNode
 }
 
  [System.Serializable, NodeMenuItem("Hyperchain/SetSize")]
-public class SetSizeNode : HCNode
+public class SetSizeNode : HCFlowNode
 {
 	public override string commandName => "SetSize";
 
@@ -452,7 +452,7 @@ public class SetSizeNode : HCNode
 }
 
  [System.Serializable, NodeMenuItem("Hyperchain/IncrementSpawnRadialOffset")]
-public class IncrementSpawnRadialOffsetNode : HCNode
+public class IncrementSpawnRadialOffsetNode : HCFlowNode
 {
 	public override string commandName => "IncrementSpawnRadialOffset";
 
@@ -464,7 +464,7 @@ public class IncrementSpawnRadialOffsetNode : HCNode
 }
 
  [System.Serializable, NodeMenuItem("Hyperchain/BossPhase")]
-public class BossPhaseNode : HCNode
+public class BossPhaseNode : HCFlowNode
 {
 	public override string commandName => "BossPhase";
 
@@ -482,7 +482,7 @@ public class BossPhaseNode : HCNode
 }
 
  [System.Serializable, NodeMenuItem("Hyperchain/SetFloatAttribute")]
-public class SetFloatAttributeNode : HCNode
+public class SetFloatAttributeNode : HCFlowNode
 {
 	public override string commandName => "SetFloatAttribute";
 
@@ -497,7 +497,7 @@ public class SetFloatAttributeNode : HCNode
 }
 
  [System.Serializable, NodeMenuItem("Hyperchain/GrowIn")]
-public class GrowInNode : HCNode
+public class GrowInNode : HCFlowNode
 {
 	public override string commandName => "GrowIn";
 
@@ -512,7 +512,7 @@ public class GrowInNode : HCNode
 }
 
  [System.Serializable, NodeMenuItem("Hyperchain/Loop")]
-public class LoopNode : HCNode
+public class LoopNode : HCFlowNode
 {
 	public override string commandName => "Loop";
 
@@ -527,7 +527,7 @@ public class LoopNode : HCNode
 }
 
  [System.Serializable, NodeMenuItem("Hyperchain/GotoMarker")]
-public class GotoMarkerNode : HCNode
+public class GotoMarkerNode : HCFlowNode
 {
 	public override string commandName => "GotoMarker";
 
@@ -539,7 +539,7 @@ public class GotoMarkerNode : HCNode
 }
 
  [System.Serializable, NodeMenuItem("Hyperchain/GotoPrevStack")]
-public class GotoPrevStackNode : HCNode
+public class GotoPrevStackNode : HCFlowNode
 {
 	public override string commandName => "GotoPrevStack";
 
@@ -548,7 +548,7 @@ public class GotoPrevStackNode : HCNode
 }
 
  [System.Serializable, NodeMenuItem("Hyperchain/SetSpawnPositionOffset")]
-public class SetSpawnPositionOffsetNode : HCNode
+public class SetSpawnPositionOffsetNode : HCSpawnModifierNode
 {
 	public override string commandName => "SetSpawnPositionOffset";
 
@@ -560,7 +560,7 @@ public class SetSpawnPositionOffsetNode : HCNode
 }
 
  [System.Serializable, NodeMenuItem("Hyperchain/StopParallels")]
-public class StopParallelsNode : HCNode
+public class StopParallelsNode : HCFlowNode
 {
 	public override string commandName => "StopParallels";
 
@@ -569,7 +569,7 @@ public class StopParallelsNode : HCNode
 }
 
  [System.Serializable, NodeMenuItem("Hyperchain/EndBranch")]
-public class EndBranchNode : HCNode
+public class EndBranchNode : HCFlowNode
 {
 	public override string commandName => "EndBranch";
 
@@ -578,7 +578,7 @@ public class EndBranchNode : HCNode
 }
 
  [System.Serializable, NodeMenuItem("Hyperchain/WaitRandom")]
-public class WaitRandomNode : HCNode
+public class WaitRandomNode : HCFlowNode
 {
 	public override string commandName => "WaitRandom";
 
@@ -593,7 +593,7 @@ public class WaitRandomNode : HCNode
 }
 
  [System.Serializable, NodeMenuItem("Hyperchain/VaryFloatBy")]
-public class VaryFloatByNode : HCNode
+public class VaryFloatByNode : HCFlowNode
 {
 	public override string commandName => "VaryFloatBy";
 
@@ -611,7 +611,7 @@ public class VaryFloatByNode : HCNode
 }
 
  [System.Serializable, NodeMenuItem("Hyperchain/SetMaterialFloat")]
-public class SetMaterialFloatNode : HCNode
+public class SetMaterialFloatNode : HCFlowNode
 {
 	public override string commandName => "SetMaterialFloat";
 
@@ -626,7 +626,7 @@ public class SetMaterialFloatNode : HCNode
 }
 
  [System.Serializable, NodeMenuItem("Hyperchain/Die")]
-public class DieNode : HCNode
+public class DieNode : HCFlowNode
 {
 	public override string commandName => "Die";
 
@@ -638,7 +638,7 @@ public class DieNode : HCNode
 }
 
  [System.Serializable, NodeMenuItem("Hyperchain/DespawnAllBullets")]
-public class DespawnAllBulletsNode : HCNode
+public class DespawnAllBulletsNode : HCFlowNode
 {
 	public override string commandName => "DespawnAllBullets";
 
@@ -650,7 +650,7 @@ public class DespawnAllBulletsNode : HCNode
 }
 
  [System.Serializable, NodeMenuItem("Hyperchain/PerformOnDeath")]
-public class PerformOnDeathNode : HCNode
+public class PerformOnDeathNode : HCFlowNode
 {
 	public override string commandName => "PerformOnDeath";
 
@@ -662,7 +662,7 @@ public class PerformOnDeathNode : HCNode
 }
 
  [System.Serializable, NodeMenuItem("Hyperchain/TweenFloatAbsolute")]
-public class TweenFloatAbsoluteNode : HCNode
+public class TweenFloatAbsoluteNode : HCFlowNode
 {
 	public override string commandName => "TweenFloatAbsolute";
 
@@ -683,7 +683,7 @@ public class TweenFloatAbsoluteNode : HCNode
 }
 
  [System.Serializable, NodeMenuItem("Hyperchain/SetSprite")]
-public class SetSpriteNode : HCNode
+public class SetSpriteNode : HCFlowNode
 {
 	public override string commandName => "SetSprite";
 
@@ -695,7 +695,7 @@ public class SetSpriteNode : HCNode
 }
 
  [System.Serializable, NodeMenuItem("Hyperchain/RemoveKillable")]
-public class RemoveKillableNode : HCNode
+public class RemoveKillableNode : HCFlowNode
 {
 	public override string commandName => "RemoveKillable";
 
@@ -704,7 +704,7 @@ public class RemoveKillableNode : HCNode
 }
 
  [System.Serializable, NodeMenuItem("Hyperchain/RandomizeFloatIndividual")]
-public class RandomizeFloatIndividualNode : HCNode
+public class RandomizeFloatIndividualNode : HCFlowNode
 {
 	public override string commandName => "RandomizeFloatIndividual";
 
@@ -722,7 +722,7 @@ public class RandomizeFloatIndividualNode : HCNode
 }
 
  [System.Serializable, NodeMenuItem("Hyperchain/FaceAwayFromParent")]
-public class FaceAwayFromParentNode : HCNode
+public class FaceAwayFromParentNode : HCFlowNode
 {
 	public override string commandName => "FaceAwayFromParent";
 
@@ -734,7 +734,7 @@ public class FaceAwayFromParentNode : HCNode
 }
 
  [System.Serializable, NodeMenuItem("Hyperchain/DriftRelative")]
-public class DriftRelativeNode : HCNode
+public class DriftRelativeNode : HCFlowNode
 {
 	public override string commandName => "DriftRelative";
 
@@ -752,7 +752,7 @@ public class DriftRelativeNode : HCNode
 }
 
  [System.Serializable, NodeMenuItem("Hyperchain/EndLoop")]
-public class EndLoopNode : HCNode
+public class EndLoopNode : HCFlowNode
 {
 	public override string commandName => "EndLoop";
 
@@ -761,7 +761,7 @@ public class EndLoopNode : HCNode
 }
 
  [System.Serializable, NodeMenuItem("Hyperchain/SetBombImmune")]
-public class SetBombImmuneNode : HCNode
+public class SetBombImmuneNode : HCFlowNode
 {
 	public override string commandName => "SetBombImmune";
 
@@ -773,7 +773,7 @@ public class SetBombImmuneNode : HCNode
 }
 
  [System.Serializable, NodeMenuItem("Hyperchain/RemoveTag")]
-public class RemoveTagNode : HCNode
+public class RemoveTagNode : HCFlowNode
 {
 	public override string commandName => "RemoveTag";
 
@@ -785,7 +785,7 @@ public class RemoveTagNode : HCNode
 }
 
  [System.Serializable, NodeMenuItem("Hyperchain/SpawnCount")]
-public class SpawnCountNode : HCNode
+public class SpawnCountNode : HCFlowNode
 {
 	public override string commandName => "SpawnCount";
 
@@ -797,7 +797,7 @@ public class SpawnCountNode : HCNode
 }
 
  [System.Serializable, NodeMenuItem("Hyperchain/SetRadialSymmetry")]
-public class SetRadialSymmetryNode : HCNode
+public class SetRadialSymmetryNode : HCSpawnModifierNode
 {
 	public override string commandName => "SetRadialSymmetry";
 
@@ -809,7 +809,7 @@ public class SetRadialSymmetryNode : HCNode
 }
 
  [System.Serializable, NodeMenuItem("Hyperchain/EndBossPhase")]
-public class EndBossPhaseNode : HCNode
+public class EndBossPhaseNode : HCFlowNode
 {
 	public override string commandName => "EndBossPhase";
 
@@ -818,7 +818,7 @@ public class EndBossPhaseNode : HCNode
 }
 
  [System.Serializable, NodeMenuItem("Hyperchain/SetMirrorMode")]
-public class SetMirrorModeNode : HCNode
+public class SetMirrorModeNode : HCSpawnModifierNode
 {
 	public override string commandName => "SetMirrorMode";
 
@@ -830,7 +830,7 @@ public class SetMirrorModeNode : HCNode
 }
 
  [System.Serializable, NodeMenuItem("Hyperchain/SetParentedToSpawner")]
-public class SetParentedToSpawnerNode : HCNode
+public class SetParentedToSpawnerNode : HCFlowNode
 {
 	public override string commandName => "SetParentedToSpawner";
 
@@ -842,7 +842,7 @@ public class SetParentedToSpawnerNode : HCNode
 }
 
  [System.Serializable, NodeMenuItem("Hyperchain/DespawnAllSpawned")]
-public class DespawnAllSpawnedNode : HCNode
+public class DespawnAllSpawnedNode : HCFlowNode
 {
 	public override string commandName => "DespawnAllSpawned";
 
@@ -851,7 +851,7 @@ public class DespawnAllSpawnedNode : HCNode
 }
 
  [System.Serializable, NodeMenuItem("Hyperchain/MakeKillable")]
-public class MakeKillableNode : HCNode
+public class MakeKillableNode : HCFlowNode
 {
 	public override string commandName => "MakeKillable";
 
@@ -863,7 +863,7 @@ public class MakeKillableNode : HCNode
 }
 
  [System.Serializable, NodeMenuItem("Hyperchain/SetSpeed")]
-public class SetSpeedNode : HCNode
+public class SetSpeedNode : HCFlowNode
 {
 	public override string commandName => "SetSpeed";
 
@@ -875,7 +875,7 @@ public class SetSpeedNode : HCNode
 }
 
  [System.Serializable, NodeMenuItem("Hyperchain/DieBoss")]
-public class DieBossNode : HCNode
+public class DieBossNode : HCFlowNode
 {
 	public override string commandName => "DieBoss";
 
@@ -884,7 +884,7 @@ public class DieBossNode : HCNode
 }
 
  [System.Serializable, NodeMenuItem("Hyperchain/Despawn")]
-public class DespawnNode : HCNode
+public class DespawnNode : HCFlowNode
 {
 	public override string commandName => "Despawn";
 
@@ -893,7 +893,7 @@ public class DespawnNode : HCNode
 }
 
  [System.Serializable, NodeMenuItem("Hyperchain/StartBossCombat")]
-public class StartBossCombatNode : HCNode
+public class StartBossCombatNode : HCFlowNode
 {
 	public override string commandName => "StartBossCombat";
 
@@ -908,7 +908,7 @@ public class StartBossCombatNode : HCNode
 }
 
  [System.Serializable, NodeMenuItem("Hyperchain/GotoStack")]
-public class GotoStackNode : HCNode
+public class GotoStackNode : HCFlowNode
 {
 	public override string commandName => "GotoStack";
 
@@ -920,7 +920,7 @@ public class GotoStackNode : HCNode
 }
 
  [System.Serializable, NodeMenuItem("Hyperchain/BindSpawnPositionToFunction")]
-public class BindSpawnPositionToFunctionNode : HCNode
+public class BindSpawnPositionToFunctionNode : HCSpawnModifierNode
 {
 	public override string commandName => "BindSpawnPositionToFunction";
 
@@ -935,7 +935,7 @@ public class BindSpawnPositionToFunctionNode : HCNode
 }
 
  [System.Serializable, NodeMenuItem("Hyperchain/ClearBasePositionBinding")]
-public class ClearBasePositionBindingNode : HCNode
+public class ClearBasePositionBindingNode : HCFlowNode
 {
 	public override string commandName => "ClearBasePositionBinding";
 
@@ -944,7 +944,7 @@ public class ClearBasePositionBindingNode : HCNode
 }
 
  [System.Serializable, NodeMenuItem("Hyperchain/Branch")]
-public class BranchNode : HCNode
+public class BranchNode : HCFlowNode
 {
 	public override string commandName => "Branch";
 
@@ -956,7 +956,7 @@ public class BranchNode : HCNode
 }
 
  [System.Serializable, NodeMenuItem("Hyperchain/DriftTo")]
-public class DriftToNode : HCNode
+public class DriftToNode : HCFlowNode
 {
 	public override string commandName => "DriftTo";
 
@@ -974,7 +974,7 @@ public class DriftToNode : HCNode
 }
 
  [System.Serializable, NodeMenuItem("Hyperchain/SetPlayShootSound")]
-public class SetPlayShootSoundNode : HCNode
+public class SetPlayShootSoundNode : HCSpawnModifierNode
 {
 	public override string commandName => "SetPlayShootSound";
 
@@ -986,7 +986,7 @@ public class SetPlayShootSoundNode : HCNode
 }
 
  [System.Serializable, NodeMenuItem("Hyperchain/Print")]
-public class PrintNode : HCNode
+public class PrintNode : HCFlowNode
 {
 	public override string commandName => "Print";
 
@@ -998,7 +998,7 @@ public class PrintNode : HCNode
 }
 
  [System.Serializable, NodeMenuItem("Hyperchain/PickByTag")]
-public class PickByTagNode : HCNode
+public class PickByTagNode : HCFlowNode
 {
 	public override string commandName => "PickByTag";
 
@@ -1016,7 +1016,7 @@ public class PickByTagNode : HCNode
 }
 
  [System.Serializable, NodeMenuItem("Hyperchain/SetSpawnPositionAbsolute")]
-public class SetSpawnPositionAbsoluteNode : HCNode
+public class SetSpawnPositionAbsoluteNode : HCSpawnModifierNode
 {
 	public override string commandName => "SetSpawnPositionAbsolute";
 
@@ -1028,7 +1028,7 @@ public class SetSpawnPositionAbsoluteNode : HCNode
 }
 
  [System.Serializable, NodeMenuItem("Hyperchain/AddTag")]
-public class AddTagNode : HCNode
+public class AddTagNode : HCFlowNode
 {
 	public override string commandName => "AddTag";
 
@@ -1040,7 +1040,7 @@ public class AddTagNode : HCNode
 }
 
  [System.Serializable, NodeMenuItem("Hyperchain/DoDialogue")]
-public class DoDialogueNode : HCNode
+public class DoDialogueNode : HCFlowNode
 {
 	public override string commandName => "DoDialogue";
 
@@ -1058,7 +1058,7 @@ public class DoDialogueNode : HCNode
 }
 
  [System.Serializable, NodeMenuItem("Hyperchain/WaitForHealthBarDelay")]
-public class WaitForHealthBarDelayNode : HCNode
+public class WaitForHealthBarDelayNode : HCFlowNode
 {
 	public override string commandName => "WaitForHealthBarDelay";
 
@@ -1067,7 +1067,7 @@ public class WaitForHealthBarDelayNode : HCNode
 }
 
  [System.Serializable, NodeMenuItem("Hyperchain/SetPosition")]
-public class SetPositionNode : HCNode
+public class SetPositionNode : HCFlowNode
 {
 	public override string commandName => "SetPosition";
 
@@ -1082,7 +1082,7 @@ public class SetPositionNode : HCNode
 }
 
  [System.Serializable, NodeMenuItem("Hyperchain/Stagger")]
-public class StaggerNode : HCNode
+public class StaggerNode : HCSpawnModifierNode
 {
 	public override string commandName => "Stagger";
 
@@ -1103,7 +1103,7 @@ public class StaggerNode : HCNode
 }
 
  [System.Serializable, NodeMenuItem("Hyperchain/DropInstant")]
-public class DropInstantNode : HCNode
+public class DropInstantNode : HCFlowNode
 {
 	public override string commandName => "DropInstant";
 
@@ -1118,7 +1118,7 @@ public class DropInstantNode : HCNode
 }
 
  [System.Serializable, NodeMenuItem("Hyperchain/GotoStackByID")]
-public class GotoStackByIDNode : HCNode
+public class GotoStackByIDNode : HCFlowNode
 {
 	public override string commandName => "GotoStackByID";
 
@@ -1130,7 +1130,7 @@ public class GotoStackByIDNode : HCNode
 }
 
  [System.Serializable, NodeMenuItem("Hyperchain/DoParticles")]
-public class DoParticlesNode : HCNode
+public class DoParticlesNode : HCFlowNode
 {
 	public override string commandName => "DoParticles";
 
@@ -1142,7 +1142,7 @@ public class DoParticlesNode : HCNode
 }
 
  [System.Serializable, NodeMenuItem("Hyperchain/DropOnDeath")]
-public class DropOnDeathNode : HCNode
+public class DropOnDeathNode : HCFlowNode
 {
 	public override string commandName => "DropOnDeath";
 
@@ -1157,7 +1157,7 @@ public class DropOnDeathNode : HCNode
 }
 
  [System.Serializable, NodeMenuItem("Hyperchain/SetPositionVector")]
-public class SetPositionVectorNode : HCNode
+public class SetPositionVectorNode : HCFlowNode
 {
 	public override string commandName => "SetPositionVector";
 
@@ -1184,7 +1184,7 @@ public class SpawnOneNode : HCFlowSplitNode
 }
 
  [System.Serializable, NodeMenuItem("Hyperchain/SetVisible")]
-public class SetVisibleNode : HCNode
+public class SetVisibleNode : HCFlowNode
 {
 	public override string commandName => "SetVisible";
 
@@ -1196,7 +1196,7 @@ public class SetVisibleNode : HCNode
 }
 
  [System.Serializable, NodeMenuItem("Hyperchain/SetMovementDirection")]
-public class SetMovementDirectionNode : HCNode
+public class SetMovementDirectionNode : HCFlowNode
 {
 	public override string commandName => "SetMovementDirection";
 
@@ -1208,7 +1208,7 @@ public class SetMovementDirectionNode : HCNode
 }
 
  [System.Serializable, NodeMenuItem("Hyperchain/SetCollideable")]
-public class SetCollideableNode : HCNode
+public class SetCollideableNode : HCFlowNode
 {
 	public override string commandName => "SetCollideable";
 
@@ -1220,7 +1220,7 @@ public class SetCollideableNode : HCNode
 }
 
  [System.Serializable, NodeMenuItem("Hyperchain/SetSortingOrder")]
-public class SetSortingOrderNode : HCNode
+public class SetSortingOrderNode : HCFlowNode
 {
 	public override string commandName => "SetSortingOrder";
 

@@ -109,18 +109,21 @@ public class HCNodeClassGeneration
                 HcConstructionAttribute attr = method.GetCustomAttributes<HcConstructionAttribute>().ToArray()[0];
 
                 // get the flow output type (this will be used to determine which class we inherit from - HCNode (single flow output) or HCFlowSplitNode (double flow output))
-                HcNodeFlowOutputType outputType = attr.outputType;
+                HcNodeOutputType outputType = attr.outputType;
+
+                // get the subclass
+                string subclass = "HCFlowNode";
+                if (outputType == HcNodeOutputType.FlowSplit) subclass = "HCFlowSplitNode";
+                else if (outputType == HcNodeOutputType.SpawnModifier) subclass = "HCSpawnModifierNode";
 
                 // now, write a subclass of HCNode for this function
 
                 // start with the attribute tags
                 await streamWriter.WriteLineAsync(namespaceTab + $" [System.Serializable, NodeMenuItem(\"Hyperchain/{nodeName}\")]");
                
-
-
                 // then open the class definition
                 // inherit from HCNode if it's a single flow output type
-                await streamWriter.WriteLineAsync(namespaceTab + $"public class {methodName}Node : { (outputType == HcNodeFlowOutputType.Flow ? "HCNode" : "HCFlowSplitNode") }");
+                await streamWriter.WriteLineAsync(namespaceTab + $"public class {methodName}Node : {subclass}");
                 await streamWriter.WriteLineAsync(namespaceTab + "{");
 
                 // override the node name and command name
