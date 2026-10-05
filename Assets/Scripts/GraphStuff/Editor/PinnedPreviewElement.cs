@@ -52,6 +52,9 @@ public class PinnedPreviewElement : PinnedElement
         // set camera's scene 
         previewCam.camera.scene = previewScene;
 
+        // also, reset editor time tracking
+        EditorUpdateUtility.ResetTime();
+
     }
 
     /// <summary>
@@ -59,6 +62,9 @@ public class PinnedPreviewElement : PinnedElement
     /// </summary>
     public void RenderPreview(VisualElement camContainer)
     {
+        // Update editor time
+        EditorUpdateUtility.UpdateTime();
+
         var rectSize = camContainer.worldBound.size;
         //Vector2 rectSize = new Vector2(200, 200);
         GUILayout.BeginArea(new Rect(0, 0, rectSize.x, rectSize.y));

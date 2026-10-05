@@ -640,14 +640,21 @@ public class EntityInstance : MonoBehaviour
 
     }
 
+    /// <summary>
+    /// Returns the relevant deltaTime value for this instance.
+    /// </summary>
     private float GetDeltaTime()
     {
-        return isEditorInstance ?  : Time.deltaTime;
+        return isEditorInstance ? EditorUpdateUtility.deltaTime : Time.deltaTime;
     }
 
+    /// <summary>
+    /// Returns the relevant time value for this instance.
+    /// </summary>
+    /// <returns></returns>
     private float GetTime()
     {
-        return isEditorInstance ? : Time.deltaTime;
+        return isEditorInstance ? EditorUpdateUtility.time : Time.time;
     }
 
     /// <summary>
@@ -657,7 +664,7 @@ public class EntityInstance : MonoBehaviour
     {
         if (!spawned) return;
          
-        if (activeAnim != null && Time.time > nextAnimFrameTimer)
+        if (activeAnim != null && GetTime() > nextAnimFrameTimer)
         {
             DisplayFrame(activeAnim, animFrameIndex + 1);
         }
@@ -668,7 +675,7 @@ public class EntityInstance : MonoBehaviour
         }
 
         // increment time used as input for float func bindings
-        timeSinceSpawn += Time.deltaTime;
+        timeSinceSpawn += GetDeltaTime();
 
         if (doAutomaticSTUpdate)
         {
@@ -692,7 +699,7 @@ public class EntityInstance : MonoBehaviour
         movementDirection = ParseFinalAttributeValue(EntityFloatAttribute.movementDirection);
         facingDirection = ParseFinalAttributeValue(EntityFloatAttribute.facingDirection);
 
-        basePosition += movementVector * speed * Time.deltaTime;
+        basePosition += movementVector * speed * GetDeltaTime();
 
         ComputePosition();
 
@@ -733,7 +740,7 @@ public class EntityInstance : MonoBehaviour
             t = stackTraversals[i];
 
             // increment timer
-            t.t += Time.deltaTime;
+            t.t += GetDeltaTime();
 
             // if timeOnly is true, don't execute - just increment the time variable
             if (timeOnly) continue;
@@ -1540,7 +1547,7 @@ public class EntityInstance : MonoBehaviour
 
         }
 
-        nextAnimFrameTimer = Time.time + activeAnim.oneFrameTime;
+        nextAnimFrameTimer = GetTime() + activeAnim.oneFrameTime;
 
     }
 
