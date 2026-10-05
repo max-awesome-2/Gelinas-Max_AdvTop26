@@ -50,6 +50,7 @@ public static class EditorUpdateUtility
     /// </summary>
     public static void UpdateTime(System.Action<float, float> updateAction)
     {
+        // get the current time
         float currentEditorTime = (float)EditorApplication.timeSinceStartup - startTime;
 
         timeSinceStart = currentEditorTime;
@@ -60,10 +61,12 @@ public static class EditorUpdateUtility
             lastFrameEditorTime = currentEditorTime;
         }
 
+        // set the delta time
         deltaTime = currentEditorTime - lastFrameEditorTime;
         
         timeAccumulated += deltaTime;
 
+        // if we've hit one frame's worth of time, consume that much time from the accumulator and execute the update function once
         while (timeAccumulated >= frameTime)
         {
             if (updateAction != null)
