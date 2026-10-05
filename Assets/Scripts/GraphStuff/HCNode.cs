@@ -14,3 +14,16 @@ public class HCNode : FlowNode
     public virtual string commandName => "DEFAULT";
 }
 
+/// <summary>
+/// A node class representing an HC node that creates a new flow. 
+/// </summary>
+public class HCFlowSplitNode : HCNode
+{
+    public override string name => "Flow Split";
+
+    [Output(name = "New Flow", allowMultiple = false)]
+    public FlowNode newFlow;
+}
+
+
+

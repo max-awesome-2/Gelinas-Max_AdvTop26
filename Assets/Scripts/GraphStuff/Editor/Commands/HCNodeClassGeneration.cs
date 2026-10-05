@@ -4,6 +4,7 @@ using System.Reflection;
 using System.IO;
 using System;
 using System.Threading.Tasks;
+using System.Linq;
 
 /// <summary>
 /// Contains utility commands that can be run from the tools menu at the top of the editor.
@@ -55,10 +56,10 @@ public class HCNodeClassGeneration
         // https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/typecache/getmethodswithattribute - get all methods tagged with the specified attribute
         var methods = TypeCache.GetMethodsWithAttribute<HcConstructionAttribute>();
 
+        // Delete existing file if it is found.
         string searchPattern = $"{HC_NODES_FILENAME}.cs";
         string[] files = Directory.GetFiles(Application.dataPath, searchPattern, SearchOption.AllDirectories);
 
-        // Delete existing file if it is found.
         foreach (string path in files)
         {
             File.Delete(path);
@@ -78,8 +79,12 @@ public class HCNodeClassGeneration
             // for now just add the ones we know we'll need
             await streamWriter.WriteLineAsync("using GraphProcessor;");
 
+            // write some comments explaining what the file is
             await streamWriter.WriteLineAsync("");
-
+            await streamWriter.WriteLineAsync("// This file is auto-generated using the Danmaker -> Regenerate Hyperchain Node Classes menu item.");
+            await streamWriter.WriteLineAsync("// It contains a single generated node class definition for each function in the project tagged with");
+            await streamWriter.WriteLineAsync("// the [HcConstruction] attribute. See HCNodeClassGeneration.cs for more info.");
+            await streamWriter.WriteLineAsync("");
 
             bool hasNamespace = !string.IsNullOrEmpty(namespaceName);
 
@@ -99,7 +104,14 @@ public class HCNodeClassGeneration
                 string methodName = method.Name;
                 string nodeName = MethodNameToNodeName(methodName);
 
-                // write a subclass of HCNode for this function
+                // grab the attribute
+                // we already know that the method has an attribute tag of this type so no need to validate that here
+                HcConstructionAttribute attr = method.GetCustomAttributes<HcConstructionAttribute>().ToArray()[0];
+
+                // get the flow output type (this will be used to determine which class we inherit from - HCNode (single flow output) or HCFlowSplitNode (double flow output))
+                HcNodeFlowOutputType outputType = attr.outputType;
+
+                // now, write a subclass of HCNode for this function
 
                 // start with the attribute tags
                 await streamWriter.WriteLineAsync(namespaceTab + $" [System.Serializable, NodeMenuItem(\"Hyperchain/{nodeName}\")]");
@@ -107,7 +119,8 @@ public class HCNodeClassGeneration
 
 
                 // then open the class definition
-                await streamWriter.WriteLineAsync(namespaceTab + $"public class {methodName}Node : HCNode");
+                // inherit from HCNode if it's a single flow output type
+                await streamWriter.WriteLineAsync(namespaceTab + $"public class {methodName}Node : { (outputType == HcNodeFlowOutputType.Flow ? "HCNode" : "HCFlowSplitNode") }");
                 await streamWriter.WriteLineAsync(namespaceTab + "{");
 
                 // override the node name and command name
@@ -148,9 +161,11 @@ public class HCNodeClassGeneration
 
 
                 await streamWriter.WriteLineAsync(namespaceTab + "}");
+                await streamWriter.WriteLineAsync("");
+
             }
 
-          
+
 
             // close the namespace, if we have one
             if (hasNamespace)

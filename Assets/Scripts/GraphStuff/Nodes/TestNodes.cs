@@ -161,7 +161,7 @@ public class TestNode : FlowNode
 }
 
 /// <summary>
-/// A test node that creates a second flow chain. In practice, this will apply for functions like Parallel,
+/// A node type that creates a second flow chain. In practice, this will apply for functions like Parallel,
 /// or CreateEntity where a the new flow chain will define the new behaviour, and the old flow chain
 /// will continue to describe the old behaviour.
 /// </summary>
@@ -174,7 +174,7 @@ public class FlowSplitNode : FlowNode
     public FlowNode offshoot;
 }
 
-#region Math
+#region Math Nodes
 
 /// <summary>
 /// Adds the two input floats and outputs the sum.

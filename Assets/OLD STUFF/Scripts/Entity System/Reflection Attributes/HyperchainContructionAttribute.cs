@@ -4,19 +4,27 @@ using UnityEngine;
 public class HcConstructionAttribute : System.Attribute
 {
 
-    public HcNodeOutputType outputType;
+    public HcNodeFlowOutputType outputType;
     public HcNodeType nodeType;
 
-    public HcConstructionAttribute(HcNodeOutputType outputType = HcNodeOutputType.Flow, HcNodeType nodeType = HcNodeType.Construction)
+    public HcConstructionAttribute(HcNodeFlowOutputType outputType = HcNodeFlowOutputType.Flow, HcNodeType nodeType = HcNodeType.Construction)
     {
         this.outputType = outputType;
         this.nodeType = nodeType;
     }
 }
 
-public enum HcNodeOutputType
+public enum HcNodeFlowOutputType
 {
-    Flow, FlowAndNewFlow, Creation
+    /// <summary>
+    /// This node has a single flow output.
+    /// </summary>
+    Flow, 
+
+    /// <summary>
+    /// This node has two flow outputs.
+    /// </summary>
+    FlowSplit
 }
 
 public enum HcNodeType

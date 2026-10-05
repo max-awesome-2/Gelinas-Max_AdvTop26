@@ -263,7 +263,6 @@ public class EntityManager : MonoBehaviour
 
     // spawns
     // HUGE PROBLEM FUNCTION!!!
-    [HcConstruction(HcNodeOutputType.Creation)]
     public EntitySpawn CreateNewSpawn(DynamicParam<EntityType> entityType, DynamicParam<string> id, int count, float directionOffset)
     {
         // TODO: get this command to somehow REPLACE itself
@@ -361,7 +360,7 @@ public class EntityManager : MonoBehaviour
     /// <summary>
     /// Spawn a single entity. This is mostly a shorthand command - if you're spawning more than one bullet, you should use CreateNewSpawn. 
     /// </summary>
-    [HcConstruction(HcNodeOutputType.FlowAndNewFlow)]
+    [HcConstruction(HcNodeFlowOutputType.FlowSplit)]
     public EntityManager SpawnOne(EntityType eType = EntityType.Circle, int in_newStackIndex = 0, EntityInstance inst = null)
     {
         // construction
@@ -860,7 +859,7 @@ public class EntityManager : MonoBehaviour
         }
     }
 
-    [HcConstruction(HcNodeOutputType.FlowAndNewFlow)]
+    [HcConstruction(HcNodeFlowOutputType.FlowSplit)]
     /// <summary>
     /// Indicates the beginning of a parallel behaviour.
     /// </summary>
