@@ -177,10 +177,18 @@ public class FlowSplitNode : FlowNode
 #region Math Nodes
 
 /// <summary>
+/// Base class for math nodes.
+/// </summary>
+public class MathNode : BaseNode
+{
+    public override Color color => Color.darkBlue;
+}
+
+/// <summary>
 /// Adds the two input floats and outputs the sum.
 /// </summary>
 [System.Serializable, NodeMenuItem("Custom/Add")]
-public class AddNode : BaseNode
+public class AddNode : MathNode
 {
 
     [Input(name = "A", allowMultiple = false), ShowAsDrawer]
@@ -204,7 +212,7 @@ public class AddNode : BaseNode
 /// Multiplies the two input floats and outputs the product.
 /// </summary>
 [System.Serializable, NodeMenuItem("Custom/Multiply")]
-public class MultiplyNode : BaseNode
+public class MultiplyNode : MathNode
 {
 
     [Input(name = "A", allowMultiple = false), ShowAsDrawer]

@@ -1,4 +1,5 @@
 ﻿using GraphProcessor;
+using UnityEngine;
 
 /// <summary>
 /// A node class representing a Hyperchain command.
@@ -19,6 +20,8 @@ public class HCNode : BaseNode
 /// </summary>
 public class HCSpawnModifierNode : HCNode
 {
+    public override Color color => Color.forestGreen;
+
     /// <summary>
     /// This connection doesn't actually carry any information.
     /// It just makes it possible to hook up these nodes ONLY to CreateNewSpawn nodes' Spawn Modifiers input port.
@@ -32,6 +35,9 @@ public class HCSpawnModifierNode : HCNode
 /// </summary>
 public class HCFlowNode : HCNode
 {
+
+    public override Color color => Color.lightGoldenRodYellow;
+
     /// <summary>
     /// The next node in the execution flow. Allow multiple is false because flow is one-way - only one node can be executing at a time.
     /// </summary>
@@ -56,6 +62,8 @@ public class HCFlowNode : HCNode
 /// </summary>
 public class HCFlowSplitNode : HCFlowNode
 {
+    public override Color color => Color.goldenRod;
+
     public override string name => "Flow Split";
 
     [Output(name = "New Flow", allowMultiple = false)]
@@ -70,6 +78,8 @@ public class HCFlowSplitNode : HCFlowNode
 [System.Serializable, NodeMenuItem("Hyperchain/Spawn Entities")]
 public class CreateNewSpawnNode : HCFlowSplitNode
 {
+    public override Color color => Color.lawnGreen;
+
     public override string name => "Spawn Entities";
 
     public override string commandName => "CreateNewSpawn";
