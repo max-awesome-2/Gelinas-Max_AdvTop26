@@ -5,23 +5,38 @@ using UnityEditor.SceneManagement;
 using UnityEngine.SceneManagement;
 using UnityEngine;
 using UnityEngine.UIElements;
+using System.Collections.Generic;
 
 [System.Serializable]
 public class PinnedPreviewElement : PinnedElement
 {
+   
+    private static string PREVIEW_SCENE_TEMPLATE_PREFAB_PATH = "Assets/Node Graph Stuff/Prefabs/PreviewSceneTemplatePrefab.prefab";
+
+    /// <summary>
+    /// The scene the preview is taking place in.
+    /// </summary>
+    private Scene previewScene;
+
+    /// <summary>
+    /// The camera rendering the preview scene. We need a reference to it so we can manually tell it to render every frame.
+    /// </summary>
+    private EditorWindowCamera previewCam;
+
+    private TestSpin TEST_spinningTriangle;
+
+    /// <summary>
+    /// Indicates whether the preview scene is currently active.
+    /// </summary>
+    private bool previewSceneOpen = false;
+
+    private List<IUpdateable> updateables;
+
     public PinnedPreviewElement(Type editorType) : base(editorType)
     {
 
     }
 
-    private static string PREVIEW_SCENE_TEMPLATE_PREFAB_PATH = "Assets/Node Graph Stuff/Prefabs/PreviewSceneTemplatePrefab.prefab";
-
-    private Scene previewScene;
-    private EditorWindowCamera previewCam;
-
-    private TestSpin TEST_spinningTriangle;
-
-    private bool previewSceneOpen = false;
 
     public void StartPreview()
     {
@@ -55,6 +70,9 @@ public class PinnedPreviewElement : PinnedElement
         // also, reset editor time tracking
         EditorUpdateUtility.ResetTime();
 
+        // TODO: create pools, add all entities to the list
+        updateables = new List<IUpdateable>();
+
     }
 
     /// <summary>
@@ -63,16 +81,22 @@ public class PinnedPreviewElement : PinnedElement
     public void RenderPreview(VisualElement camContainer)
     {
         // Update editor time
+        // TODO: consider restricting editor update to 60fps since it seems to be uncapped rn
         EditorUpdateUtility.UpdateTime();
 
+        // update all updateable entities
+        for (int i = updateables.Count - 1; i >= 0; i--)
+        {
+            // TODO: consider passing editor time into this function!
+            updateables[i].DoUpdateBehaviour();
+        }
+
         var rectSize = camContainer.worldBound.size;
-        //Vector2 rectSize = new Vector2(200, 200);
         GUILayout.BeginArea(new Rect(0, 0, rectSize.x, rectSize.y));
         var rect = new Rect(Vector2.zero, new Vector2(rectSize.x, rectSize.y));
 
         rect.position = Vector2.zero;
         GUI.Box(rect, "");
-        //rect = new RectOffset(20, 20, 20, 20).Remove(rect); // bizarre border syntax?
 
         if (previewSceneOpen)
         {

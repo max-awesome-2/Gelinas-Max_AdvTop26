@@ -9,7 +9,7 @@ using NUnit.Framework;
 using UnityEditor;
 #endif
 
-public class EntityInstance : MonoBehaviour
+public class EntityInstance : MonoBehaviour, IUpdateable
 {
     #region Static Variables
     public static float ZERO_ANGLE_OFFSET = -90; // makes it so an angle of 0 is facing down
@@ -660,7 +660,7 @@ public class EntityInstance : MonoBehaviour
     /// <summary>
     /// Contains the behaviour that should be executed on update.
     /// </summary>
-    void EntityUpdate()
+    public void DoUpdateBehaviour()
     {
         if (!spawned) return;
          
