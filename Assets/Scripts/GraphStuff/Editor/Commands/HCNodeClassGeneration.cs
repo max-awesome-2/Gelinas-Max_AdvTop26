@@ -7,7 +7,12 @@ using System.Threading.Tasks;
 using System.Linq;
 
 /// <summary>
-/// Contains utility commands that can be run from the tools menu at the top of the editor.
+/// This class handles the automatic generation of node types for the graph.
+/// Basically, for each function in the project tagged with the [HcConstruction] attribute,
+/// we want to generate an HCNode subclass, so that we can use that function in the visual
+/// scripting graph editor.
+/// (HC stands for Hyperchain, which is what I nicknamed the underlying bullet behaviour engine
+/// that I'm building this node editor graph for).
 /// </summary>
 public class HCNodeClassGeneration
 {
@@ -52,7 +57,7 @@ public class HCNodeClassGeneration
     /// <returns>A task that represents the asynchronous operation of writing the file.</returns>
     private static async Task GenerateHCNodeFile(string filePath, string namespaceName)
     {
-        // Reflection is a builtin API that gives you meta access to the code that already exists in the project.
+        // TypeCache is a builtin API that gives you meta access to the code that already exists in the project.
         // https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/typecache/getmethodswithattribute - get all methods tagged with the specified attribute
         var methods = TypeCache.GetMethodsWithAttribute<HcConstructionAttribute>();
 

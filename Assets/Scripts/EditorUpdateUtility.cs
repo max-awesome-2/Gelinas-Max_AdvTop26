@@ -1,6 +1,12 @@
 using UnityEngine;
 using UnityEditor;
 
+/// <summary>
+/// This class is used to track time, deltaTime, and frames in the Editor.
+/// This is necessary because the objects in the bullet behaviour preview window won't be able to use Time.time and Time.deltatime
+/// because those only work in play mode.
+/// TODO: Make this local to each preview window
+/// </summary>
 public static class EditorUpdateUtility
 {
     /// <summary>
@@ -66,7 +72,7 @@ public static class EditorUpdateUtility
         
         timeAccumulated += deltaTime;
 
-        // if we've hit one frame's worth of time, consume that much time from the accumulator and execute the update function once
+        // if we've hit one frame's worth of time, consume that much time from the accumulator and execute the update action once
         while (timeAccumulated >= frameTime)
         {
             if (updateAction != null)

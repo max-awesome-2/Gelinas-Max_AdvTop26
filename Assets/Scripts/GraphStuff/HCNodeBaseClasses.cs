@@ -1,5 +1,9 @@
 ﻿using GraphProcessor;
 using UnityEngine;
+/*
+ * This file contains definitions for the base classes that graph nodes should inherit from.
+ */
+
 
 /// <summary>
 /// A node class representing a Hyperchain command.
@@ -89,6 +93,7 @@ public class CreateNewSpawnNode : HCFlowSplitNode
     /// </summary>
     [Input(name = "Spawn Modifiers", allowMultiple = true)]
     public HCSpawnModifierNode Modifiers;
+
 
     [Input(name = "Entity Type", allowMultiple = false)]
     public EntityType entityType;

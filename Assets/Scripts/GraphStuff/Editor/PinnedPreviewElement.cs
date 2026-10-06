@@ -10,7 +10,9 @@ using UnityEngine.UIElements;
 [System.Serializable]
 public class PinnedPreviewElement : PinnedElement
 {
-   
+   /// <summary>
+   /// The path in the assets folder to the prefab that we'll load into our preview scene as our starting template.
+   /// </summary>
     private static string PREVIEW_SCENE_TEMPLATE_PREFAB_PATH = "Assets/Node Graph Stuff/Prefabs/PreviewSceneTemplatePrefab.prefab";
 
     /// <summary>
@@ -57,21 +59,21 @@ public class PinnedPreviewElement : PinnedElement
 
         TEST_spinningTriangle = prefabInstance.GetComponentInChildren<TestSpin>();
 
-
+        // move the instance to the scene
         EditorSceneManager.MoveGameObjectToScene(prefabInstance, previewScene);
 
         // create the camera, move the gameobject to the scene, set its render scene to the preview scene
         previewCam = new EditorWindowCamera();
         EditorSceneManager.MoveGameObjectToScene(previewCam.camObject, previewScene);
-
-        // set camera's scene 
         previewCam.camera.scene = previewScene;
 
         // reset editor time tracking
         EditorUpdateUtility.ResetTime();
 
-        // TODO: create pools, add all entities to the list
+        // TODO: create pools, add all entities to the updateables list
         updateables = new List<IUpdateable>();
+
+        // for now just add our test triangle
         updateables.Add(TEST_spinningTriangle);
 
     }
@@ -98,7 +100,6 @@ public class PinnedPreviewElement : PinnedElement
                 // update all updateable entities
                 for (int i = updateables.Count - 1; i >= 0; i--)
                 {
-                    // TODO: consider passing editor time into this function!
                     updateables[i].DoUpdateBehaviour(deltaTime, timeSinceStart);
                 }
 
@@ -110,7 +111,7 @@ public class PinnedPreviewElement : PinnedElement
         }
         else
         {
-            // draw some text saying 'preview not active'
+            // TODO: draw some text saying 'preview not active'
         }
 
         GUILayout.EndArea();
