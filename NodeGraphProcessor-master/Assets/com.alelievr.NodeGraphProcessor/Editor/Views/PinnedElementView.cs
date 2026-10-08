@@ -69,21 +69,12 @@ namespace GraphProcessor
             main.AddToClassList("mainContainer");
 			scrollView = new ScrollView(ScrollViewMode.VerticalAndHorizontal);
 
-            main.style.flexDirection = FlexDirection.Column;
-            main.style.flexGrow = 1;
-            main.style.flexShrink = 0;
-
             root = main.Q("content");
-            root.style.flexGrow = 1;
-            root.style.flexShrink = 0;
-            root.style.flexDirection = FlexDirection.Column;
 
             header = main.Q("header");
 
             titleLabel = main.Q<Label>(name: "titleLabel");
             content = main.Q<VisualElement>(name: "contentContainer");
-
-            content.style.backgroundColor = new Color(0, 0, 0, 0);
 
             hierarchy.Add(main);
 
@@ -137,15 +128,5 @@ namespace GraphProcessor
 		}
 
 		protected virtual void Destroy() {}
-
-        #region Additional Methods
-        public void DoCleanup()
-        {
-            if (pinnedElement != null)
-            {
-                pinnedElement.DoCleanup();
-            }
-        }
-        #endregion
-    }
+	}
 }

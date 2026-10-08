@@ -98,10 +98,11 @@ namespace GraphProcessor
 
             graphView = null;
         }
-        public override bool HandleMouseDown(MouseDownEvent evt) => HandleMouseDownEvent(evt.mousePosition);
-        
-        bool HandleMouseDownEvent(Vector2 mousePosition)
+
+        public override bool HandleMouseDown(MouseDownEvent evt)
         {
+            Vector2 mousePosition = evt.mousePosition;
+
             if ((draggedPort == null) || (edgeCandidate == null))
             {
                 return false;
@@ -194,12 +195,10 @@ namespace GraphProcessor
         }
 
         Vector2 lastMousePos;
-
-        public override void HandleMouseMove(MouseMoveEvent evt) =>
-            HandleMouseMoveEvent((VisualElement)evt.target, evt.mousePosition, evt.localMousePosition);
-        void HandleMouseMoveEvent(VisualElement ve, Vector2 mousePosition, Vector2 localMousePosition)
+        public override void HandleMouseMove(MouseMoveEvent evt)
         {
-            Vector2 gvMousePos = ve.ChangeCoordinatesTo(graphView.contentContainer, localMousePosition);
+            var ve = (VisualElement)evt.target;
+            Vector2 gvMousePos = ve.ChangeCoordinatesTo(graphView.contentContainer, evt.localMousePosition);
             panDiff = GetEffectivePanSpeed(gvMousePos);
 
             if (panDiff != Vector3.zero)
@@ -207,7 +206,8 @@ namespace GraphProcessor
             else
                 panSchedule.Pause();
 
-            lastMousePos =  mousePosition;
+            Vector2 mousePosition = evt.mousePosition;
+            lastMousePos =  evt.mousePosition;
 
             edgeCandidate.candidatePosition = mousePosition;
 
@@ -277,11 +277,11 @@ namespace GraphProcessor
             wasPanned = true;
         }
 
-        public override void HandleMouseUp(MouseUpEvent evt) => HandleMouseUpEvent(evt.mousePosition);
-        
-        void HandleMouseUpEvent(Vector2 mousePosition)
+        public override void HandleMouseUp(MouseUpEvent evt)
         {
             bool didConnect = false;
+
+            Vector2 mousePosition = evt.mousePosition;
 
             // Reset the highlights.
             graphView.ports.ForEach((p) => {
@@ -358,14 +358,6 @@ namespace GraphProcessor
             compatiblePorts.Clear();
             Reset(didConnect);
         }
-
-#if UNITY_6000_0_58_OR_NEWER
-        public override bool HandlePointerDown(PointerDownEvent evt) => HandleMouseDownEvent(evt.position);
-
-        public override void HandlePointerMove(PointerMoveEvent evt) => HandleMouseMoveEvent((VisualElement)evt.target, evt.position, evt.localPosition);
-
-        public override void HandlePointerUp(PointerUpEvent evt) => HandleMouseUpEvent(evt.position);
-#endif
 
         Rect GetPortBounds(BaseNodeView nodeView, int index, List<PortView> portList)
         {
