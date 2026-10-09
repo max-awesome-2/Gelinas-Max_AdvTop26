@@ -13,7 +13,11 @@ MonoBehaviour:
   m_Name: Test Graph
   m_EditorClassIdentifier: Assembly-CSharp::TestGraph
   serializedNodes: []
-  nodes: []
+  nodes:
+  - rid: 4944517206371729491
+  - rid: 4944517206371729492
+  - rid: 4944517206371729494
+  - rid: 4944517206371729495
   edges: []
   groups: []
   stackNodes: []
@@ -22,8 +26,99 @@ MonoBehaviour:
   serializedParameterList: []
   stickyNotes: []
   nodeInspectorReference: {fileID: 0}
-  position: {x: 0, y: 0, z: 0}
-  scale: {x: 1, y: 1, z: 1}
+  position: {x: -70, y: -40, z: 0}
+  scale: {x: 1.15, y: 1.15, z: 1}
   references:
     version: 2
-    RefIds: []
+    RefIds:
+    - rid: 4944517206371729491
+      type: {class: SubGraphNode, ns: , asm: com.alelievr.NodeGraphProcessor.Runtime}
+      data:
+        nodeCustomName: 
+        _guid: 6f071c72-7084-41d3-9486-bfa4ea3d8715
+        computeOrder: 0
+        position:
+          serializedVersion: 2
+          x: 407
+          y: 303.17392
+          width: 129
+          height: 76
+        initialPosition:
+          serializedVersion: 2
+          x: 466
+          y: 273
+          width: 100
+          height: 100
+        expanded: 0
+        debug: 0
+        nodeLock: 0
+        subGraph: {fileID: 0}
+    - rid: 4944517206371729492
+      type: {class: StartNode, ns: , asm: Assembly-CSharp}
+      data:
+        nodeCustomName: 
+        _guid: 4cb20069-e0d4-405c-8e92-eeab5b4b22bb
+        computeOrder: 1
+        position:
+          serializedVersion: 2
+          x: -57.120003
+          y: 245.00003
+          width: 75
+          height: 77
+        initialPosition:
+          serializedVersion: 2
+          x: 171
+          y: 310
+          width: 100
+          height: 100
+        expanded: 0
+        debug: 0
+        nodeLock: 0
+    - rid: 4944517206371729494
+      type: {class: SpawnOneNode, ns: , asm: Assembly-CSharp}
+      data:
+        nodeCustomName: 
+        _guid: 38477bf9-bcde-482d-9749-eee4e9abb736
+        computeOrder: 2
+        position:
+          serializedVersion: 2
+          x: 112.99997
+          y: 273.06757
+          width: 219
+          height: 206
+        initialPosition:
+          serializedVersion: 2
+          x: 245
+          y: 441
+          width: 100
+          height: 100
+        expanded: 1
+        debug: 0
+        nodeLock: 0
+        parseID: 0
+        eType: 0
+        in_newStackIndex: 0
+    - rid: 4944517206371729495
+      type: {class: AddNode, ns: , asm: Assembly-CSharp}
+      data:
+        nodeCustomName: 
+        _guid: 5e6ee491-b52e-4271-89a3-558fb876d2f8
+        computeOrder: 3
+        position:
+          serializedVersion: 2
+          x: 227.95274
+          y: 87.852554
+          width: 104
+          height: 139
+        initialPosition:
+          serializedVersion: 2
+          x: 532
+          y: 480
+          width: 100
+          height: 100
+        expanded: 0
+        debug: 0
+        nodeLock: 0
+        a: 1
+        b: 2
+        sum: 0

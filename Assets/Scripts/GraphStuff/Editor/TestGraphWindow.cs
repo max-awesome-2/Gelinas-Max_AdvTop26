@@ -29,6 +29,13 @@ public class TestGraphWindow : BaseGraphWindow
             Open().InitializeGraph((TestGraph)asset);
         }
 
+        else if (asset is TestSubGraph testSubGraph)
+        {
+            testSubGraph.Initialize();
+            // create a window instance, initialize the resulting window instance with the graph
+            TestSubGraphWindow.Open().InitializeGraph(testSubGraph);
+        }
+
         return true;
     }
 
