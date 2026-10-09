@@ -111,13 +111,14 @@ namespace GraphProcessor
 		/// </summary>
 		public event NodeDuplicatedDelegate	nodeDuplicated;
 
-		/// <summary>
-		/// Object to handle nodes that shows their UI in the inspector.
-		/// </summary>
-		protected NodeInspectorObject		nodeInspector
-		{
-			get
-			{
+        /// <summary>
+        /// Object to handle nodes that shows their UI in the inspector.
+        /// </summary>
+        //[SerializeField]
+        protected NodeInspectorObject nodeInspector
+        {
+            get
+            {
 
 				if (graph.nodeInspectorReference == null)
 					graph.nodeInspectorReference = CreateNodeInspectorObject();

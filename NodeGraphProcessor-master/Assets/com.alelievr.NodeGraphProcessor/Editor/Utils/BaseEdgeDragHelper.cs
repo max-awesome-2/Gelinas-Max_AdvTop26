@@ -435,5 +435,20 @@ namespace GraphProcessor
 
             return bestPort;
         }
+
+        public override bool HandlePointerDown(PointerDownEvent evt)
+        {
+            return false;
+        }
+
+        public override void HandlePointerMove(PointerMoveEvent evt)
+        {
+          
+        }
+
+        public override void HandlePointerUp(PointerUpEvent evt)
+        {
+           
+        }
     }
 }
