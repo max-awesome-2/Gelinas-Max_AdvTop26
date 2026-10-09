@@ -11,13 +11,13 @@ public class DriftRelativeNode : HCFlowNode
 
 	public override string name => "DriftRelative";
 
-	[Input(name = "targetPos"), ShowAsDrawer]
+	[Input(name = "targetPos", showAsDrawer = true)]
 	public UnityEngine.Vector2 targetPos;
 
-	[Input(name = "time"), ShowAsDrawer]
+	[Input(name = "time", showAsDrawer = true)]
 	public System.Single time;
 
-	[Input(name = "easeType"), ShowAsDrawer]
+	[Input(name = "easeType", showAsDrawer = true)]
 	public LeanTweenType easeType;
 
 }
@@ -29,13 +29,13 @@ public class DistributeFloatByIndexNode : HCFlowNode
 
 	public override string name => "DistributeFloatByIndex";
 
-	[Input(name = "attr"), ShowAsDrawer]
+	[Input(name = "attr", showAsDrawer = true)]
 	public EntityFloatAttribute attr;
 
-	[Input(name = "start"), ShowAsDrawer]
+	[Input(name = "start", showAsDrawer = true)]
 	public System.Single start;
 
-	[Input(name = "incr"), ShowAsDrawer]
+	[Input(name = "incr", showAsDrawer = true)]
 	public System.Single incr;
 
 }
@@ -56,7 +56,7 @@ public class SetRotationModeNode : HCFlowNode
 
 	public override string name => "SetRotationMode";
 
-	[Input(name = "value"), ShowAsDrawer]
+	[Input(name = "value", showAsDrawer = true)]
 	public EntityRotationMode value;
 
 }
@@ -68,7 +68,7 @@ public class SetMirrorSourceNode : HCSpawnModifierNode
 
 	public override string name => "SetMirrorSource";
 
-	[Input(name = "source"), ShowAsDrawer]
+	[Input(name = "source", showAsDrawer = true)]
 	public MirrorSource source;
 
 }
@@ -80,13 +80,13 @@ public class DoDialogueNode : HCFlowNode
 
 	public override string name => "DoDialogue";
 
-	[Input(name = "dialogue"), ShowAsDrawer]
+	[Input(name = "dialogue", showAsDrawer = true)]
 	public System.String dialogue;
 
-	[Input(name = "left"), ShowAsDrawer]
+	[Input(name = "left", showAsDrawer = true)]
 	public System.Boolean left;
 
-	[Input(name = "doPortrait"), ShowAsDrawer]
+	[Input(name = "doPortrait", showAsDrawer = true)]
 	public System.Boolean doPortrait;
 
 }
@@ -98,7 +98,7 @@ public class SetMovementDirectionNode : HCFlowNode
 
 	public override string name => "SetMovementDirection";
 
-	[Input(name = "value"), ShowAsDrawer]
+	[Input(name = "value", showAsDrawer = true)]
 	public System.Single value;
 
 }
@@ -119,13 +119,13 @@ public class PickByTagNode : HCFlowNode
 
 	public override string name => "PickByTag";
 
-	[Input(name = "tag"), ShowAsDrawer]
+	[Input(name = "tag", showAsDrawer = true)]
 	public System.String tag;
 
-	[Input(name = "newStackID"), ShowAsDrawer]
+	[Input(name = "newStackID", showAsDrawer = true)]
 	public System.String newStackID;
 
-	[Input(name = "newStackIndex"), ShowAsDrawer]
+	[Input(name = "newStackIndex", showAsDrawer = true)]
 	public System.Int32 newStackIndex;
 
 }
@@ -137,16 +137,16 @@ public class TweenFloatRelativeNode : HCFlowNode
 
 	public override string name => "TweenFloatRelative";
 
-	[Input(name = "attr"), ShowAsDrawer]
+	[Input(name = "attr", showAsDrawer = true)]
 	public EntityFloatAttribute attr;
 
-	[Input(name = "offset"), ShowAsDrawer]
+	[Input(name = "offset", showAsDrawer = true)]
 	public System.Single offset;
 
-	[Input(name = "time"), ShowAsDrawer]
+	[Input(name = "time", showAsDrawer = true)]
 	public System.Single time;
 
-	[Input(name = "easeType"), ShowAsDrawer]
+	[Input(name = "easeType", showAsDrawer = true)]
 	public LeanTweenType easeType;
 
 }
@@ -158,7 +158,7 @@ public class SetDestroySpawnedEntitiesOnDeathNode : HCFlowNode
 
 	public override string name => "SetDestroySpawnedEntitiesOnDeath";
 
-	[Input(name = "value"), ShowAsDrawer]
+	[Input(name = "value", showAsDrawer = true)]
 	public System.Boolean value;
 
 }
@@ -179,7 +179,7 @@ public class IncrementRadialOffsetNode : HCSpawnModifierNode
 
 	public override string name => "IncrementRadialOffset";
 
-	[Input(name = "offset"), ShowAsDrawer]
+	[Input(name = "offset", showAsDrawer = true)]
 	public System.Single offset;
 
 }
@@ -191,13 +191,13 @@ public class TweenSpeedNode : HCFlowNode
 
 	public override string name => "TweenSpeed";
 
-	[Input(name = "targetValue"), ShowAsDrawer]
+	[Input(name = "targetValue", showAsDrawer = true)]
 	public System.Single targetValue;
 
-	[Input(name = "time"), ShowAsDrawer]
+	[Input(name = "time", showAsDrawer = true)]
 	public System.Single time;
 
-	[Input(name = "easeType"), ShowAsDrawer]
+	[Input(name = "easeType", showAsDrawer = true)]
 	public LeanTweenType easeType;
 
 }
@@ -209,13 +209,13 @@ public class ParallelNode : HCFlowSplitNode
 
 	public override string name => "Parallel";
 
-	[Input(name = "stackID"), ShowAsDrawer]
+	[Input(name = "stackID", showAsDrawer = true)]
 	public System.String stackID;
 
-	[Input(name = "gotoNewStackmeta"), ShowAsDrawer]
+	[Input(name = "gotoNewStackmeta", showAsDrawer = true)]
 	public System.Boolean gotoNewStackmeta;
 
-	[Input(name = "firstCommandIndex"), ShowAsDrawer]
+	[Input(name = "firstCommandIndex", showAsDrawer = true)]
 	public System.Int32 firstCommandIndex;
 
 }
@@ -236,16 +236,16 @@ public class TweenFloatAbsoluteNode : HCFlowNode
 
 	public override string name => "TweenFloatAbsolute";
 
-	[Input(name = "attr"), ShowAsDrawer]
+	[Input(name = "attr", showAsDrawer = true)]
 	public EntityFloatAttribute attr;
 
-	[Input(name = "targetValue"), ShowAsDrawer]
+	[Input(name = "targetValue", showAsDrawer = true)]
 	public System.Single targetValue;
 
-	[Input(name = "time"), ShowAsDrawer]
+	[Input(name = "time", showAsDrawer = true)]
 	public System.Single time;
 
-	[Input(name = "easeType"), ShowAsDrawer]
+	[Input(name = "easeType", showAsDrawer = true)]
 	public LeanTweenType easeType;
 
 }
@@ -257,7 +257,7 @@ public class DoParticlesNode : HCFlowNode
 
 	public override string name => "DoParticles";
 
-	[Input(name = "particleType"), ShowAsDrawer]
+	[Input(name = "particleType", showAsDrawer = true)]
 	public ParticleType particleType;
 
 }
@@ -278,7 +278,7 @@ public class SetMirrorModeNode : HCSpawnModifierNode
 
 	public override string name => "SetMirrorMode";
 
-	[Input(name = "mode"), ShowAsDrawer]
+	[Input(name = "mode", showAsDrawer = true)]
 	public MirrorMode mode;
 
 }
@@ -290,7 +290,7 @@ public class SetIsPlayerProjectileNode : HCFlowNode
 
 	public override string name => "SetIsPlayerProjectile";
 
-	[Input(name = "value"), ShowAsDrawer]
+	[Input(name = "value", showAsDrawer = true)]
 	public System.Boolean value;
 
 }
@@ -302,10 +302,10 @@ public class SetRotationNode : HCFlowNode
 
 	public override string name => "SetRotation";
 
-	[Input(name = "value"), ShowAsDrawer]
+	[Input(name = "value", showAsDrawer = true)]
 	public System.Single value;
 
-	[Input(name = "space"), ShowAsDrawer]
+	[Input(name = "space", showAsDrawer = true)]
 	public UnityEngine.Space space;
 
 }
@@ -317,10 +317,10 @@ public class BindSpawnPositionToFunctionNode : HCSpawnModifierNode
 
 	public override string name => "BindSpawnPositionToFunction";
 
-	[Input(name = "func"), ShowAsDrawer]
+	[Input(name = "func", showAsDrawer = true)]
 	public System.Single func;
 
-	[Input(name = "timeType"), ShowAsDrawer]
+	[Input(name = "timeType", showAsDrawer = true)]
 	public FuncTimeType timeType;
 
 }
@@ -341,10 +341,10 @@ public class SetMaterialFloatNode : HCFlowNode
 
 	public override string name => "SetMaterialFloat";
 
-	[Input(name = "floatName"), ShowAsDrawer]
+	[Input(name = "floatName", showAsDrawer = true)]
 	public System.String floatName;
 
-	[Input(name = "floatValue"), ShowAsDrawer]
+	[Input(name = "floatValue", showAsDrawer = true)]
 	public System.Single floatValue;
 
 }
@@ -356,7 +356,7 @@ public class SetDamageNode : HCFlowNode
 
 	public override string name => "SetDamage";
 
-	[Input(name = "value"), ShowAsDrawer]
+	[Input(name = "value", showAsDrawer = true)]
 	public System.Single value;
 
 }
@@ -368,7 +368,7 @@ public class LoadSpawnNode : HCFlowNode
 
 	public override string name => "LoadSpawn";
 
-	[Input(name = "id"), ShowAsDrawer]
+	[Input(name = "id", showAsDrawer = true)]
 	public System.String id;
 
 }
@@ -380,7 +380,7 @@ public class SetRadialOffsetNode : HCSpawnModifierNode
 
 	public override string name => "SetRadialOffset";
 
-	[Input(name = "offset"), ShowAsDrawer]
+	[Input(name = "offset", showAsDrawer = true)]
 	public System.Single offset;
 
 }
@@ -392,13 +392,13 @@ public class VaryFloatByNode : HCFlowNode
 
 	public override string name => "VaryFloatBy";
 
-	[Input(name = "attr"), ShowAsDrawer]
+	[Input(name = "attr", showAsDrawer = true)]
 	public EntityFloatAttribute attr;
 
-	[Input(name = "min"), ShowAsDrawer]
+	[Input(name = "min", showAsDrawer = true)]
 	public System.Single min;
 
-	[Input(name = "max"), ShowAsDrawer]
+	[Input(name = "max", showAsDrawer = true)]
 	public System.Single max;
 
 }
@@ -410,7 +410,7 @@ public class DespawnAllBulletsNode : HCFlowNode
 
 	public override string name => "DespawnAllBullets";
 
-	[Input(name = "bomb"), ShowAsDrawer]
+	[Input(name = "bomb", showAsDrawer = true)]
 	public System.Boolean bomb;
 
 }
@@ -422,7 +422,7 @@ public class SetRadialSymmetryNode : HCSpawnModifierNode
 
 	public override string name => "SetRadialSymmetry";
 
-	[Input(name = "copies"), ShowAsDrawer]
+	[Input(name = "copies", showAsDrawer = true)]
 	public System.Int32 copies;
 
 }
@@ -434,7 +434,7 @@ public class SpawnCountNode : HCFlowNode
 
 	public override string name => "SpawnCount";
 
-	[Input(name = "count"), ShowAsDrawer]
+	[Input(name = "count", showAsDrawer = true)]
 	public System.Int32 count;
 
 }
@@ -446,7 +446,7 @@ public class SetPlayShootSoundNode : HCSpawnModifierNode
 
 	public override string name => "SetPlayShootSound";
 
-	[Input(name = "p"), ShowAsDrawer]
+	[Input(name = "p", showAsDrawer = true)]
 	public System.Boolean p;
 
 }
@@ -467,7 +467,7 @@ public class SpawnRatioNode : HCFlowNode
 
 	public override string name => "SpawnRatio";
 
-	[Input(name = "ratio"), ShowAsDrawer]
+	[Input(name = "ratio", showAsDrawer = true)]
 	public System.Single ratio;
 
 }
@@ -479,7 +479,7 @@ public class PrintNode : HCFlowNode
 
 	public override string name => "Print";
 
-	[Input(name = "text"), ShowAsDrawer]
+	[Input(name = "text", showAsDrawer = true)]
 	public System.String text;
 
 }
@@ -491,7 +491,7 @@ public class SetSpeedNode : HCFlowNode
 
 	public override string name => "SetSpeed";
 
-	[Input(name = "value"), ShowAsDrawer]
+	[Input(name = "value", showAsDrawer = true)]
 	public System.Single value;
 
 }
@@ -503,7 +503,7 @@ public class SetParentedToSpawnerNode : HCFlowNode
 
 	public override string name => "SetParentedToSpawner";
 
-	[Input(name = "parented"), ShowAsDrawer]
+	[Input(name = "parented", showAsDrawer = true)]
 	public System.Boolean parented;
 
 }
@@ -515,10 +515,10 @@ public class StartBossCombatNode : HCFlowNode
 
 	public override string name => "StartBossCombat";
 
-	[Input(name = "bossName"), ShowAsDrawer]
+	[Input(name = "bossName", showAsDrawer = true)]
 	public System.String bossName;
 
-	[Input(name = "healthBarCount"), ShowAsDrawer]
+	[Input(name = "healthBarCount", showAsDrawer = true)]
 	public System.Int32 healthBarCount;
 
 }
@@ -530,16 +530,16 @@ public class StaggerNode : HCSpawnModifierNode
 
 	public override string name => "Stagger";
 
-	[Input(name = "staggerTime"), ShowAsDrawer]
+	[Input(name = "staggerTime", showAsDrawer = true)]
 	public System.Single staggerTime;
 
-	[Input(name = "staggerAccel"), ShowAsDrawer]
+	[Input(name = "staggerAccel", showAsDrawer = true)]
 	public System.Single staggerAccel;
 
-	[Input(name = "minTime"), ShowAsDrawer]
+	[Input(name = "minTime", showAsDrawer = true)]
 	public System.Single minTime;
 
-	[Input(name = "maxTime"), ShowAsDrawer]
+	[Input(name = "maxTime", showAsDrawer = true)]
 	public System.Single maxTime;
 
 }
@@ -560,13 +560,13 @@ public class FadeNode : HCFlowNode
 
 	public override string name => "Fade";
 
-	[Input(name = "fadeIn"), ShowAsDrawer]
+	[Input(name = "fadeIn", showAsDrawer = true)]
 	public System.Boolean fadeIn;
 
-	[Input(name = "time"), ShowAsDrawer]
+	[Input(name = "time", showAsDrawer = true)]
 	public System.Single time;
 
-	[Input(name = "easeType"), ShowAsDrawer]
+	[Input(name = "easeType", showAsDrawer = true)]
 	public LeanTweenType easeType;
 
 }
@@ -578,7 +578,7 @@ public class GotoStackByIDNode : HCFlowNode
 
 	public override string name => "GotoStackByID";
 
-	[Input(name = "id"), ShowAsDrawer]
+	[Input(name = "id", showAsDrawer = true)]
 	public System.String id;
 
 }
@@ -590,7 +590,7 @@ public class SetVisibleNode : HCFlowNode
 
 	public override string name => "SetVisible";
 
-	[Input(name = "visible"), ShowAsDrawer]
+	[Input(name = "visible", showAsDrawer = true)]
 	public System.Boolean visible;
 
 }
@@ -611,7 +611,7 @@ public class GotoStackNode : HCFlowNode
 
 	public override string name => "GotoStack";
 
-	[Input(name = "index"), ShowAsDrawer]
+	[Input(name = "index", showAsDrawer = true)]
 	public System.Int32 index;
 
 }
@@ -623,7 +623,7 @@ public class WaitNode : HCFlowNode
 
 	public override string name => "Wait";
 
-	[Input(name = "time"), ShowAsDrawer]
+	[Input(name = "time", showAsDrawer = true)]
 	public System.Single time;
 
 }
@@ -635,7 +635,7 @@ public class PlaySoundNode : HCFlowNode
 
 	public override string name => "PlaySound";
 
-	[Input(name = "soundName"), ShowAsDrawer]
+	[Input(name = "soundName", showAsDrawer = true)]
 	public System.String soundName;
 
 }
@@ -647,7 +647,7 @@ public class SetBombImmuneNode : HCFlowNode
 
 	public override string name => "SetBombImmune";
 
-	[Input(name = "bombImmune"), ShowAsDrawer]
+	[Input(name = "bombImmune", showAsDrawer = true)]
 	public System.Boolean bombImmune;
 
 }
@@ -659,7 +659,7 @@ public class PerformOnDeathNode : HCFlowNode
 
 	public override string name => "PerformOnDeath";
 
-	[Input(name = "onDeathStack"), ShowAsDrawer]
+	[Input(name = "onDeathStack", showAsDrawer = true)]
 	public System.Int32 onDeathStack;
 
 }
@@ -671,13 +671,13 @@ public class RandomizeFloatIndividualNode : HCFlowNode
 
 	public override string name => "RandomizeFloatIndividual";
 
-	[Input(name = "attr"), ShowAsDrawer]
+	[Input(name = "attr", showAsDrawer = true)]
 	public EntityFloatAttribute attr;
 
-	[Input(name = "min"), ShowAsDrawer]
+	[Input(name = "min", showAsDrawer = true)]
 	public System.Single min;
 
-	[Input(name = "max"), ShowAsDrawer]
+	[Input(name = "max", showAsDrawer = true)]
 	public System.Single max;
 
 }
@@ -689,16 +689,16 @@ public class SetPortraitInfoNode : HCFlowNode
 
 	public override string name => "SetPortraitInfo";
 
-	[Input(name = "left"), ShowAsDrawer]
+	[Input(name = "left", showAsDrawer = true)]
 	public System.Boolean left;
 
-	[Input(name = "charName"), ShowAsDrawer]
+	[Input(name = "charName", showAsDrawer = true)]
 	public System.String charName;
 
-	[Input(name = "charDescription"), ShowAsDrawer]
+	[Input(name = "charDescription", showAsDrawer = true)]
 	public System.String charDescription;
 
-	[Input(name = "spriteName"), ShowAsDrawer]
+	[Input(name = "spriteName", showAsDrawer = true)]
 	public System.String spriteName;
 
 }
@@ -710,7 +710,7 @@ public class ClearOverlayPositionBindingsNode : HCFlowNode
 
 	public override string name => "ClearOverlayPositionBindings";
 
-	[Input(name = "applyToBase"), ShowAsDrawer]
+	[Input(name = "applyToBase", showAsDrawer = true)]
 	public System.Boolean applyToBase;
 
 }
@@ -722,7 +722,7 @@ public class SetColorNode : HCFlowNode
 
 	public override string name => "SetColor";
 
-	[Input(name = "c"), ShowAsDrawer]
+	[Input(name = "c", showAsDrawer = true)]
 	public UnityEngine.Color c;
 
 }
@@ -734,7 +734,7 @@ public class MakeKillableNode : HCFlowNode
 
 	public override string name => "MakeKillable";
 
-	[Input(name = "hp"), ShowAsDrawer]
+	[Input(name = "hp", showAsDrawer = true)]
 	public System.Single hp;
 
 }
@@ -746,7 +746,7 @@ public class FaceTowardsLocationNode : HCFlowNode
 
 	public override string name => "FaceTowardsLocation";
 
-	[Input(name = "location"), ShowAsDrawer]
+	[Input(name = "location", showAsDrawer = true)]
 	public UnityEngine.Vector2 location;
 
 }
@@ -758,7 +758,7 @@ public class SetSortingOrderNode : HCFlowNode
 
 	public override string name => "SetSortingOrder";
 
-	[Input(name = "sortingOrder"), ShowAsDrawer]
+	[Input(name = "sortingOrder", showAsDrawer = true)]
 	public System.Int32 sortingOrder;
 
 }
@@ -770,13 +770,13 @@ public class DriftToNode : HCFlowNode
 
 	public override string name => "DriftTo";
 
-	[Input(name = "targetPos"), ShowAsDrawer]
+	[Input(name = "targetPos", showAsDrawer = true)]
 	public UnityEngine.Vector2 targetPos;
 
-	[Input(name = "time"), ShowAsDrawer]
+	[Input(name = "time", showAsDrawer = true)]
 	public System.Single time;
 
-	[Input(name = "easeType"), ShowAsDrawer]
+	[Input(name = "easeType", showAsDrawer = true)]
 	public LeanTweenType easeType;
 
 }
@@ -788,10 +788,10 @@ public class LoopNode : HCFlowNode
 
 	public override string name => "Loop";
 
-	[Input(name = "loopTo"), ShowAsDrawer]
+	[Input(name = "loopTo", showAsDrawer = true)]
 	public System.Int32 loopTo;
 
-	[Input(name = "loopName"), ShowAsDrawer]
+	[Input(name = "loopName", showAsDrawer = true)]
 	public System.String loopName;
 
 }
@@ -812,7 +812,7 @@ public class AddTagNode : HCFlowNode
 
 	public override string name => "AddTag";
 
-	[Input(name = "tag"), ShowAsDrawer]
+	[Input(name = "tag", showAsDrawer = true)]
 	public System.String tag;
 
 }
@@ -833,7 +833,7 @@ public class SetMirrorSpawnModeNode : HCSpawnModifierNode
 
 	public override string name => "SetMirrorSpawnMode";
 
-	[Input(name = "mode"), ShowAsDrawer]
+	[Input(name = "mode", showAsDrawer = true)]
 	public MirrorSpawnMode mode;
 
 }
@@ -845,13 +845,13 @@ public class BossPhaseNode : HCFlowNode
 
 	public override string name => "BossPhase";
 
-	[Input(name = "phaseName"), ShowAsDrawer]
+	[Input(name = "phaseName", showAsDrawer = true)]
 	public System.String phaseName;
 
-	[Input(name = "hp"), ShowAsDrawer]
+	[Input(name = "hp", showAsDrawer = true)]
 	public System.Single hp;
 
-	[Input(name = "maxTime"), ShowAsDrawer]
+	[Input(name = "maxTime", showAsDrawer = true)]
 	public System.Single maxTime;
 
 }
@@ -863,7 +863,7 @@ public class SetFacingDirectionNode : HCFlowNode
 
 	public override string name => "SetFacingDirection";
 
-	[Input(name = "value"), ShowAsDrawer]
+	[Input(name = "value", showAsDrawer = true)]
 	public System.Single value;
 
 }
@@ -875,7 +875,7 @@ public class IncrementSpawnRadialOffsetNode : HCFlowNode
 
 	public override string name => "IncrementSpawnRadialOffset";
 
-	[Input(name = "offset"), ShowAsDrawer]
+	[Input(name = "offset", showAsDrawer = true)]
 	public System.Single offset;
 
 }
@@ -887,7 +887,7 @@ public class SetSpriteNode : HCFlowNode
 
 	public override string name => "SetSprite";
 
-	[Input(name = "spriteName"), ShowAsDrawer]
+	[Input(name = "spriteName", showAsDrawer = true)]
 	public System.String spriteName;
 
 }
@@ -917,10 +917,10 @@ public class DropInstantNode : HCFlowNode
 
 	public override string name => "DropInstant";
 
-	[Input(name = "poolName"), ShowAsDrawer]
+	[Input(name = "poolName", showAsDrawer = true)]
 	public System.String poolName;
 
-	[Input(name = "count"), ShowAsDrawer]
+	[Input(name = "count", showAsDrawer = true)]
 	public System.Int32 count;
 
 }
@@ -932,10 +932,10 @@ public class SpawnOneNode : HCFlowSplitNode
 
 	public override string name => "SpawnOne";
 
-	[Input(name = "eType"), ShowAsDrawer]
+	[Input(name = "eType", showAsDrawer = true)]
 	public EntityType eType;
 
-	[Input(name = "in_newStackIndex"), ShowAsDrawer]
+	[Input(name = "in_newStackIndex", showAsDrawer = true)]
 	public System.Int32 in_newStackIndex;
 
 }
@@ -956,7 +956,7 @@ public class GotoMarkerNode : HCFlowNode
 
 	public override string name => "GotoMarker";
 
-	[Input(name = "markerName"), ShowAsDrawer]
+	[Input(name = "markerName", showAsDrawer = true)]
 	public System.String markerName;
 
 }
@@ -968,7 +968,7 @@ public class SetSpawnPositionAbsoluteNode : HCSpawnModifierNode
 
 	public override string name => "SetSpawnPositionAbsolute";
 
-	[Input(name = "pos"), ShowAsDrawer]
+	[Input(name = "pos", showAsDrawer = true)]
 	public UnityEngine.Vector3 pos;
 
 }
@@ -989,7 +989,7 @@ public class PointAtPlayerNode : HCSpawnModifierNode
 
 	public override string name => "PointAtPlayer";
 
-	[Input(name = "p"), ShowAsDrawer]
+	[Input(name = "p", showAsDrawer = true)]
 	public System.Boolean p;
 
 }
@@ -1001,7 +1001,7 @@ public class SetCollideableNode : HCFlowNode
 
 	public override string name => "SetCollideable";
 
-	[Input(name = "colliderOn"), ShowAsDrawer]
+	[Input(name = "colliderOn", showAsDrawer = true)]
 	public System.Boolean colliderOn;
 
 }
@@ -1013,7 +1013,7 @@ public class RemoveTagNode : HCFlowNode
 
 	public override string name => "RemoveTag";
 
-	[Input(name = "tag"), ShowAsDrawer]
+	[Input(name = "tag", showAsDrawer = true)]
 	public System.String tag;
 
 }
@@ -1025,7 +1025,7 @@ public class SetSpawnPositionOffsetNode : HCSpawnModifierNode
 
 	public override string name => "SetSpawnPositionOffset";
 
-	[Input(name = "offs"), ShowAsDrawer]
+	[Input(name = "offs", showAsDrawer = true)]
 	public UnityEngine.Vector3 offs;
 
 }
@@ -1037,10 +1037,10 @@ public class SetAnimNode : HCFlowNode
 
 	public override string name => "SetAnim";
 
-	[Input(name = "animName"), ShowAsDrawer]
+	[Input(name = "animName", showAsDrawer = true)]
 	public System.String animName;
 
-	[Input(name = "goToAnim"), ShowAsDrawer]
+	[Input(name = "goToAnim", showAsDrawer = true)]
 	public System.String goToAnim;
 
 }
@@ -1052,7 +1052,7 @@ public class FaceAwayFromParentNode : HCFlowNode
 
 	public override string name => "FaceAwayFromParent";
 
-	[Input(name = "offset"), ShowAsDrawer]
+	[Input(name = "offset", showAsDrawer = true)]
 	public System.Single offset;
 
 }
@@ -1064,7 +1064,7 @@ public class SetPlayerSafeguardNode : HCSpawnModifierNode
 
 	public override string name => "SetPlayerSafeguard";
 
-	[Input(name = "value"), ShowAsDrawer]
+	[Input(name = "value", showAsDrawer = true)]
 	public System.Boolean value;
 
 }
@@ -1085,7 +1085,7 @@ public class SetPositionVectorNode : HCFlowNode
 
 	public override string name => "SetPositionVector";
 
-	[Input(name = "pos"), ShowAsDrawer]
+	[Input(name = "pos", showAsDrawer = true)]
 	public UnityEngine.Vector2 pos;
 
 }
@@ -1097,10 +1097,10 @@ public class DropOnDeathNode : HCFlowNode
 
 	public override string name => "DropOnDeath";
 
-	[Input(name = "poolName"), ShowAsDrawer]
+	[Input(name = "poolName", showAsDrawer = true)]
 	public System.String poolName;
 
-	[Input(name = "count"), ShowAsDrawer]
+	[Input(name = "count", showAsDrawer = true)]
 	public System.Int32 count;
 
 }
@@ -1121,7 +1121,7 @@ public class BranchNode : HCFlowNode
 
 	public override string name => "Branch";
 
-	[Input(name = "condition"), ShowAsDrawer]
+	[Input(name = "condition", showAsDrawer = true)]
 	public System.Boolean condition;
 
 }
@@ -1142,7 +1142,7 @@ public class DieNode : HCFlowNode
 
 	public override string name => "Die";
 
-	[Input(name = "dropPickups"), ShowAsDrawer]
+	[Input(name = "dropPickups", showAsDrawer = true)]
 	public System.Boolean dropPickups;
 
 }
@@ -1154,10 +1154,10 @@ public class SetFloatAttributeNode : HCFlowNode
 
 	public override string name => "SetFloatAttribute";
 
-	[Input(name = "attr"), ShowAsDrawer]
+	[Input(name = "attr", showAsDrawer = true)]
 	public EntityFloatAttribute attr;
 
-	[Input(name = "newVal"), ShowAsDrawer]
+	[Input(name = "newVal", showAsDrawer = true)]
 	public System.Single newVal;
 
 }
@@ -1169,10 +1169,10 @@ public class WaitRandomNode : HCFlowNode
 
 	public override string name => "WaitRandom";
 
-	[Input(name = "min"), ShowAsDrawer]
+	[Input(name = "min", showAsDrawer = true)]
 	public System.Single min;
 
-	[Input(name = "max"), ShowAsDrawer]
+	[Input(name = "max", showAsDrawer = true)]
 	public System.Single max;
 
 }
@@ -1184,10 +1184,10 @@ public class SetPositionNode : HCFlowNode
 
 	public override string name => "SetPosition";
 
-	[Input(name = "x"), ShowAsDrawer]
+	[Input(name = "x", showAsDrawer = true)]
 	public System.Single x;
 
-	[Input(name = "y"), ShowAsDrawer]
+	[Input(name = "y", showAsDrawer = true)]
 	public System.Single y;
 
 }
@@ -1199,7 +1199,7 @@ public class SetSizeNode : HCFlowNode
 
 	public override string name => "SetSize";
 
-	[Input(name = "value"), ShowAsDrawer]
+	[Input(name = "value", showAsDrawer = true)]
 	public System.Single value;
 
 }
@@ -1211,7 +1211,7 @@ public class SetDestroyOnScreenExitNode : HCFlowNode
 
 	public override string name => "SetDestroyOnScreenExit";
 
-	[Input(name = "destroyOnScreenExit"), ShowAsDrawer]
+	[Input(name = "destroyOnScreenExit", showAsDrawer = true)]
 	public System.Boolean destroyOnScreenExit;
 
 }
@@ -1223,10 +1223,10 @@ public class GrowInNode : HCFlowNode
 
 	public override string name => "GrowIn";
 
-	[Input(name = "size"), ShowAsDrawer]
+	[Input(name = "size", showAsDrawer = true)]
 	public System.Single size;
 
-	[Input(name = "time"), ShowAsDrawer]
+	[Input(name = "time", showAsDrawer = true)]
 	public System.Single time;
 
 }

@@ -155,7 +155,7 @@ public class HCNodeClassGeneration
                     }
 
                     // add the attributes that identify the variable as a port
-                    await streamWriter.WriteLineAsync(namespaceTab + "\t" + $"[Input(name = \"{param.Name}\"), ShowAsDrawer]");
+                    await streamWriter.WriteLineAsync(namespaceTab + "\t" + $"[Input(name = \"{param.Name}\", showAsDrawer = true)]");
 
                     // add the variable declaration
                     // Referenced https://stackoverflow.com/questions/907882/cast-a-property-to-its-actual-type-dynamically-using-reflection for converting default values - doesn't really work though - TODO figure out a better solution
