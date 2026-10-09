@@ -20,5 +20,15 @@ namespace GraphProcessor
 		{
 			this.editorType = new SerializableType(editorType);
 		}
-	}
+
+        #region Additional Methods
+		/// <summary>
+		/// Called when the parent graph view is closed. Do any necessary cleanup here.
+		/// </summary>
+        public virtual void DoCleanup()
+        {
+
+        }
+        #endregion
+    }
 }
