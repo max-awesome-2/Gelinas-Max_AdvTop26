@@ -1,4 +1,5 @@
 ﻿using GraphProcessor;
+using GraphProcessor.EdgeProcessing;
 using UnityEngine;
 /*
  * This file contains definitions for the base classes that graph nodes should inherit from.
@@ -45,13 +46,13 @@ public class HCFlowNode : HCNode
     /// <summary>
     /// The next node in the execution flow. Allow multiple is false because flow is one-way - only one node can be executing at a time.
     /// </summary>
-    [Output(name = " ", allowMultiple = false)]
+    [Output(name = " ")]
     public FlowNode next;
 
     /// <summary>
     /// The previous node in the execution flow.
     /// </summary>
-    [Input(name = " ", allowMultiple = false)]
+    [Input(name = " ")]
     public FlowNode prev;
 
     /// <summary>
@@ -70,7 +71,7 @@ public class HCFlowSplitNode : HCFlowNode
 
     public override string name => "Flow Split";
 
-    [Output(name = "New Flow", allowMultiple = false)]
+    [Output(name = "New Flow")]
     public FlowNode newFlow;
 }
 
@@ -91,20 +92,20 @@ public class CreateNewSpawnNode : HCFlowSplitNode
     /// <summary>
     /// This port can accept any number of connections from HCSpawnModifierNodes.
     /// </summary>
-    [Input(name = "Spawn Modifiers", allowMultiple = true)]
+    [MultiEdgeInput("Spawn Modifiers", EdgeProcessOrder.TOP_TO_BOTTOM)]
     public HCSpawnModifierNode Modifiers;
 
 
-    [Input(name = "Entity Type", allowMultiple = false)]
+    [Input(name = "Entity Type")]
     public EntityType entityType;
 
-    [Input(name = "Identifier", allowMultiple = false)]
+    [Input(name = "Identifier")]
     public string identifier;
 
-    [Input(name = "Count", allowMultiple = false)]
+    [Input(name = "Count")]
     public int count;
 
-    [Input(name = "Direction Offset", allowMultiple = false)]
+    [Input(name = "Direction Offset")]
     public float directionOffset;
 }
 

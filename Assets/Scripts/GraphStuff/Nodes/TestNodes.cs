@@ -1,4 +1,5 @@
 using GraphProcessor;
+using GraphProcessor.EdgeProcessing;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -32,13 +33,13 @@ public class FlowNode : BaseNode
     /// <summary>
     /// The next node in the execution flow. Allow multiple is false because flow is one-way - only one node can be executing at a time.
     /// </summary>
-    [Output(name = " ", allowMultiple = false)]
+    [Output(name = " ")]
     public FlowNode next;
 
     /// <summary>
     /// The previous node in the execution flow.
     /// </summary>
-    [Input(name = " ", allowMultiple = false)]
+    [Input(name = " ")]
     public FlowNode prev;
 
     /// <summary>
@@ -62,15 +63,11 @@ public class IntNode : BaseNode
     public int value;
 
     
-    [Input(name = " ", allowMultiple = false), ShowAsDrawer]
+    [Input(name = " "), ShowAsDrawer]
     public int inValue;
     
 
     public override string name => "Int Constant";
-
-    // makes sense to have constants be renameable
-    // (this doesn't work lol)
-    public override bool isRenamable => true;
 
     protected override void Process()
     {
@@ -115,14 +112,11 @@ public class FloatNode : BaseNode
     [Output(name = " ", allowMultiple = true)]
     public float value;
 
-    [Input(name = " ", allowMultiple = false), ShowAsDrawer]
+    [Input(name = " "), ShowAsDrawer]
     public float inValue;
 
 
     public override string name => "Float Constant";
-
-    public override bool isRenamable => true;
-
     protected override void Process()
     {
         value = inValue;
@@ -152,7 +146,7 @@ public class StartNode : BaseNode
 public class TestNode : FlowNode
 {
    
-    [Input(name = "Test Int", allowMultiple = false)]
+    [Input(name = "Test Int")]
     public int testInt;
 
     public override string name => "Test Node";
@@ -170,7 +164,7 @@ public class FlowSplitNode : FlowNode
 {
     public override string name => "Flow Split";
 
-    [Output(name = "Flow Offshoot", allowMultiple = false)]
+    [Output(name = "Flow Offshoot")]
     public FlowNode offshoot;
 }
 
@@ -191,10 +185,10 @@ public class MathNode : BaseNode
 public class AddNode : MathNode
 {
 
-    [Input(name = "A", allowMultiple = false), ShowAsDrawer]
+    [Input(name = "A"), ShowAsDrawer]
     public float a;
 
-    [Input(name = "B", allowMultiple = false), ShowAsDrawer]
+    [Input(name = "B"), ShowAsDrawer]
     public float b;
 
     [Output(name = "Sum", allowMultiple = true)]
@@ -215,10 +209,10 @@ public class AddNode : MathNode
 public class MultiplyNode : MathNode
 {
 
-    [Input(name = "A", allowMultiple = false), ShowAsDrawer]
+    [Input(name = "A"), ShowAsDrawer]
     public float a;
 
-    [Input(name = "B", allowMultiple = false), ShowAsDrawer]
+    [Input(name = "B"), ShowAsDrawer]
     public float b;
 
     [Output(name = "Product", allowMultiple = true)]
