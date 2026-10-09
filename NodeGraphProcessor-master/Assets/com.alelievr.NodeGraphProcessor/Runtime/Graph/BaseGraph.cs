@@ -32,6 +32,16 @@ namespace GraphProcessor
         BreadthFirst,
     }
 
+    public class ContainsPinnedElementAttribute : Attribute
+    {
+        public Type pinnedElementType;
+
+        public ContainsPinnedElementAttribute(Type t)
+        {
+            pinnedElementType = t;
+        }
+    }
+
     [System.Serializable]
     public partial class BaseGraph : ScriptableObject, ISerializationCallbackReceiver
     {
