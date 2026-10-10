@@ -6,18 +6,37 @@ using UnityEngine;
  */
 
 
+public class HCBaseNode : BaseNode
+{
+    public bool processed = false;
+}
+
 /// <summary>
 /// A node class representing a Hyperchain command.
 /// Subclasses of this class will be written automatically using Reflection (see HCNodeClassGeneration.cs)
 /// based on each function tagged with the HcConstruction attribute.
 /// </summary>
-public class HCNode : BaseNode
+public class HCNode : HCBaseNode
 {
     /// <summary>
     /// Holds the name of the command, which will be the same as the name of the function
     /// this node was constructed from. This will be retrieved automatically via Reflection.
     /// </summary>
     public virtual string commandName => "DEFAULT";
+}
+
+
+/// <summary>
+/// The node that indicates the start of the graph.
+/// </summary>
+[System.Serializable, NodeMenuItem("Hyperchain/Start")]
+public class StartNode : HCBaseNode
+{
+    [Output(name = " ")]
+    public HCFlowNode next;
+
+    public override string name => "Start";
+
 }
 
 /// <summary>
@@ -47,13 +66,13 @@ public class HCFlowNode : HCNode
     /// The next node in the execution flow. Allow multiple is false because flow is one-way - only one node can be executing at a time.
     /// </summary>
     [Output(name = " ")]
-    public FlowNode next;
+    public HCFlowNode next;
 
     /// <summary>
     /// The previous node in the execution flow.
     /// </summary>
     [Input(name = " ")]
-    public FlowNode prev;
+    public HCFlowNode prev;
 
     /// <summary>
     /// Temporary variable for testing - gonna use it to ensure that I'm able to parse the nodes in the correct order.
@@ -72,7 +91,7 @@ public class HCFlowSplitNode : HCFlowNode
     public override string name => "Flow Split";
 
     [Output(name = "New Flow")]
-    public FlowNode newFlow;
+    public HCFlowNode newFlow;
 }
 
 /// <summary>
@@ -108,6 +127,72 @@ public class CreateNewSpawnNode : HCFlowSplitNode
     [Input(name = "Direction Offset")]
     public float directionOffset;
 }
+
+#region Math Nodes
+
+/// <summary>
+/// Base class for math nodes.
+/// </summary>
+public class HCMathNode : HCBaseNode
+{
+    public override Color color => Color.darkBlue;
+}
+
+/// <summary>
+/// Adds the two input floats and outputs the sum.
+/// </summary>
+[System.Serializable, NodeMenuItem("Custom/Add")]
+public class AddNode : HCMathNode
+{
+
+    [Input(name = "A"), ShowAsDrawer]
+    public float a;
+
+    [Input(name = "B"), ShowAsDrawer]
+    public float b;
+
+    [Output(name = "Sum", allowMultiple = true)]
+    public float sum;
+
+    public override string name => "Add";
+
+    protected override void Process()
+    {
+        Debug.Log($"Processing add: {a} + {b} = {a + b}");
+        sum = a + b;
+    }
+}
+
+/// <summary>
+/// Multiplies the two input floats and outputs the product.
+/// </summary>
+[System.Serializable, NodeMenuItem("Custom/Multiply")]
+public class MultiplyNode : HCMathNode
+{
+
+    [Input(name = "A"), ShowAsDrawer]
+    public float a;
+
+    [Input(name = "B"), ShowAsDrawer]
+    public float b;
+
+    [Output(name = "Product", allowMultiple = true)]
+    public float product;
+
+    public override string name => "Multiply";
+
+    protected override void Process()
+    {
+        Debug.Log($"Processing mult: {a} + {b} = {a * b}");
+
+        product = a * b;
+    }
+}
+
+#endregion
+
+
+
 
 
 

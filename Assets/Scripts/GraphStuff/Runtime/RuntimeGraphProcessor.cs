@@ -55,9 +55,9 @@ public class RuntimeGraphProcessor : MonoBehaviour
             yield break;
         }
 
-        FlowNode currentNode;
+        HCFlowNode currentNode;
 
-        Stack<FlowNode> flowStack = new Stack<FlowNode>();
+        Stack<HCFlowNode> flowStack = new Stack<HCFlowNode>();
 
         var nodesFromStart = lastStartNode.GetOutputNodes().ToList();
         if (nodesFromStart.Count < 1)
@@ -65,7 +65,7 @@ public class RuntimeGraphProcessor : MonoBehaviour
             // stop, but don't necessarily alert the user as this isn't really an error
             yield break;
         }
-        FlowNode nextNode = (FlowNode)nodesFromStart[0];
+        HCFlowNode nextNode = (HCFlowNode)nodesFromStart[0];
 
         while (true)
         {
@@ -89,16 +89,16 @@ public class RuntimeGraphProcessor : MonoBehaviour
 
                 // now, call the corresponding HC command on the EntityManager
                 // (for now, just print out its ID)
-                print("Parsing node with id " + currentNode.id);
+                print("Parsing node with id " + currentNode.parseID);
 
                 // check if currentNode is a split node
-                if (currentNode is FlowSplitNode)
+                if (currentNode is HCFlowSplitNode)
                 {
                     // split! store the next node in the current flow in the flow stack
                     flowStack.Push(GetNextNode(currentNode));
 
                     // set nextNode to next node in flow offshoot chain
-                    nextNode = GetNextNode(currentNode, "offshoot");
+                    nextNode = GetNextNode(currentNode, "newFlow");
                 }
                 else
                 {
@@ -144,7 +144,7 @@ public class RuntimeGraphProcessor : MonoBehaviour
         node.OnProcess();
     }
 
-    private FlowNode GetNextNode(FlowNode node, string portName = "next")
+    private HCFlowNode GetNextNode(HCFlowNode node, string portName = "next")
     {
         // the next node in the current flow chain will always be the one connected to the first output
         var edges = node.GetPort(portName, null).GetEdges();
@@ -155,8 +155,8 @@ public class RuntimeGraphProcessor : MonoBehaviour
             return null;
         } else
         {
-            // we can safely cast because the 'next' output port is of type FlowNode
-            return (FlowNode) edges[0].inputNode;
+            // we can safely cast because the 'next' output port is of type HCFlowNode
+            return (HCFlowNode) edges[0].inputNode;
         }
 
     }

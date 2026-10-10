@@ -119,6 +119,7 @@ public class FloatNode : BaseNode
     public override string name => "Float Constant";
     protected override void Process()
     {
+        Debug.Log("float constant: " + inValue);
         value = inValue;
     }
 
@@ -126,18 +127,6 @@ public class FloatNode : BaseNode
 
 #endregion
 
-/// <summary>
-/// The node that indicates the start of the graph.
-/// </summary>
-[System.Serializable, NodeMenuItem("Custom/Start")]
-public class StartNode : BaseNode
-{
-    [Output(name = " ")]
-    public FlowNode next;
-
-    public override string name => "Start";
-
-}
 
 /// <summary>
 /// A test node that additionally contains an int input port. It doesn't actually do anything though.
@@ -167,67 +156,4 @@ public class FlowSplitNode : FlowNode
     [Output(name = "Flow Offshoot")]
     public FlowNode offshoot;
 }
-
-#region Math Nodes
-
-/// <summary>
-/// Base class for math nodes.
-/// </summary>
-public class MathNode : BaseNode
-{
-    public override Color color => Color.darkBlue;
-}
-
-/// <summary>
-/// Adds the two input floats and outputs the sum.
-/// </summary>
-[System.Serializable, NodeMenuItem("Custom/Add")]
-public class AddNode : MathNode
-{
-
-    [Input(name = "A"), ShowAsDrawer]
-    public float a;
-
-    [Input(name = "B"), ShowAsDrawer]
-    public float b;
-
-    [Output(name = "Sum", allowMultiple = true)]
-    public float sum;
-
-    public override string name => "Add";
-
-    protected override void Process()
-    {
-        sum = a + b;
-    }
-}
-
-/// <summary>
-/// Multiplies the two input floats and outputs the product.
-/// </summary>
-[System.Serializable, NodeMenuItem("Custom/Multiply")]
-public class MultiplyNode : MathNode
-{
-
-    [Input(name = "A"), ShowAsDrawer]
-    public float a;
-
-    [Input(name = "B"), ShowAsDrawer]
-    public float b;
-
-    [Output(name = "Product", allowMultiple = true)]
-    public float product;
-
-    public override string name => "Multiply";
-
-    protected override void Process()
-    {
-        product = a * b;
-    }
-}
-
-#endregion
-
-
-
 
