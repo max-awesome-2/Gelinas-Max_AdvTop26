@@ -68,6 +68,12 @@ public class EntityManager : MonoBehaviour
 
         return this;
     }
+    public EntityManager AddCommandToStackParamsPrePacked(string commandName, object[] parameters)
+    {
+        stacks[currentStackIndex].Add(new BehaviourCommand(commandName, parameters));
+
+        return this;
+    }
 
     public EntityManager AddGenericCommandToStack(string commandName, System.Type genericType, params object[] parameters)
     {

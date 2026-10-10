@@ -55,7 +55,6 @@ public class RuntimeGraphProcessor : MonoBehaviour
                 {
                     if (flowNode.GetPort("next", null).GetEdges().Count() == 0)
                     {
-                        Debug.Log("calling recursive process from leaf node: " + flowNode.parseID);
                         // recursively process all previous nodes
                         ProcessNodeRecursive(flowNode);
                     }
@@ -111,6 +110,9 @@ public class RuntimeGraphProcessor : MonoBehaviour
                 // now, call the corresponding HC command on the EntityManager
                 // (for now, just print out its ID)
                 print("Parsing node with id " + currentNode.parseID);
+
+                // later slot in the entitymanager here
+                currentNode.AddCommand(null);
 
                 // check if currentNode is a split node
                 if (currentNode is HCFlowSplitNode)

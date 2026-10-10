@@ -1,6 +1,8 @@
 ﻿using GraphProcessor;
 using GraphProcessor.EdgeProcessing;
 using UnityEngine;
+using System.Collections.Generic;
+using System.Linq;
 /*
  * This file contains definitions for the base classes that graph nodes should inherit from.
  */
@@ -23,6 +25,38 @@ public class HCNode : HCBaseNode
     /// this node was constructed from. This will be retrieved automatically via Reflection.
     /// </summary>
     public virtual string commandName => "DEFAULT";
+
+    public virtual void AddCommand(EntityManager manager)
+    {
+        // commandname is cached, 
+        List<object> parameters = new List<object>();
+
+        Debug.Log($"adding command: {commandName}");
+
+        NodePort[] ports = GetAllPorts().ToArray();
+
+        // it should be safe to loop to the second last port since the last one will always be the flow output
+        for (int i = 0; i < ports.Length - 1; i++)
+        {
+            var p = ports[i];
+            var nextPort = ports[i + 1];
+
+            // assuming one connected node - TODO, handle the SpawnModifiers port (which can take multiple inputs)
+            if (p.IsInput && nextPort.IsInput)
+            {
+                string fieldName = p.fieldName;
+                object value = p.fieldInfo.GetValue(p.fieldOwner);
+                parameters.Add(value);
+                Debug.Log($"\tAdding value {value} for param {fieldName}");
+            } else
+            {
+                // if the next port is the output, then break, because that must mean this port is our prev flow node and we don't want to add that as an argument
+                break;
+            }
+        }
+
+        if (manager != null) manager.AddCommandToStackParamsPrePacked(commandName, parameters.ToArray());
+    }
 }
 
 
@@ -77,7 +111,6 @@ public class HCFlowNode : HCNode
     /// <summary>
     /// Temporary variable for testing - gonna use it to ensure that I'm able to parse the nodes in the correct order.
     /// </summary>
-    [Input(name = "parseID"), ShowAsDrawer]
     public int parseID;
 }
 
