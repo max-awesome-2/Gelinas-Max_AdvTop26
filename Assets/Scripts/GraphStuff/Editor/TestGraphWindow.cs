@@ -20,6 +20,7 @@ public class TestGraphWindow : BaseGraphWindow
     [OnOpenAsset]
     public static bool OnOpenAsset(int instanceID, int line)
     {
+
         // intercept the asset open action, and if the asset is a TestGraph, open an editor window for it
         Object asset = EditorUtility.EntityIdToObject(instanceID);
 

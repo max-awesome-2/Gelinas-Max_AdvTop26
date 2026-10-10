@@ -2234,8 +2234,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 1057.6267, y: 1231.9021}
+  m_AnchoredPosition: {x: -170.65497, y: 0}
+  m_SizeDelta: {x: 401.6389, y: 467.125}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &355420534
 GameObject:
@@ -31914,8 +31914,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 862.3733, y: -151.9021}
+  m_AnchoredPosition: {x: 170.655, y: 0}
+  m_SizeDelta: {x: 1518.3611, y: 612.875}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1212293160
 CanvasRenderer:
@@ -43352,8 +43352,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 1057.6267, y: 1231.9021}
+  m_AnchoredPosition: {x: -170.65497, y: 0}
+  m_SizeDelta: {x: 401.6389, y: 467.125}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1669319059
 MonoBehaviour:
@@ -48930,7 +48930,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SettingsManager
   playerInput: {fileID: 2014531095}
-  inputAsset: {fileID: -944628639613478452, guid: 6d7dae28ababa46d8ad16043d419374d, type: 3}
+  inputAsset: {fileID: -944628639613478452, guid: 8545a7a17db79ea4da9154cf130a9199, type: 3}
   masterMixer: {fileID: 24100000, guid: 0e56fe93ba06dcc4497d631a4001abe6, type: 2}
   defaultMusicVolume: 0.5
   defaultSoundVolume: 0.5
@@ -48939,12 +48939,12 @@ MonoBehaviour:
   rebindTimeoutLabel: {fileID: 482241988}
   rebindTimeoutTime: 5
   actionRefs:
-  - {fileID: 1120369429361536294, guid: 6d7dae28ababa46d8ad16043d419374d, type: 3}
-  - {fileID: -89704916060578536, guid: 6d7dae28ababa46d8ad16043d419374d, type: 3}
-  - {fileID: -602430024164562002, guid: 6d7dae28ababa46d8ad16043d419374d, type: 3}
-  - {fileID: -8357242998558732742, guid: 6d7dae28ababa46d8ad16043d419374d, type: 3}
-  - {fileID: 7476244043514120974, guid: 6d7dae28ababa46d8ad16043d419374d, type: 3}
-  - {fileID: 8446400436308658678, guid: 6d7dae28ababa46d8ad16043d419374d, type: 3}
+  - {fileID: 1120369429361536294, guid: 8545a7a17db79ea4da9154cf130a9199, type: 3}
+  - {fileID: -89704916060578536, guid: 8545a7a17db79ea4da9154cf130a9199, type: 3}
+  - {fileID: -602430024164562002, guid: 8545a7a17db79ea4da9154cf130a9199, type: 3}
+  - {fileID: -8357242998558732742, guid: 8545a7a17db79ea4da9154cf130a9199, type: 3}
+  - {fileID: 7476244043514120974, guid: 8545a7a17db79ea4da9154cf130a9199, type: 3}
+  - {fileID: 8446400436308658678, guid: 8545a7a17db79ea4da9154cf130a9199, type: 3}
   onBindingChanged:
     m_PersistentCalls:
       m_Calls: []
@@ -69661,7 +69661,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 62899f850307741f2a39c98a8b639597, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.InputSystem::UnityEngine.InputSystem.PlayerInput
-  m_Actions: {fileID: -944628639613478452, guid: 6d7dae28ababa46d8ad16043d419374d, type: 3}
+  m_Actions: {fileID: -944628639613478452, guid: 8545a7a17db79ea4da9154cf130a9199, type: 3}
   m_NotificationBehavior: 2
   m_UIInputModule: {fileID: 0}
   m_DeviceLostEvent:
