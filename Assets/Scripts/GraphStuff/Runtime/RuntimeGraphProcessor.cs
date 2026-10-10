@@ -36,8 +36,41 @@ public class RuntimeGraphProcessor : MonoBehaviour
         // step 1: locate start node
         int startNodeCount = 0;
         StartNode lastStartNode = null;
+
+
+        List<HCBaseNode> hcNodes = new List<HCBaseNode>();
+
+        // get all nodes inheriting from HCBaseNode and add them to the hcNodes list
+        // while we're at it, process backwards from all leaf nodes
         foreach (BaseNode node in nodes)
         {
+
+            if (node is HCBaseNode hcNodeConverted)
+            {
+                // add it to the list
+                hcNodes.Add(hcNodeConverted);
+
+                // if it's a leaf node:
+                if (hcNodeConverted is HCFlowNode flowNode)
+                {
+                    if (flowNode.GetPort("next", null).GetEdges().Count() == 0)
+                    {
+                        Debug.Log("calling recursive process from leaf node: " + flowNode.parseID);
+                        // recursively process all previous nodes
+                        ProcessNodeRecursive(flowNode);
+                    }
+                }
+
+            }
+
+        }
+
+        // find start node(s)
+        foreach (HCBaseNode node in hcNodes)
+        {
+            // Switch processed to false on all nodes
+            node.processed = false; 
+
             if (node is StartNode)
             {
                 startNodeCount++;
@@ -74,19 +107,7 @@ public class RuntimeGraphProcessor : MonoBehaviour
             {
                 // set currentnode to nextnode
                 currentNode = nextNode;
-
-                // recursively process all nodes leading up, so that math nodes and such can get their correct values
-                var prevNodes = currentNode.GetInputNodes().ToList();
-
-                foreach (BaseNode node in prevNodes)
-                {
-                    // make sure to skip prev, since that's just the flow chain - no data to  update
-                    if (node == currentNode.prev) continue;
-
-                    // if not prev, then recursively process each node chain
-                    ProcessInputNodesRecursive(node);
-                }
-
+                
                 // now, call the corresponding HC command on the EntityManager
                 // (for now, just print out its ID)
                 print("Parsing node with id " + currentNode.parseID);
@@ -131,18 +152,29 @@ public class RuntimeGraphProcessor : MonoBehaviour
 
     }
 
-    private void ProcessInputNodesRecursive(BaseNode node)
+    private void ProcessNodeRecursive(HCBaseNode node)
     {
-        // just a depth first search basically
+        // recursively process all nodes leading up, so that math nodes and such can get their correct values
         var prevNodes = node.GetInputNodes().ToList();
 
-        foreach (BaseNode prevNode in prevNodes)
+        foreach (BaseNode n in prevNodes)
         {
-            ProcessInputNodesRecursive(prevNode);
+            if (n is HCBaseNode hcNode)
+            {
+                // if it's not already processed, process it
+                if (!hcNode.processed)
+                {
+                    ProcessNodeRecursive(hcNode);
+                }
+            }
         }
-
+        
+        // once all previous nodes are processed, process this node
         node.OnProcess();
+        node.processed = true;
+
     }
+
 
     private HCFlowNode GetNextNode(HCFlowNode node, string portName = "next")
     {

@@ -32,7 +32,7 @@ public class HCNode : HCBaseNode
 [System.Serializable, NodeMenuItem("Hyperchain/Start")]
 public class StartNode : HCBaseNode
 {
-    [Output(name = " ")]
+    [Output(name = " ", allowMultiple = false)]
     public HCFlowNode next;
 
     public override string name => "Start";
@@ -65,7 +65,7 @@ public class HCFlowNode : HCNode
     /// <summary>
     /// The next node in the execution flow. Allow multiple is false because flow is one-way - only one node can be executing at a time.
     /// </summary>
-    [Output(name = " ")]
+    [Output(name = " ", allowMultiple = false)]
     public HCFlowNode next;
 
     /// <summary>
@@ -90,7 +90,7 @@ public class HCFlowSplitNode : HCFlowNode
 
     public override string name => "Flow Split";
 
-    [Output(name = "New Flow")]
+    [Output(name = "New Flow", allowMultiple = false)]
     public HCFlowNode newFlow;
 }
 
@@ -141,7 +141,7 @@ public class HCMathNode : HCBaseNode
 /// <summary>
 /// Adds the two input floats and outputs the sum.
 /// </summary>
-[System.Serializable, NodeMenuItem("Custom/Add")]
+[System.Serializable, NodeMenuItem("Math/Add")]
 public class AddNode : HCMathNode
 {
 
@@ -166,7 +166,7 @@ public class AddNode : HCMathNode
 /// <summary>
 /// Multiplies the two input floats and outputs the product.
 /// </summary>
-[System.Serializable, NodeMenuItem("Custom/Multiply")]
+[System.Serializable, NodeMenuItem("Math/Multiply")]
 public class MultiplyNode : HCMathNode
 {
 
@@ -191,7 +191,81 @@ public class MultiplyNode : HCMathNode
 
 #endregion
 
+#region Constants
 
+/// <summary>
+/// A node that simply outputs a specified int.
+/// </summary>
+[System.Serializable, NodeMenuItem("Constants/Int")]
+public class IntNode : HCBaseNode
+{
+    [Output(name = " ", allowMultiple = true)]
+    public int value;
+
+
+    [Input(name = " "), ShowAsDrawer]
+    public int inValue;
+
+
+    public override string name => "Int Constant";
+
+    protected override void Process()
+    {
+        value = inValue;
+    }
+
+}
+
+/*
+// I'm keeping this code commented because it didn't quite work,
+// but I want to keep it around because I think the syntax may 
+// come in handy at some point.
+
+[NodeCustomEditor(typeof(IntNode))]
+public class IntNodeView : BaseNodeView
+{
+    public override void Enable()
+    {
+        var node = nodeTarget as IntNode;
+
+        // have to use uitoolkit objects / functions to add fields to the node view 
+        IntegerField i = new IntegerField();
+
+        i.RegisterValueChangedCallback((v) => {
+
+            owner.RegisterCompleteObjectUndo("Updated Integer Constant node output");
+            node.value = v.newValue;
+
+        });
+
+        controlsContainer.Add(i);
+    }
+}
+*/
+
+/// <summary>
+/// A node that outputs a specified float value.
+/// </summary>
+[System.Serializable, NodeMenuItem("Constants/Float")]
+public class FloatNode : HCBaseNode
+{
+    [Output(name = " ", allowMultiple = true)]
+    public float value;
+
+    [Input(name = " "), ShowAsDrawer]
+    public float inValue;
+
+
+    public override string name => "Float Constant";
+    protected override void Process()
+    {
+        Debug.Log("float constant: " + inValue);
+        value = inValue;
+    }
+
+}
+
+#endregion
 
 
 
