@@ -5,38 +5,16 @@ using System.Collections.Generic;
 using UnityEngine.InputSystem;
 using System.Collections;
 
-public class RuntimeGraphProcessor : MonoBehaviour
+public static class RuntimeGraphProcessor
 {
-    [SerializeField]
-    private TestGraph graph;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        if (Keyboard.current.spaceKey.wasPressedThisFrame)
-        {
-            StartCoroutine(ProcessGraph());
-        }
-    }
-
-    /// <summary>
-    /// The goal of this function is simply to iterate through the graph in compute order.
-    /// Later on, each node will represent one HC (Hyperchain) command, and at that point, we'll go through each node and call the corresponding command on an EntityManager.
-    /// This will be functionally identical to hard-coding HC behaviour in an actual chain of functions.
-    /// </summary>
-    private IEnumerator ProcessGraph()
+    public static void ProcessGraph(TestGraph graph, EntityManager entityManager)
     {
         List<BaseNode> nodes = graph.nodes;
 
         // step 1: locate start node
         int startNodeCount = 0;
         StartNode lastStartNode = null;
-
 
         List<HCBaseNode> hcNodes = new List<HCBaseNode>();
 
@@ -80,11 +58,11 @@ public class RuntimeGraphProcessor : MonoBehaviour
         if (startNodeCount > 1)
         {
             Debug.LogError($"Parsing failure: the graph {graph.name} contains multiple Start nodes. Ensure that the graph contains exactly one Start node.");
-            yield break;
+            return;
         } else if (startNodeCount < 1)
         {
             Debug.LogError($"Parsing failure: the graph {graph.name} contains multiple no Start node. Ensure that the graph contains exactly one Start node.");
-            yield break;
+            return;
         }
 
         HCFlowNode currentNode;
@@ -95,13 +73,12 @@ public class RuntimeGraphProcessor : MonoBehaviour
         if (nodesFromStart.Count < 1)
         {
             // stop, but don't necessarily alert the user as this isn't really an error
-            yield break;
+            return;
         }
         HCFlowNode nextNode = (HCFlowNode)nodesFromStart[0];
 
         while (true)
         {
-            yield return null;
             if (nextNode != null)
             {
                 // set currentnode to nextnode
@@ -109,10 +86,10 @@ public class RuntimeGraphProcessor : MonoBehaviour
                 
                 // now, call the corresponding HC command on the EntityManager
                 // (for now, just print out its ID)
-                print("Parsing node with id " + currentNode.parseID);
+                //Debug.Log("Parsing node with id " + currentNode.parseID);
 
                 // later slot in the entitymanager here
-                currentNode.AddCommand(null);
+                currentNode.AddCommand(entityManager);
 
                 // check if currentNode is a split node
                 if (currentNode is HCFlowSplitNode)
@@ -132,7 +109,7 @@ public class RuntimeGraphProcessor : MonoBehaviour
             else
             {
                 // if next node is null: 
-                print("next node is null");
+                //Debug.Log("next node is null");
                 if (flowStack.Count > 0)
                 {
                     // if flow stack is not empty, continue from the last split point
@@ -140,12 +117,12 @@ public class RuntimeGraphProcessor : MonoBehaviour
                     // later: call Back_META() on the EntityManager here to indicate we're going back to the previous stack before we continue
 
                     // set nextnode to the node on top of the flow stack
-                    print("Returning to node on top of flow stack");
+                    //Debug.Log("Returning to node on top of flow stack");
                     nextNode = flowStack.Pop();
                 } else
                 {
                     // if flow stack is empty, parsing is complete!
-                    print("Parsing complete!");
+                    //Debug.Log("Parsing complete!");
                     break;
                 }
             }
@@ -154,7 +131,7 @@ public class RuntimeGraphProcessor : MonoBehaviour
 
     }
 
-    private void ProcessNodeRecursive(HCBaseNode node)
+    private static void ProcessNodeRecursive(HCBaseNode node)
     {
         // recursively process all nodes leading up, so that math nodes and such can get their correct values
         var prevNodes = node.GetInputNodes().ToList();
@@ -178,7 +155,7 @@ public class RuntimeGraphProcessor : MonoBehaviour
     }
 
 
-    private HCFlowNode GetNextNode(HCFlowNode node, string portName = "next")
+    private static HCFlowNode GetNextNode(HCFlowNode node, string portName = "next")
     {
         // the next node in the current flow chain will always be the one connected to the first output
         var edges = node.GetPort(portName, null).GetEdges();

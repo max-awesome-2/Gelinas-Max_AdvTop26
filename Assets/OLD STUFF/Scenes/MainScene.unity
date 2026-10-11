@@ -2235,7 +2235,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: -170.65497, y: 0}
-  m_SizeDelta: {x: 401.6389, y: 467.125}
+  m_SizeDelta: {x: 458.1068, y: 532.8}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &355420534
 GameObject:
@@ -31915,7 +31915,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 170.655, y: 0}
-  m_SizeDelta: {x: 1518.3611, y: 612.875}
+  m_SizeDelta: {x: 1461.8932, y: 547.19995}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1212293160
 CanvasRenderer:
@@ -43226,6 +43226,7 @@ MonoBehaviour:
   entityParentPrefab: {fileID: 6480770674398936226, guid: fcc1f876b34004a4b93714932f594a48, type: 3}
   activeEntityManager: {fileID: 0}
   enableDebugHotkeys: 1
+  graphToParse: {fileID: 11400000, guid: bd77f991d58ddb54e85f985a14ac5873, type: 2}
 --- !u!4 &1662053286
 Transform:
   m_ObjectHideFlags: 0
@@ -43353,7 +43354,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: -170.65497, y: 0}
-  m_SizeDelta: {x: 401.6389, y: 467.125}
+  m_SizeDelta: {x: 458.1068, y: 532.8}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1669319059
 MonoBehaviour:
