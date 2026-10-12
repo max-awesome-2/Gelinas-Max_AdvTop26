@@ -1223,6 +1223,25 @@ public class EntityManager : MonoBehaviour
     }
 
     [HcConstruction]
+    public EntityManager OffsetFloatBy(EntityFloatAttribute attr, DynamicParam<float> offset, EntityInstance inst = null)
+    {
+
+        // construction
+        if (inst == null)
+        {
+            return AddCommandToStack(MethodBase.GetCurrentMethod().Name, attr, offset);
+        }
+
+        // runtime
+        else
+        {
+            inst.SetFloat(attr, inst.GetFloat(attr, true) + offset.GetParamValue(inst));
+
+            return null;
+        }
+    }
+
+    [HcConstruction]
     public EntityManager DistributeFloatByIndex(EntityFloatAttribute attr, DynamicParam<float> start, DynamicParam<float> incr, EntityInstance inst = null)
     {
 
