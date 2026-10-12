@@ -3,9 +3,11 @@ using GraphProcessor.EdgeProcessing;
 using UnityEngine;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
+using System;
 /*
- * This file contains definitions for the base classes that graph nodes should inherit from.
- */
+* This file contains definitions for the base classes that graph nodes should inherit from.
+*/
 
 
 public class HCBaseNode : BaseNode
@@ -28,7 +30,6 @@ public class HCNode : HCBaseNode
 
     public virtual void AddCommand(EntityManager manager)
     {
-        // commandname is cached, 
         List<object> parameters = new List<object>();
 
         Debug.Log($"adding command: {commandName}");
@@ -55,10 +56,77 @@ public class HCNode : HCBaseNode
             }
         }
 
-        if (manager != null) manager.AddCommandToStackParamsPrePacked(commandName, parameters.ToArray());
+        // This code is duplicated from StackTraversal in EntityManager.
+        // TODO: make a function for this so it's not duplicated
+        if (manager != null)
+        {
+            MethodInfo m = typeof(EntityManager).GetMethod(commandName);
+
+            object[] executionParams = new object[parameters.Count];
+
+            var expectedParams = m.GetParameters();
+
+            for (int i = 0; i < parameters.Count; i++)
+            {
+
+                // perform implicit conversions first
+                // TODO: get rid of this ugly block once we get rid of DynamicParam once and for all
+                object inParam = parameters[i];
+
+                if (inParam == null) continue;
+
+                Type inParamType = inParam.GetType();
+                Type expectedParamType = expectedParams[i].ParameterType;
+
+                object convertedParam = inParam;
+
+                if (inParamType != expectedParamType && RuntimeReflectionUtils.TargetTypeHasImplicitConversion(inParamType, expectedParamType))
+                {
+                    var converter = expectedParamType.GetMethod("op_Implicit", new[] { inParam.GetType() });
+                    convertedParam = converter.Invoke(null, new[] { inParam } );
+                }
+
+                executionParams[i] = convertedParam;
+            }
+
+            // TODO: revisit this when we revisit SetVariable
+            /*
+            if (m.IsGenericMethod)
+            {
+                m = m.MakeGenericMethod(bc.type);
+            }
+            */
+
+            if (m.GetParameters().Length > executionParams.Length)
+            {
+                // add an extra null at the end for the EntityInstance parameter
+                var paramsList = executionParams.ToList();
+                paramsList.Add(null);
+                executionParams = paramsList.ToArray();
+            }
+
+            m.Invoke(manager, executionParams);
+
+
+        }
     }
 }
 
+// TODO: find a better place to put this class!
+public static class RuntimeReflectionUtils
+{
+    public static bool TargetTypeHasImplicitConversion(System.Type baseType, System.Type targetType)
+    {
+        // I altered this bit to use targetType since that fits our use case
+        return targetType.GetMethods(BindingFlags.Public | BindingFlags.Static)
+            .Where(mi => mi.Name == "op_Implicit" && mi.ReturnType == targetType)
+            .Any(mi => {
+                ParameterInfo pi = mi.GetParameters().FirstOrDefault();
+                return pi != null && pi.ParameterType == baseType;
+            });
+    }
+
+}
 
 /// <summary>
 /// The node that indicates the start of the graph.

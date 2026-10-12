@@ -952,6 +952,9 @@ public class EntityInstance : MonoBehaviour, IUpdateable
 
         // use reflection to relocate the method on the active entity manager and call it
 
+        // wait a second - THIS MIGHT BE A PROBLEM!!
+        // TODO: come back to this later... it's probably better to pass the manager from ExecuteUntilWait and use that.
+        // but for now I'm not going to touch it in case I break something.
         EntityManager manager = GameManager.instance.activeEntityManager;
 
         if (manager != null)
@@ -977,7 +980,7 @@ public class EntityInstance : MonoBehaviour, IUpdateable
                 m = m.MakeGenericMethod(bc.type);
             }
 
-            m.Invoke(GameManager.instance.activeEntityManager, paramsWithInst);
+            m.Invoke(manager, paramsWithInst);
 
 
         } else

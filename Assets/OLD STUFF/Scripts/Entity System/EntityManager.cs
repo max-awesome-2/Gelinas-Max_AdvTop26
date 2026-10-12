@@ -389,8 +389,7 @@ public class EntityManager : MonoBehaviour
             // testing - just spawn 1 guy
             EntityInstance i = GameManager.instance.SpawnEntity(eType);
 
-            // TODO:
-            i.transform.position = transform.position;
+            i.transform.position = inst.transform.position;
             i.InitEntity(GameManager.instance.activeEntityManager, in_newStackIndex, 0, 0);
 
             return null;

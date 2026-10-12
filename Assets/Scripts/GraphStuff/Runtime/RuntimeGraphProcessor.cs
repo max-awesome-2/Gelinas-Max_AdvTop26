@@ -8,7 +8,7 @@ using System.Collections;
 public static class RuntimeGraphProcessor
 {
 
-    public static void ProcessGraph(TestGraph graph, EntityManager entityManager)
+    public static IEnumerator ProcessGraph(TestGraph graph, EntityManager entityManager)
     {
         List<BaseNode> nodes = graph.nodes;
 
@@ -58,11 +58,11 @@ public static class RuntimeGraphProcessor
         if (startNodeCount > 1)
         {
             Debug.LogError($"Parsing failure: the graph {graph.name} contains multiple Start nodes. Ensure that the graph contains exactly one Start node.");
-            return;
+            yield break;
         } else if (startNodeCount < 1)
         {
             Debug.LogError($"Parsing failure: the graph {graph.name} contains multiple no Start node. Ensure that the graph contains exactly one Start node.");
-            return;
+            yield break;
         }
 
         HCFlowNode currentNode;
@@ -73,12 +73,13 @@ public static class RuntimeGraphProcessor
         if (nodesFromStart.Count < 1)
         {
             // stop, but don't necessarily alert the user as this isn't really an error
-            return;
+            yield break;
         }
         HCFlowNode nextNode = (HCFlowNode)nodesFromStart[0];
 
         while (true)
         {
+            yield return null;
             if (nextNode != null)
             {
                 // set currentnode to nextnode
@@ -115,6 +116,11 @@ public static class RuntimeGraphProcessor
                     // if flow stack is not empty, continue from the last split point
 
                     // later: call Back_META() on the EntityManager here to indicate we're going back to the previous stack before we continue
+                    if (entityManager != null)
+                    {
+                        Debug.Log("BACK");
+                        entityManager.BackMeta();
+                    }
 
                     // set nextnode to the node on top of the flow stack
                     //Debug.Log("Returning to node on top of flow stack");

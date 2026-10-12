@@ -2234,8 +2234,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -170.65497, y: 0}
-  m_SizeDelta: {x: 458.1068, y: 532.8}
+  m_AnchoredPosition: {x: -158.71997, y: 0}
+  m_SizeDelta: {x: 610.94025, y: 710.39996}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &355420534
 GameObject:
@@ -19273,7 +19273,7 @@ Camera:
   m_Enabled: 1
   serializedVersion: 2
   m_ClearFlags: 2
-  m_BackGroundColor: {r: 0.080099694, g: 0.23101571, b: 0.3773585, a: 0}
+  m_BackGroundColor: {r: 0.002402986, g: 0.08830988, b: 0.16981131, a: 0}
   m_projectionMatrixMode: 1
   m_GateFitMode: 2
   m_FOVAxisMode: 0
@@ -31914,8 +31914,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 170.655, y: 0}
-  m_SizeDelta: {x: 1461.8932, y: 547.19995}
+  m_AnchoredPosition: {x: 158.71997, y: 0}
+  m_SizeDelta: {x: 1309.0598, y: 369.60004}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1212293160
 CanvasRenderer:
@@ -43353,8 +43353,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -170.65497, y: 0}
-  m_SizeDelta: {x: 458.1068, y: 532.8}
+  m_AnchoredPosition: {x: -158.71997, y: 0}
+  m_SizeDelta: {x: 610.94025, y: 710.39996}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1669319059
 MonoBehaviour:
@@ -54021,7 +54021,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1846307263
 Transform:
   m_ObjectHideFlags: 0
