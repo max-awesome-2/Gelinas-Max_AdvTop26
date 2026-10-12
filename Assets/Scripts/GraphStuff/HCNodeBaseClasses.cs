@@ -28,11 +28,12 @@ public class HCNode : HCBaseNode
     /// </summary>
     public virtual string commandName => "DEFAULT";
 
-    public virtual void AddCommand(EntityManager manager)
+    /// <summary>
+    /// Retrieves all the raw parameters from this node's input ports.
+    /// </summary>
+    public virtual List<object> GetParameters()
     {
         List<object> parameters = new List<object>();
-
-        Debug.Log($"adding command: {commandName}");
 
         NodePort[] ports = GetAllPorts().ToArray();
 
@@ -49,12 +50,23 @@ public class HCNode : HCBaseNode
                 object value = p.fieldInfo.GetValue(p.fieldOwner);
                 parameters.Add(value);
                 Debug.Log($"\tAdding value {value} for param {fieldName}");
-            } else
+            }
+            else
             {
                 // if the next port is the output, then break, because that must mean this port is our prev flow node and we don't want to add that as an argument
                 break;
             }
         }
+
+        return parameters;
+    }
+
+    public virtual void AddCommand(EntityManager manager)
+    {
+
+        Debug.Log($"adding command: {commandName}");
+
+        List<object> parameters = GetParameters();
 
         // This code is duplicated from StackTraversal in EntityManager.
         // TODO: make a function for this so it's not duplicated
@@ -83,7 +95,7 @@ public class HCNode : HCBaseNode
                 if (inParamType != expectedParamType && RuntimeReflectionUtils.TargetTypeHasImplicitConversion(inParamType, expectedParamType))
                 {
                     var converter = expectedParamType.GetMethod("op_Implicit", new[] { inParam.GetType() });
-                    convertedParam = converter.Invoke(null, new[] { inParam } );
+                    convertedParam = converter.Invoke(null, new[] { inParam });
                 }
 
                 executionParams[i] = convertedParam;
@@ -120,7 +132,8 @@ public static class RuntimeReflectionUtils
         // I altered this bit to use targetType since that fits our use case
         return targetType.GetMethods(BindingFlags.Public | BindingFlags.Static)
             .Where(mi => mi.Name == "op_Implicit" && mi.ReturnType == targetType)
-            .Any(mi => {
+            .Any(mi =>
+            {
                 ParameterInfo pi = mi.GetParameters().FirstOrDefault();
                 return pi != null && pi.ParameterType == baseType;
             });
@@ -154,6 +167,35 @@ public class HCSpawnModifierNode : HCNode
     /// </summary>
     [Output(name = " ", allowMultiple = true)]
     public HCSpawnModifierNode modifier;
+
+    public override List<object> GetParameters()
+    {
+        List<object> parameters = new List<object>();
+
+        NodePort[] ports = GetAllPorts().ToArray();
+
+        // it should be safe to loop to the second last port since the last one will always be the flow output
+        for (int i = 0; i < ports.Length - 1; i++)
+        {
+            var p = ports[i];
+            var nextPort = ports[i + 1];
+
+            // don't worry about the flow input - spawnmodifiernodes don't need to exclude any of their inputs
+            if (p.IsInput)
+            {
+                string fieldName = p.fieldName;
+                object value = p.fieldInfo.GetValue(p.fieldOwner);
+                parameters.Add(value);
+                Debug.Log($"\tAdding value {value} for param {fieldName}");
+            }
+            else
+            {
+                break;
+            }
+        }
+
+        return parameters;
+    }
 }
 
 /// <summary>
@@ -201,7 +243,7 @@ public class HCFlowSplitNode : HCFlowNode
 /// one main quirk that makes it unique from the rest of the HC functions.
 /// </summary>
 [System.Serializable, NodeMenuItem("Hyperchain/Spawn Entities")]
-public class CreateNewSpawnNode : HCFlowSplitNode
+public class SpawnEntitiesNode : HCFlowSplitNode
 {
     public override Color color => Color.lawnGreen;
 
@@ -213,20 +255,131 @@ public class CreateNewSpawnNode : HCFlowSplitNode
     /// This port can accept any number of connections from HCSpawnModifierNodes.
     /// </summary>
     [MultiEdgeInput("Spawn Modifiers", EdgeProcessOrder.TOP_TO_BOTTOM)]
-    public HCSpawnModifierNode Modifiers;
+    public HCSpawnModifierNode modifiers;
 
+    [Input(name = "Direction Offset"), ShowAsDrawer]
+    public float directionOffset;
 
-    [Input(name = "Entity Type")]
-    public EntityType entityType;
-
-    [Input(name = "Identifier")]
-    public string identifier;
-
-    [Input(name = "Count")]
+    [Input(name = "Count"), ShowAsDrawer]
     public int count;
 
-    [Input(name = "Direction Offset")]
-    public float directionOffset;
+    [Input(name = "Identifier"), ShowAsDrawer]
+    public string identifier;
+
+    [Input(name = "Entity Type"), ShowAsDrawer]
+    public EntityType entityType;
+
+
+    public override List<object> GetParameters()
+    {
+        Debug.Log("adding spawnentityieis parameters");
+        List<object> parameters = new List<object>();
+
+        NodePort[] ports = GetAllPorts().ToArray();
+
+        // it should be safe to loop to the second last port since the last one will always be the flow output
+        for (int i = 0; i < ports.Length - 1; i++)
+        {
+            var p = ports[i];
+            var nextPort = ports[i + 1];
+
+            // assuming one connected node - TODO, handle the SpawnModifiers port (which can take multiple inputs)
+            if (p.IsInput && nextPort.IsInput)
+            {
+                string fieldName = p.fieldName;
+                if (fieldName == "modifiers") continue; // skip the modifiers input here
+                object value = p.fieldInfo.GetValue(p.fieldOwner);
+                parameters.Add(value);
+                Debug.Log($"\tAdding value {value} for param {fieldName}");
+            }
+            else
+            {
+                // if the next port is the output, then break, because that must mean this port is our prev flow node and we don't want to add that as an argument
+                break;
+            }
+        }
+
+        return parameters;
+    }
+
+    public override void AddCommand(EntityManager manager)
+    {
+        Debug.Log($"adding command: {commandName}");
+
+        // now this is ugly as sin... 
+        // TODO: all of this up till the invocation line is duplicated from base class so PLEASE figure out a way to encapsulate stuff so we can reuse it
+        List<object> parameters = GetParameters();
+
+        // This code is duplicated from StackTraversal in EntityManager.
+        // TODO: make a function for this so it's not duplicated
+        if (manager != null)
+        {
+            MethodInfo m = typeof(EntityManager).GetMethod(commandName);
+
+            object[] executionParams = new object[parameters.Count];
+
+            var expectedParams = m.GetParameters();
+
+            for (int i = 0; i < parameters.Count; i++)
+            {
+
+                // perform implicit conversions first
+                // TODO: get rid of this ugly block once we get rid of DynamicParam once and for all
+                object inParam = parameters[i];
+
+                if (inParam == null) continue;
+
+                Type inParamType = inParam.GetType();
+                Type expectedParamType = expectedParams[i].ParameterType;
+
+                object convertedParam = inParam;
+
+                if (inParamType != expectedParamType && RuntimeReflectionUtils.TargetTypeHasImplicitConversion(inParamType, expectedParamType))
+                {
+                    var converter = expectedParamType.GetMethod("op_Implicit", new[] { inParam.GetType() });
+                    convertedParam = converter.Invoke(null, new[] { inParam });
+                }
+
+                executionParams[i] = convertedParam;
+            }
+
+            // TODO: revisit this when we revisit SetVariable
+            /*
+            if (m.IsGenericMethod)
+            {
+                m = m.MakeGenericMethod(bc.type);
+            }
+            */
+
+            if (m.GetParameters().Length > executionParams.Length)
+            {
+                // add an extra null at the end for the EntityInstance parameter
+                var paramsList = executionParams.ToList();
+                paramsList.Add(null);
+                executionParams = paramsList.ToArray();
+            }
+
+            EntitySpawn newSpawn = (EntitySpawn)m.Invoke(manager, executionParams);
+
+            // call all our spawn modifiers on the returned spawn descriptor object
+            var modifierPort = GetPort("modifiers", null);
+
+            var edges = modifierPort.GetEdges();
+
+            foreach (var edge in edges)
+            {
+                // only HCSpawnModifierNodes can connect to that port, so we can safely cast
+                Debug.Log(edge.outputNode.name);
+                HCSpawnModifierNode modifierNode = (HCSpawnModifierNode)edge.outputNode;
+
+                // get the method represented by the node
+                MethodInfo modifierMethod = typeof(EntitySpawn).GetMethod(modifierNode.commandName);
+                List<object> modifierParemeters = modifierNode.GetParameters();
+                modifierMethod.Invoke(newSpawn, modifierParemeters.ToArray());
+            }
+
+        }
+    }
 }
 
 #region Math Nodes

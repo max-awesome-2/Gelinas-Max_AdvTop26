@@ -199,8 +199,9 @@ public class EntitySpawn
     /// Called when we're done working on this entity spawn - returns parent, which has already gone to this spawn's behavour stack.
     /// </summary>
     /// <returns></returns>
-    public EntityManager DoneSpawnDescription_UNINDENT()
+    public EntityManager DoneSpawnDescription()
     {
+        // TODO: remove this function if and when we phase out hard coding hyperchain
         return parentEntityManager;
     }
 

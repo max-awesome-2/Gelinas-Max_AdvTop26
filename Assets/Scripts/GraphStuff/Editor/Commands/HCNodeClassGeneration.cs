@@ -137,8 +137,8 @@ public class HCNodeClassGeneration
                 await streamWriter.WriteLineAsync(namespaceTab + "\t" + $"public override string name => \"{nodeName}\";");
                 await streamWriter.WriteLineAsync("");
 
-                // now add ports for each parameter
-                foreach (ParameterInfo param in method.GetParameters())
+                // now add ports for each parameter - reverse the order because they get read in the opposite order when gathering port inputs
+                foreach (ParameterInfo param in method.GetParameters().Reverse())
                 {
                     // skip the EntityInstance parameter (this is for reasons having to do with how Hyperchain works)
                     if (param.ParameterType == typeof(EntityInstance)) continue;
