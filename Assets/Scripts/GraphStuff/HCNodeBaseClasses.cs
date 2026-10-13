@@ -382,21 +382,35 @@ public class SpawnEntitiesNode : HCFlowSplitNode
     }
 }
 
-#region Math Nodes
+#region Logic Nodes
+
 
 /// <summary>
 /// Base class for math nodes.
 /// </summary>
-public class HCMathNode : HCBaseNode
+public class HCLogicNode : HCBaseNode
 {
     public override Color color => Color.darkBlue;
+
+    /// <summary>
+    /// This should be set to true if this node's value changes throughout the run (e.g. the player's position, Time.time).
+    /// If this is false, it indicates that this node's output value will be static (e.g. will not ever change).
+    /// </summary>
+    public virtual bool realtime => false;
+
+    /// <summary>
+    /// This is used during parsing to indicate where a realtime node exists further back in a chain of logic nodes.
+    /// This is necessary to know because it tells us whether calculating this node's input at runtime will require
+    /// an earlier realtime node's output to be recalculated.
+    /// </summary>
+    public bool calculatedRealtime = false;
 }
 
 /// <summary>
 /// Adds the two input floats and outputs the sum.
 /// </summary>
-[System.Serializable, NodeMenuItem("Math/Add")]
-public class AddNode : HCMathNode
+[System.Serializable, NodeMenuItem("Logic/Math/Add")]
+public class AddNode : HCLogicNode
 {
 
     [Input(name = "A"), ShowAsDrawer]
@@ -412,7 +426,7 @@ public class AddNode : HCMathNode
 
     protected override void Process()
     {
-        Debug.Log($"Processing add: {a} + {b} = {a + b}");
+        //Debug.Log($"Processing add: {a} + {b} = {a + b}");
         sum = a + b;
     }
 }
@@ -420,8 +434,8 @@ public class AddNode : HCMathNode
 /// <summary>
 /// Multiplies the two input floats and outputs the product.
 /// </summary>
-[System.Serializable, NodeMenuItem("Math/Multiply")]
-public class MultiplyNode : HCMathNode
+[System.Serializable, NodeMenuItem("Logic/Math/Multiply")]
+public class MultiplyNode : HCLogicNode
 {
 
     [Input(name = "A"), ShowAsDrawer]
@@ -437,7 +451,7 @@ public class MultiplyNode : HCMathNode
 
     protected override void Process()
     {
-        Debug.Log($"Processing mult: {a} + {b} = {a * b}");
+        //Debug.Log($"Processing mult: {a} + {b} = {a * b}");
 
         product = a * b;
     }
@@ -450,8 +464,8 @@ public class MultiplyNode : HCMathNode
 /// <summary>
 /// A node that simply outputs a specified int.
 /// </summary>
-[System.Serializable, NodeMenuItem("Constants/Int")]
-public class IntNode : HCBaseNode
+[System.Serializable, NodeMenuItem("Logic/Constants/Int")]
+public class IntNode : HCLogicNode
 {
     [Output(name = " ", allowMultiple = true)]
     public int value;
@@ -500,8 +514,8 @@ public class IntNodeView : BaseNodeView
 /// <summary>
 /// A node that outputs a specified float value.
 /// </summary>
-[System.Serializable, NodeMenuItem("Constants/Float")]
-public class FloatNode : HCBaseNode
+[System.Serializable, NodeMenuItem("Logic/Constants/Float")]
+public class FloatNode : HCLogicNode
 {
     [Output(name = " ", allowMultiple = true)]
     public float value;
@@ -513,7 +527,6 @@ public class FloatNode : HCBaseNode
     public override string name => "Float Constant";
     protected override void Process()
     {
-        Debug.Log("float constant: " + inValue);
         value = inValue;
     }
 
