@@ -411,6 +411,14 @@ public class HCLogicNode : HCCommandNode
     /// an earlier realtime node's output to be recalculated.
     /// </summary>
     public bool calculatedRealtime = false;
+
+    /// <summary>
+    /// To be used in DynamicParam input lambdas.
+    /// </summary>
+    public void ProcessRealtime()
+    {
+        HCNodeHelperFunctions.ProcessRecursiveRealtime(this);
+    }
 }
 
 /// <summary>
@@ -541,6 +549,65 @@ public class FloatNode : HCLogicNode
 
 #endregion
 
+#region Helper Functions 
+public static class HCNodeHelperFunctions
+{
+    /// <summary>
+    /// Recursive processing that stops ONLY re-computes realtime branches.
+    /// </summary>
+    /// <param name="node"></param>
+    public static void ProcessRecursiveRealtime(HCLogicNode node)
+    {
 
+        if (!node.calculatedRealtime)
+        {
+            return;
+        }
+
+        // recursively process all nodes leading up, so that math nodes and such can get their correct values
+        var prevNodes = node.GetInputNodes().ToList();
+
+        foreach (BaseNode n in prevNodes)
+        {
+            if (n is HCLogicNode logicNode)
+            {
+                // if it's not already processed, process it
+                if (!logicNode.processed)
+                {
+                    ProcessRecursiveRealtime(logicNode);
+                }
+            }
+        }
+
+        // once all previous nodes are processed, process this node
+        node.OnProcess();
+
+    }
+
+    private static void ProcessNodeRecursive(HCBaseNode node)
+    {
+        // recursively process all nodes leading up, so that math nodes and such can get their correct values
+        var prevNodes = node.GetInputNodes().ToList();
+
+        foreach (BaseNode n in prevNodes)
+        {
+            if (n is HCBaseNode hcNode)
+            {
+                // if it's not already processed, process it
+                if (!hcNode.processed)
+                {
+                    ProcessNodeRecursive(hcNode);
+                }
+            }
+        }
+
+        // once all previous nodes are processed, process this node
+        node.OnProcess();
+        node.processed = true;
+
+    }
+}
+
+#endregion
 
 
