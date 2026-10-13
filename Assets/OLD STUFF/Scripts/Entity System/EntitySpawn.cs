@@ -160,7 +160,7 @@ public class EntitySpawn
 
     #region Construction Commands
 
-    [HcConstruction(HcNodeOutputType.SpawnModifier)]
+    [HcConstruction(HCNodeType.SpawnModifier)]
     /// <summary>
     /// Sets stagger variables.
     /// </summary>
@@ -179,7 +179,7 @@ public class EntitySpawn
         return this;
     }
 
-    [HcConstruction(HcNodeOutputType.SpawnModifier)]
+    [HcConstruction(HCNodeType.SpawnModifier)]
     public EntitySpawn PointAtPlayer(bool p)
     {
         pointAtPlayer = p;
@@ -187,7 +187,7 @@ public class EntitySpawn
         return this;
     }
 
-    [HcConstruction(HcNodeOutputType.SpawnModifier)]
+    [HcConstruction(HCNodeType.SpawnModifier)]
     public EntitySpawn SetPlayShootSound(bool p)
     {
         playShootSound = p;
@@ -213,7 +213,7 @@ public class EntitySpawn
         return this;
     }
 
-    [HcConstruction(HcNodeOutputType.SpawnModifier)]
+    [HcConstruction(HCNodeType.SpawnModifier)]
     public EntitySpawn SetSpawnPositionOffset(Vector3 offs)
     {
         spawnPosOffset = offs;
@@ -221,7 +221,7 @@ public class EntitySpawn
         return this;
     }
 
-    [HcConstruction(HcNodeOutputType.SpawnModifier)]
+    [HcConstruction(HCNodeType.SpawnModifier)]
     public EntitySpawn SetSpawnPositionAbsolute(Vector3 pos)
     {
         spawnPosAbsolute = pos;
@@ -234,7 +234,7 @@ public class EntitySpawn
     #endregion
 
 
-    [HcConstruction(HcNodeOutputType.SpawnModifier)]
+    [HcConstruction(HCNodeType.SpawnModifier)]
     public EntitySpawn BindSpawnPositionToFunction(Func<float, Vector2> func, FuncTimeType timeType = FuncTimeType.SpawnIndex)
     {
         activeSpawnPosBinding = func;
@@ -289,28 +289,28 @@ public class EntitySpawn
         }
     }
 
-    [HcConstruction(HcNodeOutputType.SpawnModifier)]
+    [HcConstruction(HCNodeType.SpawnModifier)]
     public EntitySpawn SetMirrorMode(MirrorMode mode)
     {
         this.mirrorMode = mode;
         return this;
     }
 
-    [HcConstruction(HcNodeOutputType.SpawnModifier)]
+    [HcConstruction(HCNodeType.SpawnModifier)]
     public EntitySpawn SetMirrorSource(MirrorSource source)
     {
         this.mirrorSource = source;
         return this;
     }
 
-    [HcConstruction(HcNodeOutputType.SpawnModifier)]
+    [HcConstruction(HCNodeType.SpawnModifier)]
     public EntitySpawn SetMirrorSpawnMode(MirrorSpawnMode mode)
     {
         this.mirrorSpawnMode = mode;
         return this;
     }
 
-    [HcConstruction(HcNodeOutputType.SpawnModifier)]
+    [HcConstruction(HCNodeType.SpawnModifier)]
     public EntitySpawn SetRadialSymmetry(int copies)
     {
         this.radialSymmetryCopyCount = copies;
@@ -318,21 +318,21 @@ public class EntitySpawn
     }
 
 
-    [HcConstruction(HcNodeOutputType.SpawnModifier)]
+    [HcConstruction(HCNodeType.SpawnModifier)]
     public EntitySpawn SetRadialOffset(float offset)
     {
         this.radialOffset = offset;
         return this;
     }
 
-    [HcConstruction(HcNodeOutputType.SpawnModifier)]
+    [HcConstruction(HCNodeType.SpawnModifier)]
     public EntitySpawn IncrementRadialOffset(float offset)
     {
         this.radialOffset += offset;
         return this;
     }
 
-    [HcConstruction(HcNodeOutputType.SpawnModifier)]
+    [HcConstruction(HCNodeType.SpawnModifier)]
     public EntitySpawn SetPlayerSafeguard(bool value)
     {
         playerSafeguard = value;

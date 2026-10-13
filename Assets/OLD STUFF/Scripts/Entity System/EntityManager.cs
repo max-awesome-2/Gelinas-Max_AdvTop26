@@ -366,7 +366,7 @@ public class EntityManager : MonoBehaviour
     /// <summary>
     /// Spawn a single entity. This is mostly a shorthand command - if you're spawning more than one bullet, you should use CreateNewSpawn. 
     /// </summary>
-    [HcConstruction(HcNodeOutputType.FlowSplit)]
+    [HcConstruction(HCNodeType.FlowSplit)]
     public EntityManager SpawnOne(EntityType eType = EntityType.Circle, int in_newStackIndex = 0, EntityInstance inst = null)
     {
         // construction
@@ -864,7 +864,7 @@ public class EntityManager : MonoBehaviour
         }
     }
 
-    [HcConstruction(HcNodeOutputType.FlowSplit)]
+    [HcConstruction(HCNodeType.FlowSplit)]
     /// <summary>
     /// Indicates the beginning of a parallel behaviour.
     /// </summary>
