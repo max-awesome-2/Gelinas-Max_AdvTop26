@@ -100,6 +100,17 @@ public class AddTagNode : HCFlowNode
 
 }
 
+ [System.Serializable, NodeMenuItem("Logic/GameTime")]
+public class GameTimeNode : HCLogicNode
+{
+	public override string commandName => "GameTime";
+
+	public override string name => "GameTime";
+
+	public override bool realtime => true;
+
+}
+
  [System.Serializable, NodeMenuItem("Hyperchain/SetMaterialFloat")]
 public class SetMaterialFloatNode : HCFlowNode
 {
@@ -157,7 +168,7 @@ public class EndLoopNode : HCFlowNode
 
 }
 
- [System.Serializable, NodeMenuItem("Hyperchain/SetRadialSymmetry")]
+ [System.Serializable, NodeMenuItem("Hyperchain/SpawnModifiers/SetRadialSymmetry")]
 public class SetRadialSymmetryNode : HCSpawnModifierNode
 {
 	public override string commandName => "SetRadialSymmetry";
@@ -274,7 +285,7 @@ public class SetDamageNode : HCFlowNode
 
 }
 
- [System.Serializable, NodeMenuItem("Hyperchain/SetSpawnPositionOffset")]
+ [System.Serializable, NodeMenuItem("Hyperchain/SpawnModifiers/SetSpawnPositionOffset")]
 public class SetSpawnPositionOffsetNode : HCSpawnModifierNode
 {
 	public override string commandName => "SetSpawnPositionOffset";
@@ -331,7 +342,7 @@ public class MakeKillableNode : HCFlowNode
 
 }
 
- [System.Serializable, NodeMenuItem("Hyperchain/SetMirrorSpawnMode")]
+ [System.Serializable, NodeMenuItem("Hyperchain/SpawnModifiers/SetMirrorSpawnMode")]
 public class SetMirrorSpawnModeNode : HCSpawnModifierNode
 {
 	public override string commandName => "SetMirrorSpawnMode";
@@ -361,7 +372,7 @@ public class RandomizeFloatIndividualNode : HCFlowNode
 
 }
 
- [System.Serializable, NodeMenuItem("Hyperchain/PointAtPlayer")]
+ [System.Serializable, NodeMenuItem("Hyperchain/SpawnModifiers/PointAtPlayer")]
 public class PointAtPlayerNode : HCSpawnModifierNode
 {
 	public override string commandName => "PointAtPlayer";
@@ -403,7 +414,7 @@ public class SpawnCountNode : HCFlowNode
 
 }
 
- [System.Serializable, NodeMenuItem("Hyperchain/SetMirrorSource")]
+ [System.Serializable, NodeMenuItem("Hyperchain/SpawnModifiers/SetMirrorSource")]
 public class SetMirrorSourceNode : HCSpawnModifierNode
 {
 	public override string commandName => "SetMirrorSource";
@@ -427,7 +438,7 @@ public class LoadSpawnNode : HCFlowNode
 
 }
 
- [System.Serializable, NodeMenuItem("Hyperchain/Stagger")]
+ [System.Serializable, NodeMenuItem("Hyperchain/SpawnModifiers/Stagger")]
 public class StaggerNode : HCSpawnModifierNode
 {
 	public override string commandName => "Stagger";
@@ -559,7 +570,7 @@ public class GotoMarkerNode : HCFlowNode
 
 }
 
- [System.Serializable, NodeMenuItem("Hyperchain/SetPlayShootSound")]
+ [System.Serializable, NodeMenuItem("Hyperchain/SpawnModifiers/SetPlayShootSound")]
 public class SetPlayShootSoundNode : HCSpawnModifierNode
 {
 	public override string commandName => "SetPlayShootSound";
@@ -769,7 +780,7 @@ public class SetBombImmuneNode : HCFlowNode
 
 }
 
- [System.Serializable, NodeMenuItem("Hyperchain/SetSpawnPositionAbsolute")]
+ [System.Serializable, NodeMenuItem("Hyperchain/SpawnModifiers/SetSpawnPositionAbsolute")]
 public class SetSpawnPositionAbsoluteNode : HCSpawnModifierNode
 {
 	public override string commandName => "SetSpawnPositionAbsolute";
@@ -802,7 +813,7 @@ public class SetVisibleNode : HCFlowNode
 
 }
 
- [System.Serializable, NodeMenuItem("Hyperchain/IncrementRadialOffset")]
+ [System.Serializable, NodeMenuItem("Hyperchain/SpawnModifiers/IncrementRadialOffset")]
 public class IncrementRadialOffsetNode : HCSpawnModifierNode
 {
 	public override string commandName => "IncrementRadialOffset";
@@ -823,7 +834,7 @@ public class DieBossNode : HCFlowNode
 
 }
 
- [System.Serializable, NodeMenuItem("Hyperchain/SetMirrorMode")]
+ [System.Serializable, NodeMenuItem("Hyperchain/SpawnModifiers/SetMirrorMode")]
 public class SetMirrorModeNode : HCSpawnModifierNode
 {
 	public override string commandName => "SetMirrorMode";
@@ -835,7 +846,7 @@ public class SetMirrorModeNode : HCSpawnModifierNode
 
 }
 
- [System.Serializable, NodeMenuItem("Hyperchain/BindSpawnPositionToFunction")]
+ [System.Serializable, NodeMenuItem("Hyperchain/SpawnModifiers/BindSpawnPositionToFunction")]
 public class BindSpawnPositionToFunctionNode : HCSpawnModifierNode
 {
 	public override string commandName => "BindSpawnPositionToFunction";
@@ -1045,7 +1056,7 @@ public class SpawnRatioNode : HCFlowNode
 
 }
 
- [System.Serializable, NodeMenuItem("Hyperchain/SetPlayerSafeguard")]
+ [System.Serializable, NodeMenuItem("Hyperchain/SpawnModifiers/SetPlayerSafeguard")]
 public class SetPlayerSafeguardNode : HCSpawnModifierNode
 {
 	public override string commandName => "SetPlayerSafeguard";
@@ -1069,7 +1080,7 @@ public class SetDestroyOnScreenExitNode : HCFlowNode
 
 }
 
- [System.Serializable, NodeMenuItem("Hyperchain/SetRadialOffset")]
+ [System.Serializable, NodeMenuItem("Hyperchain/SpawnModifiers/SetRadialOffset")]
 public class SetRadialOffsetNode : HCSpawnModifierNode
 {
 	public override string commandName => "SetRadialOffset";

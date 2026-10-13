@@ -16,17 +16,24 @@ public class HCBaseNode : BaseNode
 }
 
 /// <summary>
-/// A node class representing a Hyperchain command.
-/// Subclasses of this class will be written automatically using Reflection (see HCNodeClassGeneration.cs)
-/// based on each function tagged with the HcConstruction attribute.
+/// Parent class for any node that can contain a command.
 /// </summary>
-public class HCNode : HCBaseNode
+public class HCCommandNode : HCBaseNode
 {
     /// <summary>
     /// Holds the name of the command, which will be the same as the name of the function
     /// this node was constructed from. This will be retrieved automatically via Reflection.
     /// </summary>
     public virtual string commandName => "DEFAULT";
+}
+
+/// <summary>
+/// A node class representing a Hyperchain command.
+/// Subclasses of this class will be written automatically using Reflection (see HCNodeClassGeneration.cs)
+/// based on each function tagged with the HcConstruction attribute.
+/// </summary>
+public class HCNode : HCCommandNode
+{
 
     /// <summary>
     /// Retrieves all the raw parameters from this node's input ports.
@@ -388,7 +395,7 @@ public class SpawnEntitiesNode : HCFlowSplitNode
 /// <summary>
 /// Base class for math nodes.
 /// </summary>
-public class HCLogicNode : HCBaseNode
+public class HCLogicNode : HCCommandNode
 {
     public override Color color => Color.darkBlue;
 

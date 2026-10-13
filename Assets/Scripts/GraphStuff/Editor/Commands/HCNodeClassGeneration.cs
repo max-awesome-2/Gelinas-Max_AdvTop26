@@ -116,16 +116,28 @@ public class HCNodeClassGeneration
                 // get the flow output type (this will be used to determine which class we inherit from - HCNode (single flow output) or HCFlowSplitNode (double flow output))
                 HCNodeType outputType = attr.outputType;
 
-                // get the subclass
-                string subclass = "HCFlowNode";
-                if (outputType == HCNodeType.FlowSplit) subclass = "HCFlowSplitNode";
-                else if (outputType == HCNodeType.SpawnModifier) subclass = "HCSpawnModifierNode";
+                // Use this to hold the menu path under which the node will be accessible
+                string nodeMenuPath = "Hyperchain";
 
-                // now, write a subclass of HCNode for this function
+                // get the subclass
+                string subclass = typeof(HCFlowNode).ToString();
+                if (outputType == HCNodeType.FlowSplit) subclass = typeof(HCFlowSplitNode).ToString();
+                else if (outputType == HCNodeType.SpawnModifier)
+                {
+                    subclass = typeof(HCSpawnModifierNode).ToString();
+                    nodeMenuPath += "/SpawnModifiers";
+                }
+                else if (outputType == HCNodeType.Logic)
+                {
+                    subclass = typeof(HCLogicNode).ToString();
+                    nodeMenuPath = "Logic";
+                }
+
+                // now, write a node subclass representing this function
 
                 // start with the attribute tags
-                await streamWriter.WriteLineAsync(namespaceTab + $" [System.Serializable, NodeMenuItem(\"Hyperchain/{nodeName}\")]");
-               
+                await streamWriter.WriteLineAsync(namespaceTab + $" [System.Serializable, NodeMenuItem(\"{nodeMenuPath}/{nodeName}\")]");
+
                 // then open the class definition
                 // inherit from HCNode if it's a single flow output type
                 await streamWriter.WriteLineAsync(namespaceTab + $"public class {methodName}Node : {subclass}");
@@ -136,6 +148,14 @@ public class HCNodeClassGeneration
                 await streamWriter.WriteLineAsync("");
                 await streamWriter.WriteLineAsync(namespaceTab + "\t" + $"public override string name => \"{nodeName}\";");
                 await streamWriter.WriteLineAsync("");
+
+                // if this is a logic node, override the realtime bool
+                if (outputType == HCNodeType.Logic)
+                {
+                    // make sure to turn the bool to lowercase as bool.tostring capitalizes it by default which will cause compiler error
+                    await streamWriter.WriteLineAsync(namespaceTab + "\t" + $"public override bool realtime => {attr.realtime.ToString().ToLower()};");
+                    await streamWriter.WriteLineAsync("");
+                }
 
                 // now add ports for each parameter - reverse the order because they get read in the opposite order when gathering port inputs
                 foreach (ParameterInfo param in method.GetParameters().Reverse())
