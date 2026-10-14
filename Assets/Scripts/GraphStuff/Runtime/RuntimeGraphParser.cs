@@ -28,25 +28,18 @@ public static class RuntimeGraphParser
                 // add it to the list
                 hcNodes.Add(hcNodeConverted);
 
-                // if it's a leaf node:
-                if (hcNodeConverted is HCFlowNode flowNode)
-                {
-                    if (flowNode.GetPort("next", null).GetEdges().Count() == 0)
-                    {
-                        // recursively process all previous nodes
-                        ProcessNodeRecursive(flowNode);
-                    }
-                }
-
             }
 
         }
+
+
+        Debug.Log("setting all calcrealtime to false");
 
         // do a preliminary pass through the graph
         foreach (HCBaseNode node in hcNodes)
         {
             // switch processed to false on all nodes
-            node.processed = false; 
+            node.processed = false;
 
             // switch calculatedRealtime to false on all logic nodes
             if (node is HCLogicNode logicNode)
@@ -61,6 +54,25 @@ public static class RuntimeGraphParser
                 lastStartNode = (StartNode)node;
             }
         }
+
+        // process backwards from all leaf nodes
+        foreach (HCBaseNode node in hcNodes)
+        {
+
+            // if it's a leaf node:
+            if (node is HCFlowNode flowNode)
+            {
+                if (flowNode.GetPort("next", null).GetEdges().Count() == 0)
+                {
+                    // recursively process all previous nodes
+                    ProcessNodeRecursive(flowNode);
+                }
+            }
+
+            
+
+        }
+
 
         if (startNodeCount > 1)
         {
@@ -168,7 +180,9 @@ public static class RuntimeGraphParser
             // if this node is inherently a realtime node, pass the realtimeiness to the calculatedRealtime bool
             if (logicNode.realtime)
             {
+                Debug.Log("setting calcrealtime to true");
                 logicNode.calculatedRealtime = true;
+                Debug.Log(logicNode.calculatedRealtime);
             }
             else
             {

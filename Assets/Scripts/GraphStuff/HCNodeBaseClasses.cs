@@ -63,11 +63,17 @@ public class HCNode : HCCommandNode
                 if (edges.Count > 0)
                 {
                     Debug.Log(edges[0].outputPort.fieldName);
-                    Debug.Log(edges[0].outputNode is HCLogicNode);
+
+                    if (edges[0].outputNode is HCLogicNode lnode)
+                    {
+                        Debug.Log("realtime: " + lnode.realtime);
+                        Debug.Log("calcrealtime: " + lnode.calculatedRealtime);
+                    }
+
 
                 }
 
-                if (edges.Count > 0 && edges[0].outputNode is HCLogicNode logicNode && (logicNode.calculatedRealtime || logicNode.realtime))
+                if (edges.Count > 0 && edges[0].outputNode is HCLogicNode logicNode && (logicNode.calculatedRealtime))
                 {
                     Debug.Log(logicNode.realtime);
                     // we actually don't need to get / use any types here! the implicit TypelessDynamicParam => DynamicParam<T> operator declared in DynamicParam
