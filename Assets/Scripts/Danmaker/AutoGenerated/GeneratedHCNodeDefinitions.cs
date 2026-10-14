@@ -100,17 +100,6 @@ public class AddTagNode : HCFlowNode
 
 }
 
- [System.Serializable, NodeMenuItem("Logic/GameTime")]
-public class GameTimeNode : HCLogicNode
-{
-	public override string commandName => "GameTime";
-
-	public override string name => "GameTime";
-
-	public override bool realtime => true;
-
-}
-
  [System.Serializable, NodeMenuItem("Hyperchain/SetMaterialFloat")]
 public class SetMaterialFloatNode : HCFlowNode
 {

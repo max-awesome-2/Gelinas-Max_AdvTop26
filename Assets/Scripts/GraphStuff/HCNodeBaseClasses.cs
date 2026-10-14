@@ -51,13 +51,25 @@ public class HCNode : HCCommandNode
             NodePort p = ports[i];
             NodePort nextPort = ports[i + 1];
 
+            Debug.Log("port name: " + p.fieldName);
+
             // assuming one connected node - TODO, handle the SpawnModifiers port (which can take multiple inputs)
             if (p.IsInput && nextPort.IsInput)
             {
                 // if the connecting node is a realtime node, that means we need to recalculate it every time this node's command is called at runtime
                 // so, add a dynamicparam lambda here instead of the value itself
-                if (p.GetEdges()[0].outputNode is HCLogicNode logicNode && logicNode.calculatedRealtime)
+                var edges = p.GetEdges();
+                Debug.Log("edgecount: " + edges.Count);
+                if (edges.Count > 0)
                 {
+                    Debug.Log(edges[0].outputPort.fieldName);
+                    Debug.Log(edges[0].outputNode is HCLogicNode);
+
+                }
+
+                if (edges.Count > 0 && edges[0].outputNode is HCLogicNode logicNode && (logicNode.calculatedRealtime || logicNode.realtime))
+                {
+                    Debug.Log(logicNode.realtime);
                     // we actually don't need to get / use any types here! the implicit TypelessDynamicParam => DynamicParam<T> operator declared in DynamicParam
                     // takes care of the conversion automatically with the implicit operator detection code we have in GetComandInfo
                     TypelessDynamicParam typelessDynamicParam = new TypelessDynamicParam((DynamicParamContext ct) => 
@@ -587,6 +599,25 @@ public static class HCNodeHelperFunctions
 
     }
 }
+
+
+[System.Serializable, NodeMenuItem("Logic/Game Time")]
+public class GameTimeNode : HCLogicNode
+{
+    public override string name => "Game Time";
+
+    public override bool realtime => true;
+
+    [Output(name = "Current Time")]
+    public float currentTime;
+
+    protected override void Process()
+    {
+        // TODO: have this also work with editor time
+        currentTime = Time.time;
+    }
+}
+
 
 #endregion
 

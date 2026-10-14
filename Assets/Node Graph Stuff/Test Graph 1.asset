@@ -99,14 +99,6 @@ MonoBehaviour:
     outputFieldName: next
     inputPortIdentifier: 
     outputPortIdentifier: 
-  - _guid: a9b37e40-45f6-4fb9-84d0-0178a7a03f86
-    owner: {fileID: 11400000}
-    inputNodeGUID: 932d7096-b16b-4020-8d68-a08f5b096bfb
-    outputNodeGUID: 6c3bc5ae-be52-4cf4-9696-70e6835d3450
-    inputFieldName: prev
-    outputFieldName: next
-    inputPortIdentifier: 
-    outputPortIdentifier: 
   - _guid: f74131ad-fea6-42be-bbfb-34044ac16404
     owner: {fileID: 11400000}
     inputNodeGUID: 0c202c68-4d0e-4e5d-a3be-f78e0f575ab7
@@ -119,14 +111,6 @@ MonoBehaviour:
     owner: {fileID: 11400000}
     inputNodeGUID: ab38e4dd-85aa-4e70-8ecb-aaffaeaf2df4
     outputNodeGUID: 5fa99028-e0e2-4906-9533-f35ccaac9774
-    inputFieldName: prev
-    outputFieldName: next
-    inputPortIdentifier: 
-    outputPortIdentifier: 
-  - _guid: acee2695-f365-4983-a03e-67519fdbd154
-    owner: {fileID: 11400000}
-    inputNodeGUID: fbeb843d-0d63-47c3-a74e-00e4b97e039e
-    outputNodeGUID: 9873fbd5-58ab-4885-ad52-739ab10ea15e
     inputFieldName: prev
     outputFieldName: next
     inputPortIdentifier: 
@@ -274,8 +258,8 @@ MonoBehaviour:
   serializedParameterList: []
   stickyNotes: []
   nodeInspectorReference: {fileID: 0}
-  position: {x: -3008, y: -617, z: 0}
-  scale: {x: 1, y: 1, z: 1}
+  position: {x: -215, y: -200, z: 0}
+  scale: {x: 0.49717674, y: 0.49717674, z: 1}
   references:
     version: 2
     RefIds:
@@ -406,7 +390,7 @@ MonoBehaviour:
       data:
         nodeCustomName: 
         _guid: 0c202c68-4d0e-4e5d-a3be-f78e0f575ab7
-        computeOrder: 11
+        computeOrder: 7
         position:
           serializedVersion: 2
           x: 1603.0869
@@ -430,7 +414,7 @@ MonoBehaviour:
       data:
         nodeCustomName: 
         _guid: 8d1e1cf9-3ced-47d7-a2e9-cc7faed22b93
-        computeOrder: 24
+        computeOrder: 20
         position:
           serializedVersion: 2
           x: 3510.4006
@@ -454,7 +438,7 @@ MonoBehaviour:
       data:
         nodeCustomName: 
         _guid: 524dd86d-5caa-4ab5-baef-c798e567044f
-        computeOrder: 25
+        computeOrder: 21
         position:
           serializedVersion: 2
           x: 3716.4006
@@ -479,7 +463,7 @@ MonoBehaviour:
       data:
         nodeCustomName: 
         _guid: e662cc4c-ec7f-426e-a9f0-97b090236e0d
-        computeOrder: 26
+        computeOrder: 22
         position:
           serializedVersion: 2
           x: 3968.4006
@@ -502,7 +486,7 @@ MonoBehaviour:
       data:
         nodeCustomName: 
         _guid: 911e7e73-63c2-4856-bef2-10f589bac048
-        computeOrder: 16
+        computeOrder: 12
         position:
           serializedVersion: 2
           x: 2464.359
@@ -528,7 +512,7 @@ MonoBehaviour:
       data:
         nodeCustomName: 
         _guid: bfd4e1b9-f6d7-49b9-91ae-f863f39ebaee
-        computeOrder: 10
+        computeOrder: 6
         position:
           serializedVersion: 2
           x: 1633.5001
@@ -554,7 +538,7 @@ MonoBehaviour:
       data:
         nodeCustomName: 
         _guid: ed65888d-fd78-4e33-95d5-92a51f99185c
-        computeOrder: 22
+        computeOrder: 18
         position:
           serializedVersion: 2
           x: 3039.3586
@@ -580,7 +564,7 @@ MonoBehaviour:
       data:
         nodeCustomName: 
         _guid: e5ab5af4-d4b6-4189-ac04-1ce1993ded7b
-        computeOrder: 9
+        computeOrder: 5
         position:
           serializedVersion: 2
           x: 1437.0001
@@ -604,7 +588,7 @@ MonoBehaviour:
       data:
         nodeCustomName: 
         _guid: 932d7096-b16b-4020-8d68-a08f5b096bfb
-        computeOrder: 15
+        computeOrder: 11
         position:
           serializedVersion: 2
           x: 2300.359
@@ -628,7 +612,7 @@ MonoBehaviour:
       data:
         nodeCustomName: 
         _guid: e07b8aab-4152-4d49-9996-ff8031e0886d
-        computeOrder: 21
+        computeOrder: 17
         position:
           serializedVersion: 2
           x: 2878.359
@@ -652,7 +636,7 @@ MonoBehaviour:
       data:
         nodeCustomName: 
         _guid: ab38e4dd-85aa-4e70-8ecb-aaffaeaf2df4
-        computeOrder: 27
+        computeOrder: 23
         position:
           serializedVersion: 2
           x: 864.86957
@@ -676,7 +660,7 @@ MonoBehaviour:
       data:
         nodeCustomName: 
         _guid: fbeb843d-0d63-47c3-a74e-00e4b97e039e
-        computeOrder: 8
+        computeOrder: 27
         position:
           serializedVersion: 2
           x: 1334
@@ -701,7 +685,7 @@ MonoBehaviour:
       data:
         nodeCustomName: 
         _guid: 95a3d016-47d9-405d-9888-7740c8e47187
-        computeOrder: 14
+        computeOrder: 10
         position:
           serializedVersion: 2
           x: 2176.359
@@ -726,7 +710,7 @@ MonoBehaviour:
       data:
         nodeCustomName: 
         _guid: d200610f-967e-4237-bf2e-46ad6e293dfc
-        computeOrder: 20
+        computeOrder: 16
         position:
           serializedVersion: 2
           x: 2725.359
@@ -751,7 +735,7 @@ MonoBehaviour:
       data:
         nodeCustomName: 
         _guid: 3f694ef3-eb46-44f5-bffe-76aeea094926
-        computeOrder: 12
+        computeOrder: 8
         position:
           serializedVersion: 2
           x: 1710.5001
@@ -777,7 +761,7 @@ MonoBehaviour:
       data:
         nodeCustomName: 
         _guid: 061eee65-83dc-476a-83c2-27d54aa9f1b3
-        computeOrder: 13
+        computeOrder: 9
         position:
           serializedVersion: 2
           x: 1898.5004
@@ -801,7 +785,7 @@ MonoBehaviour:
       data:
         nodeCustomName: 
         _guid: bf53f9e8-4ed9-4c9d-93d5-214a16f9dd4b
-        computeOrder: 17
+        computeOrder: 13
         position:
           serializedVersion: 2
           x: 2259.6501
@@ -825,7 +809,7 @@ MonoBehaviour:
       data:
         nodeCustomName: 
         _guid: 39f6af92-1814-4041-baac-14558b689092
-        computeOrder: 18
+        computeOrder: 14
         position:
           serializedVersion: 2
           x: 2367.6501
@@ -851,7 +835,7 @@ MonoBehaviour:
       data:
         nodeCustomName: 
         _guid: 2b85d548-25b4-4957-a90d-6f4e1e4dd24d
-        computeOrder: 19
+        computeOrder: 15
         position:
           serializedVersion: 2
           x: 2555.6501
@@ -875,7 +859,7 @@ MonoBehaviour:
       data:
         nodeCustomName: 
         _guid: 7d164168-1d5d-4221-b4bc-d23e38fbe7e7
-        computeOrder: 5
+        computeOrder: 24
         position:
           serializedVersion: 2
           x: 890
@@ -899,7 +883,7 @@ MonoBehaviour:
       data:
         nodeCustomName: 
         _guid: 55b5c3ca-71d0-4ffa-95e2-cc61a8598392
-        computeOrder: 6
+        computeOrder: 25
         position:
           serializedVersion: 2
           x: 998
@@ -925,7 +909,7 @@ MonoBehaviour:
       data:
         nodeCustomName: 
         _guid: 17d44aa3-dcb6-4207-8df0-414ba8eb8b58
-        computeOrder: 7
+        computeOrder: 26
         position:
           serializedVersion: 2
           x: 1186
@@ -949,7 +933,7 @@ MonoBehaviour:
       data:
         nodeCustomName: 
         _guid: 1b6d5fd4-9d87-4df0-b4ae-93cdff8f0dcc
-        computeOrder: 23
+        computeOrder: 19
         position:
           serializedVersion: 2
           x: 3293.261
