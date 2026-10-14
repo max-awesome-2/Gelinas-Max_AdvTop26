@@ -68,66 +68,71 @@ public class HCNode : HCCommandNode
         return parameters;
     }
 
-    public virtual void AddCommand(EntityManager manager)
+    protected virtual MethodInfo GetCommandInfo(out object[] executionParams)
     {
-
         Debug.Log($"adding command: {commandName}");
 
         List<object> parameters = GetParameters();
 
         // This code is duplicated from StackTraversal in EntityManager.
         // TODO: make a function for this so it's not duplicated
-        if (manager != null)
+        MethodInfo m = typeof(EntityManager).GetMethod(commandName);
+
+        executionParams = new object[parameters.Count];
+
+        var expectedParams = m.GetParameters();
+
+        for (int i = 0; i < parameters.Count; i++)
         {
-            MethodInfo m = typeof(EntityManager).GetMethod(commandName);
 
-            object[] executionParams = new object[parameters.Count];
+            // perform implicit conversions first
+            // TODO: get rid of this ugly block once we get rid of DynamicParam once and for all
+            object inParam = parameters[i];
 
-            var expectedParams = m.GetParameters();
+            if (inParam == null) continue;
 
-            for (int i = 0; i < parameters.Count; i++)
+            Type inParamType = inParam.GetType();
+            Type expectedParamType = expectedParams[i].ParameterType;
+
+            object convertedParam = inParam;
+
+            if (inParamType != expectedParamType && RuntimeReflectionUtils.TargetTypeHasImplicitConversion(inParamType, expectedParamType))
             {
-
-                // perform implicit conversions first
-                // TODO: get rid of this ugly block once we get rid of DynamicParam once and for all
-                object inParam = parameters[i];
-
-                if (inParam == null) continue;
-
-                Type inParamType = inParam.GetType();
-                Type expectedParamType = expectedParams[i].ParameterType;
-
-                object convertedParam = inParam;
-
-                if (inParamType != expectedParamType && RuntimeReflectionUtils.TargetTypeHasImplicitConversion(inParamType, expectedParamType))
-                {
-                    var converter = expectedParamType.GetMethod("op_Implicit", new[] { inParam.GetType() });
-                    convertedParam = converter.Invoke(null, new[] { inParam });
-                }
-
-                executionParams[i] = convertedParam;
+                var converter = expectedParamType.GetMethod("op_Implicit", new[] { inParam.GetType() });
+                convertedParam = converter.Invoke(null, new[] { inParam });
             }
 
-            // TODO: revisit this when we revisit SetVariable
-            /*
-            if (m.IsGenericMethod)
-            {
-                m = m.MakeGenericMethod(bc.type);
-            }
-            */
-
-            if (m.GetParameters().Length > executionParams.Length)
-            {
-                // add an extra null at the end for the EntityInstance parameter
-                var paramsList = executionParams.ToList();
-                paramsList.Add(null);
-                executionParams = paramsList.ToArray();
-            }
-
-            m.Invoke(manager, executionParams);
-
-
+            executionParams[i] = convertedParam;
         }
+
+        // TODO: revisit this when we revisit SetVariable
+        /*
+        if (m.IsGenericMethod)
+        {
+            m = m.MakeGenericMethod(bc.type);
+        }
+        */
+
+        if (m.GetParameters().Length > executionParams.Length)
+        {
+            // add an extra null at the end for the EntityInstance parameter
+            var paramsList = executionParams.ToList();
+            paramsList.Add(null);
+            executionParams = paramsList.ToArray();
+        }
+
+        return m;
+    }
+
+
+    public virtual void AddCommand(EntityManager manager)
+    {
+
+        MethodInfo m = GetCommandInfo(out object[] executionParams);
+
+        if (manager == null) return;
+
+        m.Invoke(manager, executionParams);
     }
 }
 
@@ -311,81 +316,30 @@ public class SpawnEntitiesNode : HCFlowSplitNode
 
     public override void AddCommand(EntityManager manager)
     {
-        Debug.Log($"adding command: {commandName}");
+        MethodInfo m = GetCommandInfo(out object[] executionParams);
 
-        // now this is ugly as sin... 
-        // TODO: all of this up till the invocation line is duplicated from base class so PLEASE figure out a way to encapsulate stuff so we can reuse it
-        List<object> parameters = GetParameters();
+        if (manager == null) return;
 
-        // This code is duplicated from StackTraversal in EntityManager.
-        // TODO: make a function for this so it's not duplicated
-        if (manager != null)
+        EntitySpawn newSpawn = (EntitySpawn)m.Invoke(manager, executionParams);
+
+        // call all our spawn modifiers on the returned spawn descriptor object
+        var modifierPort = GetPort("modifiers", null);
+
+        var edges = modifierPort.GetEdges();
+
+        foreach (var edge in edges)
         {
-            MethodInfo m = typeof(EntityManager).GetMethod(commandName);
+            // only HCSpawnModifierNodes can connect to that port, so we can safely cast
+            Debug.Log(edge.outputNode.name);
+            HCSpawnModifierNode modifierNode = (HCSpawnModifierNode)edge.outputNode;
 
-            object[] executionParams = new object[parameters.Count];
-
-            var expectedParams = m.GetParameters();
-
-            for (int i = 0; i < parameters.Count; i++)
-            {
-
-                // perform implicit conversions first
-                // TODO: get rid of this ugly block once we get rid of DynamicParam once and for all
-                object inParam = parameters[i];
-
-                if (inParam == null) continue;
-
-                Type inParamType = inParam.GetType();
-                Type expectedParamType = expectedParams[i].ParameterType;
-
-                object convertedParam = inParam;
-
-                if (inParamType != expectedParamType && RuntimeReflectionUtils.TargetTypeHasImplicitConversion(inParamType, expectedParamType))
-                {
-                    var converter = expectedParamType.GetMethod("op_Implicit", new[] { inParam.GetType() });
-                    convertedParam = converter.Invoke(null, new[] { inParam });
-                }
-
-                executionParams[i] = convertedParam;
-            }
-
-            // TODO: revisit this when we revisit SetVariable
-            /*
-            if (m.IsGenericMethod)
-            {
-                m = m.MakeGenericMethod(bc.type);
-            }
-            */
-
-            if (m.GetParameters().Length > executionParams.Length)
-            {
-                // add an extra null at the end for the EntityInstance parameter
-                var paramsList = executionParams.ToList();
-                paramsList.Add(null);
-                executionParams = paramsList.ToArray();
-            }
-
-            EntitySpawn newSpawn = (EntitySpawn)m.Invoke(manager, executionParams);
-
-            // call all our spawn modifiers on the returned spawn descriptor object
-            var modifierPort = GetPort("modifiers", null);
-
-            var edges = modifierPort.GetEdges();
-
-            foreach (var edge in edges)
-            {
-                // only HCSpawnModifierNodes can connect to that port, so we can safely cast
-                Debug.Log(edge.outputNode.name);
-                HCSpawnModifierNode modifierNode = (HCSpawnModifierNode)edge.outputNode;
-
-                // get the method represented by the node
-                MethodInfo modifierMethod = typeof(EntitySpawn).GetMethod(modifierNode.commandName);
-                List<object> modifierParemeters = modifierNode.GetParameters();
-                modifierMethod.Invoke(newSpawn, modifierParemeters.ToArray());
-            }
-
+            // get the method represented by the node
+            MethodInfo modifierMethod = typeof(EntitySpawn).GetMethod(modifierNode.commandName);
+            List<object> modifierParemeters = modifierNode.GetParameters();
+            modifierMethod.Invoke(newSpawn, modifierParemeters.ToArray());
         }
+
+
     }
 }
 
