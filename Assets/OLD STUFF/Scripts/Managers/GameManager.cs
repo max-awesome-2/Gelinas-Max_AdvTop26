@@ -86,7 +86,7 @@ public class GameManager : MonoBehaviour
 
 
         // parse the graph
-        StartCoroutine(RuntimeGraphProcessor.ProcessGraph(graphToParse, activeEntityManager));
+        StartCoroutine(RuntimeGraphParser.ProcessGraph(graphToParse, activeEntityManager));
 
 
         // spawn a host entity for the entity manager

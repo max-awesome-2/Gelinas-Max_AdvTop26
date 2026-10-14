@@ -5,7 +5,7 @@ using System.Collections.Generic;
 using UnityEngine.InputSystem;
 using System.Collections;
 
-public static class RuntimeGraphProcessor
+public static class RuntimeGraphParser
 {
 
     public static IEnumerator ProcessGraph(TestGraph graph, EntityManager entityManager)
@@ -42,12 +42,19 @@ public static class RuntimeGraphProcessor
 
         }
 
-        // find start node(s)
+        // do a preliminary pass through the graph
         foreach (HCBaseNode node in hcNodes)
         {
-            // Switch processed to false on all nodes
+            // switch processed to false on all nodes
             node.processed = false; 
 
+            // switch calculatedRealtime to false on all logic nodes
+            if (node is HCLogicNode logicNode)
+            {
+                logicNode.calculatedRealtime = false;
+            }
+
+            // count start nodes
             if (node is StartNode)
             {
                 startNodeCount++;
@@ -152,6 +159,22 @@ public static class RuntimeGraphProcessor
                     ProcessNodeRecursive(hcNode);
                 }
             }
+        }
+
+        // if this is a logic node, inherit realtimeiness from previous nodes in logic tree
+        if (node is HCLogicNode logicNode)
+        {
+            // if this node is inherently a realtime node, pass the realtimeiness to the calculatedRealtime bool
+            if (logicNode.realtime) logicNode.calculatedRealtime = true;
+            else
+            {
+                // if any previous nodes have calculatedRealtime set to true, set our calculatedRealtime flag to true as well
+                if (prevNodes.Any(node => node is HCLogicNode prevLogicNode && prevLogicNode.calculatedRealtime))
+                {
+                    logicNode.calculatedRealtime = true;
+                }
+            }
+
         }
         
         // once all previous nodes are processed, process this node

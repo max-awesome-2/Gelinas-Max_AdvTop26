@@ -9,7 +9,7 @@ public class RuntimeGraphParserTest : MonoBehaviour
     {
         if (Keyboard.current.spaceKey.wasPressedThisFrame)
         {
-            StartCoroutine(RuntimeGraphProcessor.ProcessGraph(graph, null));
+            StartCoroutine(RuntimeGraphParser.ProcessGraph(graph, null));
         }
     }
 }
