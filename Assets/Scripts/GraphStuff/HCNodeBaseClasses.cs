@@ -78,7 +78,7 @@ public class HCNode : HCCommandNode
                     Debug.Log(logicNode.realtime);
                     // we actually don't need to get / use any types here! the implicit TypelessDynamicParam => DynamicParam<T> operator declared in DynamicParam
                     // takes care of the conversion automatically with the implicit operator detection code we have in GetComandInfo
-                    TypelessDynamicParam typelessDynamicParam = new TypelessDynamicParam((DynamicParamContext ct) => 
+                    TypelessDynamicParam typelessDynamicParam = new TypelessDynamicParam(() => 
                     {
                         // make sure to update all realtime branches of input's logic tree
                         // TODO: come up with a way to make sure this only gets called once per frame per node per entity (??!!?!)
