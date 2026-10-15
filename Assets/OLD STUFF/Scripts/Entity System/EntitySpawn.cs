@@ -9,7 +9,7 @@ public class EntitySpawn
     /// <summary>
     /// Parent EntityParent.
     /// </summary>
-    public EntityManager parentEntityManager;
+    public HCCommandHost parentEntityManager;
 
     // stack for new bullet behaviours to point to
     private int stackIndex;
@@ -52,7 +52,7 @@ public class EntitySpawn
 
     public bool playShootSound = false;
 
-    public EntitySpawn(EntityType entityType, EntityManager p, int count, float directionOffset, int stackIndex)
+    public EntitySpawn(EntityType entityType, HCCommandHost p, int count, float directionOffset, int stackIndex)
     {
         this.eType = entityType;
         this.count = count;
@@ -199,7 +199,7 @@ public class EntitySpawn
     /// Called when we're done working on this entity spawn - returns parent, which has already gone to this spawn's behavour stack.
     /// </summary>
     /// <returns></returns>
-    public EntityManager DoneSpawnDescription()
+    public HCCommandHost DoneSpawnDescription()
     {
         // TODO: remove this function if and when we phase out hard coding hyperchain
         return parentEntityManager;
@@ -373,7 +373,7 @@ public class EntitySpawnArc : EntitySpawn
 
     private float arcSegment;
 
-    public EntitySpawnArc(EntityType entityType, EntityManager p, int stackIndex, int count, float directionOffset, float arcSize, float spawnDistance) : base(entityType, p, count, directionOffset, stackIndex)
+    public EntitySpawnArc(EntityType entityType, HCCommandHost p, int stackIndex, int count, float directionOffset, float arcSize, float spawnDistance) : base(entityType, p, count, directionOffset, stackIndex)
     {
         this.arcSize = arcSize;
         this.spawnDistance = spawnDistance;

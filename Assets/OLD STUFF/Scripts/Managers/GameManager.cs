@@ -26,7 +26,7 @@ public class GameManager : MonoBehaviour
     private List<EntityInstance> activeEntities = new List<EntityInstance>();
 
     [HideInInspector]
-    public EntityManager activeEntityManager;
+    public HCCommandHost activeEntityManager;
 
     // the base instance that is executing all the base level stuff for the entity manager
     private EntityInstance parentInstance;
@@ -200,18 +200,18 @@ public class GameManager : MonoBehaviour
     /// Creates and returns a new EntityManager with no pre-added stacks or commands.
     /// </summary>
     /// <returns></returns>
-    public EntityManager GetNewEntityManager()
+    public HCCommandHost GetNewEntityManager()
     {
-        return Instantiate(entityParentPrefab).GetComponent<EntityManager>();
+        return Instantiate(entityParentPrefab).GetComponent<HCCommandHost>();
     }
 
     /// <summary>
     /// Creates and returns the EntityManager that will handle the main game stack. Adds the despawn and despawn_sweep stacks before returning.
     /// </summary>
     /// <returns></returns>
-    private EntityManager CreateEntityManager()
+    private HCCommandHost CreateEntityManager()
     {
-        EntityManager e = GetNewEntityManager();
+        HCCommandHost e = GetNewEntityManager();
 
         e.CreateNewStack()
             .SetStackIdentifer(EntityInstance.DESPAWN_STACK_IDENTIFIER)

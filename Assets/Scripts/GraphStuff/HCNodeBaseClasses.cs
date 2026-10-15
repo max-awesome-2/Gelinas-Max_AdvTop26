@@ -120,7 +120,7 @@ public class HCNode : HCCommandNode
 
         // This code is duplicated from StackTraversal in EntityManager.
         // TODO: make a function for this so it's not duplicated
-        MethodInfo m = typeof(EntityManager).GetMethod(commandName);
+        MethodInfo m = typeof(HCCommandHost).GetMethod(commandName);
 
         executionParams = new object[parameters.Count];
 
@@ -169,7 +169,7 @@ public class HCNode : HCCommandNode
     }
 
 
-    public virtual void AddCommand(EntityManager manager)
+    public virtual void AddCommand(HCCommandHost manager)
     {
 
         MethodInfo m = GetCommandInfo(out object[] executionParams);
@@ -358,7 +358,7 @@ public class SpawnEntitiesNode : HCFlowSplitNode
         return parameters;
     }
 
-    public override void AddCommand(EntityManager manager)
+    public override void AddCommand(HCCommandHost manager)
     {
         MethodInfo m = GetCommandInfo(out object[] executionParams);
 
@@ -620,7 +620,7 @@ public class GameTimeNode : HCLogicNode
     protected override void Process()
     {
         // TODO: have this also work with editor time
-        currentTime = Time.time;
+        currentTime = HCCommandHost.activeCommandHost.GetTime();
     }
 }
 

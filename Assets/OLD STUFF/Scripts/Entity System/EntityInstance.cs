@@ -228,7 +228,7 @@ public class EntityInstance : MonoBehaviour, IUpdateable
     /// <summary>
     /// The parent EntityManager from whose hyperchain this instance spawned.
     /// </summary>
-    public EntityManager manager;
+    public HCCommandHost manager;
 
     /// <summary>
     /// The traversal that is currently being executed.
@@ -259,27 +259,42 @@ public class EntityInstance : MonoBehaviour, IUpdateable
     /// </summary>
     public Dictionary<EntityFloatAttribute, List<FloatBindingInstance>> overlayFloatBindings = new Dictionary<EntityFloatAttribute, List<FloatBindingInstance>>();
 
-    public class FloatBindingInstance
+    public class FloatBindingInstance : BindingInstance
     {
         public DynamicParam<float> binding;
-        public float startTime;
 
-        public FloatBindingInstance(DynamicParam<float> binding, float startTime)
+        public FloatBindingInstance(DynamicParam<float> binding, float startTime, BindingCombine combineType) : base(startTime, combineType)
         {
             this.binding = binding;
-            this.startTime = startTime;
+            this.startTime = startTime; // this line might not be necessary, idk if the base() above is actually a call that happens or not
+            this.combineType = combineType;
         }
     }
 
-    public class Vec2BindingInstance
+    public class Vec2BindingInstance : BindingInstance
     {
-        public DynamicParam<Vector3> binding;
-        public float startTime;
+        public DynamicParam<Vector2> binding;
 
-        public Vec2BindingInstance(DynamicParam<Vector3> binding, float startTime)
+        public VecBindingRotationMode rotationMode;
+
+        public Vec2BindingInstance(DynamicParam<Vector2> binding, float startTime, BindingCombine combineType, VecBindingRotationMode rotationMode) : base(startTime, combineType)
         {
             this.binding = binding;
             this.startTime = startTime;
+            this.combineType = combineType;
+            this.rotationMode = rotationMode;
+        }
+    }
+
+    public class BindingInstance
+    {
+        public float startTime;
+        public BindingCombine combineType;
+
+        public BindingInstance(float startTime, BindingCombine combineType)
+        {
+            this.startTime = startTime;
+            this.combineType = combineType;
         }
     }
 
@@ -580,7 +595,7 @@ public class EntityInstance : MonoBehaviour, IUpdateable
         this.poolName = poolName;
     }
 
-    public void InitEntity(EntityManager manager, int stackIndex, int spawnIndex, int radialSymmetryIndex, bool doAutomaticSTUpdate = true, bool isEditorInstance = false)
+    public void InitEntity(HCCommandHost manager, int stackIndex, int spawnIndex, int radialSymmetryIndex, bool doAutomaticSTUpdate = true, bool isEditorInstance = false)
     {
 
         this.isEditorInstance = isEditorInstance;
@@ -673,11 +688,17 @@ public class EntityInstance : MonoBehaviour, IUpdateable
             UpdateTraversals();
         }
 
-        // apply function bindings
+        // even though we're not traversing right now, we still need to set ourself as the active entity while updating our bindings
+        manager.SetActiveEntityInstance(this);
+
+        // apply base function bindings
         foreach (EntityFloatAttribute key in baseFloatBindings.Keys)
         {
             FloatBindingInstance inst = baseFloatBindings[key];
-            float val = inst.binding.GetOutput(timeSinceSpawn, inst.startTime);
+
+            manager.SetActiveBindingInstance(inst);
+            float val = inst.binding.GetParamValue();
+            manager.ClearActiveBindingInstance();
 
             //if (key == FloatAttribute.xPos) val += anchor.x;
             //else if (key == FloatAttribute.yPos) val += anchor.y;
@@ -685,6 +706,7 @@ public class EntityInstance : MonoBehaviour, IUpdateable
             SetFloat(key, val, true);
         }
 
+        // apply overlay bindings
         speed = ParseFinalAttributeValue(EntityFloatAttribute.speed);
         size = ParseFinalAttributeValue(EntityFloatAttribute.size);
         movementDirection = ParseFinalAttributeValue(EntityFloatAttribute.movementDirection);
@@ -693,6 +715,9 @@ public class EntityInstance : MonoBehaviour, IUpdateable
         basePosition += movementVector * speed * deltaTime;
 
         ComputePosition();
+
+        manager.ClearActiveEntityInstance();
+
 
         if (rotationMode == EntityRotationMode.FacingDirection)
         {
@@ -762,7 +787,9 @@ public class EntityInstance : MonoBehaviour, IUpdateable
         // if we have a base position binding, overwrite base position with it
         if (basePositionBinding != null)
         {
-            Vector3 bindingOutput = basePositionBinding.binding.GetOutput(timeSinceSpawn, basePositionBinding.startTime);
+            manager.SetActiveBindingInstance(basePositionBinding);
+            Vector3 bindingOutput = basePositionBinding.binding.GetParamValue();
+            manager.ClearActiveBindingInstance();
 
             basePosition = bindingOutput;
         }
@@ -817,16 +844,18 @@ public class EntityInstance : MonoBehaviour, IUpdateable
 
         foreach (Vec2BindingInstance bindingInst in overlayPositionBindings)
         {
-            Vector2 val = bindingInst.binding.GetOutput(timeSinceSpawn, bindingInst.startTime);
+            manager.SetActiveBindingInstance(bindingInst);
+            Vector2 val = bindingInst.binding.GetParamValue();
+            manager.ClearActiveBindingInstance();
 
-            if (bindingInst.binding.rotationMode == VecBindingRotationMode.Relative)
+            if (bindingInst.rotationMode == VecBindingRotationMode.Relative)
             {
                 //val = Quaternion.Euler(0, 0, _facingDirection) * val;
                 val = Utilities.RotatePoint(val, movementDirection);
             }
 
 
-            switch (bindingInst.binding.combineType)
+            switch (bindingInst.combineType)
             {
                 case BindingCombine.Add:
                     positionOverlayOutput += val;
@@ -853,8 +882,11 @@ public class EntityInstance : MonoBehaviour, IUpdateable
     /// <summary>
     /// Executes the next command immediately, and all subsequent commands up until we either hit a wait command or the end of the stack.
     /// </summary>
-    public static void ExecuteUntilWait(StackTraversal t, EntityManager manager, List<StackTraversal> stackTraversals, EntityInstance inst, out StackTraversal currentStackTraversal, int indexInStacksList)
+    public static void ExecuteUntilWait(StackTraversal t, HCCommandHost manager, List<StackTraversal> stackTraversals, EntityInstance inst, out StackTraversal currentStackTraversal, int indexInStacksList)
     {
+        // inform the manager that we're starting execution
+        manager.SetActiveEntityInstance(inst);
+
         currentStackTraversal = t;
 
         BehaviourCommand nextComm = manager.GetCommand(t.nextCommandIndex, t.stackIndex);
@@ -879,12 +911,12 @@ public class EntityInstance : MonoBehaviour, IUpdateable
                 break;
             }
             // skip markers
-            if (nextComm.command.StartsWith(EntityManager.MARKER_INDICATOR))
+            if (nextComm.command.StartsWith(HCCommandHost.MARKER_INDICATOR))
             {
                 string mText = nextComm.command.Substring(1);
 
                 // todo: change this to a special marker enum?
-                if (mText.Equals(EntityManager.LOOP_END_TAG) || mText.Equals(EntityManager.PHASE_END_TAG))
+                if (mText.Equals(HCCommandHost.LOOP_END_TAG) || mText.Equals(HCCommandHost.PHASE_END_TAG))
                 {
                     OnLoopEnd(t, manager);
                 }
@@ -894,7 +926,7 @@ public class EntityInstance : MonoBehaviour, IUpdateable
                 }
                 continue;
             }
-            else if (nextComm.command.StartsWith(EntityManager.LOOP_INDICATOR))
+            else if (nextComm.command.StartsWith(HCCommandHost.LOOP_INDICATOR))
             {
                 t.loopTraversals.Push(new LoopTraversal((int)nextComm.parameters[0]));
             }
@@ -924,6 +956,9 @@ public class EntityInstance : MonoBehaviour, IUpdateable
                 t.executing = false; // if there is no stackTraversals list OR this is the base traversal, just set executing to false
             }
         }
+
+        // inform the manager that we're finishing execution
+        manager.ClearActiveEntityInstance();
     }
 
     /// <summary>
@@ -955,11 +990,11 @@ public class EntityInstance : MonoBehaviour, IUpdateable
         // wait a second - THIS MIGHT BE A PROBLEM!!
         // TODO: come back to this later... it's probably better to pass the manager from ExecuteUntilWait and use that.
         // but for now I'm not going to touch it in case I break something.
-        EntityManager manager = GameManager.instance.activeEntityManager;
+        HCCommandHost manager = GameManager.instance.activeEntityManager;
 
         if (manager != null)
         {
-            MethodInfo m = typeof(EntityManager).GetMethod(bc.command);
+            MethodInfo m = typeof(HCCommandHost).GetMethod(bc.command);
 
             if (m == null)
             {
@@ -1003,7 +1038,11 @@ public class EntityInstance : MonoBehaviour, IUpdateable
         if (baseFloatBindings.ContainsKey(attr))
         {
             FloatBindingInstance bindingInst = baseFloatBindings[attr];
-            baseValue = bindingInst.binding.GetOutput(timeSinceSpawn, bindingInst.startTime);
+
+            manager.SetActiveBindingInstance(bindingInst);
+            baseValue = bindingInst.binding.GetParamValue();
+            manager.ClearActiveBindingInstance();
+
         }
 
         // if any overlay bindings exist, combine them with base value
@@ -1022,26 +1061,29 @@ public class EntityInstance : MonoBehaviour, IUpdateable
             {
                 FloatBindingInstance b = bindings[i];
 
-                float funcOutput = b.binding.GetOutput(timeSinceSpawn, b.startTime);
+                manager.SetActiveBindingInstance(b);
+                float funcOutput = b.binding.GetParamValue();
+                manager.ClearActiveBindingInstance();
 
-                if (b.binding.combineType == BindingCombine.Add)
+
+                if (b.combineType == BindingCombine.Add)
                 {
                     outValue += funcOutput;
-                } else if (b.binding.combineType == BindingCombine.Subtract)
+                } else if (b.combineType == BindingCombine.Subtract)
                 {
                     outValue -= funcOutput;
                 }
-                else if (b.binding.combineType == BindingCombine.Multiply)
+                else if (b.combineType == BindingCombine.Multiply)
                 {
                     outValue *= funcOutput;
                 }
-                else if (b.binding.combineType == BindingCombine.Divide)
+                else if (b.combineType == BindingCombine.Divide)
                 {
                     outValue /= funcOutput;
                 }
 
                 // these bits will be for later
-                combineTypes[i] = b.binding.combineType;
+                combineTypes[i] = b.combineType;
                 overlayBindingOutputs[i] = funcOutput;
 
             }
@@ -1053,7 +1095,7 @@ public class EntityInstance : MonoBehaviour, IUpdateable
         return outValue;
     }
 
-    private static void OnLoopEnd(StackTraversal t, EntityManager manager)
+    private static void OnLoopEnd(StackTraversal t, HCCommandHost manager)
     {
 
 
@@ -1074,7 +1116,7 @@ public class EntityInstance : MonoBehaviour, IUpdateable
                 for (int i = t.nextCommandIndex - 1; i >= 0; i--)
                 {
                     string c = stack[i].command;
-                    if (c.StartsWith(EntityManager.LOOP_INDICATOR) || c.Equals("BossPhase"))
+                    if (c.StartsWith(HCCommandHost.LOOP_INDICATOR) || c.Equals("BossPhase"))
                     {
                         loopStartFound = true;
                         t.nextCommandIndex = i;
@@ -1856,7 +1898,7 @@ public class EntityInstance : MonoBehaviour, IUpdateable
         List<BehaviourCommand> stack = manager.stacks[currentStackTraversal.stackIndex];
         for (int i = currentStackTraversal.nextCommandIndex; i < stack.Count; i++)
         {
-            if (stack[i].command.Equals(EntityManager.MARKER_INDICATOR + EntityManager.PHASE_END_TAG))
+            if (stack[i].command.Equals(HCCommandHost.MARKER_INDICATOR + HCCommandHost.PHASE_END_TAG))
             {
                 phaseFound = true;
                 currentStackTraversal.nextCommandIndex = i + 1;

@@ -69,7 +69,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float moveSpeed = 4f;
     [SerializeField] private float focusSpeed = 1f;
 
-    private EntityManager shotManager;
+    private HCCommandHost shotManager;
 
     /// <summary>
     /// Invisible, intangible entity that handles generation of player shots.
