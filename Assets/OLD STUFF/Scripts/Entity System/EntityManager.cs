@@ -565,7 +565,7 @@ public class EntityManager : MonoBehaviour
     /// Binds the base value of an attribute to the given function.
     /// </summary>
     //[HcConstruction]
-    public EntityManager SetBaseBinding(EntityFloatAttribute attr, AttributeBinding<float> binding, EntityInstance inst = null)
+    public EntityManager SetBaseBinding(EntityFloatAttribute attr, DynamicParam<float> binding, EntityInstance inst = null)
     {
 
         // construction
@@ -579,7 +579,7 @@ public class EntityManager : MonoBehaviour
         else
         {
 
-            inst.baseFloatBindings[attr] = new EntityInstance.FloatBindingInstance((FloatBinding)binding, inst.timeSinceSpawn);
+            inst.baseFloatBindings[attr] = new EntityInstance.FloatBindingInstance(binding, inst.timeSinceSpawn);
 
             return null;
         }

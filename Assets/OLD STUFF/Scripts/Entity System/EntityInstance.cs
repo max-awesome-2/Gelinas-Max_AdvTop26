@@ -261,10 +261,10 @@ public class EntityInstance : MonoBehaviour, IUpdateable
 
     public class FloatBindingInstance
     {
-        public FloatBinding binding;
+        public DynamicParam<float> binding;
         public float startTime;
 
-        public FloatBindingInstance(FloatBinding binding, float startTime)
+        public FloatBindingInstance(DynamicParam<float> binding, float startTime)
         {
             this.binding = binding;
             this.startTime = startTime;
@@ -273,10 +273,10 @@ public class EntityInstance : MonoBehaviour, IUpdateable
 
     public class Vec2BindingInstance
     {
-        public Vec2Binding binding;
+        public DynamicParam<Vector3> binding;
         public float startTime;
 
-        public Vec2BindingInstance(Vec2Binding binding, float startTime)
+        public Vec2BindingInstance(DynamicParam<Vector3> binding, float startTime)
         {
             this.binding = binding;
             this.startTime = startTime;

@@ -4,9 +4,9 @@ using System;
 public class TypelessDynamicParam
 {
 
-    public System.Func<DynamicParamContext, object> function;
+    public System.Func<object> function;
 
-    public TypelessDynamicParam(System.Func<DynamicParamContext, object> function)
+    public TypelessDynamicParam(System.Func<object> function)
     {
         this.function = function;
     }

@@ -10,7 +10,7 @@ public class DynamicParam<T>
     public DynamicParamType paramType = DynamicParamType.Direct;
 
     private T paramValue;
-    private System.Func<DynamicParamContext, T> paramOutputFunc;
+    private System.Func<T> paramOutputFunc;
 
     private TypelessDynamicParam wrappedTypelessParam;
 
@@ -20,7 +20,7 @@ public class DynamicParam<T>
         paramValue = value;
     }
 
-    public DynamicParam(System.Func<DynamicParamContext, T> func)
+    public DynamicParam(System.Func<T> func)
     {
         paramType = DynamicParamType.Dynamic;
         paramOutputFunc= func;
@@ -35,15 +35,15 @@ public class DynamicParam<T>
     public T GetParamValue(EntityInstance inst = null)
     {
         if (paramType == DynamicParamType.Direct) return paramValue;
-        else if (paramType == DynamicParamType.Dynamic) return paramOutputFunc(DynamicParamContext.GenerateContext(inst));
-        else if (paramType == DynamicParamType.TypelessWrapper && wrappedTypelessParam != null) return (T) wrappedTypelessParam.function(DynamicParamContext.GenerateContext(inst));
+        else if (paramType == DynamicParamType.Dynamic) return paramOutputFunc();
+        else if (paramType == DynamicParamType.TypelessWrapper && wrappedTypelessParam != null) return (T) wrappedTypelessParam.function();
 
         return default(T);
     }
 
     public static implicit operator DynamicParam<T>(TypelessDynamicParam tdp) => new DynamicParam<T>(tdp);
     public static implicit operator DynamicParam<T>(T val) => new DynamicParam<T>(val);
-    public static implicit operator DynamicParam<T>(System.Func<DynamicParamContext, T> func) => new DynamicParam<T>(func);
+    public static implicit operator DynamicParam<T>(System.Func<T> func) => new DynamicParam<T>(func);
 }
 
 public enum DynamicParamType
