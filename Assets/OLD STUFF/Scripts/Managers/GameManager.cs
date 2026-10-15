@@ -228,7 +228,7 @@ public class GameManager : MonoBehaviour
         e.CreateNewStack()
             .SetStackIdentifer(EntityInstance.DESPAWN_SWEEP_STACK_IDENTIFIER)
             .Wait((System.Func<float>)(() => { /*return Utilities.Map(ct.myY, -ct.playAreaHeight / 2, ct.playAreaHeight / 2, 0.3f, 0f);*/
-                return Utilities.Map(Vector2.Distance(ct.myPos, ct.playerPos), 0, Mathf.Max(ct.playAreaWidth, ct.playAreaHeight), 0.5f, 0); // take longer to despawn the closer we are to the player
+                return Utilities.Map(Vector2.Distance(GameContextUtilities.myPos, GameContextUtilities.playerPos), 0, Mathf.Max(PlayAreaManager.width, PlayAreaManager.height), 0.5f, 0); // take longer to despawn the closer we are to the player
             }))
             .GotoStackByID(EntityInstance.DESPAWN_STACK_IDENTIFIER)
             .BackMeta();
@@ -237,7 +237,7 @@ public class GameManager : MonoBehaviour
         e.CreateNewStack()
             .SetStackIdentifer(EntityInstance.DESPAWN_BOMB_IDENTIFIER)
             .Wait((System.Func< float>)(() => { /*return Utilities.Map(ct.myY, -ct.playAreaHeight / 2, ct.playAreaHeight / 2, 0.3f, 0f);*/
-                return Utilities.Map(Vector2.Distance(ct.myPos, ct.playerPos), 0, Mathf.Max(ct.playAreaWidth, ct.playAreaHeight), 0, 0.5f); // take longer to despawn the further we are from the player
+                return Utilities.Map(Vector2.Distance(GameContextUtilities.myPos, GameContextUtilities.playerPos), 0, Mathf.Max(PlayAreaManager.width, PlayAreaManager.height), 0, 0.5f); // take longer to despawn the further we are from the player
             }))
             .GotoStackByID(EntityInstance.DESPAWN_STACK_IDENTIFIER)
             .BackMeta();
