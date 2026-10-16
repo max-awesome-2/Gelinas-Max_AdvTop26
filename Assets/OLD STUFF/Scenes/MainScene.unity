@@ -2234,8 +2234,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 915.83997, y: 1065.6}
+  m_AnchoredPosition: {x: -297.59998, y: 0}
+  m_SizeDelta: {x: 858.72955, y: 999}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &355420534
 GameObject:
@@ -31914,8 +31914,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 1004.16016, y: 14.400024}
+  m_AnchoredPosition: {x: 297.59998, y: 0}
+  m_SizeDelta: {x: 1061.2709, y: 81}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1212293160
 CanvasRenderer:
@@ -43223,7 +43223,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   entityInstancePrefab: {fileID: 2021464122797988479, guid: 92c4708ee68b58b4d96a55ad2137c0d1, type: 3}
-  entityParentPrefab: {fileID: 6480770674398936226, guid: fcc1f876b34004a4b93714932f594a48, type: 3}
+  entityParentPrefab: {fileID: 1800712905157907741, guid: 2139055dedd4d6e4d9b3d4014577c0cc, type: 3}
   activeEntityManager: {fileID: 0}
   enableDebugHotkeys: 1
   graphToParse: {fileID: 11400000, guid: 1e0ff05eabf183043b4f254e197b9ee5, type: 2}
@@ -43353,8 +43353,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 915.83997, y: 1065.6}
+  m_AnchoredPosition: {x: -297.59998, y: 0}
+  m_SizeDelta: {x: 858.72955, y: 999}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1669319059
 MonoBehaviour:

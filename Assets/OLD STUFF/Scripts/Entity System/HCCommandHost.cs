@@ -590,7 +590,7 @@ public class HCCommandHost : MonoBehaviour
     /// <summary>
     /// Binds the base value of an attribute to the given function.
     /// </summary>
-    //[HcConstruction]
+    [HcConstruction]
     public HCCommandHost SetBaseBinding(EntityFloatAttribute attr, DynamicParam<float> binding, BindingCombine combineType, EntityInstance inst = null)
     {
 
@@ -614,7 +614,7 @@ public class HCCommandHost : MonoBehaviour
     /// <summary>
     /// Overlays the output of the given function onto the given attribute.
     /// </summary>
-    //[HcConstruction]
+    [HcConstruction]
     public HCCommandHost AddOverlayBinding(EntityFloatAttribute attr, DynamicParam<float> binding, BindingCombine combineType, EntityInstance inst = null)
     {
 
@@ -643,7 +643,7 @@ public class HCCommandHost : MonoBehaviour
     /// <summary>
     /// Binds this entity's base position to the given function.
     /// </summary>
-    //[HcConstruction]
+    [HcConstruction]
     public HCCommandHost SetBasePositionBinding(DynamicParam<Vector2> binding, VecBindingRotationMode rotationMode, BindingCombine combineType, EntityInstance inst = null)
     {
 
@@ -664,7 +664,7 @@ public class HCCommandHost : MonoBehaviour
     /// <summary>
     /// Overlays the output of the given function onto the given attribute.
     /// </summary>
-    //[HcConstruction]
+    [HcConstruction]
     public HCCommandHost AddOverlayPositionBinding(DynamicParam<Vector2> binding, VecBindingRotationMode rotationMode, BindingCombine combineType, EntityInstance inst = null)
     {
 
@@ -694,7 +694,7 @@ public class HCCommandHost : MonoBehaviour
     /// <summary>
     /// Clears the base binding of a given attribute.
     /// </summary>
-    //[HcConstruction]
+    [HcConstruction]
     public HCCommandHost ClearBaseBinding(EntityFloatAttribute attr, EntityInstance inst = null)
     {
 
@@ -726,7 +726,7 @@ public class HCCommandHost : MonoBehaviour
     /// <summary>
     /// Clears all overlay bindings on the given attribute.
     /// </summary>
-    //[HcConstruction]
+    [HcConstruction]
     public HCCommandHost ClearOverlayBindings(EntityFloatAttribute attr, bool applyToBase = true, EntityInstance inst = null)
     {
 

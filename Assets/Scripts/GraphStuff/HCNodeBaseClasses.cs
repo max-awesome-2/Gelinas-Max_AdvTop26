@@ -470,6 +470,55 @@ public class MultiplyNode : HCLogicNode
     }
 }
 
+[System.Serializable, NodeMenuItem("Logic/Math/Vector2")]
+public class Vector2Node : HCLogicNode
+{
+
+    [Input(name = "x"), ShowAsDrawer]
+    public float x;
+
+    [Input(name = "y"), ShowAsDrawer]
+    public float y;
+
+    [Output(name = "Vector", allowMultiple = true)]
+    public Vector2 vector;
+
+    public override string name => "Multiply";
+
+    protected override void Process()
+    {
+        //Debug.Log($"Processing mult: {a} + {b} = {a * b}");
+
+        vector = new Vector2(x, y);
+    }
+}
+
+[System.Serializable, NodeMenuItem("Logic/Math/Sin")]
+public class SinNode : HCLogicNode
+{
+
+    [Input(name = "t"), ShowAsDrawer]
+    public float t;
+
+    [Input(name = "frequency"), ShowAsDrawer]
+    public float frequency = 1;
+
+    [Input(name = "amplitude"), ShowAsDrawer]
+    public float amplitude = 1;
+
+    [Output(name = "result", allowMultiple = true)]
+    public float result;
+
+    public override string name => "Multiply";
+
+    protected override void Process()
+    {
+        //Debug.Log($"Processing mult: {a} + {b} = {a * b}");
+
+        result = MathF.Sin(t * frequency) * amplitude;
+    }
+}
+
 #endregion
 
 #region Constants
