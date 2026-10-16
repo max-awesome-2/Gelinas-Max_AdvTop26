@@ -650,7 +650,7 @@ public class HCCommandHost : MonoBehaviour
         // construction
         if (inst == null)
         {
-            return AddCommandToStack(MethodBase.GetCurrentMethod().Name, binding);
+            return AddCommandToStack(MethodBase.GetCurrentMethod().Name, binding, rotationMode, combineType);
         }
 
         // runtime
@@ -671,7 +671,7 @@ public class HCCommandHost : MonoBehaviour
         // construction
         if (inst == null)
         {
-            return AddCommandToStack(MethodBase.GetCurrentMethod().Name, binding);
+            return AddCommandToStack(MethodBase.GetCurrentMethod().Name, binding, rotationMode, combineType);
         }
 
         // runtime
@@ -2581,6 +2581,7 @@ public class HCCommandHost : MonoBehaviour
     public void SetActiveEntityInstance(EntityInstance inst)
     {
         activeEntityInstance = inst;
+        activeCommandHost = this;
     }
 
     /// <summary>

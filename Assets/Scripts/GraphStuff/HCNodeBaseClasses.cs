@@ -483,7 +483,7 @@ public class Vector2Node : HCLogicNode
     [Output(name = "Vector", allowMultiple = true)]
     public Vector2 vector;
 
-    public override string name => "Multiply";
+    public override string name => "Vector";
 
     protected override void Process()
     {
@@ -509,7 +509,7 @@ public class SinNode : HCLogicNode
     [Output(name = "result", allowMultiple = true)]
     public float result;
 
-    public override string name => "Multiply";
+    public override string name => "Sin";
 
     protected override void Process()
     {
@@ -618,11 +618,7 @@ public static class HCNodeHelperFunctions
         {
             if (n is HCLogicNode logicNode)
             {
-                // if it's not already processed, process it
-                if (!logicNode.processed)
-                {
-                    ProcessRecursiveRealtime(logicNode);
-                }
+                ProcessRecursiveRealtime(logicNode);    
             }
         }
 
@@ -669,7 +665,7 @@ public class GameTimeNode : HCLogicNode
     protected override void Process()
     {
         // TODO: have this also work with editor time
-        currentTime = HCCommandHost.activeCommandHost.GetTime();
+        if (HCCommandHost.activeCommandHost != null) currentTime = HCCommandHost.activeCommandHost.GetTime();
     }
 }
 
