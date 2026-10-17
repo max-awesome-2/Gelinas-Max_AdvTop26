@@ -8,6 +8,7 @@ using UnityEditor.UIElements;
 using UnityEditor.Experimental.GraphView;
 using UnityEngine.UIElements;
 using UnityEditor;
+using log4net.Core;
 
 namespace GraphProcessor
 {
@@ -113,12 +114,23 @@ namespace GraphProcessor
         {
             var cachedCustomMenuItemMethods = NodeProvider.CustomMenuItemMethods().Concat(NodeProvider.GetCustomClassMenuItemMethods());
             var entries = NodeProvider.GetEdgeCreationNodeMenuEntry((edgeFilter.input ?? edgeFilter.output) as PortView, graphView.graph);
+            Debug.Log("entries length: " + entries.Count());
+
+            // entries already contains all the valid port names and node types
+
 
             var titlePaths = new HashSet<string>();
 
             var macroMenuEntries = NodeProvider.GetMacroNodeMenuEntries();
             var customMenuEntries = NodeProvider.GetCustomNodeMenuEntries(graphView.graph, cachedCustomMenuItemMethods);
             var menuEntries = NodeProvider.GetNodeMenuEntries(graphView.graph).Concat(customMenuEntries).Concat(macroMenuEntries);
+
+            // menu entries contains entries for ALL nodes fsr
+            foreach (var e in menuEntries)
+            {
+                Debug.Log(e.NodeType);
+                Debug.Log(e.Path);
+            }
 
             tree.Add(new SearchTreeEntry(new GUIContent($"Relay", icon))
             {
@@ -134,16 +146,71 @@ namespace GraphProcessor
                 }
             });
 
+            // this links the compatible ports to their node menu entries (which is the only way apparently that we can get the node's creation path)... 
+            // then alphabetically orders them by path?
             var sortedMenuItems = entries.Select(port => (port, menuEntries.FirstOrDefault(kp => kp.NodeType == port.nodeType).Path)).OrderBy(e => e.Path);
 
             // Sort menu by alphabetical order and submenus
             foreach (var menuEntry in sortedMenuItems)
             {
+
+
+                
                 string portFieldName = menuEntry.port.portFieldName;
                 NodeProvider.PortDescription port = menuEntry.port;
                 Type portNodeType = port.nodeType;
                 Type portType = port.portType;
+
                 var filteredCustomNodePaths = NodeProvider.GetFilteredCustomNodeMenuEntries((edgeFilter.input ?? edgeFilter.output).portType, port, cachedCustomMenuItemMethods);
+
+                var node = menuEntries.FirstOrDefault(kp => kp.NodeType == portNodeType);
+                var nodePath = node.Path;
+
+                // Ignore the node if it's not in the create menu
+                if (String.IsNullOrEmpty(nodePath))
+                    continue;
+
+                // Ignore the node if it has filters and it doesn't meet the requirements.
+                if (customMenuEntries.Contains(node) && !filteredCustomNodePaths.Contains(node))
+                    continue;
+
+                var nodeName = nodePath;
+                var level = 0;
+                var parts = nodePath.Split('/');
+
+                if (parts.Length > 1)
+                {
+                    level++;
+                    nodeName = parts[^1];
+                    var fullTitleAsPath = "";
+
+                    for (var i = 0; i < parts.Length - 1; i++)
+                    {
+                        var title = parts[i];
+                        fullTitleAsPath += title;
+                        level = i + 1;
+
+                        // Add section title if the node is in subcategory
+                        if (!titlePaths.Contains(fullTitleAsPath))
+                        {
+                            tree.Add(new SearchTreeGroupEntry(new GUIContent(title))
+                            {
+                                level = level
+                            });
+                            titlePaths.Add(fullTitleAsPath);
+                        }
+                    }
+                }
+
+                tree.Add(new SearchTreeEntry(new GUIContent($"{nodeName}:  {port.portDisplayName}", icon))
+                {
+                    level = level + 1,
+                    userData = new Tuple<NodeProvider.PortDescription, NodeProvider.NodeMenuEntry>(port, node)
+                });
+
+                // I actually don't know what this bit was for.
+                // I'm not sure what situations would exist where 
+                /*
                 foreach (var node in menuEntries.Where(kp => kp.NodeType == portNodeType))
                 {
                     var nodePath = node.Path;
@@ -190,6 +257,7 @@ namespace GraphProcessor
                         userData = new Tuple<NodeProvider.PortDescription, NodeProvider.NodeMenuEntry>(port, node)
                     });
                 }
+                */
             }
         }
 

@@ -258,8 +258,8 @@ MonoBehaviour:
   serializedParameterList: []
   stickyNotes: []
   nodeInspectorReference: {fileID: 0}
-  position: {x: -133, y: -113, z: 0}
-  scale: {x: 0.43232757, y: 0.43232757, z: 1}
+  position: {x: -877, y: 202, z: 0}
+  scale: {x: 0.8695652, y: 0.8695652, z: 1}
   references:
     version: 2
     RefIds:
@@ -639,8 +639,8 @@ MonoBehaviour:
         computeOrder: 23
         position:
           serializedVersion: 2
-          x: 864.86957
-          y: 227.98264
+          x: 890
+          y: 197
           width: 153
           height: 157
         initialPosition:
