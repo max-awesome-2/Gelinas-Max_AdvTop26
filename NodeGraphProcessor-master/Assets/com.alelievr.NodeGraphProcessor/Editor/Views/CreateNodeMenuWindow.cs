@@ -114,10 +114,8 @@ namespace GraphProcessor
         {
             var cachedCustomMenuItemMethods = NodeProvider.CustomMenuItemMethods().Concat(NodeProvider.GetCustomClassMenuItemMethods());
             var entries = NodeProvider.GetEdgeCreationNodeMenuEntry((edgeFilter.input ?? edgeFilter.output) as PortView, graphView.graph);
-            Debug.Log("entries length: " + entries.Count());
 
             // entries already contains all the valid port names and node types
-
 
             var titlePaths = new HashSet<string>();
 
@@ -125,13 +123,7 @@ namespace GraphProcessor
             var customMenuEntries = NodeProvider.GetCustomNodeMenuEntries(graphView.graph, cachedCustomMenuItemMethods);
             var menuEntries = NodeProvider.GetNodeMenuEntries(graphView.graph).Concat(customMenuEntries).Concat(macroMenuEntries);
 
-            // menu entries contains entries for ALL nodes fsr
-            foreach (var e in menuEntries)
-            {
-                Debug.Log(e.NodeType);
-                Debug.Log(e.Path);
-            }
-
+ 
             tree.Add(new SearchTreeEntry(new GUIContent($"Relay", icon))
             {
                 level = 1,
@@ -209,7 +201,7 @@ namespace GraphProcessor
                 });
 
                 // I actually don't know what this bit was for.
-                // I'm not sure what situations would exist where 
+                // I'm not sure what situations would exist where this loop would iterate more than once.
                 /*
                 foreach (var node in menuEntries.Where(kp => kp.NodeType == portNodeType))
                 {
