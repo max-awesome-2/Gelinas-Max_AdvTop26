@@ -9,7 +9,7 @@ using NUnit.Framework;
 using UnityEditor;
 #endif
 
-public class EntityInstance : MonoBehaviour, IUpdateable
+public class HCEntityInstance : MonoBehaviour, IUpdateable
 {
     #region Static Variables
     public static float ZERO_ANGLE_OFFSET = -90; // makes it so an angle of 0 is facing down
@@ -165,12 +165,12 @@ public class EntityInstance : MonoBehaviour, IUpdateable
 
         public float currentStaggerTime;
 
-        private EntityInstance spawner;
+        private HCEntityInstance spawner;
 
         // compounds on top of the entityspawn radius
         public float additionalRadialOffset = 0;
 
-        public EntitySpawnInstance(EntitySpawn spawn, EntityInstance spawner)
+        public EntitySpawnInstance(EntitySpawn spawn, HCEntityInstance spawner)
         {
             this.spawn = spawn;
             this.spawner = spawner;
@@ -228,7 +228,7 @@ public class EntityInstance : MonoBehaviour, IUpdateable
     /// <summary>
     /// The parent EntityManager from whose hyperchain this instance spawned.
     /// </summary>
-    public HCCommandHost manager;
+    public HCCommandHost commandHost;
 
     /// <summary>
     /// The traversal that is currently being executed.
@@ -324,7 +324,7 @@ public class EntityInstance : MonoBehaviour, IUpdateable
     /// <summary>
     /// An update function which can be set to a lambda. 
     /// </summary>
-    public System.Action<EntityInstance> updateFunc;
+    public System.Action<HCEntityInstance> updateFunc;
 
     // animation stuff
     public MicroAnim activeAnim;
@@ -339,9 +339,9 @@ public class EntityInstance : MonoBehaviour, IUpdateable
     // entity that spawned this entity
     // NOTE that with the current system we can't dispose of this reference after the parent entity dies, so if we call this AFTER spawnedBy has been re-pooled and respawned, it will refer to a random bullet
     // if this really becomes an issue, just make it so each bullet keeps a list of its spawned bullets and sets their parents to null after despawning
-    public EntityInstance spawnedBy = null;
+    public HCEntityInstance spawnedBy = null;
 
-    public List<EntityInstance> spawnedEntities = new List<EntityInstance>();
+    public List<HCEntityInstance> spawnedEntities = new List<HCEntityInstance>();
 
     public LTDescr currentPositionTween;
 
@@ -595,7 +595,7 @@ public class EntityInstance : MonoBehaviour, IUpdateable
         this.poolName = poolName;
     }
 
-    public void InitEntity(HCCommandHost manager, int stackIndex, int spawnIndex, int radialSymmetryIndex, bool doAutomaticSTUpdate = true, bool isEditorInstance = false)
+    public void InitEntity(HCCommandHost commandHost, int stackIndex, int spawnIndex, int radialSymmetryIndex, bool doAutomaticSTUpdate = true, bool isEditorInstance = false)
     {
 
         this.isEditorInstance = isEditorInstance;
@@ -606,7 +606,7 @@ public class EntityInstance : MonoBehaviour, IUpdateable
 
         spawned = true;
 
-        this.manager = manager;
+        this.commandHost = commandHost;
 
         // get component references
         spriteRen = GetComponent<SpriteRenderer>();
@@ -638,7 +638,7 @@ public class EntityInstance : MonoBehaviour, IUpdateable
         if (doAutomaticSTUpdate)
         {
             // execute all commands up until next wait 
-            ExecuteUntilWait(stackTraversals[0], this.manager, stackTraversals, this, out currentStackTraversal , 0);
+            ExecuteUntilWait(stackTraversals[0], this.commandHost, stackTraversals, this, out currentStackTraversal , 0);
         }
         
     }
@@ -689,16 +689,16 @@ public class EntityInstance : MonoBehaviour, IUpdateable
         }
 
         // even though we're not traversing right now, we still need to set ourself as the active entity while updating our bindings
-        manager.SetActiveEntityInstance(this);
+        commandHost.SetActiveEntityInstance(this);
 
         // apply base function bindings
         foreach (EntityFloatAttribute key in baseFloatBindings.Keys)
         {
             FloatBindingInstance inst = baseFloatBindings[key];
 
-            manager.SetActiveBindingInstance(inst);
+            commandHost.SetActiveBindingInstance(inst);
             float val = inst.binding.GetParamValue();
-            manager.ClearActiveBindingInstance();
+            commandHost.ClearActiveBindingInstance();
 
             //if (key == FloatAttribute.xPos) val += anchor.x;
             //else if (key == FloatAttribute.yPos) val += anchor.y;
@@ -716,7 +716,7 @@ public class EntityInstance : MonoBehaviour, IUpdateable
 
         ComputePosition();
 
-        manager.ClearActiveEntityInstance();
+        commandHost.ClearActiveEntityInstance();
 
 
         if (rotationMode == EntityRotationMode.FacingDirection)
@@ -765,7 +765,7 @@ public class EntityInstance : MonoBehaviour, IUpdateable
             if (t.t > t.nextCommandTimer)
             {
                 // execute all commands up until next wait
-                ExecuteUntilWait(t, manager, stackTraversals, this, out currentStackTraversal, i);
+                ExecuteUntilWait(t, commandHost, stackTraversals, this, out currentStackTraversal, i);
             }
             else
             {
@@ -774,7 +774,7 @@ public class EntityInstance : MonoBehaviour, IUpdateable
                 {
                     t.nextCommandTimer = 0;
                     t.playerCanInterruptWait = false;
-                    ExecuteUntilWait(t, manager, stackTraversals, this, out currentStackTraversal, i);
+                    ExecuteUntilWait(t, commandHost, stackTraversals, this, out currentStackTraversal, i);
 
                 }
             }
@@ -787,9 +787,9 @@ public class EntityInstance : MonoBehaviour, IUpdateable
         // if we have a base position binding, overwrite base position with it
         if (basePositionBinding != null)
         {
-            manager.SetActiveBindingInstance(basePositionBinding);
+            commandHost.SetActiveBindingInstance(basePositionBinding);
             Vector3 bindingOutput = basePositionBinding.binding.GetParamValue();
-            manager.ClearActiveBindingInstance();
+            commandHost.ClearActiveBindingInstance();
 
             basePosition = bindingOutput;
         }
@@ -844,9 +844,9 @@ public class EntityInstance : MonoBehaviour, IUpdateable
 
         foreach (Vec2BindingInstance bindingInst in overlayPositionBindings)
         {
-            manager.SetActiveBindingInstance(bindingInst);
+            commandHost.SetActiveBindingInstance(bindingInst);
             Vector2 val = bindingInst.binding.GetParamValue();
-            manager.ClearActiveBindingInstance();
+            commandHost.ClearActiveBindingInstance();
 
             if (bindingInst.rotationMode == VecBindingRotationMode.Relative)
             {
@@ -882,14 +882,14 @@ public class EntityInstance : MonoBehaviour, IUpdateable
     /// <summary>
     /// Executes the next command immediately, and all subsequent commands up until we either hit a wait command or the end of the stack.
     /// </summary>
-    public static void ExecuteUntilWait(StackTraversal t, HCCommandHost manager, List<StackTraversal> stackTraversals, EntityInstance inst, out StackTraversal currentStackTraversal, int indexInStacksList)
+    public static void ExecuteUntilWait(StackTraversal t, HCCommandHost commandHost, List<StackTraversal> stackTraversals, HCEntityInstance inst, out StackTraversal currentStackTraversal, int indexInStacksList)
     {
         // inform the manager that we're starting execution
-        manager.SetActiveEntityInstance(inst);
+        commandHost.SetActiveEntityInstance(inst);
 
         currentStackTraversal = t;
 
-        BehaviourCommand nextComm = manager.GetCommand(t.nextCommandIndex, t.stackIndex);
+        BehaviourCommand nextComm = commandHost.GetCommand(t.nextCommandIndex, t.stackIndex);
 
         if (t.printStuff)
         {
@@ -900,7 +900,7 @@ public class EntityInstance : MonoBehaviour, IUpdateable
 
         while (!(t.nextCommandTimer > t.t) && nextComm != null && !t.cancelled)
         {
-            nextComm = manager.GetCommand(t.nextCommandIndex, t.stackIndex);
+            nextComm = commandHost.GetCommand(t.nextCommandIndex, t.stackIndex);
 
             if (nextComm == null) break;
 
@@ -918,7 +918,7 @@ public class EntityInstance : MonoBehaviour, IUpdateable
                 // todo: change this to a special marker enum?
                 if (mText.Equals(HCCommandHost.LOOP_END_TAG) || mText.Equals(HCCommandHost.PHASE_END_TAG))
                 {
-                    OnLoopEnd(t, manager);
+                    OnLoopEnd(t, commandHost);
                 }
                 else
                 {
@@ -958,7 +958,7 @@ public class EntityInstance : MonoBehaviour, IUpdateable
         }
 
         // inform the manager that we're finishing execution
-        manager.ClearActiveEntityInstance();
+        commandHost.ClearActiveEntityInstance();
     }
 
     /// <summary>
@@ -966,7 +966,7 @@ public class EntityInstance : MonoBehaviour, IUpdateable
     /// </summary>
     /// <param name="bc"></param>
     /// <returns></returns>
-    public static bool ExecuteCommand(BehaviourCommand bc, StackTraversal t, EntityInstance inst)
+    public static bool ExecuteCommand(BehaviourCommand bc, StackTraversal t, HCEntityInstance inst)
     {
         //print($"{gameObject.name}: attempting to invoke: {bc.command}");
 
@@ -1039,9 +1039,9 @@ public class EntityInstance : MonoBehaviour, IUpdateable
         {
             FloatBindingInstance bindingInst = baseFloatBindings[attr];
 
-            manager.SetActiveBindingInstance(bindingInst);
+            commandHost.SetActiveBindingInstance(bindingInst);
             baseValue = bindingInst.binding.GetParamValue();
-            manager.ClearActiveBindingInstance();
+            commandHost.ClearActiveBindingInstance();
 
         }
 
@@ -1061,9 +1061,9 @@ public class EntityInstance : MonoBehaviour, IUpdateable
             {
                 FloatBindingInstance b = bindings[i];
 
-                manager.SetActiveBindingInstance(b);
+                commandHost.SetActiveBindingInstance(b);
                 float funcOutput = b.binding.GetParamValue();
-                manager.ClearActiveBindingInstance();
+                commandHost.ClearActiveBindingInstance();
 
 
                 if (b.combineType == BindingCombine.Add)
@@ -1158,7 +1158,7 @@ public class EntityInstance : MonoBehaviour, IUpdateable
 
         
 
-        GotoStackInterrupt(manager.GetStackIndexById(GameManager.GetDespawnStack(despawnMode)));
+        GotoStackInterrupt(commandHost.GetStackIndexById(GameManager.GetDespawnStack(despawnMode)));
     }
 
     /// <summary>
@@ -1176,19 +1176,19 @@ public class EntityInstance : MonoBehaviour, IUpdateable
         currentStackTraversal = new StackTraversal(stackIndex);
         stackTraversals = new List<StackTraversal>() { currentStackTraversal };
         currentStackTraversal.nextCommandIndex = 0;
-        ExecuteUntilWait(currentStackTraversal, manager, stackTraversals, this, out currentStackTraversal, 0);
+        ExecuteUntilWait(currentStackTraversal, commandHost, stackTraversals, this, out currentStackTraversal, 0);
 
     }
 
     private void GotoStackInterrupt(string stackID)
     {
-        GotoStackInterrupt(manager.GetStackIndexById(stackID));
+        GotoStackInterrupt(commandHost.GetStackIndexById(stackID));
     }
 
     private void CleanBaseTraversal()
     {
         // clear all parallels
-        manager.StopParallels(this);
+        commandHost.StopParallels(this);
         currentStackTraversal.loopTraversals.Clear();
         currentStackTraversal.SetNextCommandTimer(-Mathf.Infinity, false);
 
@@ -1244,7 +1244,7 @@ public class EntityInstance : MonoBehaviour, IUpdateable
 
         #region On-despawn Actions
 
-        EntityInstance inst;
+        HCEntityInstance inst;
         for (int i = spawnedEntities.Count - 1; i >= 0; i--)
         {
             inst = spawnedEntities[i];
@@ -1493,7 +1493,7 @@ public class EntityInstance : MonoBehaviour, IUpdateable
 
     public void GotoAnyMarker(string name)
     {
-        List<BehaviourCommand> stack = manager.stacks[currentStackTraversal.stackIndex];
+        List<BehaviourCommand> stack = commandHost.stacks[currentStackTraversal.stackIndex];
 
         for (int i = 0; i < stack.Count; i++)
         {
@@ -1791,7 +1791,7 @@ public class EntityInstance : MonoBehaviour, IUpdateable
 
         if (parentedToSpawner)
         {
-            manager.SetParentedToSpawner(false, this);
+            commandHost.SetParentedToSpawner(false, this);
         }
 
         // because our link to any parents-of-parents is getting cut off, we need to save ALL the variables in our spawn lineage
@@ -1800,7 +1800,7 @@ public class EntityInstance : MonoBehaviour, IUpdateable
         spawnedBy = null; 
     }
 
-    private void SaveVariablesRecursive(EntityInstance parent, int iterations = 0)
+    private void SaveVariablesRecursive(HCEntityInstance parent, int iterations = 0)
     {
         // go top down so more recent variables with the same name override ones defined higher up
         if (parent.spawnedBy != null)
@@ -1879,7 +1879,7 @@ public class EntityInstance : MonoBehaviour, IUpdateable
     public void BreakCurrentPhase()
     {
         // stop parallels, clear loop traversals, and skip to phase end marker
-         manager.StopParallels(this);
+         commandHost.StopParallels(this);
 
         currentStackTraversal.loopTraversals.Clear();
 
@@ -1895,7 +1895,7 @@ public class EntityInstance : MonoBehaviour, IUpdateable
 
         bool phaseFound = false;
 
-        List<BehaviourCommand> stack = manager.stacks[currentStackTraversal.stackIndex];
+        List<BehaviourCommand> stack = commandHost.stacks[currentStackTraversal.stackIndex];
         for (int i = currentStackTraversal.nextCommandIndex; i < stack.Count; i++)
         {
             if (stack[i].command.Equals(HCCommandHost.MARKER_INDICATOR + HCCommandHost.PHASE_END_TAG))
@@ -1939,8 +1939,8 @@ public class EntityInstance : MonoBehaviour, IUpdateable
     {
         currentStackTraversal.PrintInfo();
 
-        print("manager: " + manager);
-        var c = manager.GetCommand(currentStackTraversal.nextCommandIndex, currentStackTraversal.stackIndex);
+        print("manager: " + commandHost);
+        var c = commandHost.GetCommand(currentStackTraversal.nextCommandIndex, currentStackTraversal.stackIndex);
         print("command: " + c);
         print("command text: " + c.command);
     }

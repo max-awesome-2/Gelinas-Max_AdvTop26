@@ -13,7 +13,7 @@ public class EnemyHealth : MonoBehaviour
 
     private float flashTime = 0.05f;
 
-    protected EntityInstance parentInst;
+    protected HCEntityInstance parentInst;
 
     private bool dead = false;
 
@@ -22,7 +22,7 @@ public class EnemyHealth : MonoBehaviour
     public void Init()
     {
         ren = GetComponent<SpriteRenderer>();
-        parentInst = GetComponent<EntityInstance>();
+        parentInst = GetComponent<HCEntityInstance>();
     }
 
     public virtual void SetHealth(float hp)
@@ -36,7 +36,7 @@ public class EnemyHealth : MonoBehaviour
         if (collision.gameObject.CompareTag("PlayerProjectile"))
         {
             // take damage
-            EntityInstance inst = collision.gameObject.GetComponentInParent<EntityInstance>();
+            HCEntityInstance inst = collision.gameObject.GetComponentInParent<HCEntityInstance>();
             TakeDamage(inst.damage);
             inst.DespawnInstant();
 

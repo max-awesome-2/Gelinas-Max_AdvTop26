@@ -161,7 +161,7 @@ public class HCNodeClassGeneration
                 foreach (ParameterInfo param in method.GetParameters().Reverse())
                 {
                     // skip the EntityInstance parameter (this is for reasons having to do with how Hyperchain works)
-                    if (param.ParameterType == typeof(EntityInstance)) continue;
+                    if (param.ParameterType == typeof(HCEntityInstance)) continue;
 
                     Type paramType = param.ParameterType;
 

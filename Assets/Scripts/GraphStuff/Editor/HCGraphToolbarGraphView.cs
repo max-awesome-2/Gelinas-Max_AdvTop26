@@ -6,8 +6,8 @@ using GraphProcessor;
 using System;
 using UnityEditor;
 
-public class TestGraphToolbarGraphView : BaseGraphView
+public class HCGraphToolbarGraphView : BaseGraphView
 {
-    public TestGraphToolbarGraphView(EditorWindow window) : base(window) { }
+    public HCGraphToolbarGraphView(EditorWindow window) : base(window) { }
 
 }

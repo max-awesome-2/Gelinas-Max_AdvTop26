@@ -62,7 +62,7 @@ public class EntitySpawn
         this.stackIndex = stackIndex;
     }
 
-    public void SpawnOne(int index, EntityInstance spawner, float additionalRadialOffset)
+    public void SpawnOne(int index, HCEntityInstance spawner, float additionalRadialOffset)
     {
         float radialOffsetIncrement = 360f / radialSymmetryCopyCount;
 
@@ -108,7 +108,7 @@ public class EntitySpawn
         }
     }
 
-    public virtual void SpawnOneReal(EntityInstance inst, int index, EntityInstance spawner, float radialOffset, bool mirroredHorizontal, bool mirroredVertical, Vector3 symmetryAxis, int radialSymmetryIndex)
+    public virtual void SpawnOneReal(HCEntityInstance inst, int index, HCEntityInstance spawner, float radialOffset, bool mirroredHorizontal, bool mirroredVertical, Vector3 symmetryAxis, int radialSymmetryIndex)
     {
         if (radialOffset <= 0) radialOffset += 360;
 
@@ -151,7 +151,7 @@ public class EntitySpawn
         inst.InitEntity(parentEntityManager, stackIndex, index, radialSymmetryIndex);
         inst.ComputePosition();
 
-        if (playerSafeguard && Vector2.Distance((Vector2)inst.transform.position, (Vector2)PlayerController.instance.transform.position) <= EntityInstance.SHOT_SPAWN_SAFE_DISTANCE)
+        if (playerSafeguard && Vector2.Distance((Vector2)inst.transform.position, (Vector2)PlayerController.instance.transform.position) <= HCEntityInstance.SHOT_SPAWN_SAFE_DISTANCE)
         {
             // player safeguard - never spawn bullets ON TOP of the player
             inst.DespawnInstant();
@@ -381,7 +381,7 @@ public class EntitySpawnArc : EntitySpawn
         arcSegment = arcSize == 360 ? (arcSize / count) : arcSize / (count - 1);
     }
 
-    public override void SpawnOneReal(EntityInstance inst, int index, EntityInstance spawner, float radialOffset, bool mirroredHorizontal, bool mirroredVertical, Vector3 symmetryAxis, int radialSymmetryAxis)
+    public override void SpawnOneReal(HCEntityInstance inst, int index, HCEntityInstance spawner, float radialOffset, bool mirroredHorizontal, bool mirroredVertical, Vector3 symmetryAxis, int radialSymmetryAxis)
     {
         base.SpawnOneReal(inst, index, spawner, radialOffset, mirroredHorizontal, mirroredVertical, symmetryAxis, radialSymmetryAxis);
 

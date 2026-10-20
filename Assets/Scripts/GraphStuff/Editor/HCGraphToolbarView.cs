@@ -2,11 +2,11 @@ using GraphProcessor;
 using UnityEditor;
 using Status = UnityEngine.UIElements.DropdownMenuAction.Status;
 
-public class TestGraphToolbarView : ToolbarView
+public class HCGraphToolbarView : ToolbarView
 {
     ToolbarButtonData showPreview;
 
-    public TestGraphToolbarView(BaseGraphView graphView) : base(graphView) { }
+    public HCGraphToolbarView(BaseGraphView graphView) : base(graphView) { }
 
     protected override void AddButtons()
     {

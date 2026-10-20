@@ -32,7 +32,7 @@ public class DynamicParam<T>
         wrappedTypelessParam = tdp;
     }
 
-    public T GetParamValue(EntityInstance inst = null)
+    public T GetParamValue(HCEntityInstance inst = null)
     {
         if (paramType == DynamicParamType.Direct) return paramValue;
         else if (paramType == DynamicParamType.Dynamic) return paramOutputFunc();
@@ -49,7 +49,7 @@ public class DynamicParam<T>
 public enum DynamicParamType
 {
     /// <summary>
-    /// Contains a flat value of type T.
+    /// Contains a static value of type T.
     /// </summary>
     Direct,
     /// <summary>

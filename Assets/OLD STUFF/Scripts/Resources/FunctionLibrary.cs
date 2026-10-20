@@ -19,8 +19,8 @@ public static class FunctionLibrary
 
         // spawnindexratioarc is expected for this one
 
-        float startRads = (arcStartDegs + EntityInstance.ZERO_ANGLE_OFFSET) * Mathf.Deg2Rad;
-        float endRads = (arcEndDegs + EntityInstance.ZERO_ANGLE_OFFSET) * Mathf.Deg2Rad;
+        float startRads = (arcStartDegs + HCEntityInstance.ZERO_ANGLE_OFFSET) * Mathf.Deg2Rad;
+        float endRads = (arcEndDegs + HCEntityInstance.ZERO_ANGLE_OFFSET) * Mathf.Deg2Rad;
 
         return (float t) => 
         {

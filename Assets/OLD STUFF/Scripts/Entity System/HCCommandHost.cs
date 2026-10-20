@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using System.Reflection;
 using Unity.VisualScripting;
 using UnityEngine;
-using static EntityInstance;
+using static HCEntityInstance;
 using static UnityEditor.PlayerSettings;
 
 public class HCCommandHost : MonoBehaviour
@@ -35,12 +35,12 @@ public class HCCommandHost : MonoBehaviour
     /// OR updating its bindings.
     /// It's necessary to keep a reference to this guy so we can calculate binding time.
     /// </summary>
-    public EntityInstance activeEntityInstance;
+    public HCEntityInstance activeEntityInstance;
 
     /// <summary>
     /// A reference to this guy is also necessary for calculating binding time.
     /// </summary>
-    public EntityInstance.BindingInstance activeBindingInstance;
+    public HCEntityInstance.BindingInstance activeBindingInstance;
 
     /// <summary>
     /// A reference to the actively executing command host.
@@ -393,7 +393,7 @@ public class HCCommandHost : MonoBehaviour
     /// Spawn a single entity. This is mostly a shorthand command - if you're spawning more than one bullet, you should use CreateNewSpawn. 
     /// </summary>
     [HcConstruction(HCNodeType.FlowSplit)]
-    public HCCommandHost SpawnOne(EntityType eType = EntityType.Circle, int in_newStackIndex = 0, EntityInstance inst = null)
+    public HCCommandHost SpawnOne(EntityType eType = EntityType.Circle, int in_newStackIndex = 0, HCEntityInstance inst = null)
     {
         // construction
         if (inst == null)
@@ -413,7 +413,7 @@ public class HCCommandHost : MonoBehaviour
         else
         {
             // testing - just spawn 1 guy
-            EntityInstance i = GameManager.instance.SpawnEntity(eType);
+            HCEntityInstance i = GameManager.instance.SpawnEntity(eType);
 
             i.transform.position = inst.transform.position;
             i.InitEntity(GameManager.instance.activeEntityManager, in_newStackIndex, 0, 0);
@@ -469,7 +469,7 @@ public class HCCommandHost : MonoBehaviour
     /// Despawns this entity (NOTE - this fades the entity out over a fraction of a second and plays particle effects. If you need to INSTANTLY delete an entity, use DespawnInstant).
     /// </summary>
     [HcConstruction]
-    public HCCommandHost Despawn(EntityInstance inst = null)
+    public HCCommandHost Despawn(HCEntityInstance inst = null)
     {
 
         // construction 
@@ -492,7 +492,7 @@ public class HCCommandHost : MonoBehaviour
     /// <param name="inst"></param>
     /// <returns></returns>
     [HcConstruction]
-    public HCCommandHost DespawnInstant(EntityInstance inst = null)
+    public HCCommandHost DespawnInstant(HCEntityInstance inst = null)
     {
 
         // construction 
@@ -513,7 +513,7 @@ public class HCCommandHost : MonoBehaviour
     /// Sets the given float attribute to the given value. Note that there are shorthands (SetSize, SetSpeed) for pretty much all the attributes that matter.
     /// </summary>
     [HcConstruction]
-    public HCCommandHost SetFloatAttribute(EntityFloatAttribute attr, DynamicParam<float> newVal, EntityInstance inst = null)
+    public HCCommandHost SetFloatAttribute(EntityFloatAttribute attr, DynamicParam<float> newVal, HCEntityInstance inst = null)
     {
         // construction
         if (inst == null)
@@ -534,7 +534,7 @@ public class HCCommandHost : MonoBehaviour
     /// Sets the position of the entity.
     /// </summary>
     [HcConstruction]
-    public HCCommandHost SetPositionVector(DynamicParam<Vector2> pos, EntityInstance inst = null)
+    public HCCommandHost SetPositionVector(DynamicParam<Vector2> pos, HCEntityInstance inst = null)
     {
         // construction
         if (inst == null)
@@ -552,7 +552,7 @@ public class HCCommandHost : MonoBehaviour
 
     // shorthand for above
     [HcConstruction]
-    public HCCommandHost SetPosition(DynamicParam<float> x, DynamicParam<float> y, EntityInstance inst = null)
+    public HCCommandHost SetPosition(DynamicParam<float> x, DynamicParam<float> y, HCEntityInstance inst = null)
     {
         // construction
         if (inst == null)
@@ -569,7 +569,7 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
-    public HCCommandHost SetVisible(DynamicParam<bool> visible, EntityInstance inst = null)
+    public HCCommandHost SetVisible(DynamicParam<bool> visible, HCEntityInstance inst = null)
     {
 
         // construction
@@ -591,7 +591,7 @@ public class HCCommandHost : MonoBehaviour
     /// Binds the base value of an attribute to the given function.
     /// </summary>
     [HcConstruction]
-    public HCCommandHost SetBaseBinding(EntityFloatAttribute attr, DynamicParam<float> binding, BindingCombine combineType, EntityInstance inst = null)
+    public HCCommandHost SetBaseBinding(EntityFloatAttribute attr, DynamicParam<float> binding, BindingCombine combineType, HCEntityInstance inst = null)
     {
 
         // construction
@@ -605,7 +605,7 @@ public class HCCommandHost : MonoBehaviour
         else
         {
 
-            inst.baseFloatBindings[attr] = new EntityInstance.FloatBindingInstance(binding, inst.timeSinceSpawn, combineType);
+            inst.baseFloatBindings[attr] = new HCEntityInstance.FloatBindingInstance(binding, inst.timeSinceSpawn, combineType);
 
             return null;
         }
@@ -615,7 +615,7 @@ public class HCCommandHost : MonoBehaviour
     /// Overlays the output of the given function onto the given attribute.
     /// </summary>
     [HcConstruction]
-    public HCCommandHost AddOverlayBinding(EntityFloatAttribute attr, DynamicParam<float> binding, BindingCombine combineType, EntityInstance inst = null)
+    public HCCommandHost AddOverlayBinding(EntityFloatAttribute attr, DynamicParam<float> binding, BindingCombine combineType, HCEntityInstance inst = null)
     {
 
         // construction
@@ -630,11 +630,11 @@ public class HCCommandHost : MonoBehaviour
 
             if (inst.overlayFloatBindings.ContainsKey(attr))
             {
-                inst.overlayFloatBindings[attr].Add(new EntityInstance.FloatBindingInstance(binding, inst.timeSinceSpawn, combineType));
+                inst.overlayFloatBindings[attr].Add(new HCEntityInstance.FloatBindingInstance(binding, inst.timeSinceSpawn, combineType));
             }
             else
             {
-                inst.overlayFloatBindings[attr] = new List<FloatBindingInstance>() { new EntityInstance.FloatBindingInstance(binding, inst.timeSinceSpawn, combineType) };
+                inst.overlayFloatBindings[attr] = new List<FloatBindingInstance>() { new HCEntityInstance.FloatBindingInstance(binding, inst.timeSinceSpawn, combineType) };
             }
             return null;
         }
@@ -644,7 +644,7 @@ public class HCCommandHost : MonoBehaviour
     /// Binds this entity's base position to the given function.
     /// </summary>
     [HcConstruction]
-    public HCCommandHost SetBasePositionBinding(DynamicParam<Vector2> binding, VecBindingRotationMode rotationMode, BindingCombine combineType, EntityInstance inst = null)
+    public HCCommandHost SetBasePositionBinding(DynamicParam<Vector2> binding, VecBindingRotationMode rotationMode, BindingCombine combineType, HCEntityInstance inst = null)
     {
 
         // construction
@@ -656,7 +656,7 @@ public class HCCommandHost : MonoBehaviour
         // runtime
         else
         {
-            inst.basePositionBinding = new EntityInstance.Vec2BindingInstance(binding, inst.timeSinceSpawn, combineType, rotationMode);
+            inst.basePositionBinding = new HCEntityInstance.Vec2BindingInstance(binding, inst.timeSinceSpawn, combineType, rotationMode);
             return null;
         }
     }
@@ -665,7 +665,7 @@ public class HCCommandHost : MonoBehaviour
     /// Overlays the output of the given function onto the given attribute.
     /// </summary>
     [HcConstruction]
-    public HCCommandHost AddOverlayPositionBinding(DynamicParam<Vector2> binding, VecBindingRotationMode rotationMode, BindingCombine combineType, EntityInstance inst = null)
+    public HCCommandHost AddOverlayPositionBinding(DynamicParam<Vector2> binding, VecBindingRotationMode rotationMode, BindingCombine combineType, HCEntityInstance inst = null)
     {
 
         // construction
@@ -680,11 +680,11 @@ public class HCCommandHost : MonoBehaviour
 
             if (inst.overlayPositionBindings != null)
             {
-                inst.overlayPositionBindings.Add(new EntityInstance.Vec2BindingInstance(binding, inst.timeSinceSpawn, combineType, rotationMode));
+                inst.overlayPositionBindings.Add(new HCEntityInstance.Vec2BindingInstance(binding, inst.timeSinceSpawn, combineType, rotationMode));
             }
             else
             {
-                inst.overlayPositionBindings = new List<Vec2BindingInstance>() { new EntityInstance.Vec2BindingInstance(binding, inst.timeSinceSpawn, combineType, rotationMode) };
+                inst.overlayPositionBindings = new List<Vec2BindingInstance>() { new HCEntityInstance.Vec2BindingInstance(binding, inst.timeSinceSpawn, combineType, rotationMode) };
             }
             return null;
         }
@@ -695,7 +695,7 @@ public class HCCommandHost : MonoBehaviour
     /// Clears the base binding of a given attribute.
     /// </summary>
     [HcConstruction]
-    public HCCommandHost ClearBaseBinding(EntityFloatAttribute attr, EntityInstance inst = null)
+    public HCCommandHost ClearBaseBinding(EntityFloatAttribute attr, HCEntityInstance inst = null)
     {
 
         // construction
@@ -727,7 +727,7 @@ public class HCCommandHost : MonoBehaviour
     /// Clears all overlay bindings on the given attribute.
     /// </summary>
     [HcConstruction]
-    public HCCommandHost ClearOverlayBindings(EntityFloatAttribute attr, bool applyToBase = true, EntityInstance inst = null)
+    public HCCommandHost ClearOverlayBindings(EntityFloatAttribute attr, bool applyToBase = true, HCEntityInstance inst = null)
     {
 
         // construction
@@ -758,7 +758,7 @@ public class HCCommandHost : MonoBehaviour
     /// Clears this entity's base position binding.
     /// </summary>
     [HcConstruction]
-    public HCCommandHost ClearBasePositionBinding(EntityInstance inst = null)
+    public HCCommandHost ClearBasePositionBinding(HCEntityInstance inst = null)
     {
 
         // construction
@@ -782,7 +782,7 @@ public class HCCommandHost : MonoBehaviour
     /// Clear all overlay position bindings on this entity.
     /// </summary>
     [HcConstruction]
-    public HCCommandHost ClearOverlayPositionBindings(bool applyToBase = true, EntityInstance inst = null)
+    public HCCommandHost ClearOverlayPositionBindings(bool applyToBase = true, HCEntityInstance inst = null)
     {
 
         // construction
@@ -815,7 +815,7 @@ public class HCCommandHost : MonoBehaviour
     /// Tween the given attribute from its current value to the given <paramref name="targetValue"/> over <paramref name="time"/>. The specified <paramref name="easeType"/> is applied to the tween.
     /// </summary>
     [HcConstruction]
-    public HCCommandHost TweenFloatAbsolute(EntityFloatAttribute attr, DynamicParam<float> targetValue, DynamicParam<float> time, LeanTweenType easeType = LeanTweenType.notUsed, EntityInstance inst = null)
+    public HCCommandHost TweenFloatAbsolute(EntityFloatAttribute attr, DynamicParam<float> targetValue, DynamicParam<float> time, LeanTweenType easeType = LeanTweenType.notUsed, HCEntityInstance inst = null)
     {
 
         // construction
@@ -852,7 +852,7 @@ public class HCCommandHost : MonoBehaviour
     /// Shorthand for TweenFloatAbsolute with speed.
     /// </summary>
     [HcConstruction]
-    public HCCommandHost TweenSpeed(DynamicParam<float> targetValue, DynamicParam<float> time, LeanTweenType easeType = LeanTweenType.easeInOutQuad, EntityInstance inst = null)
+    public HCCommandHost TweenSpeed(DynamicParam<float> targetValue, DynamicParam<float> time, LeanTweenType easeType = LeanTweenType.easeInOutQuad, HCEntityInstance inst = null)
     {
 
         // construction
@@ -874,7 +874,7 @@ public class HCCommandHost : MonoBehaviour
     /// Tween the given attribute from its initial value to that initial value plus the specified <paramref name="offset"/> over <paramref name="time"/>. The specified <paramref name="easeType"/> is applied to the tween.
     /// </summary>
     [HcConstruction]
-    public HCCommandHost TweenFloatRelative(EntityFloatAttribute attr, DynamicParam<float> offset, DynamicParam<float> time, LeanTweenType easeType = LeanTweenType.notUsed, EntityInstance inst = null)
+    public HCCommandHost TweenFloatRelative(EntityFloatAttribute attr, DynamicParam<float> offset, DynamicParam<float> time, LeanTweenType easeType = LeanTweenType.notUsed, HCEntityInstance inst = null)
     {
         // construction
         if (inst == null)
@@ -927,13 +927,13 @@ public class HCCommandHost : MonoBehaviour
     /// <summary>
     /// This function is for INTERNAL use, DO NOT use it while writing hyperchain manually!
     /// </summary>
-    public void Parallel_RUNTIME(int nextStackIndex, int firstCommandIndex, EntityInstance inst)
+    public void Parallel_RUNTIME(int nextStackIndex, int firstCommandIndex, HCEntityInstance inst)
     {
         if (inst != null)
         {
             StackTraversal st = new StackTraversal(nextStackIndex, firstCommandIndex);
             inst.stackTraversals.Add(st);
-            EntityInstance.ExecuteUntilWait(st, inst.manager, inst.stackTraversals, inst, out inst.currentStackTraversal, inst.stackTraversals.Count - 1);
+            HCEntityInstance.ExecuteUntilWait(st, inst.commandHost, inst.stackTraversals, inst, out inst.currentStackTraversal, inst.stackTraversals.Count - 1);
 
         }
         else
@@ -948,7 +948,7 @@ public class HCCommandHost : MonoBehaviour
     /// <param name="inst"></param>
     /// <returns></returns>
     [HcConstruction]
-    public HCCommandHost StopParallels(EntityInstance inst = null)
+    public HCCommandHost StopParallels(HCEntityInstance inst = null)
     {
 
         // construction
@@ -974,7 +974,7 @@ public class HCCommandHost : MonoBehaviour
     /// Forces this entity's active stack traversal to go to the location of the marker specified by the given <paramref name="markerName"/>. If the marker cannot be located, nothing happens.
     /// </summary>
     [HcConstruction]
-    public HCCommandHost GotoMarker(string markerName, EntityInstance inst = null)
+    public HCCommandHost GotoMarker(string markerName, HCEntityInstance inst = null)
     {
 
         // construction
@@ -996,7 +996,7 @@ public class HCCommandHost : MonoBehaviour
     /// Forces this entity's active stack traversal to go to index 0 of the specified stack.
     /// </summary>
     [HcConstruction]
-    public HCCommandHost GotoStack(int index, EntityInstance inst = null)
+    public HCCommandHost GotoStack(int index, HCEntityInstance inst = null)
     {
 
         // construction
@@ -1016,7 +1016,7 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
-    public HCCommandHost GotoPrevStack(EntityInstance inst = null)
+    public HCCommandHost GotoPrevStack(HCEntityInstance inst = null)
     {
 
         // construction
@@ -1036,7 +1036,7 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
-    public HCCommandHost GotoStackByID(DynamicParam<string> id, EntityInstance inst = null)
+    public HCCommandHost GotoStackByID(DynamicParam<string> id, HCEntityInstance inst = null)
     {
         if (inst == null)
         {
@@ -1044,7 +1044,7 @@ public class HCCommandHost : MonoBehaviour
         }
         else
         {
-            GotoStack(inst.manager.GetStackIndexById(id.GetParamValue(inst)), inst);
+            GotoStack(inst.commandHost.GetStackIndexById(id.GetParamValue(inst)), inst);
             return null;
         }
     }
@@ -1057,7 +1057,7 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
-    public HCCommandHost EndLoop(EntityInstance inst = null)
+    public HCCommandHost EndLoop(HCEntityInstance inst = null)
     {
 
         return AddMarker(LOOP_END_TAG, MARKER_INDICATOR);
@@ -1122,7 +1122,7 @@ public class HCCommandHost : MonoBehaviour
     */
 
     // PROBLEM FUNCTION!!!
-    public HCCommandHost PickByIndex(System.Func<int, bool> pickFunction, string targetStackID = "", int newStackIndex = -1, EntityInstance inst = null)
+    public HCCommandHost PickByIndex(System.Func<int, bool> pickFunction, string targetStackID = "", int newStackIndex = -1, HCEntityInstance inst = null)
     {
 
         // construction
@@ -1173,7 +1173,7 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
-    public HCCommandHost FaceTowardsPlayer(EntityInstance inst = null)
+    public HCCommandHost FaceTowardsPlayer(HCEntityInstance inst = null)
     {
 
         // construction
@@ -1192,7 +1192,7 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
-    public HCCommandHost FaceTowardsLocation(DynamicParam<Vector2> location, EntityInstance inst = null)
+    public HCCommandHost FaceTowardsLocation(DynamicParam<Vector2> location, HCEntityInstance inst = null)
     {
 
         // construction
@@ -1211,7 +1211,7 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
-    public HCCommandHost RandomizeFloatIndividual(EntityFloatAttribute attr, DynamicParam<float> min, DynamicParam<float> max, EntityInstance inst = null)
+    public HCCommandHost RandomizeFloatIndividual(EntityFloatAttribute attr, DynamicParam<float> min, DynamicParam<float> max, HCEntityInstance inst = null)
     {
 
         // construction
@@ -1230,7 +1230,7 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
-    public HCCommandHost VaryFloatBy(EntityFloatAttribute attr, DynamicParam<float> min, DynamicParam<float> max, EntityInstance inst = null)
+    public HCCommandHost VaryFloatBy(EntityFloatAttribute attr, DynamicParam<float> min, DynamicParam<float> max, HCEntityInstance inst = null)
     {
 
         // construction
@@ -1249,7 +1249,7 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
-    public HCCommandHost OffsetFloatBy(EntityFloatAttribute attr, DynamicParam<float> offset, EntityInstance inst = null)
+    public HCCommandHost OffsetFloatBy(EntityFloatAttribute attr, DynamicParam<float> offset, HCEntityInstance inst = null)
     {
 
         // construction
@@ -1268,7 +1268,7 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
-    public HCCommandHost DistributeFloatByIndex(EntityFloatAttribute attr, DynamicParam<float> start, DynamicParam<float> incr, EntityInstance inst = null)
+    public HCCommandHost DistributeFloatByIndex(EntityFloatAttribute attr, DynamicParam<float> start, DynamicParam<float> incr, HCEntityInstance inst = null)
     {
 
         // construction
@@ -1287,7 +1287,7 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
-    public HCCommandHost SetColor(DynamicParam<Color> c, EntityInstance inst = null)
+    public HCCommandHost SetColor(DynamicParam<Color> c, HCEntityInstance inst = null)
     {
 
         // construction
@@ -1305,7 +1305,7 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
-    public HCCommandHost SetSprite(DynamicParam<string> spriteName, EntityInstance inst = null)
+    public HCCommandHost SetSprite(DynamicParam<string> spriteName, HCEntityInstance inst = null)
     {
 
         // construction
@@ -1323,7 +1323,7 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
-    public HCCommandHost MakeKillable(DynamicParam<float> hp, EntityInstance inst = null)
+    public HCCommandHost MakeKillable(DynamicParam<float> hp, HCEntityInstance inst = null)
     {
 
         // construction
@@ -1356,7 +1356,7 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
-    public HCCommandHost RemoveKillable(EntityInstance inst = null)
+    public HCCommandHost RemoveKillable(HCEntityInstance inst = null)
     {
 
         // construction
@@ -1382,7 +1382,7 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
-    public HCCommandHost LoadSpawn(DynamicParam<string> id, EntityInstance inst = null)
+    public HCCommandHost LoadSpawn(DynamicParam<string> id, HCEntityInstance inst = null)
     {
 
         // construction
@@ -1405,14 +1405,14 @@ public class HCCommandHost : MonoBehaviour
 
                 // if we don't have a spawn instance with ID, try to load it from parent
 
-                if (!inst.manager.spawns.ContainsKey(idValue))
+                if (!inst.commandHost.spawns.ContainsKey(idValue))
                 {
                     Debug.LogError($"No spawn group found for id {idValue}");
                     return null;
                 }
 
                 // grab spawn group from parent.spawngroups
-                var sp = new EntitySpawnInstance(inst.manager.spawns[idValue], inst);
+                var sp = new EntitySpawnInstance(inst.commandHost.spawns[idValue], inst);
                 inst.spawnInstances.Add(idValue, sp);
                 inst.activeSpawnInstance = sp;
             }
@@ -1424,7 +1424,7 @@ public class HCCommandHost : MonoBehaviour
     /// <summary>
     /// Resets the currently loaded spawn.
     /// </summary>
-    public HCCommandHost ResetSpawn(EntityInstance inst = null)
+    public HCCommandHost ResetSpawn(HCEntityInstance inst = null)
     {
 
         // construction
@@ -1449,7 +1449,7 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
-    public HCCommandHost SpawnCount(DynamicParam<int> count, EntityInstance inst = null)
+    public HCCommandHost SpawnCount(DynamicParam<int> count, HCEntityInstance inst = null)
     {
 
         // construction
@@ -1473,7 +1473,7 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
-    public HCCommandHost SpawnRatio(DynamicParam<float> ratio, EntityInstance inst = null)
+    public HCCommandHost SpawnRatio(DynamicParam<float> ratio, HCEntityInstance inst = null)
     {
         // construction
         if (inst == null)
@@ -1499,7 +1499,7 @@ public class HCCommandHost : MonoBehaviour
     }
 
     //[HcConstruction]
-    public HCCommandHost SetUpdateFunc(System.Action<EntityInstance> func, EntityInstance inst = null)
+    public HCCommandHost SetUpdateFunc(System.Action<HCEntityInstance> func, HCEntityInstance inst = null)
     {
 
         // construction
@@ -1518,7 +1518,7 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
-    public HCCommandHost SetAnim(DynamicParam<string> animName, string goToAnim = "", EntityInstance inst = null)
+    public HCCommandHost SetAnim(DynamicParam<string> animName, string goToAnim = "", HCEntityInstance inst = null)
     {
 
         // construction
@@ -1546,7 +1546,7 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
-    public HCCommandHost AddTag(DynamicParam<string> tag, EntityInstance inst = null)
+    public HCCommandHost AddTag(DynamicParam<string> tag, HCEntityInstance inst = null)
     {
 
         // construction
@@ -1564,7 +1564,7 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
-    public HCCommandHost RemoveTag(DynamicParam<string> tag, EntityInstance inst = null)
+    public HCCommandHost RemoveTag(DynamicParam<string> tag, HCEntityInstance inst = null)
     {
 
         // construction
@@ -1583,7 +1583,7 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
-    public HCCommandHost PickByTag(DynamicParam<string> tag, string newStackID = "", int newStackIndex = -1, EntityInstance inst = null)
+    public HCCommandHost PickByTag(DynamicParam<string> tag, string newStackID = "", int newStackIndex = -1, HCEntityInstance inst = null)
     {
 
 
@@ -1612,7 +1612,7 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
-    public HCCommandHost SetDestroyOnScreenExit(DynamicParam<bool> destroyOnScreenExit, EntityInstance inst = null)
+    public HCCommandHost SetDestroyOnScreenExit(DynamicParam<bool> destroyOnScreenExit, HCEntityInstance inst = null)
     {
 
         // construction
@@ -1630,7 +1630,7 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
-    public HCCommandHost SetSortingOrder(DynamicParam<int> sortingOrder, EntityInstance inst = null)
+    public HCCommandHost SetSortingOrder(DynamicParam<int> sortingOrder, HCEntityInstance inst = null)
     {
 
         // construction
@@ -1648,7 +1648,7 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
-    public HCCommandHost FaceAwayFromParent(DynamicParam<float> offset, EntityInstance inst = null)
+    public HCCommandHost FaceAwayFromParent(DynamicParam<float> offset, HCEntityInstance inst = null)
     {
 
         // construction
@@ -1674,7 +1674,7 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
-    public HCCommandHost DoDialogue(DynamicParam<string> dialogue, DynamicParam<bool> left, DynamicParam<bool> doPortrait, EntityInstance inst = null)
+    public HCCommandHost DoDialogue(DynamicParam<string> dialogue, DynamicParam<bool> left, DynamicParam<bool> doPortrait, HCEntityInstance inst = null)
     {
 
         // construction
@@ -1694,7 +1694,7 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
-    public HCCommandHost SetPortraitInfo(DynamicParam<bool> left, DynamicParam<string> charName, DynamicParam<string> charDescription, DynamicParam<string> spriteName, EntityInstance inst = null)
+    public HCCommandHost SetPortraitInfo(DynamicParam<bool> left, DynamicParam<string> charName, DynamicParam<string> charDescription, DynamicParam<string> spriteName, HCEntityInstance inst = null)
     {
 
         // construction
@@ -1713,7 +1713,7 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
-    public HCCommandHost DespawnAllBullets(bool bomb = false, EntityInstance inst = null)
+    public HCCommandHost DespawnAllBullets(bool bomb = false, HCEntityInstance inst = null)
     {
 
         // construction
@@ -1732,7 +1732,7 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
-    public HCCommandHost EndDialogue(EntityInstance inst = null)
+    public HCCommandHost EndDialogue(HCEntityInstance inst = null)
     {
         // construction
         if (inst == null)
@@ -1749,7 +1749,7 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
-    public HCCommandHost Fade(DynamicParam<bool> fadeIn, DynamicParam<float> time, LeanTweenType easeType = LeanTweenType.easeInSine, EntityInstance inst = null)
+    public HCCommandHost Fade(DynamicParam<bool> fadeIn, DynamicParam<float> time, LeanTweenType easeType = LeanTweenType.easeInSine, HCEntityInstance inst = null)
     {
 
         // construction
@@ -1783,7 +1783,7 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
-    public HCCommandHost GrowIn(DynamicParam<float> size, DynamicParam<float> time, EntityInstance inst = null)
+    public HCCommandHost GrowIn(DynamicParam<float> size, DynamicParam<float> time, HCEntityInstance inst = null)
     {
 
         // construction
@@ -1806,7 +1806,7 @@ public class HCCommandHost : MonoBehaviour
     }
 
     //[HcConstruction]
-    public HCCommandHost Do(System.Action<EntityInstance> command, EntityInstance inst = null)
+    public HCCommandHost Do(System.Action<HCEntityInstance> command, HCEntityInstance inst = null)
     {
 
         // construction
@@ -1825,7 +1825,7 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
-    public HCCommandHost DriftTo(DynamicParam<Vector2> targetPos, DynamicParam<float> time, LeanTweenType easeType = LeanTweenType.easeInOutQuad, EntityInstance inst = null)
+    public HCCommandHost DriftTo(DynamicParam<Vector2> targetPos, DynamicParam<float> time, LeanTweenType easeType = LeanTweenType.easeInOutQuad, HCEntityInstance inst = null)
     {
         if (inst == null)
         {
@@ -1840,7 +1840,7 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
-    public HCCommandHost DriftRelative(DynamicParam<Vector2> targetPos, DynamicParam<float> time, LeanTweenType easeType = LeanTweenType.easeInOutQuad, EntityInstance inst = null)
+    public HCCommandHost DriftRelative(DynamicParam<Vector2> targetPos, DynamicParam<float> time, LeanTweenType easeType = LeanTweenType.easeInOutQuad, HCEntityInstance inst = null)
     {
         if (inst == null)
         {
@@ -1854,7 +1854,7 @@ public class HCCommandHost : MonoBehaviour
         }
     }
 
-    private void DoDrift(EntityInstance inst, Vector2 target, float time, LeanTweenType easeType)
+    private void DoDrift(HCEntityInstance inst, Vector2 target, float time, LeanTweenType easeType)
     {
 
         if (inst.currentPositionTween != null)
@@ -1884,7 +1884,7 @@ public class HCCommandHost : MonoBehaviour
     /// <param name="parented"></param>
     /// <param name="inst"></param>
     /// <returns></returns>
-    public HCCommandHost SetParentedToSpawner(DynamicParam<bool> parented, EntityInstance inst = null)
+    public HCCommandHost SetParentedToSpawner(DynamicParam<bool> parented, HCEntityInstance inst = null)
     {
 
         // construction
@@ -1913,7 +1913,7 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
-    public HCCommandHost IncrementSpawnRadialOffset(DynamicParam<float> offset, EntityInstance inst = null)
+    public HCCommandHost IncrementSpawnRadialOffset(DynamicParam<float> offset, HCEntityInstance inst = null)
     {
         // construction
         if (inst == null)
@@ -1938,7 +1938,7 @@ public class HCCommandHost : MonoBehaviour
     // PROBLEM FUNCTION!!!
 
     //[HcConstruction]
-    public HCCommandHost SetVariable<T>(string variableName, DynamicParam<T> value, EntityInstance inst = null)
+    public HCCommandHost SetVariable<T>(string variableName, DynamicParam<T> value, HCEntityInstance inst = null)
     {
         // construction
         if (inst == null)
@@ -1957,7 +1957,7 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
-    public HCCommandHost SetCollideable(DynamicParam<bool> colliderOn, EntityInstance inst = null)
+    public HCCommandHost SetCollideable(DynamicParam<bool> colliderOn, HCEntityInstance inst = null)
     {
         // construction
         if (inst == null)
@@ -1976,7 +1976,7 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
-    public HCCommandHost Print(DynamicParam<string> text, EntityInstance inst = null)
+    public HCCommandHost Print(DynamicParam<string> text, HCEntityInstance inst = null)
     {
         // construction
         if (inst == null)
@@ -1995,7 +1995,7 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
-    public HCCommandHost ClearSymmetry(EntityInstance inst = null)
+    public HCCommandHost ClearSymmetry(HCEntityInstance inst = null)
     {
         // construction
         if (inst == null)
@@ -2032,31 +2032,31 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
-    public HCCommandHost SetSpeed(DynamicParam<float> value, EntityInstance inst = null)
+    public HCCommandHost SetSpeed(DynamicParam<float> value, HCEntityInstance inst = null)
     {
         return SetFloatAttribute(EntityFloatAttribute.speed, value, inst);
     }
 
     [HcConstruction]
-    public HCCommandHost SetSize(DynamicParam<float> value, EntityInstance inst = null)
+    public HCCommandHost SetSize(DynamicParam<float> value, HCEntityInstance inst = null)
     {
         return SetFloatAttribute(EntityFloatAttribute.size, value, inst);
     }
 
     [HcConstruction]
-    public HCCommandHost SetMovementDirection(DynamicParam<float> value, EntityInstance inst = null)
+    public HCCommandHost SetMovementDirection(DynamicParam<float> value, HCEntityInstance inst = null)
     {
         return SetFloatAttribute(EntityFloatAttribute.movementDirection, value, inst);
     }
 
     [HcConstruction]
-    public HCCommandHost SetFacingDirection(DynamicParam<float> value, EntityInstance inst = null)
+    public HCCommandHost SetFacingDirection(DynamicParam<float> value, HCEntityInstance inst = null)
     {
         return SetFloatAttribute(EntityFloatAttribute.facingDirection, value);
     }
 
     [HcConstruction]
-    public HCCommandHost DespawnAllSpawned(EntityInstance inst = null)
+    public HCCommandHost DespawnAllSpawned(HCEntityInstance inst = null)
     {
         // construction
         if (inst == null)
@@ -2077,7 +2077,7 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
-    public HCCommandHost Branch(DynamicParam<bool> condition, EntityInstance inst = null)
+    public HCCommandHost Branch(DynamicParam<bool> condition, HCEntityInstance inst = null)
     {
         int newStackIndex = AddNewStack();
 
@@ -2091,7 +2091,7 @@ public class HCCommandHost : MonoBehaviour
     /// <summary>
     /// This function is for INTERNAL use, DO NOT use it while writing hyperchain manually!
     /// </summary>
-    public void Branch_RUNTIME(DynamicParam<bool> condition, int newStackIndex, EntityInstance inst)
+    public void Branch_RUNTIME(DynamicParam<bool> condition, int newStackIndex, HCEntityInstance inst)
     {
         if (inst != null)
         {
@@ -2103,7 +2103,7 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
-    public HCCommandHost EndBranch(EntityInstance inst = null)
+    public HCCommandHost EndBranch(HCEntityInstance inst = null)
     {
         // construction
         if (inst == null)
@@ -2124,7 +2124,7 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
-    public HCCommandHost SetDestroySpawnedEntitiesOnDeath(DynamicParam<bool> value, EntityInstance inst = null)
+    public HCCommandHost SetDestroySpawnedEntitiesOnDeath(DynamicParam<bool> value, HCEntityInstance inst = null)
     {
         // construction
         if (inst == null)
@@ -2144,7 +2144,7 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
-    public HCCommandHost SetIsPlayerProjectile(DynamicParam<bool> value, EntityInstance inst = null)
+    public HCCommandHost SetIsPlayerProjectile(DynamicParam<bool> value, HCEntityInstance inst = null)
     {
         // construction
         if (inst == null)
@@ -2164,7 +2164,7 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
-    public HCCommandHost SetDamage(DynamicParam<float> value, EntityInstance inst = null)
+    public HCCommandHost SetDamage(DynamicParam<float> value, HCEntityInstance inst = null)
     {
         // construction
         if (inst == null)
@@ -2184,7 +2184,7 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
-    public HCCommandHost SetRotationMode(DynamicParam<EntityRotationMode> value, EntityInstance inst = null)
+    public HCCommandHost SetRotationMode(DynamicParam<EntityRotationMode> value, HCEntityInstance inst = null)
     {
         // construction
         if (inst == null)
@@ -2204,7 +2204,7 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
-    public HCCommandHost SetRotation(DynamicParam<float> value, DynamicParam<Space> space, EntityInstance inst = null)
+    public HCCommandHost SetRotation(DynamicParam<float> value, DynamicParam<Space> space, HCEntityInstance inst = null)
     {
         // construction
         if (inst == null)
@@ -2224,7 +2224,7 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
-    public HCCommandHost PlaySound(DynamicParam<string> soundName, EntityInstance inst = null)
+    public HCCommandHost PlaySound(DynamicParam<string> soundName, HCEntityInstance inst = null)
     {
         // construction
         if (inst == null)
@@ -2244,7 +2244,7 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
-    public HCCommandHost PerformOnDeath( int onDeathStack = -1, EntityInstance inst = null)
+    public HCCommandHost PerformOnDeath( int onDeathStack = -1, HCEntityInstance inst = null)
     {
         // construction
         if (inst == null)
@@ -2268,7 +2268,7 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
-    public HCCommandHost Die(bool dropPickups = true, EntityInstance inst = null)
+    public HCCommandHost Die(bool dropPickups = true, HCEntityInstance inst = null)
     {
         // construction
         if (inst == null)
@@ -2288,7 +2288,7 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
-    public HCCommandHost DropOnDeath(DynamicParam<string> poolName, DynamicParam<int> count, EntityInstance inst = null)
+    public HCCommandHost DropOnDeath(DynamicParam<string> poolName, DynamicParam<int> count, HCEntityInstance inst = null)
     {
         // construction
         if (inst == null)
@@ -2308,7 +2308,7 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
-    public HCCommandHost DropInstant(DynamicParam<string> poolName, DynamicParam<int> count, EntityInstance inst = null)
+    public HCCommandHost DropInstant(DynamicParam<string> poolName, DynamicParam<int> count, HCEntityInstance inst = null)
     {
         // construction
         if (inst == null)
@@ -2328,7 +2328,7 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
-    public HCCommandHost DieBoss(EntityInstance inst = null)
+    public HCCommandHost DieBoss(HCEntityInstance inst = null)
     {
         // construction
         if (inst == null)
@@ -2348,7 +2348,7 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
-    public HCCommandHost StartBossCombat(DynamicParam<string> bossName, DynamicParam<int> healthBarCount, EntityInstance inst = null)
+    public HCCommandHost StartBossCombat(DynamicParam<string> bossName, DynamicParam<int> healthBarCount, HCEntityInstance inst = null)
     {
         // construction
         if (inst == null)
@@ -2388,7 +2388,7 @@ public class HCCommandHost : MonoBehaviour
 
     // PROBLEM FUNCTION!!! ??
     [HcConstruction]
-    public HCCommandHost BossPhase(DynamicParam<string> phaseName, DynamicParam<float> hp, DynamicParam<float> maxTime, EntityInstance inst = null)
+    public HCCommandHost BossPhase(DynamicParam<string> phaseName, DynamicParam<float> hp, DynamicParam<float> maxTime, HCEntityInstance inst = null)
     {
         // construction
         if (inst == null)
@@ -2427,7 +2427,7 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
-    public HCCommandHost DoParticles(ParticleType particleType, EntityInstance inst = null)
+    public HCCommandHost DoParticles(ParticleType particleType, HCEntityInstance inst = null)
     {
         // construction
         if (inst == null)
@@ -2447,7 +2447,7 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
-    public HCCommandHost FreezeMovement(EntityInstance inst = null)
+    public HCCommandHost FreezeMovement(HCEntityInstance inst = null)
     {
         // construction
         if (inst == null)
@@ -2471,7 +2471,7 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
-    public HCCommandHost DoBossDeathEffects(EntityInstance inst = null)
+    public HCCommandHost DoBossDeathEffects(HCEntityInstance inst = null)
     {
         // construction
         if (inst == null)
@@ -2490,7 +2490,7 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
-    public HCCommandHost WaitForHealthBarDelay(EntityInstance inst = null)
+    public HCCommandHost WaitForHealthBarDelay(HCEntityInstance inst = null)
     {
         // construction
         if (inst == null)
@@ -2509,7 +2509,7 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
-    public HCCommandHost SetBombImmune(DynamicParam<bool> bombImmune, EntityInstance inst = null)
+    public HCCommandHost SetBombImmune(DynamicParam<bool> bombImmune, HCEntityInstance inst = null)
     {
         // construction
         if (inst == null)
@@ -2528,7 +2528,7 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
-    public HCCommandHost SetMaterialFloat(DynamicParam<string> floatName, DynamicParam<float> floatValue, EntityInstance inst = null)
+    public HCCommandHost SetMaterialFloat(DynamicParam<string> floatName, DynamicParam<float> floatValue, HCEntityInstance inst = null)
     {
         // construction
         if (inst == null)
@@ -2578,7 +2578,7 @@ public class HCCommandHost : MonoBehaviour
     /// Called when a bullet begins its ExecuteUntilWait() call.
     /// </summary>
     /// <param name="inst"></param>
-    public void SetActiveEntityInstance(EntityInstance inst)
+    public void SetActiveEntityInstance(HCEntityInstance inst)
     {
         activeEntityInstance = inst;
         activeCommandHost = this;

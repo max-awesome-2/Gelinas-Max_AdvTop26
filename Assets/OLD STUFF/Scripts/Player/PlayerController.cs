@@ -74,12 +74,12 @@ public class PlayerController : MonoBehaviour
     /// <summary>
     /// Invisible, intangible entity that handles generation of player shots.
     /// </summary>
-    private EntityInstance shotEntity;
+    private HCEntityInstance shotEntity;
     
     /// <summary>
     /// Invisible, intangible entity that handles bomb behaviour.
     /// </summary>
-    private EntityInstance bombEntity;
+    private HCEntityInstance bombEntity;
 
     [Header("Sprites")]
     [SerializeField] Animator animator;
@@ -216,7 +216,7 @@ public class PlayerController : MonoBehaviour
     /// <summary>
     /// Strips all interactible features of a given entity and parents it to the player object.
     /// </summary>
-    private void CommandeerEntity(EntityInstance inst)
+    private void CommandeerEntity(HCEntityInstance inst)
     {
       
         inst.destroyOnScreenExit = false; // keep it from self-destructing if the player hits the edge of the screen

@@ -5,7 +5,7 @@ public static class Utilities
 {
     public static float VectorToAngle(Vector2 v)
     {
-        return Mathf.Atan2(v.y, v.x) * Mathf.Rad2Deg - EntityInstance.ZERO_ANGLE_OFFSET;
+        return Mathf.Atan2(v.y, v.x) * Mathf.Rad2Deg - HCEntityInstance.ZERO_ANGLE_OFFSET;
     }
 
     public static float GetRangeValue(Vector2 range, float ratio)
@@ -14,7 +14,7 @@ public static class Utilities
     }
     public static Vector2 AngleToVector(float angle)
     {
-        float rads = (angle + EntityInstance.ZERO_ANGLE_OFFSET) * Mathf.Deg2Rad;
+        float rads = (angle + HCEntityInstance.ZERO_ANGLE_OFFSET) * Mathf.Deg2Rad;
         return new Vector2(Mathf.Cos(rads), Mathf.Sin(rads));
     }
 

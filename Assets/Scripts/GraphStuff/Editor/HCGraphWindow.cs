@@ -4,13 +4,13 @@ using UnityEditor.Callbacks;
 using UnityEngine;
 
 // Code taken from https://github.com/alelievr/NodeGraphProcessor/wiki/Graph-Window-API
-public class TestGraphWindow : BaseGraphWindow
+public class HCGraphWindow : BaseGraphWindow
 {
     // Add the window in the editor menu
     //[MenuItem("Window/Test Graph")]
     public static BaseGraphWindow Open()
     {
-        var graphWindow = GetWindow<TestGraphWindow>("Uhhh,", true, typeof(SceneView));
+        var graphWindow = GetWindow<HCGraphWindow>("Uhhh,", true, typeof(SceneView));
 
         graphWindow.Show();
 
@@ -34,7 +34,7 @@ public class TestGraphWindow : BaseGraphWindow
         {
             testSubGraph.Initialize();
             // create a window instance, initialize the resulting window instance with the graph
-            TestSubGraphWindow.Open().InitializeGraph(testSubGraph);
+            HCSubGraphWindow.Open().InitializeGraph(testSubGraph);
         }
 
         return true;
@@ -56,8 +56,8 @@ public class TestGraphWindow : BaseGraphWindow
         titleContent = new GUIContent("Test Graph");
 
         // add custom toolbar view
-        graphView = new TestGraphToolbarGraphView(this); // not sure what the role of a custom toolbar graph view might be as it's empty in the example
-        graphView.Add(new TestGraphToolbarView(graphView));
+        graphView = new HCGraphToolbarGraphView(this); // not sure what the role of a custom toolbar graph view might be as it's empty in the example
+        graphView.Add(new HCGraphToolbarView(graphView));
 
        
 

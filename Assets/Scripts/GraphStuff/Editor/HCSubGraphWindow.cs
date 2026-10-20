@@ -3,15 +3,15 @@ using UnityEditor;
 using UnityEditor.Callbacks;
 using UnityEngine;
 
-public class TestSubGraphWindow : SubGraphWindow
+public class HCSubGraphWindow : SubGraphWindow
 {
     /// <summary>
     /// I guess we can just put this in here. I'm crazy! I'm the joker, baby!
     /// </summary>
     /// <returns></returns>
-    public static TestSubGraphWindow Open()
+    public static HCSubGraphWindow Open()
     {
-        var graphWindow = GetWindow<TestSubGraphWindow>("Uhhh,", true, typeof(SceneView));
+        var graphWindow = GetWindow<HCSubGraphWindow>("Uhhh,", true, typeof(SceneView));
 
         graphWindow.Show();
 

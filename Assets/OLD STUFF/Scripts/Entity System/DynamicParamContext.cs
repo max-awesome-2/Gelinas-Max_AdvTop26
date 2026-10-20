@@ -79,9 +79,9 @@ public class DynamicParamContext
     /// </summary>
     public int currentLoopIteration;
 
-    public EntityInstance entity;
+    public HCEntityInstance entity;
 
-    public DynamicParamContext(EntityInstance inst)
+    public DynamicParamContext(HCEntityInstance inst)
     {
         this.entity = inst;
 
@@ -99,7 +99,7 @@ public class DynamicParamContext
 
     }
 
-    public static DynamicParamContext GenerateContext(EntityInstance inst)
+    public static DynamicParamContext GenerateContext(HCEntityInstance inst)
     {
         return new DynamicParamContext(inst);
     }

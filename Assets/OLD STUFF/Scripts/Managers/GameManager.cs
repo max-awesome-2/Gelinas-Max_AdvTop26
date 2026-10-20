@@ -21,15 +21,15 @@ public class GameManager : MonoBehaviour
 
     // tag management
     // for optimal performanace - keep lists of entities that are under each tag
-    private Dictionary<string, List<EntityInstance>> tagDict = new Dictionary<string, List<EntityInstance>>();
+    private Dictionary<string, List<HCEntityInstance>> tagDict = new Dictionary<string, List<HCEntityInstance>>();
 
-    private List<EntityInstance> activeEntities = new List<EntityInstance>();
+    private List<HCEntityInstance> activeEntities = new List<HCEntityInstance>();
 
     [HideInInspector]
     public HCCommandHost activeEntityManager;
 
     // the base instance that is executing all the base level stuff for the entity manager
-    private EntityInstance parentInstance;
+    private HCEntityInstance parentInstance;
 
     [SerializeField] bool enableDebugHotkeys = true;
 
@@ -136,27 +136,27 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    public void OnEntitySpawned(EntityInstance i)
+    public void OnEntitySpawned(HCEntityInstance i)
     {
         activeEntities.Add(i);
     }
 
-    public void OnEntityDespawned(EntityInstance i)
+    public void OnEntityDespawned(HCEntityInstance i)
     {
         // might be an unnecessary performance cost to call remove on every despawned projectile... investigate later
         activeEntities.Remove(i);
     }
 
 
-    public EntityInstance SpawnEntity(EntityType eType = EntityType.Circle)
+    public HCEntityInstance SpawnEntity(EntityType eType = EntityType.Circle)
     {
         string s = Spawner.ENTITY_TYPE_NAME_PREFIX + eType.ToString();
-        EntityInstance inst = Spawner.instance.GetFromPool(s).GetComponent<EntityInstance>();
+        HCEntityInstance inst = Spawner.instance.GetFromPool(s).GetComponent<HCEntityInstance>();
         inst.SetPool(s);
         return inst;
     }
 
-    public void OnTagAdded(EntityInstance i, string tag)
+    public void OnTagAdded(HCEntityInstance i, string tag)
     {
         // NOTE that there is no protection against adding the same entity multiple times to the same tag list
         // (this is for performance)
@@ -168,11 +168,11 @@ public class GameManager : MonoBehaviour
         }
         else
         {
-            tagDict[tag] = new List<EntityInstance>();
+            tagDict[tag] = new List<HCEntityInstance>();
         }
     }
 
-    public void OnTagRemoved(EntityInstance i, string tag)
+    public void OnTagRemoved(HCEntityInstance i, string tag)
     {
         if (tagDict.ContainsKey(tag))
         {
@@ -188,7 +188,7 @@ public class GameManager : MonoBehaviour
     {
         for (int i = activeEntities.Count - 1; i >= 0; i--)
         {
-            EntityInstance inst = activeEntities[i];
+            HCEntityInstance inst = activeEntities[i];
             if (!inst.HasTag(SPAWNER_TAG))
             {
                 inst.Despawn(bomb ? DespawnMode.Bomb : DespawnMode.Standard);
@@ -214,7 +214,7 @@ public class GameManager : MonoBehaviour
         HCCommandHost e = GetNewEntityManager();
 
         e.CreateNewStack()
-            .SetStackIdentifer(EntityInstance.DESPAWN_STACK_IDENTIFIER)
+            .SetStackIdentifer(HCEntityInstance.DESPAWN_STACK_IDENTIFIER)
             //.SetFloatAttribute(FloatAttribute.speed, 0)
             .SetCollideable(false)
             .RemoveKillable()
@@ -226,24 +226,24 @@ public class GameManager : MonoBehaviour
 
         // despawn sweep
         e.CreateNewStack()
-            .SetStackIdentifer(EntityInstance.DESPAWN_SWEEP_STACK_IDENTIFIER)
+            .SetStackIdentifer(HCEntityInstance.DESPAWN_SWEEP_STACK_IDENTIFIER)
             .Wait((System.Func<float>)(() => { /*return Utilities.Map(ct.myY, -ct.playAreaHeight / 2, ct.playAreaHeight / 2, 0.3f, 0f);*/
                 return Utilities.Map(Vector2.Distance(GameContextUtilities.myPos, GameContextUtilities.playerPos), 0, Mathf.Max(PlayAreaManager.width, PlayAreaManager.height), 0.5f, 0); // take longer to despawn the closer we are to the player
             }))
-            .GotoStackByID(EntityInstance.DESPAWN_STACK_IDENTIFIER)
+            .GotoStackByID(HCEntityInstance.DESPAWN_STACK_IDENTIFIER)
             .BackMeta();
 
         // despawn bomb (from player outwards)
         e.CreateNewStack()
-            .SetStackIdentifer(EntityInstance.DESPAWN_BOMB_IDENTIFIER)
+            .SetStackIdentifer(HCEntityInstance.DESPAWN_BOMB_IDENTIFIER)
             .Wait((System.Func< float>)(() => { /*return Utilities.Map(ct.myY, -ct.playAreaHeight / 2, ct.playAreaHeight / 2, 0.3f, 0f);*/
                 return Utilities.Map(Vector2.Distance(GameContextUtilities.myPos, GameContextUtilities.playerPos), 0, Mathf.Max(PlayAreaManager.width, PlayAreaManager.height), 0, 0.5f); // take longer to despawn the further we are from the player
             }))
-            .GotoStackByID(EntityInstance.DESPAWN_STACK_IDENTIFIER)
+            .GotoStackByID(HCEntityInstance.DESPAWN_STACK_IDENTIFIER)
             .BackMeta();
 
         e.CreateNewStack()
-            .SetStackIdentifer(EntityInstance.BOSS_DEATH_STACK_IDENTIFIER)
+            .SetStackIdentifer(HCEntityInstance.BOSS_DEATH_STACK_IDENTIFIER)
             .DespawnAllSpawned()
             .DoParticles(ParticleType.BossDeathBuildup)
             .SetCollideable(false)
@@ -263,14 +263,14 @@ public class GameManager : MonoBehaviour
 
     public static string GetDespawnStack(DespawnMode despawnMode)
     {
-        string targetStack = EntityInstance.DESPAWN_STACK_IDENTIFIER;
+        string targetStack = HCEntityInstance.DESPAWN_STACK_IDENTIFIER;
 
         switch (despawnMode) {
             case DespawnMode.Sweep:
-                targetStack = EntityInstance.DESPAWN_SWEEP_STACK_IDENTIFIER;
+                targetStack = HCEntityInstance.DESPAWN_SWEEP_STACK_IDENTIFIER;
                 break;
             case DespawnMode.Bomb:
-                targetStack = EntityInstance.DESPAWN_BOMB_IDENTIFIER;
+                targetStack = HCEntityInstance.DESPAWN_BOMB_IDENTIFIER;
             break;
         }
 
