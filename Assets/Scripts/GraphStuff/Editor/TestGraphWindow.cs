@@ -24,13 +24,13 @@ public class TestGraphWindow : BaseGraphWindow
         // intercept the asset open action, and if the asset is a TestGraph, open an editor window for it
         Object asset = EditorUtility.EntityIdToObject(instanceID);
 
-        if (asset is TestGraph)
+        if (asset is HCGraph)
         {
             // create a window instance, initialize the resulting window instance with the graph
-            Open().InitializeGraph((TestGraph)asset);
+            Open().InitializeGraph((HCGraph)asset);
         }
 
-        else if (asset is TestSubGraph testSubGraph)
+        else if (asset is HCSubGraph testSubGraph)
         {
             testSubGraph.Initialize();
             // create a window instance, initialize the resulting window instance with the graph

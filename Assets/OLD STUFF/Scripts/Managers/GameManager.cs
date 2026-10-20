@@ -33,7 +33,7 @@ public class GameManager : MonoBehaviour
 
     [SerializeField] bool enableDebugHotkeys = true;
 
-    [SerializeField] TestGraph graphToParse;
+    [SerializeField] HCGraph graphToParse;
 
     private void Start()
     {

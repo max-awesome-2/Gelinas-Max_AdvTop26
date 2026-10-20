@@ -3,7 +3,7 @@ using UnityEngine.InputSystem;
 
 public class RuntimeGraphParserTest : MonoBehaviour
 {
-    public TestGraph graph;
+    public HCGraph graph;
 
     void Update()
     {

@@ -8,7 +8,7 @@ using System.Collections;
 public static class RuntimeGraphParser
 {
 
-    public static IEnumerator ProcessGraph(TestGraph graph, HCCommandHost entityManager)
+    public static IEnumerator ProcessGraph(HCGraph graph, HCCommandHost entityManager)
     {
         List<BaseNode> nodes = graph.nodes;
 
