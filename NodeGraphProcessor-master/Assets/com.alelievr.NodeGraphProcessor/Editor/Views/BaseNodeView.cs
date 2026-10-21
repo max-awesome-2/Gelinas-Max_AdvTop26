@@ -777,7 +777,14 @@ namespace GraphProcessor
         {
             inputContainerElement = new VisualElement { name = "input-container" };
             mainContainer.parent.Add(inputContainerElement);
+           
+            foreach (var c in mainContainer.parent.GetClasses())
+            {
+                Debug.Log("has class: " + c);
+            }
+
             inputContainerElement.SendToBack();
+            inputContainerElement.style.backgroundColor = Color.red;
             inputContainerElement.pickingMode = PickingMode.Ignore;
         }
 
@@ -916,6 +923,7 @@ namespace GraphProcessor
             if (inspectorNameAttribute != null)
                 displayName = inspectorNameAttribute.displayName;
 
+            Debug.Log("final show drawer value: " + showInputDrawer);
             var elem = AddControlField(memberPath, displayName, showInputDrawer);
             if (hasInputAttribute || (hasPortView && portView.direction == Direction.Input))
             {
