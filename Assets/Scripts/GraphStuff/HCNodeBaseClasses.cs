@@ -509,6 +509,83 @@ public class SinNode : HCLogicNode
     }
 }
 
+[System.Serializable, NodeMenuItem("Logic/Active Entity Attributes/Spawn Index of Active Entity")]
+public class GetActiveEntitySpawnIndex : HCLogicNode
+{
+
+    [Output(name = "Spawn Index", allowMultiple = true)]
+    public int spawnIndex;
+
+    public override string name => "Spawn Index of Active Entity";
+
+    protected override void Process()
+    {
+        HCEntityInstance activeEntity = HCCommandHost.activeCommandHost.activeEntityInstance;
+
+        if (HCCommandHost.activeCommandHost.activeEntityInstance == null)
+        {
+            Debug.LogError("Error: There is no entity instance currently active.");
+            spawnIndex = 0;
+        } else
+        {
+            spawnIndex = activeEntity.spawnIndex;
+        }
+    }
+}
+
+[System.Serializable, NodeMenuItem("Logic/Active Entity Attributes/Spawn Index Ratio of Active Entity")]
+public class GetActiveEntitySpawnIndexRatio : HCLogicNode
+{
+
+    [Output(name = "Spawn Index Ratio", allowMultiple = true)]
+    public float spawnIndexRatio;
+
+    public override string name => "Spawn Index Ratio of Active Entity";
+
+    protected override void Process()
+    {
+        HCEntityInstance activeEntity = HCCommandHost.activeCommandHost.activeEntityInstance;
+
+        if (HCCommandHost.activeCommandHost.activeEntityInstance == null)
+        {
+            Debug.LogError("Error: There is no entity instance currently active.");
+            spawnIndexRatio = 0;
+        }
+        else
+        {
+            spawnIndexRatio = (float) activeEntity.spawnIndex / activeEntity.spawnCount;
+        }
+    }
+}
+
+[System.Serializable, NodeMenuItem("Logic/Active Entity Attributes/Position of Active Entity")]
+public class GetActiveEntityPosition: HCLogicNode
+{
+
+    [Output(name = "Position", allowMultiple = true)]
+    public Vector2 entityPosition;
+
+    public override string name => "Position of Active Entity";
+
+    protected override void Process()
+    {
+        HCEntityInstance activeEntity = HCCommandHost.activeCommandHost.activeEntityInstance;
+
+
+        if (HCCommandHost.activeCommandHost.activeEntityInstance == null)
+        {
+            Debug.LogError("Error: There is no entity instance currently active.");
+            entityPosition = Vector2.zero;
+        }
+        else
+        {
+            // TODO: consider whether this should be base position or not
+            entityPosition = activeEntity.basePosition;
+        }
+    }
+}
+
+
 #endregion
 
 #region Constants
