@@ -9,87 +9,88 @@ public class EntitySpawn
     /// <summary>
     /// Parent EntityParent.
     /// </summary>
-    public HCCommandHost parentEntityManager;
+    public HCCommandHost parentCommandHost;
 
     // stack for new bullet behaviours to point to
     private int stackIndex;
 
     // base variables
-    public int count;
-    public float directionOffset;
-    public bool pointAtPlayer;
+    public DynamicParam<int> count;
+    public DynamicParam<float> directionOffset;
+    public DynamicParam<bool> pointAtPlayer;
 
     // Stagger variables
-    public float baseStaggerTime = 0;
-    public float staggerTimeAccel = 0;
-    public float minStaggerTime = 0f;
-    public float maxStaggerTime = 1f;
+    public DynamicParam<float> baseStaggerTime = 0;
+    public DynamicParam<float> staggerTimeAccel = 0;
+    public DynamicParam<float> minStaggerTime = 0f;
+    public DynamicParam<float> maxStaggerTime = 1f;
 
     private Dictionary<string, Func<float, float>> activeFloatBindings = new Dictionary<string, Func<float, float>>();
 
-    private Func<float, Vector2> activeSpawnPosBinding;
+    private DynamicParam<Vector2> activeSpawnPosBinding;
 
-    private FuncTimeType spawnPosBindingTimeType = FuncTimeType.SpawnIndex;
-
-    private Vector3 spawnPosOffset;
+    private DynamicParam<Vector2> spawnPosOffset;
 
     private bool spawnAtSpawner = true;
-    private Vector3 spawnPosAbsolute;
+    private DynamicParam<Vector2> spawnPosAbsolute;
 
     // mirroring and symmetry
-    private MirrorMode mirrorMode = MirrorMode.None;
-    private MirrorSource mirrorSource = MirrorSource.FacingAngle; 
-    private MirrorSpawnMode mirrorSpawnMode = MirrorSpawnMode.All;
+    private DynamicParam<MirrorMode> mirrorMode = MirrorMode.None;
+    private DynamicParam<MirrorSource> mirrorSource = MirrorSource.FacingAngle; 
+    private DynamicParam<MirrorSpawnMode> mirrorSpawnMode = MirrorSpawnMode.All;
 
     // radial symmetry uses the spawner's position as origin by default
-    private int radialSymmetryCopyCount = 1;
+    private DynamicParam<int> radialSymmetryCopyCount = 1;
 
-    private float radialOffset = 0;
+    private DynamicParam<float> radialOffset = 0;
 
-    private bool playerSafeguard = true;
+    private DynamicParam<bool> playerSafeguard = true;
 
-    private EntityType eType;
+    private DynamicParam<EntityType> eType;
 
-    public bool playShootSound = false;
+    public DynamicParam<bool> playShootSound = false;
 
-    public EntitySpawn(EntityType entityType, HCCommandHost p, int count, float directionOffset, int stackIndex)
+    public EntitySpawn(DynamicParam<EntityType> entityType, HCCommandHost p, DynamicParam<int> count, DynamicParam<float> directionOffset, int stackIndex)
     {
         this.eType = entityType;
         this.count = count;
         this.directionOffset = directionOffset;
-        parentEntityManager = p;
+        parentCommandHost = p;
 
         this.stackIndex = stackIndex;
     }
 
     public void SpawnOne(int index, HCEntityInstance spawner, float additionalRadialOffset)
     {
-        float radialOffsetIncrement = 360f / radialSymmetryCopyCount;
+        float radialOffsetIncrement = 360f / radialSymmetryCopyCount.GetParamValue();
 
-        float playerFacingOffset = pointAtPlayer ? Utilities.VectorToAngle((PlayerController.instance.transform.position - spawner.transform.position).normalized) : 0;
+        float playerFacingOffset = pointAtPlayer.GetParamValue() ? Utilities.VectorToAngle((PlayerController.instance.transform.position - spawner.transform.position).normalized) : 0;
 
         // the 'base offset' refers the the angle which will make up the main symmetry axis for any bullets spawned from this spawn
-        float baseOffset = playerFacingOffset + directionOffset + additionalRadialOffset; // TODO: evaluate whether additional radial offset should be included here... i think so?
+        float baseOffset = playerFacingOffset + directionOffset.GetParamValue() + additionalRadialOffset; // TODO: evaluate whether additional radial offset should be included here... i think so?
 
-        Vector3 symmetryAxis = (mirrorSource == MirrorSource.World || mirrorMode == MirrorMode.None) ? Vector3.down : Quaternion.AngleAxis(baseOffset, Vector3.forward) * Vector3.down;
+        Vector3 symmetryAxis = (mirrorSource.GetParamValue() == MirrorSource.World || mirrorMode.GetParamValue() == MirrorMode.None) ? Vector3.down : Quaternion.AngleAxis(baseOffset, Vector3.forward) * Vector3.down;
 
         List<bool[]> mirrorPasses = new List<bool[]>() { new bool[] { false, false } };
 
-        if (mirrorMode == MirrorMode.yAxis)
+        MirrorMode realMirrorMode = mirrorMode.GetParamValue();
+        MirrorSpawnMode realMirrorSpawnMode = mirrorSpawnMode.GetParamValue();
+
+        if (realMirrorMode == MirrorMode.yAxis)
         {
             mirrorPasses.Add(new bool[] { true, false });
         }
-        else if (mirrorMode == MirrorMode.xAxis)
+        else if (realMirrorMode == MirrorMode.xAxis)
         {
             mirrorPasses.Add(new bool[] { false, true });
         }
-        else if (mirrorMode == MirrorMode.bothAxes)
+        else if (realMirrorMode == MirrorMode.bothAxes)
         {
-            if (mirrorSpawnMode == MirrorSpawnMode.OppositeOnly || mirrorSpawnMode == MirrorSpawnMode.All)
+            if (realMirrorSpawnMode == MirrorSpawnMode.OppositeOnly || realMirrorSpawnMode == MirrorSpawnMode.All)
             {
                 mirrorPasses.Add(new bool[] { true, true });
             }
-            if (mirrorSpawnMode == MirrorSpawnMode.AllButOpposite || mirrorSpawnMode == MirrorSpawnMode.All)
+            if (realMirrorSpawnMode == MirrorSpawnMode.AllButOpposite || realMirrorSpawnMode == MirrorSpawnMode.All)
             {
                 mirrorPasses.Add(new bool[] { true, false });
                 mirrorPasses.Add(new bool[] { false, true });
@@ -99,11 +100,11 @@ public class EntitySpawn
 
         foreach (bool[] mirrorVals in mirrorPasses)
         {
-            for (int i = 0; i < radialSymmetryCopyCount; i++)
+            for (int i = 0; i < radialSymmetryCopyCount.GetParamValue(); i++)
             {
-                float totalRadialOffset = radialOffset + radialOffsetIncrement * i + baseOffset;
+                float totalRadialOffset = radialOffset.GetParamValue() + radialOffsetIncrement * i + baseOffset;
 
-                SpawnOneReal(GameManager.instance.SpawnEntity(eType), index, spawner, totalRadialOffset, mirrorVals[0], mirrorVals[1], symmetryAxis, i);
+                SpawnOneReal(GameManager.instance.SpawnEntity(eType.GetParamValue()), index, spawner, totalRadialOffset, mirrorVals[0], mirrorVals[1], symmetryAxis, i);
             }
         }
     }
@@ -128,12 +129,12 @@ public class EntitySpawn
             inst.transform.position = spawner.transform.position;
         } else
         {
-            inst.transform.position = spawnPosAbsolute;
+            inst.transform.position = spawnPosAbsolute.GetParamValue();
         }
 
         inst.symmetryOrigin = inst.transform.position;
 
-        Vector3 totalOffset = spawnPosOffset + GetSpawnPositionOffset(index);
+        Vector3 totalOffset = spawnPosOffset.GetParamValue() + GetSpawnPositionOffset(index);
 
         // rotate totaloffset around origin before adding it
         //totalOffset = Quaternion.AngleAxis(radialOffset, Vector3.forward) * totalOffset;
@@ -148,10 +149,10 @@ public class EntitySpawn
 
         inst.symmetryAxis = symmetryAxis;
 
-        inst.InitEntity(parentEntityManager, stackIndex, index, radialSymmetryIndex);
+        inst.InitEntity(parentCommandHost, stackIndex, index, radialSymmetryIndex);
         inst.ComputePosition();
 
-        if (playerSafeguard && Vector2.Distance((Vector2)inst.transform.position, (Vector2)PlayerController.instance.transform.position) <= HCEntityInstance.SHOT_SPAWN_SAFE_DISTANCE)
+        if (playerSafeguard.GetParamValue() && Vector2.Distance((Vector2)inst.transform.position, (Vector2)PlayerController.instance.transform.position) <= HCEntityInstance.SHOT_SPAWN_SAFE_DISTANCE)
         {
             // player safeguard - never spawn bullets ON TOP of the player
             inst.DespawnInstant();
@@ -169,7 +170,7 @@ public class EntitySpawn
     /// <param name="minTime"></param>
     /// <param name="maxTime"></param>
     /// <returns></returns>
-    public EntitySpawn Stagger(float staggerTime, float staggerAccel = 0, float minTime = 0, float maxTime = 1)
+    public EntitySpawn Stagger(DynamicParam<float> staggerTime, DynamicParam<float> staggerAccel, DynamicParam<float> minTime, DynamicParam<float> maxTime)
     {
         baseStaggerTime = staggerTime;
         staggerTimeAccel = staggerAccel;
@@ -180,7 +181,7 @@ public class EntitySpawn
     }
 
     [HcConstruction(HCNodeType.SpawnModifier)]
-    public EntitySpawn PointAtPlayer(bool p)
+    public EntitySpawn PointAtPlayer(DynamicParam<bool> p)
     {
         pointAtPlayer = p;
 
@@ -188,7 +189,7 @@ public class EntitySpawn
     }
 
     [HcConstruction(HCNodeType.SpawnModifier)]
-    public EntitySpawn SetPlayShootSound(bool p)
+    public EntitySpawn SetPlayShootSound(DynamicParam<bool> p)
     {
         playShootSound = p;
 
@@ -202,9 +203,10 @@ public class EntitySpawn
     public HCCommandHost DoneSpawnDescription()
     {
         // TODO: remove this function if and when we phase out hard coding hyperchain
-        return parentEntityManager;
+        return parentCommandHost;
     }
 
+    /*
     public EntitySpawn BindFloatToFunction(string attrName, Func<float, float> func, FuncTimeType timeType)
     {
         // NOTE - FuncTimeType is not implemented - for now, just use index
@@ -212,9 +214,10 @@ public class EntitySpawn
 
         return this;
     }
+    */
 
     [HcConstruction(HCNodeType.SpawnModifier)]
-    public EntitySpawn SetSpawnPositionOffset(Vector3 offs)
+    public EntitySpawn SetSpawnPositionOffset(DynamicParam<Vector2> offs)
     {
         spawnPosOffset = offs;
 
@@ -222,7 +225,7 @@ public class EntitySpawn
     }
 
     [HcConstruction(HCNodeType.SpawnModifier)]
-    public EntitySpawn SetSpawnPositionAbsolute(Vector3 pos)
+    public EntitySpawn SetSpawnPositionAbsolute(DynamicParam<Vector2> pos)
     {
         spawnPosAbsolute = pos;
 
@@ -235,11 +238,9 @@ public class EntitySpawn
 
 
     [HcConstruction(HCNodeType.SpawnModifier)]
-    public EntitySpawn BindSpawnPositionToFunction(Func<float, Vector2> func, FuncTimeType timeType = FuncTimeType.SpawnIndex)
+    public EntitySpawn BindSpawnPositionToFunction(DynamicParam<Vector2> func)
     {
         activeSpawnPosBinding = func;
-
-        spawnPosBindingTimeType = timeType;
 
         return this;
     }
@@ -251,7 +252,7 @@ public class EntitySpawn
     /// </summary>
     /// <param name="spawnIndex">The index of the bullet that's being spawned. This is used as input for the spawn position binding.</param>
     /// <returns></returns>
-    public Vector3 GetSpawnPositionOffset(int spawnIndex)
+    public Vector2 GetSpawnPositionOffset(int spawnIndex)
     {
         if (activeSpawnPosBinding == null)
         {
@@ -259,22 +260,7 @@ public class EntitySpawn
         } else
         {
 
-            float spawnPosBindingInput = 0;
-
-            if (spawnPosBindingTimeType == FuncTimeType.SpawnIndex)
-            {
-                spawnPosBindingInput = spawnIndex;
-            }
-            else if (spawnPosBindingTimeType == FuncTimeType.SpawnIndexRatioCircle)
-            {
-                spawnPosBindingInput = (float) spawnIndex / count;
-            }
-            else if (spawnPosBindingTimeType == FuncTimeType.SpawnIndexRatioArc)
-            {
-                spawnPosBindingInput = (float)spawnIndex / (count - 1);
-            }
-
-            return activeSpawnPosBinding(spawnPosBindingInput);
+            return activeSpawnPosBinding.GetParamValue();
         }
     }
 
@@ -285,33 +271,33 @@ public class EntitySpawn
             return activeFloatBindings["staggerTime"](spawnIndex);
         } else
         {
-            return Mathf.Clamp(baseStaggerTime + spawnIndex * staggerTimeAccel, minStaggerTime, maxStaggerTime);
+            return Mathf.Clamp(baseStaggerTime.GetParamValue() + spawnIndex * staggerTimeAccel.GetParamValue(), minStaggerTime.GetParamValue(), maxStaggerTime.GetParamValue());
         }
     }
 
     [HcConstruction(HCNodeType.SpawnModifier)]
-    public EntitySpawn SetMirrorMode(MirrorMode mode)
+    public EntitySpawn SetMirrorMode(DynamicParam<MirrorMode> mode)
     {
         this.mirrorMode = mode;
         return this;
     }
 
     [HcConstruction(HCNodeType.SpawnModifier)]
-    public EntitySpawn SetMirrorSource(MirrorSource source)
+    public EntitySpawn SetMirrorSource(DynamicParam<MirrorSource> source)
     {
         this.mirrorSource = source;
         return this;
     }
 
     [HcConstruction(HCNodeType.SpawnModifier)]
-    public EntitySpawn SetMirrorSpawnMode(MirrorSpawnMode mode)
+    public EntitySpawn SetMirrorSpawnMode(DynamicParam<MirrorSpawnMode> mode)
     {
         this.mirrorSpawnMode = mode;
         return this;
     }
 
     [HcConstruction(HCNodeType.SpawnModifier)]
-    public EntitySpawn SetRadialSymmetry(int copies)
+    public EntitySpawn SetRadialSymmetry(DynamicParam<int> copies)
     {
         this.radialSymmetryCopyCount = copies;
         return this;
@@ -319,21 +305,23 @@ public class EntitySpawn
 
 
     [HcConstruction(HCNodeType.SpawnModifier)]
-    public EntitySpawn SetRadialOffset(float offset)
+    public EntitySpawn SetRadialOffset(DynamicParam<float> offset)
     {
         this.radialOffset = offset;
         return this;
     }
 
+    /*
     [HcConstruction(HCNodeType.SpawnModifier)]
     public EntitySpawn IncrementRadialOffset(float offset)
     {
         this.radialOffset += offset;
         return this;
     }
+    */
 
     [HcConstruction(HCNodeType.SpawnModifier)]
-    public EntitySpawn SetPlayerSafeguard(bool value)
+    public EntitySpawn SetPlayerSafeguard(DynamicParam<bool> value)
     {
         playerSafeguard = value;
         return this;

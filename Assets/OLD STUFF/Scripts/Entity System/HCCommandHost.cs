@@ -295,7 +295,7 @@ public class HCCommandHost : MonoBehaviour
 
     // spawns
     // HUGE PROBLEM FUNCTION!!!
-    public EntitySpawn CreateNewSpawn(DynamicParam<EntityType> entityType, DynamicParam<string> id, int count, float directionOffset)
+    public EntitySpawn CreateNewSpawn(DynamicParam<EntityType> entityType, DynamicParam<string> id, DynamicParam<int> count, DynamicParam<float> directionOffset)
     {
         // TODO: get this command to somehow REPLACE itself
         AddCommandToStack("LoadSpawn", id);
@@ -306,7 +306,7 @@ public class HCCommandHost : MonoBehaviour
         GoToStackMeta(newStackIndex);
         SetStackIdentifer(id.GetParamValue());
 
-        EntitySpawn e = new EntitySpawn(entityType.GetParamValue(), this, count, directionOffset, newStackIndex);
+        EntitySpawn e = new EntitySpawn(entityType, this, count, directionOffset, newStackIndex);
 
         string idVal = id.GetParamValue();
         if (idVal != "")
@@ -319,10 +319,6 @@ public class HCCommandHost : MonoBehaviour
                 spawns.Add(idVal, e);
             }
         }
-
-        //EntitySpawnGroup g = new EntitySpawnGroup();
-        //g.AddSpawn(e);
-
 
         return e;
     }
@@ -1490,7 +1486,7 @@ public class HCCommandHost : MonoBehaviour
                 return null;
             }
 
-            int c = inst.activeSpawnInstance.spawn.count;
+            int c = inst.activeSpawnInstance.spawn.count.GetParamValue();
             int toSpawn = Mathf.FloorToInt(c * ratio.GetParamValue(inst));
 
             inst.SpawnCountFromInstance(toSpawn, inst.activeSpawnInstance);

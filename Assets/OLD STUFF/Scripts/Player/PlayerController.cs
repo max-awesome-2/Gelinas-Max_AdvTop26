@@ -146,10 +146,10 @@ public class PlayerController : MonoBehaviour
         .CreateNewStack()
             .SetStackIdentifer(ConstructPowerTierStackIdentifier(0)) // this line is what identifies the stack as a given tier's shot pattern
             .CreateNewSpawn(EntityType.Circle, "pl_t0_1", 1, 0)
-                .BindSpawnPositionToFunction((float val) =>
+                .BindSpawnPositionToFunction((System.Func<Vector2>)(() =>
                 {
                     return new Vector2(-0.2f, 0.3f);
-                }, FuncTimeType.SpawnIndex)
+                }))
                 .SetMirrorMode(MirrorMode.yAxis)
                 .SetPlayerSafeguard(false)
                 .SetPlayShootSound(false)
@@ -169,10 +169,10 @@ public class PlayerController : MonoBehaviour
         .CreateNewStack()
             .SetStackIdentifer(ConstructPowerTierStackIdentifier(1))
             .CreateNewSpawn(EntityType.Circle, "pl_t1_1", 1, 0)
-                .BindSpawnPositionToFunction((float val) =>
+                .BindSpawnPositionToFunction((System.Func<Vector2>)(() =>
                 {
                     return new Vector2(-0.2f, 0.3f);
-                }, FuncTimeType.SpawnIndex)
+                }))
                 .SetMirrorMode(MirrorMode.yAxis)
                 .SetPlayerSafeguard(false)
                 .SetPlayShootSound(false)

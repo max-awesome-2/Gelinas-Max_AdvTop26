@@ -4,6 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
+using System.Security.Cryptography;
 using UnityEngine;
 using static UnityEngine.Rendering.DebugUI;
 /*
@@ -37,6 +38,43 @@ public class HCNode : HCCommandNode
 {
 
     /// <summary>
+    /// Adds a parameter to the given parameters list for the given port.
+    /// </summary>
+    protected void AddParameterForPort(NodePort p, List<object> parameters)
+    {
+        // if the connecting node is a realtime node, that means we need to recalculate it every time this node's command is called at runtime
+        // so, add a dynamicparam lambda here instead of the value itself
+        var edges = p.GetEdges();
+
+        if (edges.Count > 0 && edges[0].outputNode is HCLogicNode logicNode && (logicNode.calculatedRealtime))
+        {
+            // we actually don't need to get / use any types here! the implicit TypelessDynamicParam => DynamicParam<T> operator declared in DynamicParam
+            // takes care of the conversion automatically with the implicit operator detection code we have in GetComandInfo
+            TypelessDynamicParam typelessDynamicParam = new TypelessDynamicParam(() =>
+            {
+                // make sure to update all realtime branches of input's logic tree
+                // TODO: come up with a way to make sure this only gets called once per frame per node per entity (??!!?!)
+                logicNode.UpdateRealtimeOutputs();
+                object val = p.fieldInfo.GetValue(p.fieldOwner);
+
+                return p.fieldInfo.GetValue(p.fieldOwner);
+            });
+
+            //Debug.Log($"\tAdding typeless dynamic parameter for param {p.fieldName}");
+
+            parameters.Add(typelessDynamicParam);
+
+        }
+        else
+        {
+            string fieldName = p.fieldName;
+            object value = p.fieldInfo.GetValue(p.fieldOwner);
+            parameters.Add(value);
+            //Debug.Log($"\tAdding value {value} for param {fieldName}");
+        }
+    }
+
+    /// <summary>
     /// Retrieves all the raw parameters from this node's input ports.
     /// </summary>
     public virtual List<object> GetParameters()
@@ -51,56 +89,11 @@ public class HCNode : HCCommandNode
             NodePort p = ports[i];
             NodePort nextPort = ports[i + 1];
 
-            Debug.Log("port name: " + p.fieldName);
 
             // assuming one connected node - TODO, handle the SpawnModifiers port (which can take multiple inputs)
             if (p.IsInput && nextPort.IsInput)
             {
-                // if the connecting node is a realtime node, that means we need to recalculate it every time this node's command is called at runtime
-                // so, add a dynamicparam lambda here instead of the value itself
-                var edges = p.GetEdges();
-                Debug.Log("edgecount: " + edges.Count);
-                if (edges.Count > 0)
-                {
-                    Debug.Log(edges[0].outputPort.fieldName);
-
-                    if (edges[0].outputNode is HCLogicNode lnode)
-                    {
-                        Debug.Log("realtime: " + lnode.realtime);
-                        Debug.Log("calcrealtime: " + lnode.calculatedRealtime);
-                    }
-
-
-                }
-
-                if (edges.Count > 0 && edges[0].outputNode is HCLogicNode logicNode && (logicNode.calculatedRealtime))
-                {
-                    Debug.Log(logicNode.realtime);
-                    // we actually don't need to get / use any types here! the implicit TypelessDynamicParam => DynamicParam<T> operator declared in DynamicParam
-                    // takes care of the conversion automatically with the implicit operator detection code we have in GetComandInfo
-                    TypelessDynamicParam typelessDynamicParam = new TypelessDynamicParam(() => 
-                    {
-                        // make sure to update all realtime branches of input's logic tree
-                        // TODO: come up with a way to make sure this only gets called once per frame per node per entity (??!!?!)
-                        logicNode.UpdateRealtimeOutputs();
-                        object val = p.fieldInfo.GetValue(p.fieldOwner);
-                        Debug.Log("retrieving realtime value: " + val);
-                        return p.fieldInfo.GetValue(p.fieldOwner); 
-                    });
-
-                    Debug.Log($"\tAdding typeless dynamic parameter for param {p.fieldName}");
-
-                    parameters.Add(typelessDynamicParam);
-
-                }
-                else
-                {
-                    string fieldName = p.fieldName;
-                    object value = p.fieldInfo.GetValue(p.fieldOwner);
-                    parameters.Add(value);
-                    Debug.Log($"\tAdding value {value} for param {fieldName}");
-                }
-
+                AddParameterForPort(p, parameters);
             }
             else
             {
@@ -239,10 +232,7 @@ public class HCSpawnModifierNode : HCNode
             // don't worry about the flow input - spawnmodifiernodes don't need to exclude any of their inputs
             if (p.IsInput)
             {
-                string fieldName = p.fieldName;
-                object value = p.fieldInfo.GetValue(p.fieldOwner);
-                parameters.Add(value);
-                Debug.Log($"\tAdding value {value} for param {fieldName}");
+                AddParameterForPort(p, parameters);
             }
             else
             {

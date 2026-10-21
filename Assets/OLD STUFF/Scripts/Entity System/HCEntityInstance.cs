@@ -174,33 +174,33 @@ public class HCEntityInstance : MonoBehaviour, IUpdateable
         {
             this.spawn = spawn;
             this.spawner = spawner;
-            currentStaggerTime = spawn.baseStaggerTime;
+            currentStaggerTime = spawn.baseStaggerTime.GetParamValue();
         }
 
         public void SpawnOne(int spawnIndex)
         {
-            if (spawn.playShootSound) AudioManager.PlaySound("enemy_shoot");
+            if (spawn.playShootSound.GetParamValue()) AudioManager.PlaySound("enemy_shoot");
             spawn.SpawnOne(spawnIndex, spawner, additionalRadialOffset);
         }
 
         public void Reset()
         {
             spawnIndex = 0;
-            currentStaggerTime = spawn.baseStaggerTime;
+            currentStaggerTime = spawn.baseStaggerTime.GetParamValue();
         }
 
         public void IncStaggerTime()
         {
-            currentStaggerTime += spawn.staggerTimeAccel;
+            currentStaggerTime += spawn.staggerTimeAccel.GetParamValue();
 
-            currentStaggerTime = Mathf.Clamp(currentStaggerTime, spawn.minStaggerTime, spawn.maxStaggerTime);
+            currentStaggerTime = Mathf.Clamp(currentStaggerTime, spawn.minStaggerTime.GetParamValue(), spawn.maxStaggerTime.GetParamValue());
         }
 
         public void IncSpawnIndex()
         {
             spawnIndex++;
 
-            spawnIndex %= spawn.count;
+            spawnIndex %= spawn.count.GetParamValue();
         }
     }
 
@@ -1594,7 +1594,7 @@ public class HCEntityInstance : MonoBehaviour, IUpdateable
     /// <param name="spawnInstance">SpawnInstance to spawn bullets from.</param>
     public void SpawnCountFromInstance(int count, EntitySpawnInstance spawnInstance)
     {
-        if (spawnInstance.spawn.baseStaggerTime > 0 || spawnInstance.spawn.staggerTimeAccel != 0)
+        if (spawnInstance.spawn.baseStaggerTime.GetParamValue() > 0 || spawnInstance.spawn.staggerTimeAccel.GetParamValue() != 0)
         {
             StartCoroutine(SpawnCountCoroutine(count, spawnInstance));
             return;
