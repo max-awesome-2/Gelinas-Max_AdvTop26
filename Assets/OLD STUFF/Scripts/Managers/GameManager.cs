@@ -93,7 +93,7 @@ public class GameManager : MonoBehaviour
         parentInstance = SpawnEntity();
         parentInstance.gameObject.name = "PARENT INSTANCE";
         parentInstance.AddTag(SPAWNER_TAG);
-        parentInstance.InitEntity(activeEntityManager, 0, 0, 0);
+        parentInstance.InitEntity(activeEntityManager, 0, 0, 1, 0);
 
         if (resetPlayer)
         {

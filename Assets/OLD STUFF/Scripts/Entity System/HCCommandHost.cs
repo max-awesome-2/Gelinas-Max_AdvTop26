@@ -72,7 +72,7 @@ public class HCCommandHost : MonoBehaviour
     /// </summary>
     private Stack<int> prevStackIndexStack = new Stack<int>();
 
-    public Dictionary<string, EntitySpawn> spawns = new Dictionary<string, EntitySpawn>();
+    public Dictionary<string, HCEntitySpawn> spawns = new Dictionary<string, HCEntitySpawn>();
 
     #endregion
 
@@ -295,7 +295,7 @@ public class HCCommandHost : MonoBehaviour
 
     // spawns
     // HUGE PROBLEM FUNCTION!!!
-    public EntitySpawn CreateNewSpawn(DynamicParam<EntityType> entityType, DynamicParam<string> id, DynamicParam<int> count, DynamicParam<float> directionOffset)
+    public HCEntitySpawn CreateNewSpawn(DynamicParam<EntityType> entityType, DynamicParam<string> id, DynamicParam<int> count, DynamicParam<float> directionOffset)
     {
         // TODO: get this command to somehow REPLACE itself
         AddCommandToStack("LoadSpawn", id);
@@ -306,7 +306,7 @@ public class HCCommandHost : MonoBehaviour
         GoToStackMeta(newStackIndex);
         SetStackIdentifer(id.GetParamValue());
 
-        EntitySpawn e = new EntitySpawn(entityType, this, count, directionOffset, newStackIndex);
+        HCEntitySpawn e = new HCEntitySpawn(entityType, this, count, directionOffset, newStackIndex);
 
         string idVal = id.GetParamValue();
         if (idVal != "")
@@ -323,7 +323,7 @@ public class HCCommandHost : MonoBehaviour
         return e;
     }
 
-    public EntitySpawn CreateNewSpawnArc_DOUBLE_INDENT(DynamicParam<EntityType> entityType, DynamicParam<string> id, int count, float directionOffset, float arcSizeDegs, float spawnDistance)
+    public HCEntitySpawn CreateNewSpawnArc_DOUBLE_INDENT(DynamicParam<EntityType> entityType, DynamicParam<string> id, int count, float directionOffset, float arcSizeDegs, float spawnDistance)
     {
         AddCommandToStack("LoadSpawn", id);
 
@@ -333,7 +333,7 @@ public class HCCommandHost : MonoBehaviour
         GoToStackMeta(newStackIndex);
         SetStackIdentifer(id.GetParamValue());
 
-        EntitySpawn e = new EntitySpawnArc(entityType.GetParamValue(), this, newStackIndex, count, directionOffset, arcSizeDegs, spawnDistance);
+        HCEntitySpawn e = new EntitySpawnArc(entityType.GetParamValue(), this, newStackIndex, count, directionOffset, arcSizeDegs, spawnDistance);
 
         string idVal = id.GetParamValue();
         if (idVal != "")
@@ -412,7 +412,7 @@ public class HCCommandHost : MonoBehaviour
             HCEntityInstance i = GameManager.instance.SpawnEntity(eType);
 
             i.transform.position = inst.transform.position;
-            i.InitEntity(GameManager.instance.activeEntityManager, in_newStackIndex, 0, 0);
+            i.InitEntity(GameManager.instance.activeEntityManager, in_newStackIndex, 0, 0, 0);
 
             return null;
         }

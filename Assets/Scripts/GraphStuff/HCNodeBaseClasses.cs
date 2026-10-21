@@ -354,7 +354,7 @@ public class SpawnEntitiesNode : HCFlowSplitNode
 
         if (manager == null) return;
 
-        EntitySpawn newSpawn = (EntitySpawn)m.Invoke(manager, executionParams);
+        HCEntitySpawn newSpawn = (HCEntitySpawn)m.Invoke(manager, executionParams);
 
         // call all our spawn modifiers on the returned spawn descriptor object
         var modifierPort = GetPort("modifiers", null);
@@ -368,7 +368,7 @@ public class SpawnEntitiesNode : HCFlowSplitNode
             HCSpawnModifierNode modifierNode = (HCSpawnModifierNode)edge.outputNode;
 
             // get the method represented by the node
-            MethodInfo modifierMethod = typeof(EntitySpawn).GetMethod(modifierNode.commandName);
+            MethodInfo modifierMethod = typeof(HCEntitySpawn).GetMethod(modifierNode.commandName);
             List<object> modifierParemeters = modifierNode.GetParameters();
             modifierMethod.Invoke(newSpawn, modifierParemeters.ToArray());
         }

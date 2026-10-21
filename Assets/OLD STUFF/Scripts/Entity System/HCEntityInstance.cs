@@ -160,7 +160,7 @@ public class HCEntityInstance : MonoBehaviour, IUpdateable
 
     public class EntitySpawnInstance
     {
-        public EntitySpawn spawn;
+        public HCEntitySpawn spawn;
         public int spawnIndex = 0;
 
         public float currentStaggerTime;
@@ -170,17 +170,17 @@ public class HCEntityInstance : MonoBehaviour, IUpdateable
         // compounds on top of the entityspawn radius
         public float additionalRadialOffset = 0;
 
-        public EntitySpawnInstance(EntitySpawn spawn, HCEntityInstance spawner)
+        public EntitySpawnInstance(HCEntitySpawn spawn, HCEntityInstance spawner)
         {
             this.spawn = spawn;
             this.spawner = spawner;
             currentStaggerTime = spawn.baseStaggerTime.GetParamValue();
         }
 
-        public void SpawnOne(int spawnIndex)
+        public void SpawnOne(int totalCount, int spawnIndex)
         {
             if (spawn.playShootSound.GetParamValue()) AudioManager.PlaySound("enemy_shoot");
-            spawn.SpawnOne(spawnIndex, spawner, additionalRadialOffset);
+            spawn.SpawnOne(totalCount, spawnIndex, spawner, additionalRadialOffset);
         }
 
         public void Reset()
@@ -245,6 +245,8 @@ public class HCEntityInstance : MonoBehaviour, IUpdateable
     }
 
     public int spawnIndex;
+
+    public int spawnCount;
 
     public int radialSymmetryIndex = 0;
 
@@ -595,7 +597,7 @@ public class HCEntityInstance : MonoBehaviour, IUpdateable
         this.poolName = poolName;
     }
 
-    public void InitEntity(HCCommandHost commandHost, int stackIndex, int spawnIndex, int radialSymmetryIndex, bool doAutomaticSTUpdate = true, bool isEditorInstance = false)
+    public void InitEntity(HCCommandHost commandHost, int stackIndex, int spawnIndex, int spawnCount, int radialSymmetryIndex, bool doAutomaticSTUpdate = true, bool isEditorInstance = false)
     {
 
         this.isEditorInstance = isEditorInstance;
@@ -620,6 +622,8 @@ public class HCEntityInstance : MonoBehaviour, IUpdateable
         stackTraversals = new List<StackTraversal>();
 
         this.spawnIndex = spawnIndex;
+
+        this.spawnCount = spawnCount;
 
         this.radialSymmetryIndex = radialSymmetryIndex;
 
@@ -1600,11 +1604,11 @@ public class HCEntityInstance : MonoBehaviour, IUpdateable
             return;
         }
 
-        EntitySpawn sp = spawnInstance.spawn;
+        HCEntitySpawn sp = spawnInstance.spawn;
 
         for (int i = 0; i < count; i++)
         {
-            SpawnOne(spawnInstance);
+            SpawnOne(count, spawnInstance);
         }
     }
 
@@ -1618,7 +1622,7 @@ public class HCEntityInstance : MonoBehaviour, IUpdateable
     {
         for (int i = 0; i < count; i++)
         {
-            SpawnOne(spawnInstance);
+            SpawnOne(count, spawnInstance);
 
             spawnInstance.currentStaggerTime = spawnInstance.spawn.GetUpdatedStaggerTime(spawnInstance.spawnIndex);
 
@@ -1630,9 +1634,9 @@ public class HCEntityInstance : MonoBehaviour, IUpdateable
         yield return null;
     }
 
-    private void SpawnOne(EntitySpawnInstance spawnInstance)
+    private void SpawnOne(int totalCount, EntitySpawnInstance spawnInstance)
     {
-        spawnInstance.SpawnOne(spawnInstance.spawnIndex);
+        spawnInstance.SpawnOne(totalCount, spawnInstance.spawnIndex);
         spawnInstance.IncSpawnIndex();
     }
 

@@ -199,11 +199,11 @@ public class PlayerController : MonoBehaviour
         // now that stacks are defined, we create the shot entity and bomb entity
      
         shotEntity = GameManager.instance.SpawnEntity();
-        shotEntity.InitEntity(shotManager, shotManager.GetStackIndexById(ConstructPowerTierStackIdentifier(0)), 0, 0, false); // start on power tier 0
+        shotEntity.InitEntity(shotManager, shotManager.GetStackIndexById(ConstructPowerTierStackIdentifier(0)), 0, 1, 0, false); // start on power tier 0
         CommandeerEntity(shotEntity);
 
         bombEntity = GameManager.instance.SpawnEntity();
-        bombEntity.InitEntity(shotManager, 0, 0, 0, false);
+        bombEntity.InitEntity(shotManager, 0, 0, 1, 0, false);
         CommandeerEntity(bombEntity);
 
         

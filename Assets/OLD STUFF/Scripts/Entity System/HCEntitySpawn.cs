@@ -4,7 +4,7 @@ using System;
 using System.Collections.Generic;
 using static UnityEngine.RuleTile.TilingRuleOutput;
 
-public class EntitySpawn
+public class HCEntitySpawn
 {
     /// <summary>
     /// Parent EntityParent.
@@ -50,7 +50,7 @@ public class EntitySpawn
 
     public DynamicParam<bool> playShootSound = false;
 
-    public EntitySpawn(DynamicParam<EntityType> entityType, HCCommandHost p, DynamicParam<int> count, DynamicParam<float> directionOffset, int stackIndex)
+    public HCEntitySpawn(DynamicParam<EntityType> entityType, HCCommandHost p, DynamicParam<int> count, DynamicParam<float> directionOffset, int stackIndex)
     {
         this.eType = entityType;
         this.count = count;
@@ -60,7 +60,7 @@ public class EntitySpawn
         this.stackIndex = stackIndex;
     }
 
-    public void SpawnOne(int index, HCEntityInstance spawner, float additionalRadialOffset)
+    public void SpawnOne(int totalCount, int index, HCEntityInstance spawner, float additionalRadialOffset)
     {
         float radialOffsetIncrement = 360f / radialSymmetryCopyCount.GetParamValue();
 
@@ -104,12 +104,12 @@ public class EntitySpawn
             {
                 float totalRadialOffset = radialOffset.GetParamValue() + radialOffsetIncrement * i + baseOffset;
 
-                SpawnOneReal(GameManager.instance.SpawnEntity(eType.GetParamValue()), index, spawner, totalRadialOffset, mirrorVals[0], mirrorVals[1], symmetryAxis, i);
+                SpawnOneReal(GameManager.instance.SpawnEntity(eType.GetParamValue()), totalCount, index, spawner, totalRadialOffset, mirrorVals[0], mirrorVals[1], symmetryAxis, i);
             }
         }
     }
 
-    public virtual void SpawnOneReal(HCEntityInstance inst, int index, HCEntityInstance spawner, float radialOffset, bool mirroredHorizontal, bool mirroredVertical, Vector3 symmetryAxis, int radialSymmetryIndex)
+    public virtual void SpawnOneReal(HCEntityInstance inst, int totalCount, int index, HCEntityInstance spawner, float radialOffset, bool mirroredHorizontal, bool mirroredVertical, Vector3 symmetryAxis, int radialSymmetryIndex)
     {
         if (radialOffset <= 0) radialOffset += 360;
 
@@ -149,7 +149,7 @@ public class EntitySpawn
 
         inst.symmetryAxis = symmetryAxis;
 
-        inst.InitEntity(parentCommandHost, stackIndex, index, radialSymmetryIndex);
+        inst.InitEntity(parentCommandHost, stackIndex, index, totalCount, radialSymmetryIndex);
         inst.ComputePosition();
 
         if (playerSafeguard.GetParamValue() && Vector2.Distance((Vector2)inst.transform.position, (Vector2)PlayerController.instance.transform.position) <= HCEntityInstance.SHOT_SPAWN_SAFE_DISTANCE)
@@ -170,7 +170,7 @@ public class EntitySpawn
     /// <param name="minTime"></param>
     /// <param name="maxTime"></param>
     /// <returns></returns>
-    public EntitySpawn Stagger(DynamicParam<float> staggerTime, DynamicParam<float> staggerAccel, DynamicParam<float> minTime, DynamicParam<float> maxTime)
+    public HCEntitySpawn Stagger(DynamicParam<float> staggerTime, DynamicParam<float> staggerAccel, DynamicParam<float> minTime, DynamicParam<float> maxTime)
     {
         baseStaggerTime = staggerTime;
         staggerTimeAccel = staggerAccel;
@@ -181,7 +181,7 @@ public class EntitySpawn
     }
 
     [HcConstruction(HCNodeType.SpawnModifier)]
-    public EntitySpawn PointAtPlayer(DynamicParam<bool> p)
+    public HCEntitySpawn PointAtPlayer(DynamicParam<bool> p)
     {
         pointAtPlayer = p;
 
@@ -189,7 +189,7 @@ public class EntitySpawn
     }
 
     [HcConstruction(HCNodeType.SpawnModifier)]
-    public EntitySpawn SetPlayShootSound(DynamicParam<bool> p)
+    public HCEntitySpawn SetPlayShootSound(DynamicParam<bool> p)
     {
         playShootSound = p;
 
@@ -217,7 +217,7 @@ public class EntitySpawn
     */
 
     [HcConstruction(HCNodeType.SpawnModifier)]
-    public EntitySpawn SetSpawnPositionOffset(DynamicParam<Vector2> offs)
+    public HCEntitySpawn SetSpawnPositionOffset(DynamicParam<Vector2> offs)
     {
         spawnPosOffset = offs;
 
@@ -225,7 +225,7 @@ public class EntitySpawn
     }
 
     [HcConstruction(HCNodeType.SpawnModifier)]
-    public EntitySpawn SetSpawnPositionAbsolute(DynamicParam<Vector2> pos)
+    public HCEntitySpawn SetSpawnPositionAbsolute(DynamicParam<Vector2> pos)
     {
         spawnPosAbsolute = pos;
 
@@ -238,7 +238,7 @@ public class EntitySpawn
 
 
     [HcConstruction(HCNodeType.SpawnModifier)]
-    public EntitySpawn BindSpawnPositionToFunction(DynamicParam<Vector2> func)
+    public HCEntitySpawn BindSpawnPositionToFunction(DynamicParam<Vector2> func)
     {
         activeSpawnPosBinding = func;
 
@@ -276,28 +276,28 @@ public class EntitySpawn
     }
 
     [HcConstruction(HCNodeType.SpawnModifier)]
-    public EntitySpawn SetMirrorMode(DynamicParam<MirrorMode> mode)
+    public HCEntitySpawn SetMirrorMode(DynamicParam<MirrorMode> mode)
     {
         this.mirrorMode = mode;
         return this;
     }
 
     [HcConstruction(HCNodeType.SpawnModifier)]
-    public EntitySpawn SetMirrorSource(DynamicParam<MirrorSource> source)
+    public HCEntitySpawn SetMirrorSource(DynamicParam<MirrorSource> source)
     {
         this.mirrorSource = source;
         return this;
     }
 
     [HcConstruction(HCNodeType.SpawnModifier)]
-    public EntitySpawn SetMirrorSpawnMode(DynamicParam<MirrorSpawnMode> mode)
+    public HCEntitySpawn SetMirrorSpawnMode(DynamicParam<MirrorSpawnMode> mode)
     {
         this.mirrorSpawnMode = mode;
         return this;
     }
 
     [HcConstruction(HCNodeType.SpawnModifier)]
-    public EntitySpawn SetRadialSymmetry(DynamicParam<int> copies)
+    public HCEntitySpawn SetRadialSymmetry(DynamicParam<int> copies)
     {
         this.radialSymmetryCopyCount = copies;
         return this;
@@ -305,7 +305,7 @@ public class EntitySpawn
 
 
     [HcConstruction(HCNodeType.SpawnModifier)]
-    public EntitySpawn SetRadialOffset(DynamicParam<float> offset)
+    public HCEntitySpawn SetRadialOffset(DynamicParam<float> offset)
     {
         this.radialOffset = offset;
         return this;
@@ -321,7 +321,7 @@ public class EntitySpawn
     */
 
     [HcConstruction(HCNodeType.SpawnModifier)]
-    public EntitySpawn SetPlayerSafeguard(DynamicParam<bool> value)
+    public HCEntitySpawn SetPlayerSafeguard(DynamicParam<bool> value)
     {
         playerSafeguard = value;
         return this;
@@ -352,7 +352,7 @@ public enum FuncTimeType
 }
 
 
-public class EntitySpawnArc : EntitySpawn
+public class EntitySpawnArc : HCEntitySpawn
 {
 
     // Arc spawn variables
@@ -369,9 +369,9 @@ public class EntitySpawnArc : EntitySpawn
         arcSegment = arcSize == 360 ? (arcSize / count) : arcSize / (count - 1);
     }
 
-    public override void SpawnOneReal(HCEntityInstance inst, int index, HCEntityInstance spawner, float radialOffset, bool mirroredHorizontal, bool mirroredVertical, Vector3 symmetryAxis, int radialSymmetryAxis)
+    public override void SpawnOneReal(HCEntityInstance inst, int totalCount, int index, HCEntityInstance spawner, float radialOffset, bool mirroredHorizontal, bool mirroredVertical, Vector3 symmetryAxis, int radialSymmetryAxis)
     {
-        base.SpawnOneReal(inst, index, spawner, radialOffset, mirroredHorizontal, mirroredVertical, symmetryAxis, radialSymmetryAxis);
+        base.SpawnOneReal(inst, totalCount, index, spawner, radialOffset, mirroredHorizontal, mirroredVertical, symmetryAxis, radialSymmetryAxis);
 
         float directionOffset = arcSegment * index;
 
