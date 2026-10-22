@@ -777,14 +777,8 @@ namespace GraphProcessor
         {
             inputContainerElement = new VisualElement { name = "input-container" };
             mainContainer.parent.Add(inputContainerElement);
-           
-            foreach (var c in mainContainer.parent.GetClasses())
-            {
-                Debug.Log("has class: " + c);
-            }
 
             inputContainerElement.SendToBack();
-            inputContainerElement.style.backgroundColor = Color.red;
             inputContainerElement.pickingMode = PickingMode.Ignore;
         }
 
