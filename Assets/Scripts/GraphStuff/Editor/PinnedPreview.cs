@@ -32,6 +32,8 @@ public class PinnedPreview
 
     private List<IUpdateable> updateables;
 
+    private EditorUpdateUtility timer;
+
 
     public void StartPreview()
     {
@@ -40,6 +42,10 @@ public class PinnedPreview
             Debug.Log("Preview scene is already open.");
             return;
         }
+
+        // create new timer
+        timer = new EditorUpdateUtility();
+        timer.ResetTime();
 
         previewSceneOpen = true;
 
@@ -58,9 +64,6 @@ public class PinnedPreview
         previewCam = new EditorWindowCamera();
         EditorSceneManager.MoveGameObjectToScene(previewCam.camObject, previewScene);
         previewCam.camera.scene = previewScene;
-
-        // reset editor time tracking
-        EditorUpdateUtility.ResetTime();
 
         // TODO: create pools, add all entities to the updateables list
         updateables = new List<IUpdateable>();
@@ -87,7 +90,7 @@ public class PinnedPreview
         if (previewSceneOpen)
         {
             // Update editor time
-            EditorUpdateUtility.UpdateTime((float deltaTime, float timeSinceStart) =>
+            timer.UpdateTime((float deltaTime, float timeSinceStart) =>
             {
                 // update all updateable entities
                 for (int i = updateables.Count - 1; i >= 0; i--)
