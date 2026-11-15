@@ -33,8 +33,6 @@ public static class RuntimeGraphParser
         }
 
 
-        Debug.Log("setting all calcrealtime to false");
-
         // do a preliminary pass through the graph
         foreach (HCBaseNode node in hcNodes)
         {

@@ -86,15 +86,8 @@ namespace GraphProcessor
 			rootView.styleSheets.Add(Resources.Load<StyleSheet>(graphWindowStyle));
 		}
 
-		public void InitializeGraph(BaseGraph graph)
+		public virtual void InitializeGraph(BaseGraph graph)
 		{
-
-            if (graph == this.graph)
-			{
-				// trying to open the same graph that is already open, so return
-				// this is necessary to check because, for some reason I don't fully understand, the GraphProcessor has code that initializes the window an additional time
-				return;
-            }
 
 			if (this.graph != null && graph != this.graph)
 			{

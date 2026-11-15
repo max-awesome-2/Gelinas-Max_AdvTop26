@@ -917,7 +917,6 @@ namespace GraphProcessor
             if (inspectorNameAttribute != null)
                 displayName = inspectorNameAttribute.displayName;
 
-            Debug.Log("final show drawer value: " + showInputDrawer);
             var elem = AddControlField(memberPath, displayName, showInputDrawer);
             if (hasInputAttribute || (hasPortView && portView.direction == Direction.Input))
             {

@@ -1397,6 +1397,8 @@ namespace GraphProcessor
 
             if (!Contains(view))
                 Add(view);
+
+            view.OnOpened();
         }
 
         public void ClosePinned<T>(PinnedElementView view) where T : PinnedElementView
@@ -1409,6 +1411,9 @@ namespace GraphProcessor
             pinnedElements.Remove(type);
             Remove(elem);
             graph.ClosePinned(type);
+
+            elem.OnClosed();
+
         }
 
         public Status GetPinnedElementStatus<T>() where T : PinnedElementView

@@ -6,6 +6,26 @@ using UnityEngine;
 // Code taken from https://github.com/alelievr/NodeGraphProcessor/wiki/Graph-Window-API
 public class HCGraphWindow : BaseGraphWindow
 {
+
+    private bool unloadedFlag = false;
+
+
+    public override void InitializeGraph(BaseGraph graph)
+    {
+        
+        if (graph == this.graph && !unloadedFlag)
+        {
+            // trying to open the same graph that is already open, so return
+            // this is necessary to check because, for some reason I don't fully understand, the GraphProcessor has code that initializes the window an additional time
+            return;
+        }
+
+        unloadedFlag = false;
+        
+
+        base.InitializeGraph(graph);
+    }
+
     // Add the window in the editor menu
     //[MenuItem("Window/Test Graph")]
     public static BaseGraphWindow Open()
@@ -72,6 +92,9 @@ public class HCGraphWindow : BaseGraphWindow
     {
         if (graphView != null)
         {
+            Debug.Log("graphview is not null - doing cleanup");
+
+
             // pass the cleanup call to our graphView, which passes it to all nested pinned elements (e.g. the preview window)
             graphView.DoCleanup();
         }
@@ -81,18 +104,24 @@ public class HCGraphWindow : BaseGraphWindow
     {
         base.OnDisable();
 
+        Debug.Log("window disabled");
 
         // notify graph view that window is closing, so we can dispose preview scenes etc.
         GraphCleanup();
 
         // on disable, set graphview to null so that we know that next time the window opens, it knows it's opening fresh
-        graphView = null;
-        graph = null;
+        //graphView = null;
+        //graph = null;
+
+        unloadedFlag = true;
+
     }
 
     protected override void OnEnable()
     {
         base.OnEnable();
+
+        Debug.Log("window enabled");
 
     }
 

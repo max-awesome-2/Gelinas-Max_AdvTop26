@@ -5,7 +5,6 @@ using UnityEngine.SceneManagement;
 using UnityEditor.SceneManagement;
 using UnityEditor;
 
-[ContainsPinnedElement(typeof(PinnedPreviewElement))]
 public class PinnedPreviewView : PinnedElementView
 {
     private VisualElement camContainer;
@@ -14,6 +13,8 @@ public class PinnedPreviewView : PinnedElementView
     {
         title = "Preview";
     }
+
+    private PinnedPreview previewObject;
 
     protected override void Initialize(BaseGraphView graphView)
     {
@@ -40,10 +41,10 @@ public class PinnedPreviewView : PinnedElementView
     /// </summary>
     private void StartPreview()
     {
-        if (pinnedElement != null)
-        {
-            ((PinnedPreviewElement)pinnedElement).StartPreview();
-        }
+        if (previewObject == null) previewObject = new PinnedPreview();
+
+        previewObject.StartPreview();
+        
     }
 
     /// <summary>
@@ -51,10 +52,12 @@ public class PinnedPreviewView : PinnedElementView
     /// </summary>
     private void StopPreview()
     {
-        if (pinnedElement != null)
+        if (previewObject != null)
         {
-            ((PinnedPreviewElement)pinnedElement).StopPreview();
+            previewObject.StopPreview();
         }
+
+        previewObject = null;
     }
 
     /// <summary>
@@ -62,11 +65,29 @@ public class PinnedPreviewView : PinnedElementView
     /// </summary>
     private void RenderPreview()
     {
-        if (pinnedElement != null && camContainer != null)
+        if (previewObject != null && camContainer != null)
         {
-            ((PinnedPreviewElement)pinnedElement).RenderPreview(camContainer);
+            previewObject.RenderPreview(camContainer);
         }
     }
+
+    public override void OnClosed()
+    {
+        base.OnClosed();
+        StopPreview();
+    }
+
+    public override void OnOpened()
+    {
+        base.OnOpened();
+    }
+
+    public override void DoCleanup()
+    {
+        base.DoCleanup();
+        previewObject.DoCleanup();
+    }
+    
 }
 
 
