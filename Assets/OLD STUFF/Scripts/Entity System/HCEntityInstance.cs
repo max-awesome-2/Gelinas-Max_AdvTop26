@@ -602,7 +602,7 @@ public class HCEntityInstance : MonoBehaviour, IUpdateable
 
         this.doAutomaticSTUpdate = doAutomaticSTUpdate;
 
-        GameManager.instance.OnEntitySpawned(this);
+        commandHost.hcManager.OnEntitySpawned(this);
 
         spawned = true;
 
@@ -990,7 +990,7 @@ public class HCEntityInstance : MonoBehaviour, IUpdateable
         // wait a second - THIS MIGHT BE A PROBLEM!!
         // TODO: come back to this later... it's probably better to pass the manager from ExecuteUntilWait and use that.
         // but for now I'm not going to touch it in case I break something.
-        HCCommandHost manager = GameManager.instance.activeEntityManager;
+        HCCommandHost manager = inst.commandHost.hcManager.activeCommandHost;
 
         if (manager != null)
         {
@@ -1158,7 +1158,7 @@ public class HCEntityInstance : MonoBehaviour, IUpdateable
 
         
 
-        GotoStackInterrupt(commandHost.GetStackIndexById(GameManager.GetDespawnStack(despawnMode)));
+        GotoStackInterrupt(commandHost.GetStackIndexById(HCManager.GetDespawnStack(despawnMode)));
     }
 
     /// <summary>
@@ -1323,7 +1323,7 @@ public class HCEntityInstance : MonoBehaviour, IUpdateable
 
         foreach (string s in tags)
         {
-            GameManager.instance.OnTagRemoved(this, s);
+            commandHost.hcManager.OnTagRemoved(this, s);
         }
 
         tags.Clear();
@@ -1333,7 +1333,7 @@ public class HCEntityInstance : MonoBehaviour, IUpdateable
         Spawner.instance.ReturnToPool(gameObject, poolName);
 
         // notify GameManager so we get removed from the active entity list
-        GameManager.instance.OnEntityDespawned(this);
+        commandHost.hcManager.OnEntityDespawned(this);
 
         EnemyHealth e = GetComponent<EnemyHealth>();
 
@@ -1544,7 +1544,7 @@ public class HCEntityInstance : MonoBehaviour, IUpdateable
     public void AddTag(string tag)
     {
         tags.Add(tag);
-        GameManager.instance.OnTagAdded(this, tag);
+        commandHost.hcManager.OnTagAdded(this, tag);
     }
 
     public void FaceTowardsPlayer()

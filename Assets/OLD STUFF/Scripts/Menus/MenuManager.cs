@@ -18,7 +18,9 @@ public class MenuManager : MonoBehaviour
     #endregion
     [SerializeField] bool manualPauseAllowed = true;
 
-    [Header("UI References")]
+    [Header("Scene References")]
+    [SerializeField] HCManager hcManager;
+
     [SerializeField] Transform optionInstancesParent;
     [SerializeField] GameObject optionInstancePrefab, keybindOptionInstancePrefab, sliderOptionInstancePrefab;
     [SerializeField] TextMeshProUGUI menuTitleText, menuSubtitleText;
@@ -481,7 +483,7 @@ public class MenuManager : MonoBehaviour
 
                 case MenuOptionAction.StartFromBeginning:
                     OnUnpauseGame(false);
-                    GameManager.instance.RestartGame();
+                    hcManager.RestartGame();
                     break;
             }
         }

@@ -52,14 +52,19 @@ public class EntitySpawn
 
     public bool playShootSound = false;
 
-    public EntitySpawn(EntityType entityType, HCCommandHost p, int count, float directionOffset, int stackIndex)
+    private HCManager hcManager;
+
+    public EntitySpawn(EntityType entityType, HCCommandHost commandHost, int count, float directionOffset, int stackIndex)
     {
         this.eType = entityType;
         this.count = count;
         this.directionOffset = directionOffset;
-        parentEntityManager = p;
+        parentEntityManager = commandHost;
 
         this.stackIndex = stackIndex;
+
+        // set hcmanager reference
+        hcManager = commandHost.hcManager;
     }
 
     public void SpawnOne(int index, HCEntityInstance spawner, float additionalRadialOffset)
@@ -103,7 +108,7 @@ public class EntitySpawn
             {
                 float totalRadialOffset = radialOffset + radialOffsetIncrement * i + baseOffset;
 
-                SpawnOneReal(GameManager.instance.SpawnEntity(eType), index, spawner, totalRadialOffset, mirrorVals[0], mirrorVals[1], symmetryAxis, i);
+                SpawnOneReal(hcManager.SpawnEntity(eType), index, spawner, totalRadialOffset, mirrorVals[0], mirrorVals[1], symmetryAxis, i);
             }
         }
     }

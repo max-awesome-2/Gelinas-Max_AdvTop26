@@ -3,46 +3,14 @@ using Unity.Cinemachine;
 using System.Collections.Generic;
 using UnityEngine.InputSystem;
 
-public class PlayerController : MonoBehaviour
+public class PlayerController : HCPlayer
 {
-    #region Singleton
-
     public static PlayerController instance;
 
     private void Awake()
     {
         instance = this;
     }
-
-    #endregion
-
-    #region Static Accessors
-
-    public static float xPosition
-    {
-        get
-        {
-            return instance.transform.position.x;
-        }
-    }
-
-    public static float yPosition
-    {
-        get
-        {
-            return instance.transform.position.y;
-        }
-    }
-
-    public static Vector2 position
-    {
-        get
-        {
-            return instance.transform.position;
-        }
-    }
-
-    #endregion
 
     private static string BOMB_STACK_ID = "%BOMB%";
     
@@ -119,7 +87,7 @@ public class PlayerController : MonoBehaviour
         // destroy old shotmanager, create new one
         if (shotManager != null) Destroy(shotManager.gameObject);
 
-        shotManager = GameManager.instance.GetNewEntityManager();
+        shotManager = hcManager.GetNewEntityManager();
 
         // define stack for basic player shot definition (so we don't have to repeat this a bunch of times later)
         shotManager
@@ -198,11 +166,11 @@ public class PlayerController : MonoBehaviour
         
         // now that stacks are defined, we create the shot entity and bomb entity
      
-        shotEntity = GameManager.instance.SpawnEntity();
+        shotEntity = hcManager.SpawnEntity();
         shotEntity.InitEntity(shotManager, shotManager.GetStackIndexById(ConstructPowerTierStackIdentifier(0)), 0, 0, false); // start on power tier 0
         CommandeerEntity(shotEntity);
 
-        bombEntity = GameManager.instance.SpawnEntity();
+        bombEntity = hcManager.SpawnEntity();
         bombEntity.InitEntity(shotManager, 0, 0, 0, false);
         CommandeerEntity(bombEntity);
 
@@ -221,7 +189,7 @@ public class PlayerController : MonoBehaviour
       
         inst.destroyOnScreenExit = false; // keep it from self-destructing if the player hits the edge of the screen
         inst.SetVisible(false); // make invisible
-        inst.AddTag(GameManager.SPAWNER_TAG); // to make sure it doesn't despawn on DespawnAllBullets()
+        inst.AddTag(HCManager.SPAWNER_TAG); // to make sure it doesn't despawn on DespawnAllBullets()
         inst.col.enabled = false; // make intangible
         inst.gameObject.tag = "Untagged"; // remove default "Hostile" tag
         inst.gameObject.name = "PlayerShotEntityInst"; // change name to make it identifiable in scene

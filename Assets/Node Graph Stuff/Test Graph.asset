@@ -13,17 +13,77 @@ MonoBehaviour:
   m_Name: Test Graph
   m_EditorClassIdentifier: Assembly-CSharp::HCGraph
   serializedNodes: []
-  nodes: []
+  nodes:
+  - rid: 6380072710245450544
+  - rid: 6380072710245450545
   edges: []
   groups: []
   stackNodes: []
-  pinnedElements: []
+  pinnedElements:
+  - position:
+      serializedVersion: 2
+      x: 518
+      y: 63
+      width: 532
+      height: 494
+    opened: 0
+    editorType:
+      serializedType: PinnedPreviewView, Assembly-CSharp-Editor, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
   exposedParameters: []
   serializedParameterList: []
   stickyNotes: []
   nodeInspectorReference: {fileID: 0}
-  position: {x: 0, y: 0, z: 0}
-  scale: {x: 1, y: 1, z: 1}
+  position: {x: -53, y: 147, z: 0}
+  scale: {x: 0.7561437, y: 0.7561437, z: 1}
   references:
     version: 2
-    RefIds: []
+    RefIds:
+    - rid: 6380072710245450544
+      type: {class: StartNode, ns: , asm: Assembly-CSharp}
+      data:
+        nodeCustomName: 
+        _guid: 1e3b53a2-ba19-411d-b7ec-f31c101832ea
+        computeOrder: 0
+        position:
+          serializedVersion: 2
+          x: 183
+          y: 249
+          width: 150
+          height: 93
+        initialPosition:
+          serializedVersion: 2
+          x: 703
+          y: 408
+          width: 100
+          height: 100
+        expanded: 0
+        debug: 0
+        nodeLock: 0
+        processed: 0
+    - rid: 6380072710245450545
+      type: {class: AddOverlayBindingNode, ns: , asm: Assembly-CSharp}
+      data:
+        nodeCustomName: 
+        _guid: 11f79147-ec31-4fff-9202-99c8028a902b
+        computeOrder: 1
+        position:
+          serializedVersion: 2
+          x: 473
+          y: 234
+          width: 153
+          height: 184
+        initialPosition:
+          serializedVersion: 2
+          x: 467
+          y: 370
+          width: 100
+          height: 100
+        expanded: 0
+        debug: 0
+        nodeLock: 0
+        processed: 0
+        parseID: 0
+        combineType: 0
+        binding: 0
+        attr: 0

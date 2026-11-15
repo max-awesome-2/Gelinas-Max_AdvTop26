@@ -7,6 +7,15 @@ using static UnityEditor.PlayerSettings;
 
 public class HCCommandHost : MonoBehaviour
 {
+    // reference to this scene's hcManager object
+    public HCManager hcManager;
+
+    private void Start()
+    {
+        hcManager = GameObject.FindFirstObjectByType<HCManager>();
+    }
+
+
     #region Static Variables
 
     public static string MARKER_INDICATOR = "$";
@@ -413,10 +422,10 @@ public class HCCommandHost : MonoBehaviour
         else
         {
             // testing - just spawn 1 guy
-            HCEntityInstance i = GameManager.instance.SpawnEntity(eType);
+            HCEntityInstance i = hcManager.SpawnEntity(eType);
 
             i.transform.position = inst.transform.position;
-            i.InitEntity(GameManager.instance.activeEntityManager, in_newStackIndex, 0, 0);
+            i.InitEntity(hcManager.activeCommandHost, in_newStackIndex, 0, 0);
 
             return null;
         }
@@ -1577,7 +1586,7 @@ public class HCCommandHost : MonoBehaviour
         else
         {
             inst.tags.Remove(tag.GetParamValue(inst));
-            GameManager.instance.OnTagRemoved(inst, tag.GetParamValue(inst));
+            hcManager.OnTagRemoved(inst, tag.GetParamValue(inst));
             return null;
         }
     }
@@ -1725,7 +1734,7 @@ public class HCCommandHost : MonoBehaviour
         // runtime
         else
         {
-            GameManager.instance.DespawnAllBullets(bomb);
+            hcManager.DespawnAllBullets(bomb);
 
             return null;
         }

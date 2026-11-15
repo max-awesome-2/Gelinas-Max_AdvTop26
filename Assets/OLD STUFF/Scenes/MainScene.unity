@@ -791,7 +791,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &130354473
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1514,6 +1514,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   manualPauseAllowed: 1
+  hcManager: {fileID: 1662053285}
   optionInstancesParent: {fileID: 1192762736}
   optionInstancePrefab: {fileID: 6094123266081773122, guid: 82f80fafaf6d6c742bf6ee44297af7f8, type: 3}
   keybindOptionInstancePrefab: {fileID: 2663329322322959325, guid: a2abeda0201904470b616d5e8c989072, type: 3}
@@ -31915,7 +31916,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 297.59998, y: 0}
-  m_SizeDelta: {x: 1061.2709, y: 81}
+  m_SizeDelta: {x: 1061.2714, y: 81}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1212293160
 CanvasRenderer:
@@ -43204,7 +43205,7 @@ GameObject:
   - component: {fileID: 1662053287}
   - component: {fileID: 1662053288}
   m_Layer: 0
-  m_Name: GameManager
+  m_Name: HCManager
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -43224,7 +43225,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   entityInstancePrefab: {fileID: 2021464122797988479, guid: 92c4708ee68b58b4d96a55ad2137c0d1, type: 3}
   entityParentPrefab: {fileID: 1800712905157907741, guid: 2139055dedd4d6e4d9b3d4014577c0cc, type: 3}
-  activeEntityManager: {fileID: 0}
+  activeCommandHost: {fileID: 0}
   enableDebugHotkeys: 1
   graphToParse: {fileID: 11400000, guid: b6a1baa8dca39244480fb969ec0ce479, type: 2}
 --- !u!4 &1662053286
@@ -69591,6 +69592,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8d938397831eee9418e27fc5a72392f7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  hcManager: {fileID: 1662053285}
   collider: {fileID: 1049905962}
   respawnTime: 1
   invulnTime: 2.5

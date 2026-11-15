@@ -13,17 +13,215 @@ MonoBehaviour:
   m_Name: Hyperchain Graph
   m_EditorClassIdentifier: Assembly-CSharp::HCGraph
   serializedNodes: []
-  nodes: []
-  edges: []
+  nodes:
+  - rid: 6380072710245450543
+  - rid: 6380072710245450547
+  - rid: 6380072710245450548
+  - rid: 6380072710245450549
+  - rid: 6380072710245450550
+  - rid: 6380072710245450551
+  edges:
+  - _guid: e8313891-a2a5-4447-9450-ae630abf0934
+    owner: {fileID: 11400000}
+    inputNodeGUID: 594283d1-49b4-49d8-be60-290c3754e440
+    outputNodeGUID: 44323940-d1d7-4275-a052-83547cdcb0c5
+    inputFieldName: prev
+    outputFieldName: next
+    inputPortIdentifier: 
+    outputPortIdentifier: 
+  - _guid: f56772c3-7b99-4538-b86c-c6cc2ffda241
+    owner: {fileID: 11400000}
+    inputNodeGUID: d4b9bdec-642f-4b52-92a2-4772d9206f96
+    outputNodeGUID: 594283d1-49b4-49d8-be60-290c3754e440
+    inputFieldName: prev
+    outputFieldName: newFlow
+    inputPortIdentifier: 
+    outputPortIdentifier: 
+  - _guid: 1da5ce16-fc54-48c4-8db3-b7b90e3adcbf
+    owner: {fileID: 11400000}
+    inputNodeGUID: 9932b188-b45b-4ea5-89f1-9ebb8fb31d7a
+    outputNodeGUID: d4b9bdec-642f-4b52-92a2-4772d9206f96
+    inputFieldName: prev
+    outputFieldName: next
+    inputPortIdentifier: 
+    outputPortIdentifier: 
+  - _guid: 77094409-1918-4c72-b3d2-4d23c00d35b1
+    owner: {fileID: 11400000}
+    inputNodeGUID: 00d205f4-ad0f-460d-b641-601bf9d4600f
+    outputNodeGUID: 9932b188-b45b-4ea5-89f1-9ebb8fb31d7a
+    inputFieldName: prev
+    outputFieldName: next
+    inputPortIdentifier: 
+    outputPortIdentifier: 
+  - _guid: 40e0ac60-3a9b-4abc-b74a-41b8ddb85918
+    owner: {fileID: 11400000}
+    inputNodeGUID: f382466f-cd5a-46e0-9cb9-a1335305697e
+    outputNodeGUID: 00d205f4-ad0f-460d-b641-601bf9d4600f
+    inputFieldName: prev
+    outputFieldName: next
+    inputPortIdentifier: 
+    outputPortIdentifier: 
   groups: []
   stackNodes: []
-  pinnedElements: []
+  pinnedElements:
+  - position:
+      serializedVersion: 2
+      x: 626
+      y: 110
+      width: 150
+      height: 200
+    opened: 0
+    editorType:
+      serializedType: PinnedPreviewView, Assembly-CSharp-Editor, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
   exposedParameters: []
   serializedParameterList: []
   stickyNotes: []
   nodeInspectorReference: {fileID: 0}
-  position: {x: 0, y: 0, z: 0}
-  scale: {x: 1, y: 1, z: 1}
+  position: {x: -363, y: -100, z: 0}
+  scale: {x: 0.8695652, y: 0.8695652, z: 1}
   references:
     version: 2
-    RefIds: []
+    RefIds:
+    - rid: 6380072710245450543
+      type: {class: StartNode, ns: , asm: Assembly-CSharp}
+      data:
+        nodeCustomName: 
+        _guid: 44323940-d1d7-4275-a052-83547cdcb0c5
+        computeOrder: 0
+        position:
+          serializedVersion: 2
+          x: 137.52501
+          y: 301.13
+          width: 150
+          height: 93
+        initialPosition:
+          serializedVersion: 2
+          x: 283.01498
+          y: 317.4
+          width: 100
+          height: 100
+        expanded: 0
+        debug: 0
+        nodeLock: 0
+        processed: 0
+    - rid: 6380072710245450547
+      type: {class: SpawnOneNode, ns: , asm: Assembly-CSharp}
+      data:
+        nodeCustomName: 
+        _guid: 594283d1-49b4-49d8-be60-290c3754e440
+        computeOrder: 1
+        position:
+          serializedVersion: 2
+          x: 402.55005
+          y: 247.20006
+          width: 219
+          height: 160
+        initialPosition:
+          serializedVersion: 2
+          x: 405.95004
+          y: 445.05005
+          width: 100
+          height: 100
+        expanded: 0
+        debug: 0
+        nodeLock: 0
+        processed: 0
+        parseID: 0
+        in_newStackIndex: 0
+        eType: 0
+    - rid: 6380072710245450548
+      type: {class: SetFacingDirectionNode, ns: , asm: Assembly-CSharp}
+      data:
+        nodeCustomName: 
+        _guid: d4b9bdec-642f-4b52-92a2-4772d9206f96
+        computeOrder: 2
+        position:
+          serializedVersion: 2
+          x: 692.30005
+          y: 408.25003
+          width: 100
+          height: 100
+        initialPosition:
+          serializedVersion: 2
+          x: 692.30005
+          y: 408.25003
+          width: 100
+          height: 100
+        expanded: 0
+        debug: 0
+        nodeLock: 0
+        processed: 0
+        parseID: 0
+        value: 90
+    - rid: 6380072710245450549
+      type: {class: SetSpeedNode, ns: , asm: Assembly-CSharp}
+      data:
+        nodeCustomName: 
+        _guid: 9932b188-b45b-4ea5-89f1-9ebb8fb31d7a
+        computeOrder: 3
+        position:
+          serializedVersion: 2
+          x: 903.7001
+          y: 446.90005
+          width: 153
+          height: 136
+        initialPosition:
+          serializedVersion: 2
+          x: 906.2001
+          y: 486.45004
+          width: 100
+          height: 100
+        expanded: 0
+        debug: 0
+        nodeLock: 0
+        processed: 0
+        parseID: 0
+        value: 1
+    - rid: 6380072710245450550
+      type: {class: WaitNode, ns: , asm: Assembly-CSharp}
+      data:
+        nodeCustomName: 
+        _guid: 00d205f4-ad0f-460d-b641-601bf9d4600f
+        computeOrder: 4
+        position:
+          serializedVersion: 2
+          x: 1110.9001
+          y: 502.55005
+          width: 100
+          height: 100
+        initialPosition:
+          serializedVersion: 2
+          x: 1110.9001
+          y: 502.55005
+          width: 100
+          height: 100
+        expanded: 0
+        debug: 0
+        nodeLock: 0
+        processed: 0
+        parseID: 0
+        time: 3
+    - rid: 6380072710245450551
+      type: {class: DespawnNode, ns: , asm: Assembly-CSharp}
+      data:
+        nodeCustomName: 
+        _guid: f382466f-cd5a-46e0-9cb9-a1335305697e
+        computeOrder: 5
+        position:
+          serializedVersion: 2
+          x: 1350.1001
+          y: 556.60004
+          width: 100
+          height: 100
+        initialPosition:
+          serializedVersion: 2
+          x: 1350.1001
+          y: 556.60004
+          width: 100
+          height: 100
+        expanded: 0
+        debug: 0
+        nodeLock: 0
+        processed: 0
+        parseID: 0

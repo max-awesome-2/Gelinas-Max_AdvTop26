@@ -1,21 +1,14 @@
 using UnityEngine;
 using System.Collections.Generic;
 
-public class GameManager : MonoBehaviour
+public class HCManager : MonoBehaviour
 {
     #region Static Variables
     public static string SPAWNER_TAG = "spawner";
 
     #endregion
 
-    #region Singleton
-    public static GameManager instance;
 
-    private void Awake()
-    {
-        instance = this;
-    }
-    #endregion
 
     [SerializeField] private GameObject entityInstancePrefab, entityParentPrefab;
 
@@ -26,7 +19,7 @@ public class GameManager : MonoBehaviour
     private List<HCEntityInstance> activeEntities = new List<HCEntityInstance>();
 
     [HideInInspector]
-    public HCCommandHost activeEntityManager;
+    public HCCommandHost activeCommandHost;
 
     // the base instance that is executing all the base level stuff for the entity manager
     private HCEntityInstance parentInstance;
@@ -58,7 +51,7 @@ public class GameManager : MonoBehaviour
     /// </summary>
     private void LevelCleanup()
     {
-        if (activeEntityManager != null)
+        if (activeCommandHost != null)
         {
             //Destroy(activeEntityManager.gameObject);
         }
@@ -80,20 +73,20 @@ public class GameManager : MonoBehaviour
     void StartLevel(bool resetPlayer = true)
     {
 
-        activeEntityManager = CreateEntityManager();
+        activeCommandHost = CreateEntityManager();
 
-        activeEntityManager.SetVisible(false).SetCollideable(false);
+        activeCommandHost.SetVisible(false).SetCollideable(false);
 
 
         // parse the graph
-        StartCoroutine(RuntimeGraphParser.ProcessGraph(graphToParse, activeEntityManager));
+        StartCoroutine(RuntimeGraphParser.ProcessGraph(graphToParse, activeCommandHost));
 
 
         // spawn a host entity for the entity manager
         parentInstance = SpawnEntity();
         parentInstance.gameObject.name = "PARENT INSTANCE";
         parentInstance.AddTag(SPAWNER_TAG);
-        parentInstance.InitEntity(activeEntityManager, 0, 0, 0);
+        parentInstance.InitEntity(activeCommandHost, 0, 0, 0);
 
         if (resetPlayer)
         {
@@ -116,9 +109,9 @@ public class GameManager : MonoBehaviour
 
             if (Input.GetKeyDown(KeyCode.H))
             {
-                if (activeEntityManager != null)
+                if (activeCommandHost != null)
                 {
-                    activeEntityManager.PrintCurrentStackInfo();
+                    activeCommandHost.PrintCurrentStackInfo();
                 }
                 else
                 {
@@ -202,7 +195,9 @@ public class GameManager : MonoBehaviour
     /// <returns></returns>
     public HCCommandHost GetNewEntityManager()
     {
-        return Instantiate(entityParentPrefab).GetComponent<HCCommandHost>();
+        HCCommandHost host = Instantiate(entityParentPrefab).GetComponent<HCCommandHost>();
+        host.hcManager = this;
+        return host;
     }
 
     /// <summary>
