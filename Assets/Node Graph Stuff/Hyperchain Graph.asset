@@ -104,7 +104,7 @@ MonoBehaviour:
         expanded: 0
         debug: 0
         nodeLock: 0
-        processed: 0
+        processed: 1
     - rid: 6380072710245450547
       type: {class: SpawnOneNode, ns: , asm: Assembly-CSharp}
       data:
@@ -126,7 +126,7 @@ MonoBehaviour:
         expanded: 0
         debug: 0
         nodeLock: 0
-        processed: 0
+        processed: 1
         parseID: 0
         in_newStackIndex: 0
         eType: 0
@@ -151,7 +151,7 @@ MonoBehaviour:
         expanded: 0
         debug: 0
         nodeLock: 0
-        processed: 0
+        processed: 1
         parseID: 0
         value: 90
     - rid: 6380072710245450549
@@ -175,7 +175,7 @@ MonoBehaviour:
         expanded: 0
         debug: 0
         nodeLock: 0
-        processed: 0
+        processed: 1
         parseID: 0
         value: 1
     - rid: 6380072710245450550
@@ -199,7 +199,7 @@ MonoBehaviour:
         expanded: 0
         debug: 0
         nodeLock: 0
-        processed: 0
+        processed: 1
         parseID: 0
         time: 3
     - rid: 6380072710245450551
@@ -223,5 +223,5 @@ MonoBehaviour:
         expanded: 0
         debug: 0
         nodeLock: 0
-        processed: 0
+        processed: 1
         parseID: 0

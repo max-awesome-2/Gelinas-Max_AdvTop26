@@ -8,7 +8,7 @@ public class HCManager : MonoBehaviour
 
     #endregion
 
-
+    public HCPlayer player;
 
     [SerializeField] private GameObject entityInstancePrefab, entityParentPrefab;
 
@@ -73,7 +73,7 @@ public class HCManager : MonoBehaviour
     void StartLevel(bool resetPlayer = true)
     {
 
-        activeCommandHost = CreateEntityManager();
+        activeCommandHost = CreateCommandHost();
 
         activeCommandHost.SetVisible(false).SetCollideable(false);
 
@@ -85,16 +85,16 @@ public class HCManager : MonoBehaviour
         // spawn a host entity for the entity manager
         parentInstance = SpawnEntity();
         parentInstance.gameObject.name = "PARENT INSTANCE";
-        parentInstance.AddTag(SPAWNER_TAG);
         parentInstance.InitEntity(activeCommandHost, 0, 0, 0);
+        parentInstance.AddTag(SPAWNER_TAG);
 
         if (resetPlayer)
         {
-            PlayerController.instance.RespawnPlayer(false);
+            player.RespawnPlayer(false);
         }
 
         // setup player shots
-        PlayerController.instance.PlayerSetup();
+        player.PlayerSetup();
     }
 
     // Update is called once per frame
@@ -204,7 +204,7 @@ public class HCManager : MonoBehaviour
     /// Creates and returns the EntityManager that will handle the main game stack. Adds the despawn and despawn_sweep stacks before returning.
     /// </summary>
     /// <returns></returns>
-    private HCCommandHost CreateEntityManager()
+    private HCCommandHost CreateCommandHost()
     {
         HCCommandHost e = GetNewEntityManager();
 

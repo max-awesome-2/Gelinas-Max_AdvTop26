@@ -20,7 +20,7 @@ public static class GameContextUtilities
     {
         get
         {
-            return PlayerController.instance.transform.position;
+            return HCCommandHost.activeCommandHost.hcManager.player.transform.position;
         }
     }
 

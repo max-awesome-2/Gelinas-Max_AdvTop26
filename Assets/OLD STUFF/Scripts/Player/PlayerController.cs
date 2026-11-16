@@ -76,7 +76,7 @@ public class PlayerController : HCPlayer
         visualsParent.SetActive(false);
     }
 
-    public void PlayerSetup()
+    public override void PlayerSetup()
     {
         transform.position = respawnStartMarker.position;
 
@@ -350,7 +350,7 @@ public class PlayerController : HCPlayer
         respawnTimer = Time.time;
     }
 
-    public void RespawnPlayer(bool doInvuln)
+    public override void RespawnPlayer(bool doInvuln)
     {
         dead = false;
         collider.enabled = true;

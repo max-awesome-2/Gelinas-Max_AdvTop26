@@ -54,6 +54,8 @@ public class EntitySpawn
 
     private HCManager hcManager;
 
+    private HCPlayer player;
+
     public EntitySpawn(EntityType entityType, HCCommandHost commandHost, int count, float directionOffset, int stackIndex)
     {
         this.eType = entityType;
@@ -65,13 +67,14 @@ public class EntitySpawn
 
         // set hcmanager reference
         hcManager = commandHost.hcManager;
+        player = hcManager.player;
     }
 
     public void SpawnOne(int index, HCEntityInstance spawner, float additionalRadialOffset)
     {
         float radialOffsetIncrement = 360f / radialSymmetryCopyCount;
 
-        float playerFacingOffset = pointAtPlayer ? Utilities.VectorToAngle((PlayerController.instance.transform.position - spawner.transform.position).normalized) : 0;
+        float playerFacingOffset = pointAtPlayer ? Utilities.VectorToAngle((player.transform.position - spawner.transform.position).normalized) : 0;
 
         // the 'base offset' refers the the angle which will make up the main symmetry axis for any bullets spawned from this spawn
         float baseOffset = playerFacingOffset + directionOffset + additionalRadialOffset; // TODO: evaluate whether additional radial offset should be included here... i think so?
@@ -156,7 +159,7 @@ public class EntitySpawn
         inst.InitEntity(parentEntityManager, stackIndex, index, radialSymmetryIndex);
         inst.ComputePosition();
 
-        if (playerSafeguard && Vector2.Distance((Vector2)inst.transform.position, (Vector2)PlayerController.instance.transform.position) <= HCEntityInstance.SHOT_SPAWN_SAFE_DISTANCE)
+        if (playerSafeguard && Vector2.Distance((Vector2)inst.transform.position, (Vector2)player.transform.position) <= HCEntityInstance.SHOT_SPAWN_SAFE_DISTANCE)
         {
             // player safeguard - never spawn bullets ON TOP of the player
             inst.DespawnInstant();

@@ -34,4 +34,21 @@ public class HCPlayer : MonoBehaviour
     [Tooltip("Ensure this is set to refer to the scene's HCManager.")]
     [SerializeField]
     protected HCManager hcManager;
+
+    /// <summary>
+    /// Put any code necessary to setup the player object in here.
+    /// </summary>
+    public virtual void PlayerSetup()
+    {
+
+    }
+
+    /// <summary>
+    /// This is called when the player initially spawns or respawns.
+    /// doInvuln indicates whether the player should spawn invulnerable.
+    /// </summary>
+    public virtual void RespawnPlayer(bool doInvuln)
+    {
+
+    }
 }

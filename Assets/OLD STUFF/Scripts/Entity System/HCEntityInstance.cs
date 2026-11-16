@@ -231,6 +231,11 @@ public class HCEntityInstance : MonoBehaviour, IUpdateable
     public HCCommandHost commandHost;
 
     /// <summary>
+    /// The player object (retrieved from commandHost.hcManager).
+    /// </summary>
+    public HCPlayer player;
+
+    /// <summary>
     /// The traversal that is currently being executed.
     /// This is stored so that behaviour commands can reference the current traversal without each of them having to take it as a parameter.
     /// </summary>
@@ -607,6 +612,7 @@ public class HCEntityInstance : MonoBehaviour, IUpdateable
         spawned = true;
 
         this.commandHost = commandHost;
+        player = commandHost.hcManager.player;
 
         // get component references
         spriteRen = GetComponent<SpriteRenderer>();
@@ -1549,7 +1555,7 @@ public class HCEntityInstance : MonoBehaviour, IUpdateable
 
     public void FaceTowardsPlayer()
     {
-        SetFloat(EntityFloatAttribute.movementDirection, Utilities.VectorToAngle((PlayerController.instance.transform.position - transform.position).normalized));
+        SetFloat(EntityFloatAttribute.movementDirection, Utilities.VectorToAngle((player.transform.position - transform.position).normalized));
     }
 
     /// <summary>
