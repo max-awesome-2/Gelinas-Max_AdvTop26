@@ -34,6 +34,8 @@ public class PinnedPreview
 
     private GameObject previewTemplateSceneInstance;
 
+    private float cameraDistance = 20f;
+
 
     public void StartPreview()
     {
@@ -62,17 +64,17 @@ public class PinnedPreview
         previewCam = new EditorWindowCamera();
         EditorSceneManager.MoveGameObjectToScene(previewCam.camObject, previewScene);
         previewCam.camera.scene = previewScene;
-        previewCam.transform.position = new Vector3(0, 0, -10);
+        previewCam.transform.position = new Vector3(0, 0, -cameraDistance);
 
         // create updateables list
         updateables = new List<IUpdateable>();
 
         // grab spawner and give it a reference to the updateables list
-        Spawner spawner = previewTemplateSceneInstance.transform.Find("OffsetParent/Managers/Spawner").GetComponent<Spawner>();
+        Spawner spawner = previewTemplateSceneInstance.transform.Find("Managers/Spawner").GetComponent<Spawner>();
         spawner.SetEditorUpdateablesList(updateables);
 
         // grab the hcManager
-        HCManager manager = previewTemplateSceneInstance.transform.Find("OffsetParent/Managers/HCManager").GetComponent<HCManager>();
+        HCManager manager = previewTemplateSceneInstance.transform.Find("Managers/HCManager").GetComponent<HCManager>();
 
         // set its graph to our graph
         // TODO: figure out how to get a reference to the graph in here
@@ -98,17 +100,17 @@ public class PinnedPreview
         if (previewSceneOpen)
         {
             // Update editor time
-            timer.UpdateTime((float deltaTime, float timeSinceStart) =>
+            timer.UpdateTime((EditorUpdateUtility timer) =>
             {
-                Debug.Log("dt: " + deltaTime);
 
                 // update all updateable entities
                 for (int i = updateables.Count - 1; i >= 0; i--)
                 {
-                    Debug.Log("UPDATING UPDATEABLE: " + i);
-                    updateables[i].DoUpdateBehaviour(deltaTime, timeSinceStart);
+                    updateables[i].DoUpdateBehaviour(timer);
                 }
 
+                // update leantween
+                LeanTween.update(timer);
             });
 
             // render the camera view

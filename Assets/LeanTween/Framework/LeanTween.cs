@@ -144,6 +144,7 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
 using UnityEngine;
 using System;
 using System.Collections.Generic;
+using UnityEditor.Rendering;
 
 public enum TweenAction{
     MOVE_X,
@@ -366,7 +367,7 @@ public class LeanTween : MonoBehaviour {
     }
 
     public void Update(){
-        LeanTween.update();
+        LeanTween.update(null);
     }
 
     #if UNITY_5_4_OR_NEWER
@@ -382,23 +383,35 @@ public class LeanTween : MonoBehaviour {
 
     private static int maxTweenReached;
 
-    public static void update() {
-        if(frameRendered != Time.frameCount){ // make sure update is only called once per frame
+    public static int frameCount;
+    public static float deltaTime;
+    public static float unscaledDeltaTime;
+
+    public static void update(EditorUpdateUtility timer) {
+
+        frameCount = timer == null ? Time.frameCount : timer.frameCount;
+        deltaTime = timer == null ? Time.deltaTime : timer.deltaTime;
+        unscaledDeltaTime = timer == null ? Time.unscaledDeltaTime : timer.unscaledDeltaTime;
+
+        if (frameRendered != frameCount){ // make sure update is only called once per frame
             init();
 
-            #if UNITY_3_5 || UNITY_4_0 || UNITY_4_0_1 || UNITY_4_1 || UNITY_4_2 || UNITY_4_3 || UNITY_4_5
+#if UNITY_3_5 || UNITY_4_0 || UNITY_4_0_1 || UNITY_4_1 || UNITY_4_2 || UNITY_4_3 || UNITY_4_5
             dtEstimated = Time.realtimeSinceStartup - previousRealTime;
             if(dtEstimated>0.2f) // a catch put in, when at the start sometimes this number can grow unrealistically large
             dtEstimated = 0.2f;
             previousRealTime = Time.realtimeSinceStartup;
-            #else
+#else
 
-            dtEstimated = dtEstimated<0f ? 0f : dtEstimated = Time.unscaledDeltaTime;
+            //dtEstimated = dtEstimated<0f ? 0f : dtEstimated = Time.unscaledDeltaTime;
+            dtEstimated = dtEstimated < 0f ? 0f : dtEstimated = unscaledDeltaTime;
 
             //      Debug.Log("Time.unscaledDeltaTime:"+Time.unscaledDeltaTime);
-            #endif
+#endif
 
-            dtActual = Time.deltaTime;
+            //dtActual = deltaTime;
+            dtActual = deltaTime;
+
             maxTweenReached = 0;
             finishedCnt = 0;
             // if(tweenMaxSearch>1500)
@@ -420,7 +433,7 @@ public class LeanTween : MonoBehaviour {
 
             // Debug.Log("maxTweenReached:"+maxTweenReached);
             tweenMaxSearch = maxTweenReached;
-            frameRendered = Time.frameCount;
+            frameRendered = frameCount;
 
             for(int i = 0; i < finishedCnt; i++){
                 j = tweensFinished[i];
@@ -483,7 +496,7 @@ public class LeanTween : MonoBehaviour {
                     LTGUI.destroy( tween._optional.ltRect.id );
                 }else{ // check if equal to tweenEmpty
                     if(tween.trans!=null && tween.trans.gameObject!=_tweenEmpty){
-                        Destroy(tween.trans.gameObject);
+                        DestroyImmediate(tween.trans.gameObject);
                     }
                 }
             }
@@ -2503,46 +2516,46 @@ public class LeanTween : MonoBehaviour {
             case LeanProp.localPosition:
                 d.optional.axis = d.trans.localPosition;
                 d.easeInternal = () => {
-                    d.optional.axis = LeanSmooth.damp(d.optional.axis, d.toTrans.localPosition, ref d.fromInternal, smoothTime, maxSpeed, Time.deltaTime);
+                    d.optional.axis = LeanSmooth.damp(d.optional.axis, d.toTrans.localPosition, ref d.fromInternal, smoothTime, maxSpeed, deltaTime);
                     d.trans.localPosition = d.optional.axis + d.toInternal;
                 }; break;
             case LeanProp.position:
                 d.diff = d.trans.position;
                 d.easeInternal = () => {
-                    d.optional.axis = LeanSmooth.damp(d.optional.axis, d.toTrans.position, ref d.fromInternal, smoothTime, maxSpeed, Time.deltaTime);
+                    d.optional.axis = LeanSmooth.damp(d.optional.axis, d.toTrans.position, ref d.fromInternal, smoothTime, maxSpeed, deltaTime);
                     d.trans.position = d.optional.axis + d.toInternal;
                 }; break;
             case LeanProp.localX: 
                 d.easeInternal = () => { 
-                    d.trans.LeanSetLocalPosX(LeanSmooth.damp(d.trans.localPosition.x, d.toTrans.localPosition.x, ref d.fromInternal.x, smoothTime, maxSpeed, Time.deltaTime)); 
+                    d.trans.LeanSetLocalPosX(LeanSmooth.damp(d.trans.localPosition.x, d.toTrans.localPosition.x, ref d.fromInternal.x, smoothTime, maxSpeed, deltaTime)); 
                 }; break;
             case LeanProp.localY:
                 d.easeInternal = () => {
-                    d.trans.LeanSetLocalPosY(LeanSmooth.damp(d.trans.localPosition.y, d.toTrans.localPosition.y, ref d.fromInternal.y, smoothTime, maxSpeed, Time.deltaTime));
+                    d.trans.LeanSetLocalPosY(LeanSmooth.damp(d.trans.localPosition.y, d.toTrans.localPosition.y, ref d.fromInternal.y, smoothTime, maxSpeed, deltaTime));
                 }; break;
             case LeanProp.localZ:
                 d.easeInternal = () => {
-                    d.trans.LeanSetLocalPosZ(LeanSmooth.damp(d.trans.localPosition.z, d.toTrans.localPosition.z, ref d.fromInternal.z, smoothTime, maxSpeed, Time.deltaTime));
+                    d.trans.LeanSetLocalPosZ(LeanSmooth.damp(d.trans.localPosition.z, d.toTrans.localPosition.z, ref d.fromInternal.z, smoothTime, maxSpeed, deltaTime));
                 }; break;
             case LeanProp.x:
                 d.easeInternal = () => {
-                    d.trans.LeanSetPosX(LeanSmooth.damp(d.trans.position.x, d.toTrans.position.x, ref d.fromInternal.x, smoothTime, maxSpeed, Time.deltaTime));
+                    d.trans.LeanSetPosX(LeanSmooth.damp(d.trans.position.x, d.toTrans.position.x, ref d.fromInternal.x, smoothTime, maxSpeed, deltaTime));
                 }; break;
             case LeanProp.y:
                 d.easeInternal = () => {
-                    d.trans.LeanSetPosY(LeanSmooth.damp(d.trans.position.y, d.toTrans.position.y, ref d.fromInternal.y, smoothTime, maxSpeed, Time.deltaTime));
+                    d.trans.LeanSetPosY(LeanSmooth.damp(d.trans.position.y, d.toTrans.position.y, ref d.fromInternal.y, smoothTime, maxSpeed, deltaTime));
                 }; break;
             case LeanProp.z:
                 d.easeInternal = () => { 
-                    d.trans.LeanSetPosZ(LeanSmooth.damp(d.trans.position.z, d.toTrans.position.z, ref d.fromInternal.z, smoothTime, maxSpeed, Time.deltaTime)); 
+                    d.trans.LeanSetPosZ(LeanSmooth.damp(d.trans.position.z, d.toTrans.position.z, ref d.fromInternal.z, smoothTime, maxSpeed, deltaTime)); 
                 }; break;
             case LeanProp.scale:
                 d.easeInternal = () => {
-                    d.trans.localScale = LeanSmooth.damp(d.trans.localScale, d.toTrans.localScale, ref d.fromInternal, smoothTime, maxSpeed, Time.deltaTime);
+                    d.trans.localScale = LeanSmooth.damp(d.trans.localScale, d.toTrans.localScale, ref d.fromInternal, smoothTime, maxSpeed, deltaTime);
                 }; break;
             case LeanProp.color:
                 d.easeInternal = () => {
-                    var col = LeanSmooth.damp(d.trans.LeanColor(), d.toTrans.LeanColor(), ref d.optional.color, smoothTime, maxSpeed, Time.deltaTime);
+                    var col = LeanSmooth.damp(d.trans.LeanColor(), d.toTrans.LeanColor(), ref d.optional.color, smoothTime, maxSpeed, deltaTime);
                     d.trans.GetComponent<Renderer>().material.color = col;
                 }; break;
         }
@@ -2572,46 +2585,46 @@ public class LeanTween : MonoBehaviour {
             case LeanProp.localPosition:
                 d.optional.axis = d.trans.localPosition;
                 d.easeInternal = () => {
-                    d.optional.axis = LeanSmooth.spring(d.optional.axis, d.toTrans.localPosition, ref d.fromInternal, smoothTime, maxSpeed, Time.deltaTime, friction, accelRate);
+                    d.optional.axis = LeanSmooth.spring(d.optional.axis, d.toTrans.localPosition, ref d.fromInternal, smoothTime, maxSpeed, deltaTime, friction, accelRate);
                     d.trans.localPosition = d.optional.axis + d.toInternal;
                 }; break;
             case LeanProp.position:
                 d.diff = d.trans.position;
                 d.easeInternal = () => {
-                    d.diff = LeanSmooth.spring(d.diff, d.toTrans.position, ref d.fromInternal, smoothTime, maxSpeed, Time.deltaTime, friction, accelRate);
+                    d.diff = LeanSmooth.spring(d.diff, d.toTrans.position, ref d.fromInternal, smoothTime, maxSpeed, deltaTime, friction, accelRate);
                     d.trans.position = d.diff;// + d.toInternal;
                 }; break;
             case LeanProp.localX:
                 d.easeInternal = () => {
-                    d.trans.LeanSetLocalPosX(LeanSmooth.spring(d.trans.localPosition.x, d.toTrans.localPosition.x, ref d.fromInternal.x, smoothTime, maxSpeed, Time.deltaTime, friction, accelRate));
+                    d.trans.LeanSetLocalPosX(LeanSmooth.spring(d.trans.localPosition.x, d.toTrans.localPosition.x, ref d.fromInternal.x, smoothTime, maxSpeed, deltaTime, friction, accelRate));
                 }; break;
             case LeanProp.localY:
                 d.easeInternal = () => {
-                    d.trans.LeanSetLocalPosY(LeanSmooth.spring(d.trans.localPosition.y, d.toTrans.localPosition.y, ref d.fromInternal.y, smoothTime, maxSpeed, Time.deltaTime, friction, accelRate));
+                    d.trans.LeanSetLocalPosY(LeanSmooth.spring(d.trans.localPosition.y, d.toTrans.localPosition.y, ref d.fromInternal.y, smoothTime, maxSpeed, deltaTime, friction, accelRate));
                 }; break;
             case LeanProp.localZ:
                 d.easeInternal = () => {
-                    d.trans.LeanSetLocalPosZ(LeanSmooth.spring(d.trans.localPosition.z, d.toTrans.localPosition.z, ref d.fromInternal.z, smoothTime, maxSpeed, Time.deltaTime, friction, accelRate));
+                    d.trans.LeanSetLocalPosZ(LeanSmooth.spring(d.trans.localPosition.z, d.toTrans.localPosition.z, ref d.fromInternal.z, smoothTime, maxSpeed, deltaTime, friction, accelRate));
                 }; break;
             case LeanProp.x:
                 d.easeInternal = () => {
-                    d.trans.LeanSetPosX(LeanSmooth.spring(d.trans.position.x, d.toTrans.position.x, ref d.fromInternal.x, smoothTime, maxSpeed, Time.deltaTime, friction, accelRate));
+                    d.trans.LeanSetPosX(LeanSmooth.spring(d.trans.position.x, d.toTrans.position.x, ref d.fromInternal.x, smoothTime, maxSpeed, deltaTime, friction, accelRate));
                 }; break;
             case LeanProp.y:
                 d.easeInternal = () => {
-                    d.trans.LeanSetPosY(LeanSmooth.spring(d.trans.position.y, d.toTrans.position.y, ref d.fromInternal.y, smoothTime, maxSpeed, Time.deltaTime, friction, accelRate));
+                    d.trans.LeanSetPosY(LeanSmooth.spring(d.trans.position.y, d.toTrans.position.y, ref d.fromInternal.y, smoothTime, maxSpeed, deltaTime, friction, accelRate));
                 }; break;
             case LeanProp.z:
                 d.easeInternal = () => {
-                    d.trans.LeanSetPosZ(LeanSmooth.spring(d.trans.position.z, d.toTrans.position.z, ref d.fromInternal.z, smoothTime, maxSpeed, Time.deltaTime, friction, accelRate));
+                    d.trans.LeanSetPosZ(LeanSmooth.spring(d.trans.position.z, d.toTrans.position.z, ref d.fromInternal.z, smoothTime, maxSpeed, deltaTime, friction, accelRate));
                 }; break;
             case LeanProp.scale:
                 d.easeInternal = () => {
-                    d.trans.localScale = LeanSmooth.spring(d.trans.localScale, d.toTrans.localScale, ref d.fromInternal, smoothTime, maxSpeed, Time.deltaTime, friction, accelRate);
+                    d.trans.localScale = LeanSmooth.spring(d.trans.localScale, d.toTrans.localScale, ref d.fromInternal, smoothTime, maxSpeed, deltaTime, friction, accelRate);
                 }; break;
             case LeanProp.color:
                 d.easeInternal = () => {
-                    var col = LeanSmooth.spring(d.trans.LeanColor(), d.toTrans.LeanColor(), ref d.optional.color, smoothTime, maxSpeed, Time.deltaTime, friction, accelRate);
+                    var col = LeanSmooth.spring(d.trans.LeanColor(), d.toTrans.LeanColor(), ref d.optional.color, smoothTime, maxSpeed, deltaTime, friction, accelRate);
                     d.trans.GetComponent<Renderer>().material.color = col;
                 }; break;
         }
@@ -2642,45 +2655,45 @@ public class LeanTween : MonoBehaviour {
             case LeanProp.localPosition:
                 d.optional.axis = d.trans.localPosition;
                 d.easeInternal = () => {
-                    d.optional.axis = LeanSmooth.bounceOut(d.optional.axis, d.toTrans.localPosition, ref d.fromInternal, smoothTime, maxSpeed, Time.deltaTime, friction, accelRate, hitDamping);
+                    d.optional.axis = LeanSmooth.bounceOut(d.optional.axis, d.toTrans.localPosition, ref d.fromInternal, smoothTime, maxSpeed, deltaTime, friction, accelRate, hitDamping);
                     d.trans.localPosition = d.optional.axis + d.toInternal;
                 }; break;
             case LeanProp.position:
                 d.easeInternal = () => {
-                    d.optional.axis = LeanSmooth.bounceOut(d.optional.axis, d.toTrans.position, ref d.fromInternal, smoothTime, maxSpeed, Time.deltaTime, friction, accelRate, hitDamping);
+                    d.optional.axis = LeanSmooth.bounceOut(d.optional.axis, d.toTrans.position, ref d.fromInternal, smoothTime, maxSpeed, deltaTime, friction, accelRate, hitDamping);
                     d.trans.position = d.optional.axis + d.toInternal;
                 }; break;
             case LeanProp.localX:
                 d.easeInternal = () => {
-                    d.trans.LeanSetLocalPosX(LeanSmooth.bounceOut(d.trans.localPosition.x, d.toTrans.localPosition.x, ref d.fromInternal.x, smoothTime, maxSpeed, Time.deltaTime, friction, accelRate, hitDamping));
+                    d.trans.LeanSetLocalPosX(LeanSmooth.bounceOut(d.trans.localPosition.x, d.toTrans.localPosition.x, ref d.fromInternal.x, smoothTime, maxSpeed, deltaTime, friction, accelRate, hitDamping));
                 }; break;
             case LeanProp.localY:
                 d.easeInternal = () => {
-                    d.trans.LeanSetLocalPosY(LeanSmooth.bounceOut(d.trans.localPosition.y, d.toTrans.localPosition.y, ref d.fromInternal.y, smoothTime, maxSpeed, Time.deltaTime, friction, accelRate, hitDamping));
+                    d.trans.LeanSetLocalPosY(LeanSmooth.bounceOut(d.trans.localPosition.y, d.toTrans.localPosition.y, ref d.fromInternal.y, smoothTime, maxSpeed, deltaTime, friction, accelRate, hitDamping));
                 }; break;
             case LeanProp.localZ:
                 d.easeInternal = () => {
-                    d.trans.LeanSetLocalPosZ(LeanSmooth.bounceOut(d.trans.localPosition.z, d.toTrans.localPosition.z, ref d.fromInternal.z, smoothTime, maxSpeed, Time.deltaTime, friction, accelRate, hitDamping));
+                    d.trans.LeanSetLocalPosZ(LeanSmooth.bounceOut(d.trans.localPosition.z, d.toTrans.localPosition.z, ref d.fromInternal.z, smoothTime, maxSpeed, deltaTime, friction, accelRate, hitDamping));
                 }; break;
             case LeanProp.x:
                 d.easeInternal = () => {
-                    d.trans.LeanSetPosX(LeanSmooth.bounceOut(d.trans.position.x, d.toTrans.position.x, ref d.fromInternal.x, smoothTime, maxSpeed, Time.deltaTime, friction, accelRate, hitDamping));
+                    d.trans.LeanSetPosX(LeanSmooth.bounceOut(d.trans.position.x, d.toTrans.position.x, ref d.fromInternal.x, smoothTime, maxSpeed, deltaTime, friction, accelRate, hitDamping));
                 }; break;
             case LeanProp.y:
                 d.easeInternal = () => {
-                    d.trans.LeanSetPosY(LeanSmooth.bounceOut(d.trans.position.y, d.toTrans.position.y, ref d.fromInternal.y, smoothTime, maxSpeed, Time.deltaTime, friction, accelRate, hitDamping));
+                    d.trans.LeanSetPosY(LeanSmooth.bounceOut(d.trans.position.y, d.toTrans.position.y, ref d.fromInternal.y, smoothTime, maxSpeed, deltaTime, friction, accelRate, hitDamping));
                 }; break;
             case LeanProp.z:
                 d.easeInternal = () => {
-                    d.trans.LeanSetPosZ(LeanSmooth.bounceOut(d.trans.position.z, d.toTrans.position.z, ref d.fromInternal.z, smoothTime, maxSpeed, Time.deltaTime, friction, accelRate, hitDamping));
+                    d.trans.LeanSetPosZ(LeanSmooth.bounceOut(d.trans.position.z, d.toTrans.position.z, ref d.fromInternal.z, smoothTime, maxSpeed, deltaTime, friction, accelRate, hitDamping));
                 }; break;
             case LeanProp.scale:
                 d.easeInternal = () => {
-                    d.trans.localScale = LeanSmooth.bounceOut(d.trans.localScale, d.toTrans.localScale, ref d.fromInternal, smoothTime, maxSpeed, Time.deltaTime, friction, accelRate, hitDamping);
+                    d.trans.localScale = LeanSmooth.bounceOut(d.trans.localScale, d.toTrans.localScale, ref d.fromInternal, smoothTime, maxSpeed, deltaTime, friction, accelRate, hitDamping);
                 }; break;
             case LeanProp.color:
                 d.easeInternal = () => {
-                    var col = LeanSmooth.bounceOut(d.trans.LeanColor(), d.toTrans.LeanColor(), ref d.optional.color, smoothTime, maxSpeed, Time.deltaTime, friction, accelRate, hitDamping);
+                    var col = LeanSmooth.bounceOut(d.trans.LeanColor(), d.toTrans.LeanColor(), ref d.optional.color, smoothTime, maxSpeed, deltaTime, friction, accelRate, hitDamping);
                     d.trans.GetComponent<Renderer>().material.color = col;
                 }; break;
         }
@@ -4056,7 +4069,7 @@ public class LTGUI {
             //Debug.Log("buttonLevels["+i+"]:"+buttonLevels[i]);
             if(buttonLevels[i]>=0){
                 //Debug.Log("buttonLastFrame["+i+"]:"+buttonLastFrame[i]+" Time.frameCount:"+Time.frameCount);
-                if( buttonLastFrame[i] + 1 < Time.frameCount ){ // It has to have been visible within the current, or
+                if( buttonLastFrame[i] + 1 < LeanTween.frameCount ){ // It has to have been visible within the current, or
                     buttonLevels[i] = -1;
                     // Debug.Log("resetting i:"+i);
                 }else{
@@ -4079,7 +4092,7 @@ public class LTGUI {
                 wasAddedToList = true;
                 buttonLevels[i] = depth;
                 buttons[i] = rect;
-                buttonLastFrame[i] = Time.frameCount;
+                buttonLastFrame[i] = LeanTween.frameCount;
             }
         }
 

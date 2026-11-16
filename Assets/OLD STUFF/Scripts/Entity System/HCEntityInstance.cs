@@ -649,7 +649,7 @@ public class HCEntityInstance : Poolable, IUpdateable
         if (!isEditorInstance)
         {
             // if we're in play mode, update normally.
-            DoUpdateBehaviour(Time.deltaTime, Time.time);
+            DoUpdateBehaviour(null);
         }
 
     }
@@ -661,17 +661,17 @@ public class HCEntityInstance : Poolable, IUpdateable
     /// <summary>
     /// Contains the behaviour that should be executed on update.
     /// </summary>
-    public void DoUpdateBehaviour(float deltaTime, float timeSinceStart)
+    public void DoUpdateBehaviour(EditorUpdateUtility timer)
     {
         if (!gameObject.activeSelf) return;
 
         // cache deltatime and time values for functions outside of the update function to use if they need 
-        this.deltaTime = deltaTime;
-        timeSinceSpawn = timeSinceStart;
+        this.deltaTime = timer == null ? Time.deltaTime : timer.deltaTime;
+        timeSinceStart = timer == null ? Time.time : timer.time;
 
         if (!spawned) return;
          
-        if (activeAnim != null && timeSinceStart > nextAnimFrameTimer)
+        if (activeAnim != null && timeSinceSpawn > nextAnimFrameTimer)
         {
             DisplayFrame(activeAnim, animFrameIndex + 1);
         }

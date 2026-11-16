@@ -13,10 +13,16 @@ public class EditorUpdateUtility
     /// </summary>
     public float deltaTime;
 
+    public float unscaledDeltaTime;
+
+    public float timeScale = 1;
+
     /// <summary>
     /// The amount of time that has passed since the utility began tracking time.
     /// </summary>
-    public float timeSinceStart;
+    public float time;
+
+    public float unscaledTime;
 
     /// <summary>
     /// The absolute editor time that the utility started counting time at.
@@ -48,17 +54,17 @@ public class EditorUpdateUtility
     /// </summary>
     private float frameTime;
 
+    public int frameCount;
+
 
     /// <summary>
     /// Updates the public time and deltaTime values.
     /// If a function is provided, calls it according to the provided framerate cap.
     /// </summary>
-    public void UpdateTime(System.Action<float, float> updateAction)
+    public void UpdateTime(System.Action<EditorUpdateUtility> updateAction)
     {
         // get the current time
         float currentEditorTime = (float)EditorApplication.timeSinceStartup - startTime;
-
-        timeSinceStart = currentEditorTime;
 
         if (!initialEditorTimeSet)
         {
@@ -74,12 +80,21 @@ public class EditorUpdateUtility
         // if we've hit one frame's worth of time, consume that much time from the accumulator and execute the update action once
         while (timeAccumulated >= frameTime)
         {
+            unscaledDeltaTime = timeAccumulated;
+            deltaTime = timeAccumulated * timeScale;
+
+            time += deltaTime;
+            unscaledTime += unscaledDeltaTime;            
+
             if (updateAction != null)
             {
-                updateAction(timeAccumulated, timeSinceStart);
+                updateAction(this);
             }
 
             timeAccumulated = 0;
+
+            frameCount++;
+
 
         }
 
@@ -91,6 +106,9 @@ public class EditorUpdateUtility
     /// </summary>
     public void ResetTime()
     {
+        time = 0;
+        frameCount = 0;
+
         startTime = (float)EditorApplication.timeSinceStartup;
         lastFrameEditorTime = 0;
         timeAccumulated = 0;
