@@ -7,6 +7,8 @@ public class Spawner : MonoBehaviour
 {
     private bool poolsInitialized = false;
 
+    private List<IUpdateable> editorUpdateablesList;
+
     private void InitializePools()
     {
         // initialize pool dict and create pools
@@ -20,7 +22,7 @@ public class Spawner : MonoBehaviour
                     GameObject poolParent = new GameObject($"Pool: {pool.name}");
                     poolParent.transform.SetParent(transform);
 
-                    GameObjectPool p = new GameObjectPool(pool.prefab, pool.defaultSize, pool.maxSize, poolParent.transform);
+                    GameObjectPool p = new GameObjectPool(pool.prefab, pool.defaultSize, pool.maxSize, poolParent.transform, editorUpdateablesList);
 
                     poolDict[pool.name] = p;
                 }
@@ -109,5 +111,13 @@ public class Spawner : MonoBehaviour
                 if (pool.repoolAllOnGameReset) poolDict[pool.name].RepoolAllSpawned();
             }
         } 
+    }
+
+    /// <summary>
+    /// This is called from PinnedPreview when a preview scene is initialized.
+    /// </summary>
+    public void SetEditorUpdateablesList(List<IUpdateable> updateables)
+    {
+        editorUpdateablesList = updateables;
     }
 }

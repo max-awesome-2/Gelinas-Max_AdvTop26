@@ -69,7 +69,8 @@ public class BossHealth : EnemyHealth
     {
         parentInst.BreakCurrentPhase();
 
-        ParticleManager.instance.DoParticles(ParticleType.BossPhaseKilled, transform.position);
+        // TODO: once this is no longer a singleton, figure this out
+        //ParticleManager.instance.DoParticles(ParticleType.BossPhaseKilled, transform.position);
 
         invulnerable = true;
 

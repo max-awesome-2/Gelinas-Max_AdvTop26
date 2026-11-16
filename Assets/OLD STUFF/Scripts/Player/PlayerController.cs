@@ -323,7 +323,7 @@ public class PlayerController : HCPlayer
 
         // play sound, do particles
         AudioManager.PlaySound("player_death");
-        ParticleManager.instance.DoParticles(ParticleType.PlayerKilled, transform.position);
+        hcManager.particleManager.DoParticles(ParticleType.PlayerKilled, transform.position);
 
         // shake screen
         deathImpulseSource.GenerateImpulse();

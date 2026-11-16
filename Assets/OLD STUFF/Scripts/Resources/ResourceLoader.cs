@@ -4,19 +4,13 @@ using static TMPro.SpriteAssetUtilities.TexturePacker_JsonArray;
 
 public class ResourceLoader : MonoBehaviour
 {
-    #region Singleton
-    public static ResourceLoader instance;
-    #endregion
-
     private Dictionary<string, Sprite> spriteDict;
 
     private Dictionary<string, MicroAnim> microAnimDict;
 
-    private void Awake()
+    public void Initialize()
     {
         LeanTween.reset();
-
-        instance = this;
 
         // load sprites
         spriteDict = new Dictionary<string, Sprite>();
@@ -42,7 +36,6 @@ public class ResourceLoader : MonoBehaviour
             microAnimDict.Add(animName, m);
         }
     }
-
 
     public Sprite GetSprite(string spriteName)
     {

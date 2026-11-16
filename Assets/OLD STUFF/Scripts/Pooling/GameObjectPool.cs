@@ -17,12 +17,15 @@ public class GameObjectPool
 
     private List<GameObject> allActiveObjects = new List<GameObject>();
 
-    public GameObjectPool(GameObject prefab, int defSize, int maxSize, Transform parent)
+    private List<IUpdateable> updateablesList;
+
+    public GameObjectPool(GameObject prefab, int defaultSize, int maxSize, Transform parent, List<IUpdateable> updateablesList)
     {
         this.prefab = prefab;
-        this.defaultSize = defSize;
+        this.defaultSize = defaultSize;
         this.maxSize = maxSize;
         this.parent = parent;
+        this.updateablesList = updateablesList;
 
         pool = new ObjectPool<GameObject>(
             CreatePooledObject,
@@ -30,7 +33,7 @@ public class GameObjectPool
             OnReturnToPool,
             OnDestroyPooledObject,
             true,
-            defaultSize,
+            this.defaultSize,
             maxSize);
     }
 
@@ -40,6 +43,9 @@ public class GameObjectPool
         GameObject newObject = GameObject.Instantiate(prefab);
         newObject.name = prefab.name + " " + objectsSpawned;
         newObject.transform.SetParent(parent);
+
+        IUpdateable updateable = newObject.GetComponent<IUpdateable>();
+        if (updateable != null) updateablesList.Add(updateable);
 
         newObject.GetComponent<Poolable>().SetPool(this);
 

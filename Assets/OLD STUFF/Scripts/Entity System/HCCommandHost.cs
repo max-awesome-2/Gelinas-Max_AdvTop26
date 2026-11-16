@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Reflection;
 using Unity.VisualScripting;
+using UnityEditor;
 using UnityEngine;
 using static HCEntityInstance;
 using static UnityEditor.PlayerSettings;
@@ -1537,7 +1538,7 @@ public class HCCommandHost : MonoBehaviour
             inst.playOnEnd = goToAnim;
 
             // grab the anim from the resource loader
-            MicroAnim m = ResourceLoader.instance.GetMicroAnim(animName.GetParamValue(inst));
+            MicroAnim m = hcManager.resourceLoader.GetMicroAnim(animName.GetParamValue(inst));
 
             if (m != null)
             {
@@ -2443,7 +2444,7 @@ public class HCCommandHost : MonoBehaviour
         // runtime
         else
         {
-            ParticleManager.instance.DoParticles(particleType, inst.transform.position);
+            hcManager.particleManager.DoParticles(particleType, inst.transform.position);
 
             return null;
         }

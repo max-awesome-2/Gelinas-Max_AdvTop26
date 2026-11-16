@@ -6,12 +6,8 @@ public class ParticleManager : MonoBehaviour
 {
     #region Singleton
 
-    public static ParticleManager instance;
-
-    private void Awake()
+    public void Initialize()
     {
-        instance = this;
-
         // init systems dict (do this in awake instead of start)
         systemsDict = new Dictionary<ParticleType, ParticleTypeToSystemPair>();
 

@@ -1208,7 +1208,7 @@ public class HCEntityInstance : Poolable, IUpdateable
 
         // play death sound and death particles
         AudioManager.PlaySound("destroy");
-        ParticleManager.instance.DoParticles(ParticleType.EnemyDie, transform.position);
+        commandHost.hcManager.particleManager.DoParticles(ParticleType.EnemyDie, transform.position);
 
 
         if (onDeathStack == -1)
@@ -1259,7 +1259,7 @@ public class HCEntityInstance : Poolable, IUpdateable
             }
         }
 
-        ParticleManager.instance.DoParticles(ParticleType.EnemyShotDespawn, transform.position);
+        commandHost.hcManager.particleManager.DoParticles(ParticleType.EnemyShotDespawn, transform.position);
 
         if (spawnedBy != null)
         {
@@ -1533,7 +1533,7 @@ public class HCEntityInstance : Poolable, IUpdateable
     public void SetSprite(string spriteName)
     {
         // get sprite from ResourceLoader
-        Sprite spr = ResourceLoader.instance.GetSprite(spriteName);
+        Sprite spr = commandHost.hcManager.resourceLoader.GetSprite(spriteName);
         if (spr != null)
         {
             spriteRen.sprite = spr;
@@ -1564,7 +1564,7 @@ public class HCEntityInstance : Poolable, IUpdateable
             if (playOnEnd != "")
             {
                 index = 0;
-                activeAnim = ResourceLoader.instance.GetMicroAnim(playOnEnd);
+                activeAnim = commandHost.hcManager.resourceLoader.GetMicroAnim(playOnEnd);
                 playOnEnd = "";
             } else
             {

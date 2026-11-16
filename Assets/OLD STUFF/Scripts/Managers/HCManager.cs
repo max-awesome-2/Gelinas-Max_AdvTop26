@@ -14,6 +14,10 @@ public class HCManager : MonoBehaviour
 
     public PlayAreaManager playAreaManager;
 
+    public ParticleManager particleManager;
+
+    public ResourceLoader resourceLoader;
+
     [SerializeField] private GameObject entityInstancePrefab, entityParentPrefab;
 
     // tag management
@@ -43,7 +47,11 @@ public class HCManager : MonoBehaviour
     public void ManualStart()
     {
         // initialize other classes
+        resourceLoader.Initialize();
+
         playAreaManager.Initialize();
+
+        particleManager.Initialize();
 
         if (Curtain.instance != null)
         {
@@ -215,7 +223,7 @@ public class HCManager : MonoBehaviour
     /// <returns></returns>
     public HCCommandHost GetNewEntityManager()
     {
-        HCCommandHost host = Instantiate(entityParentPrefab).GetComponent<HCCommandHost>();
+        HCCommandHost host = Instantiate(entityParentPrefab, transform).GetComponent<HCCommandHost>();
         host.hcManager = this;
         return host;
     }

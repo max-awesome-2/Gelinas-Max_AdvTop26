@@ -61,9 +61,21 @@ public class PinnedPreview
         EditorSceneManager.MoveGameObjectToScene(previewCam.camObject, previewScene);
         previewCam.camera.scene = previewScene;
 
-        // TODO: create pools, add all entities to the updateables list
+        // create updateables list
         updateables = new List<IUpdateable>();
 
+        // grab spawner and give it a reference to the updateables list
+        Spawner spawner = prefabInstance.transform.Find("OffsetParent/Managers/Spawner").GetComponent<Spawner>();
+        spawner.SetEditorUpdateablesList(updateables);
+
+        // grab the hcManager
+        HCManager manager = prefabInstance.transform.Find("OffsetParent/Managers/HCManager").GetComponent<HCManager>();
+
+        // set its graph to our graph
+        // TODO: figure out how to get a reference to the graph in here
+
+        // manually start the game
+        manager.ManualStart();
     }
 
 
