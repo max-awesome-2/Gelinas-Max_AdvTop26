@@ -66,18 +66,13 @@ public class AudioManager : MonoBehaviour
     private List<PlaySoundInfo> soundsToPlayInfo;
     private List<string> soundsThisFrame;
 
-    private Spawner spawner;
+    public Spawner spawner;
 
     // audio player reserved for bgm tracks
     //public AudioSource musicPlayer;
     public List<NameSourcePair> loopPlayers;
 
     private Dictionary<string, AudioSource> loopPlayersDict;
-
-    public void SetPooler()
-    {
-        spawner = Spawner.instance;
-    }
 
     private void Awake()
     {
@@ -91,8 +86,6 @@ public class AudioManager : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        spawner = Spawner.instance;
-
         soundsToPlayInfo = new List<PlaySoundInfo>();
         soundsThisFrame = new List<string>();
 

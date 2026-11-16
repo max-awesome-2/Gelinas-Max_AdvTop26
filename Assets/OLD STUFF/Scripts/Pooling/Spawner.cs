@@ -5,13 +5,9 @@ using System.Linq;
 
 public class Spawner : MonoBehaviour
 {
-    #region Singleton
-    public static Spawner instance;
 
     private void Awake()
     {
-        instance = this;
-
         // initialize pool dict and create pools
         poolDict = new Dictionary<string, GameObjectPool>();
 
@@ -30,8 +26,6 @@ public class Spawner : MonoBehaviour
             }
         }
     }
-
-    #endregion
 
     [System.Serializable]
     public class PoolCategory
@@ -67,19 +61,6 @@ public class Spawner : MonoBehaviour
         {
             Debug.LogError($"No pool found with name '{poolName}'");
             return null;
-        }
-    }
-
-    public void ReturnToPool(GameObject g, string poolName)
-    {
-
-        if (poolDict.ContainsKey(poolName))
-        {
-            poolDict[poolName].ReleaseObject(g);
-        }
-        else
-        {
-            Debug.LogError($"No pool found with name '{poolName}'");
         }
     }
 

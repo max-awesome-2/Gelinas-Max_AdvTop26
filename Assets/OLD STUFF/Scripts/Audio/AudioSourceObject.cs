@@ -3,14 +3,8 @@ using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
 
-public class AudioSourceObject : MonoBehaviour
+public class AudioSourceObject : Poolable
 {
-    private Spawner spawner;
-
-    private void Start()
-    {
-        spawner = Spawner.instance;
-    }
 
     public void Init(float lt)
     {
@@ -21,6 +15,6 @@ public class AudioSourceObject : MonoBehaviour
     {
         yield return new WaitForSecondsRealtime(lt);
 
-        spawner.ReturnToPool(gameObject, "AudioSourceObject");
+        pool.ReleaseObject(gameObject);
     }
 }

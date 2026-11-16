@@ -10,6 +10,8 @@ public class HCManager : MonoBehaviour
 
     public HCPlayer player;
 
+    public Spawner spawner;
+
     [SerializeField] private GameObject entityInstancePrefab, entityParentPrefab;
 
     // tag management
@@ -40,7 +42,7 @@ public class HCManager : MonoBehaviour
     public void RestartGame(bool resetPlayer = true)
     {
         LevelCleanup();
-        Spawner.instance.OnGameReset();
+        spawner.OnGameReset();
         StartLevel(resetPlayer);
         PlayerResourcesManager.instance.OnGameStart();
     }
@@ -144,8 +146,7 @@ public class HCManager : MonoBehaviour
     public HCEntityInstance SpawnEntity(EntityType eType = EntityType.Circle)
     {
         string s = Spawner.ENTITY_TYPE_NAME_PREFIX + eType.ToString();
-        HCEntityInstance inst = Spawner.instance.GetFromPool(s).GetComponent<HCEntityInstance>();
-        inst.SetPool(s);
+        HCEntityInstance inst = spawner.GetFromPool(s).GetComponent<HCEntityInstance>();
         return inst;
     }
 

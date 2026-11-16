@@ -16,6 +16,8 @@ public class PlayerResourcesManager : MonoBehaviour
 
     #endregion
 
+    [SerializeField] Spawner spawner;
+
     [Header("Lives")]
     [SerializeField] private int playerStartingLives = 3;
     public int playerLivesLeft = 0;
@@ -107,7 +109,7 @@ public class PlayerResourcesManager : MonoBehaviour
         // summon 1 power level pickup for each power tier
         for (int i = 0; i < Mathf.Min(Mathf.Max(minPowerLevelDrops, currentPowerTier), maxPowerLevelDrops); i++)
         {
-            GameObject powerLevelPickupInst = Spawner.instance.GetFromPool(powerLevelPickupPoolName);
+            GameObject powerLevelPickupInst = spawner.GetFromPool(powerLevelPickupPoolName);
 
             powerLevelPickupInst.transform.position = PlayerController.instance.transform.position;
             powerLevelPickupInst.GetComponent<Pickup>().InitPickup();

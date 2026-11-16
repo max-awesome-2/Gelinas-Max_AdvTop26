@@ -9,7 +9,7 @@ using NUnit.Framework;
 using UnityEditor;
 #endif
 
-public class HCEntityInstance : MonoBehaviour, IUpdateable
+public class HCEntityInstance : Poolable, IUpdateable
 {
     #region Static Variables
     public static float ZERO_ANGLE_OFFSET = -90; // makes it so an angle of 0 is facing down
@@ -379,8 +379,6 @@ public class HCEntityInstance : MonoBehaviour, IUpdateable
 
     private bool isEditorInstance;
 
-    private string poolName;
-
     private string startSpriteName;
 
     private float movementDirection
@@ -594,11 +592,6 @@ public class HCEntityInstance : MonoBehaviour, IUpdateable
     public bool bombImmune = false;
 
     #endregion
-
-    public void SetPool(string poolName)
-    {
-        this.poolName = poolName;
-    }
 
     public void InitEntity(HCCommandHost commandHost, int stackIndex, int spawnIndex, int radialSymmetryIndex, bool doAutomaticSTUpdate = true, bool isEditorInstance = false)
     {
@@ -1231,7 +1224,7 @@ public class HCEntityInstance : MonoBehaviour, IUpdateable
     {
         for (int i = 0; i < count; i++)
         {
-            GameObject g = Spawner.instance.GetFromPool(poolName);
+            GameObject g = commandHost.hcManager.spawner.GetFromPool(poolName);
 
             if (g != null)
             {
@@ -1336,7 +1329,7 @@ public class HCEntityInstance : MonoBehaviour, IUpdateable
 
         //gameObject.name = "EntityInstance(Clone)";
 
-        Spawner.instance.ReturnToPool(gameObject, poolName);
+        pool.ReleaseObject(gameObject);
 
         // notify GameManager so we get removed from the active entity list
         commandHost.hcManager.OnEntityDespawned(this);

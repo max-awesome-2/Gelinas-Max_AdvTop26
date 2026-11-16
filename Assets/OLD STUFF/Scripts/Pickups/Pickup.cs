@@ -3,7 +3,7 @@ using UnityEngine;
 /// <summary>
 /// Parent class for all pickups.
 /// </summary>
-public class Pickup : MonoBehaviour
+public class Pickup : Poolable
 {
     public static string PICKUP_TAG = "Pickup";
 
@@ -121,6 +121,6 @@ public class Pickup : MonoBehaviour
     {
         initialized = false;
         transform.localScale = Vector3.one * maxScale;
-        Spawner.instance.ReturnToPool(gameObject, poolTag);
+        pool.ReleaseObject(gameObject);
     }
 }

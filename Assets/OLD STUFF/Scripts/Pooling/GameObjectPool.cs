@@ -41,6 +41,8 @@ public class GameObjectPool
         newObject.name = prefab.name + " " + objectsSpawned;
         newObject.transform.SetParent(parent);
 
+        newObject.GetComponent<Poolable>().SetPool(this);
+
         objectsSpawned++;
         return newObject;
     }
