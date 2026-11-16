@@ -76,10 +76,10 @@ public class EditorUpdateUtility
         {
             if (updateAction != null)
             {
-                updateAction(frameTime, timeSinceStart);
+                updateAction(timeAccumulated, timeSinceStart);
             }
 
-            timeAccumulated -= frameTime;
+            timeAccumulated = 0;
 
         }
 

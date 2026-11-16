@@ -32,6 +32,8 @@ public class PinnedPreview
 
     private EditorUpdateUtility timer;
 
+    private GameObject previewTemplateSceneInstance;
+
 
     public void StartPreview()
     {
@@ -51,25 +53,26 @@ public class PinnedPreview
         previewScene.name = "TEST PREVIEW SCENE";
 
         // retrieve template prefab and load an instance into the preview scene
-        GameObject prefabInstance = GameObject.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(PREVIEW_SCENE_TEMPLATE_PREFAB_PATH));
+        previewTemplateSceneInstance = GameObject.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(PREVIEW_SCENE_TEMPLATE_PREFAB_PATH));
 
         // move the instance to the scene
-        EditorSceneManager.MoveGameObjectToScene(prefabInstance, previewScene);
+        EditorSceneManager.MoveGameObjectToScene(previewTemplateSceneInstance, previewScene);
 
         // create the camera, move the gameobject to the scene, set its render scene to the preview scene
         previewCam = new EditorWindowCamera();
         EditorSceneManager.MoveGameObjectToScene(previewCam.camObject, previewScene);
         previewCam.camera.scene = previewScene;
+        previewCam.transform.position = new Vector3(0, 0, -10);
 
         // create updateables list
         updateables = new List<IUpdateable>();
 
         // grab spawner and give it a reference to the updateables list
-        Spawner spawner = prefabInstance.transform.Find("OffsetParent/Managers/Spawner").GetComponent<Spawner>();
+        Spawner spawner = previewTemplateSceneInstance.transform.Find("OffsetParent/Managers/Spawner").GetComponent<Spawner>();
         spawner.SetEditorUpdateablesList(updateables);
 
         // grab the hcManager
-        HCManager manager = prefabInstance.transform.Find("OffsetParent/Managers/HCManager").GetComponent<HCManager>();
+        HCManager manager = previewTemplateSceneInstance.transform.Find("OffsetParent/Managers/HCManager").GetComponent<HCManager>();
 
         // set its graph to our graph
         // TODO: figure out how to get a reference to the graph in here
@@ -97,9 +100,12 @@ public class PinnedPreview
             // Update editor time
             timer.UpdateTime((float deltaTime, float timeSinceStart) =>
             {
+                Debug.Log("dt: " + deltaTime);
+
                 // update all updateable entities
                 for (int i = updateables.Count - 1; i >= 0; i--)
                 {
+                    Debug.Log("UPDATING UPDATEABLE: " + i);
                     updateables[i].DoUpdateBehaviour(deltaTime, timeSinceStart);
                 }
 
@@ -129,9 +135,12 @@ public class PinnedPreview
         previewSceneOpen = false;
 
         // close scene to prevent memory leak - https://docs.unity3d.com/6000.6/Documentation/ScriptReference/SceneManagement.EditorSceneManager.NewPreviewScene.html
-        EditorSceneManager.ClosePreviewScene(previewScene);
+        GameObject.DestroyImmediate(previewTemplateSceneInstance);
+        previewTemplateSceneInstance = null;
         previewCam.Destroy();
         previewCam = null;
+        EditorSceneManager.ClosePreviewScene(previewScene);
+
     }
 
     public void DoCleanup()

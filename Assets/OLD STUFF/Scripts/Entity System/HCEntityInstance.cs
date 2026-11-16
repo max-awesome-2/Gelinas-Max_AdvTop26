@@ -663,6 +663,8 @@ public class HCEntityInstance : Poolable, IUpdateable
     /// </summary>
     public void DoUpdateBehaviour(float deltaTime, float timeSinceStart)
     {
+        if (!gameObject.activeSelf) return;
+
         // cache deltatime and time values for functions outside of the update function to use if they need 
         this.deltaTime = deltaTime;
         timeSinceSpawn = timeSinceStart;

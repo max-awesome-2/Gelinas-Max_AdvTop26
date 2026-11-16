@@ -66,8 +66,8 @@ MonoBehaviour:
   pinnedElements:
   - position:
       serializedVersion: 2
-      x: 84
-      y: 56
+      x: 14
+      y: 61
       width: 621
       height: 499
     opened: 1
@@ -78,8 +78,8 @@ MonoBehaviour:
   serializedParameterList: []
   stickyNotes: []
   nodeInspectorReference: {fileID: 0}
-  position: {x: -239, y: -1, z: 0}
-  scale: {x: 0.65751624, y: 0.65751624, z: 1}
+  position: {x: -35, y: 223, z: 0}
+  scale: {x: 0.18690714, y: 0.18690714, z: 1}
   references:
     version: 2
     RefIds:
