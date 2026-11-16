@@ -23,8 +23,6 @@ public class PinnedPreview
     /// </summary>
     private EditorWindowCamera previewCam;
 
-    private TestSpin TEST_spinningTriangle;
-
     /// <summary>
     /// Indicates whether the preview scene is currently active.
     /// </summary>
@@ -55,8 +53,6 @@ public class PinnedPreview
         // retrieve template prefab and load an instance into the preview scene
         GameObject prefabInstance = GameObject.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(PREVIEW_SCENE_TEMPLATE_PREFAB_PATH));
 
-        TEST_spinningTriangle = prefabInstance.GetComponentInChildren<TestSpin>();
-
         // move the instance to the scene
         EditorSceneManager.MoveGameObjectToScene(prefabInstance, previewScene);
 
@@ -67,9 +63,6 @@ public class PinnedPreview
 
         // TODO: create pools, add all entities to the updateables list
         updateables = new List<IUpdateable>();
-
-        // for now just add our test triangle
-        updateables.Add(TEST_spinningTriangle);
 
     }
 
@@ -127,7 +120,6 @@ public class PinnedPreview
         EditorSceneManager.ClosePreviewScene(previewScene);
         previewCam.Destroy();
         previewCam = null;
-        TEST_spinningTriangle = null;
     }
 
     public void DoCleanup()

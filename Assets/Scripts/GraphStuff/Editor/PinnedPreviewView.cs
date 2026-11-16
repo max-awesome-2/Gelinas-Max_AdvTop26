@@ -85,7 +85,7 @@ public class PinnedPreviewView : PinnedElementView
     public override void DoCleanup()
     {
         base.DoCleanup();
-        previewObject.DoCleanup();
+        if (previewObject != null) previewObject.DoCleanup();
     }
     
 }
