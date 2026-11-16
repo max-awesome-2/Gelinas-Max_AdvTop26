@@ -2,6 +2,8 @@ using GraphProcessor;
 using UnityEditor;
 using UnityEditor.Callbacks;
 using UnityEngine;
+using UnityEngine.UIElements;
+using static Codice.CM.WorkspaceServer.WorkspaceTreeDataStore;
 
 // Code taken from https://github.com/alelievr/NodeGraphProcessor/wiki/Graph-Window-API
 public class HCGraphWindow : BaseGraphWindow
@@ -31,6 +33,12 @@ public class HCGraphWindow : BaseGraphWindow
     public static BaseGraphWindow Open()
     {
         var graphWindow = GetWindow<HCGraphWindow>("Uhhh,", true, typeof(SceneView));
+
+        // https://discussions.unity.com/t/listen-to-keyboard-events-on-editorwindow/139180
+        graphWindow.rootVisualElement.RegisterCallback<KeyDownEvent>(evt =>
+        {
+            // TODO: pass through to pinnedpreview... somehow
+        });
 
         graphWindow.Show();
 

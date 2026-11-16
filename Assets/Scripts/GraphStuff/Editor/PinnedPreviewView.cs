@@ -34,6 +34,13 @@ public class PinnedPreviewView : PinnedElementView
         camContainer.style.flexGrow = 1;
         camContainer.style.flexShrink = 0;
         content.Add(camContainer);
+
+        Debug.Log("REGISTERING CALLBACK");
+        // https://discussions.unity.com/t/listen-to-keyboard-events-on-editorwindow/139180
+        content.RegisterCallback<KeyDownEvent>(evt =>
+        {
+            Debug.Log("key pressed: " + evt.keyCode);
+        });
     }
 
     /// <summary>

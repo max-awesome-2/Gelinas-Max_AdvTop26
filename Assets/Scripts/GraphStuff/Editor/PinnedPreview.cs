@@ -36,7 +36,6 @@ public class PinnedPreview
 
     private float cameraDistance = 20f;
 
-
     public void StartPreview()
     {
         if (previewSceneOpen)
