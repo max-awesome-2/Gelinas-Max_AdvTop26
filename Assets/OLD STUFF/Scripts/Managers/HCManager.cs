@@ -34,11 +34,17 @@ public class HCManager : MonoBehaviour
 
     private void Start()
     {
-        Curtain.instance.DoFrontCurtain(false, 1.5f).setEaseInQuad().setOnComplete(() =>
+        if (Curtain.instance != null)
+        {
+            Curtain.instance.DoFrontCurtain(false, 1.5f).setEaseInQuad().setOnComplete(() =>
+            {
+                RestartGame();
+            });
+        }
+        else
         {
             RestartGame();
-            
-        });
+        }
     }
 
     public void RestartGame(bool resetPlayer = true)
@@ -46,7 +52,7 @@ public class HCManager : MonoBehaviour
         LevelCleanup();
         spawner.OnGameReset();
         StartLevel(resetPlayer);
-        PlayerResourcesManager.instance.OnGameStart();
+        if (PlayerResourcesManager.instance != null) PlayerResourcesManager.instance.OnGameStart();
     }
 
     /// <summary>

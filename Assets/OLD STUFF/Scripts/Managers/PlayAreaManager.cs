@@ -187,6 +187,8 @@ public class PlayAreaManager : MonoBehaviour
 
     private void OnDrawGizmos()
     {
+        if (Camera.main == null) return;
+
         Vector3 mousePos = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
         mousePos.z = 0;
 

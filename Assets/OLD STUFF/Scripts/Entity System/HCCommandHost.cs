@@ -2246,7 +2246,7 @@ public class HCCommandHost : MonoBehaviour
         // runtime
         else
         {
-            AudioManager.PlaySound(soundName.GetParamValue(inst));
+            if (AudioManager.instance != null) AudioManager.PlaySound(soundName.GetParamValue(inst));
 
             return null;
         }
