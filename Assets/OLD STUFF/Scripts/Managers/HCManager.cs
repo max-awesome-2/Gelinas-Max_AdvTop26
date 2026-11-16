@@ -12,6 +12,8 @@ public class HCManager : MonoBehaviour
 
     public Spawner spawner;
 
+    public PlayAreaManager playAreaManager;
+
     [SerializeField] private GameObject entityInstancePrefab, entityParentPrefab;
 
     // tag management
@@ -224,7 +226,7 @@ public class HCManager : MonoBehaviour
         e.CreateNewStack()
             .SetStackIdentifer(HCEntityInstance.DESPAWN_SWEEP_STACK_IDENTIFIER)
             .Wait((System.Func<float>)(() => { /*return Utilities.Map(ct.myY, -ct.playAreaHeight / 2, ct.playAreaHeight / 2, 0.3f, 0f);*/
-                return Utilities.Map(Vector2.Distance(GameContextUtilities.myPos, GameContextUtilities.playerPos), 0, Mathf.Max(PlayAreaManager.width, PlayAreaManager.height), 0.5f, 0); // take longer to despawn the closer we are to the player
+                return Utilities.Map(Vector2.Distance(GameContextUtilities.myPos, GameContextUtilities.playerPos), 0, Mathf.Max(playAreaManager.width, playAreaManager.height), 0.5f, 0); // take longer to despawn the closer we are to the player
             }))
             .GotoStackByID(HCEntityInstance.DESPAWN_STACK_IDENTIFIER)
             .BackMeta();
@@ -233,7 +235,7 @@ public class HCManager : MonoBehaviour
         e.CreateNewStack()
             .SetStackIdentifer(HCEntityInstance.DESPAWN_BOMB_IDENTIFIER)
             .Wait((System.Func< float>)(() => { /*return Utilities.Map(ct.myY, -ct.playAreaHeight / 2, ct.playAreaHeight / 2, 0.3f, 0f);*/
-                return Utilities.Map(Vector2.Distance(GameContextUtilities.myPos, GameContextUtilities.playerPos), 0, Mathf.Max(PlayAreaManager.width, PlayAreaManager.height), 0, 0.5f); // take longer to despawn the further we are from the player
+                return Utilities.Map(Vector2.Distance(GameContextUtilities.myPos, GameContextUtilities.playerPos), 0, Mathf.Max(playAreaManager.width, playAreaManager.height), 0, 0.5f); // take longer to despawn the further we are from the player
             }))
             .GotoStackByID(HCEntityInstance.DESPAWN_STACK_IDENTIFIER)
             .BackMeta();

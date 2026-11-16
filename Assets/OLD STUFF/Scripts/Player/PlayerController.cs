@@ -260,13 +260,13 @@ public class PlayerController : HCPlayer
         Vector2 newPos = transform.position;
         newPos += (focusHeld ? focusSpeed : moveSpeed) * Time.deltaTime * move;
         
-        if (PlayAreaManager.instance.PointWithinPlayArea(newPos))
+        if (hcManager.playAreaManager.PointWithinPlayArea(newPos))
         {
             transform.position = newPos;
         }
         else
         {
-            transform.position = PlayAreaManager.instance.ConstrainWithinPlayArea(newPos);
+            transform.position = hcManager.playAreaManager.ConstrainWithinPlayArea(newPos);
         }
 
         if (animator != null)

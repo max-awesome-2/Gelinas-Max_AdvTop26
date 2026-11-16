@@ -43226,6 +43226,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   player: {fileID: 2014531092}
   spawner: {fileID: 1016024160}
+  playAreaManager: {fileID: 1994903582}
   entityInstancePrefab: {fileID: 2021464122797988479, guid: 92c4708ee68b58b4d96a55ad2137c0d1, type: 3}
   entityParentPrefab: {fileID: 1800712905157907741, guid: 2139055dedd4d6e4d9b3d4014577c0cc, type: 3}
   activeCommandHost: {fileID: 0}

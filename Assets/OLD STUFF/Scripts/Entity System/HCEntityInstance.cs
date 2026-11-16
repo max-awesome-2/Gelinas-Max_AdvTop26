@@ -739,7 +739,7 @@ public class HCEntityInstance : Poolable, IUpdateable
 
 
         // if this entity goes off the screen, despawn it
-        if (destroyOnScreenExit && !PlayAreaManager.instance.PointWithinPlayArea(transform.position))
+        if (destroyOnScreenExit && !commandHost.hcManager.playAreaManager.PointWithinPlayArea(transform.position))
         {
             DespawnInstant();
         }

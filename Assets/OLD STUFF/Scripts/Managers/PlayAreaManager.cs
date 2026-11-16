@@ -3,16 +3,6 @@ using UnityEngine.InputSystem;
 
 public class PlayAreaManager : MonoBehaviour
 {
-    #region Singleton
-
-    public static PlayAreaManager instance;
-
-    private void Awake()
-    {
-        instance = this;
-    }
-
-    #endregion
 
     /// <summary>
     /// The play area sprite.
@@ -22,7 +12,7 @@ public class PlayAreaManager : MonoBehaviour
     [SerializeField] private PolygonCollider2D playAreaCollider;
     private Bounds playAreaBounds;
 
-    public static Vector2 size
+    public Vector2 size
     {
         get
         {
@@ -30,51 +20,51 @@ public class PlayAreaManager : MonoBehaviour
         }
     }
 
-    public static float width
+    public float width
     {
         get
         {
-            return instance.GetBounds().extents.x * 2; 
+            return GetBounds().extents.x * 2; 
         }
     }
 
-    public static float height
+    public float height
     {
         get
         {
-            return instance.GetBounds().extents.y * 2;
+            return GetBounds().extents.y * 2;
         }
     }
 
-    public static float leftBound
+    public float leftBound
     {
         get
         {
-            return instance.GetBounds().min.x;
+            return GetBounds().min.x;
         }
     }
 
-    public static float rightBound
+    public float rightBound
     {
         get
         {
-            return instance.GetBounds().max.x;
+            return GetBounds().max.x;
         }
     }
 
-    public static float bottomBound
+    public float bottomBound
     {
         get
         {
-            return instance.GetBounds().min.y;
+            return GetBounds().min.y;
         }
     }
 
-    public static float topBound
+    public float topBound
     {
         get
         {
-            return instance.GetBounds().max.y;
+            return GetBounds().max.y;
         }
     }
 
