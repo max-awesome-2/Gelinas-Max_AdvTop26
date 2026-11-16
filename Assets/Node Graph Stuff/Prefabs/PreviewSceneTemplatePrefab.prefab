@@ -49888,25 +49888,6 @@ MonoBehaviour:
       repoolAllOnGameReset: 0
       defaultSize: 250
       maxSize: 1000
-  - categoryName: Audio
-    pools:
-    - name: AudioSourceObject
-      prefab: {fileID: 4102623021393041015, guid: 00fde2ce996599b4c9984c952ea805f0, type: 3}
-      repoolAllOnGameReset: 0
-      defaultSize: 25
-      maxSize: 50
-  - categoryName: Pickups
-    pools:
-    - name: PowerPickup
-      prefab: {fileID: 6494710855870621588, guid: ffd4fbefbcfe4274fa42a72c119a3b8a, type: 3}
-      repoolAllOnGameReset: 1
-      defaultSize: 50
-      maxSize: 200
-    - name: PowerLevelPickup
-      prefab: {fileID: 880979399917255316, guid: f1cf20a32670ef34b9a30beb174bf907, type: 3}
-      repoolAllOnGameReset: 1
-      defaultSize: 10
-      maxSize: 20
 --- !u!1 &7942675582197349139
 GameObject:
   m_ObjectHideFlags: 0

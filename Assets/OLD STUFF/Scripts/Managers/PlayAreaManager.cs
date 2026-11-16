@@ -68,10 +68,8 @@ public class PlayAreaManager : MonoBehaviour
         }
     }
 
-    private void Start()
+    public void Initialize()
     {
-        playAreaBounds = playAreaSprite.bounds;
-        playAreaCollider = playAreaSprite.GetComponent<PolygonCollider2D>();
 
     }
 

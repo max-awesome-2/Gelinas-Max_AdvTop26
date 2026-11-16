@@ -10,12 +10,6 @@ public class HCCommandHost : MonoBehaviour
     // reference to this scene's hcManager object
     public HCManager hcManager;
 
-    private void Start()
-    {
-        hcManager = GameObject.FindFirstObjectByType<HCManager>();
-    }
-
-
     #region Static Variables
 
     public static string MARKER_INDICATOR = "$";

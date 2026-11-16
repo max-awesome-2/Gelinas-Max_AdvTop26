@@ -34,6 +34,17 @@ public class HCManager : MonoBehaviour
 
     private void Start()
     {
+        ManualStart();
+    }
+
+    /// <summary>
+    /// This exists separately from regular Start() so that it can be called manually in the editor for the preview window.
+    /// </summary>
+    public void ManualStart()
+    {
+        // initialize other classes
+        playAreaManager.Initialize();
+
         if (Curtain.instance != null)
         {
             Curtain.instance.DoFrontCurtain(false, 1.5f).setEaseInQuad().setOnComplete(() =>

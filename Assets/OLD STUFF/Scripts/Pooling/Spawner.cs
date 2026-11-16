@@ -5,8 +5,9 @@ using System.Linq;
 
 public class Spawner : MonoBehaviour
 {
+    private bool poolsInitialized = false;
 
-    private void Awake()
+    private void InitializePools()
     {
         // initialize pool dict and create pools
         poolDict = new Dictionary<string, GameObjectPool>();
@@ -95,6 +96,12 @@ public class Spawner : MonoBehaviour
 
     public void OnGameReset()
     {
+        if (!poolsInitialized)
+        {
+            poolsInitialized = true;
+            InitializePools();
+        }
+
         foreach (PoolCategory pc in poolCategories)
         {
             foreach (Pool pool in pc.pools)
