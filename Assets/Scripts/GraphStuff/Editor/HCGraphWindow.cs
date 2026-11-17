@@ -11,6 +11,8 @@ public class HCGraphWindow : BaseGraphWindow
 
     private bool unloadedFlag = false;
 
+    public HCGraphToolbarView toolbarViewRef;
+
 
     public override void InitializeGraph(BaseGraph graph)
     {
@@ -37,7 +39,20 @@ public class HCGraphWindow : BaseGraphWindow
         // https://discussions.unity.com/t/listen-to-keyboard-events-on-editorwindow/139180
         graphWindow.rootVisualElement.RegisterCallback<KeyDownEvent>(evt =>
         {
-            // TODO: pass through to pinnedpreview... somehow
+            // pass through to pinned preview
+            if (graphWindow.toolbarViewRef != null)
+            {
+                graphWindow.toolbarViewRef.OnKeyDown(evt);
+            }
+        });
+
+        graphWindow.rootVisualElement.RegisterCallback<KeyUpEvent>(evt =>
+        {
+            // pass through to pinned preview
+            if (graphWindow.toolbarViewRef != null)
+            {
+                graphWindow.toolbarViewRef.OnKeyUp(evt);
+            }
         });
 
         graphWindow.Show();
@@ -84,8 +99,10 @@ public class HCGraphWindow : BaseGraphWindow
         titleContent = new GUIContent("Test Graph");
 
         // add custom toolbar view
+       
         graphView = new HCGraphToolbarGraphView(this); // not sure what the role of a custom toolbar graph view might be as it's empty in the example
-        graphView.Add(new HCGraphToolbarView(graphView));
+        toolbarViewRef = new HCGraphToolbarView(graphView);
+        graphView.Add(toolbarViewRef);
 
        
 

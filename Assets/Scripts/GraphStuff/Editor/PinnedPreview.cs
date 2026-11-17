@@ -34,7 +34,9 @@ public class PinnedPreview
 
     private GameObject previewTemplateSceneInstance;
 
-    private float cameraDistance = 20f;
+    private float cameraDistance = 10f;
+
+    private HCEditorPlayer previewPlayer;
 
     public void StartPreview()
     {
@@ -74,6 +76,9 @@ public class PinnedPreview
 
         // grab the hcManager
         HCManager manager = previewTemplateSceneInstance.transform.Find("Managers/HCManager").GetComponent<HCManager>();
+        previewPlayer = previewTemplateSceneInstance.GetComponentInChildren<HCEditorPlayer>();
+
+        updateables.Add(previewPlayer);
 
         // set its graph to our graph
         // TODO: figure out how to get a reference to the graph in here
@@ -142,10 +147,39 @@ public class PinnedPreview
         previewCam = null;
         EditorSceneManager.ClosePreviewScene(previewScene);
 
+        previewPlayer = null;
+
+        updateables = null;
+
     }
 
     public void DoCleanup()
     {
         if (previewSceneOpen) StopPreview();
+    }
+
+    /// <summary>
+    /// Called when a key is pressed down. This is passed all the way down from the parent window object.
+    /// </summary>
+    /// <param name="e">The key press event.</param>
+    public void OnKeyDown(KeyDownEvent e)
+    {
+        if (previewPlayer != null)
+        {
+            // pass keypress to the player object
+            previewPlayer.OnKeyDown(e);
+        }
+    }
+
+    /// <summary>
+    /// Same as above.
+    /// </summary>
+    public void OnKeyUp(KeyUpEvent e)
+    {
+        if (previewPlayer != null)
+        {
+            // pass keypress to the player object
+            previewPlayer.OnKeyUp(e);
+        }
     }
 }

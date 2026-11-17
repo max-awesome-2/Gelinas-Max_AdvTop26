@@ -95,6 +95,21 @@ public class PinnedPreviewView : PinnedElementView
         if (previewObject != null) previewObject.DoCleanup();
     }
     
+    public void OnKeyDown(KeyDownEvent e)
+    {
+         if (previewObject != null)
+        {
+            previewObject.OnKeyDown(e);
+        }
+    }
+
+    public void OnKeyUp(KeyUpEvent e)
+    {
+        if (previewObject != null)
+        {
+            previewObject.OnKeyUp(e);
+        }
+    }
 }
 
 

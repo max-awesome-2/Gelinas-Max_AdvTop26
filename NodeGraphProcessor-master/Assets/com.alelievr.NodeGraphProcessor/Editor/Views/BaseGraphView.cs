@@ -1523,6 +1523,14 @@ namespace GraphProcessor
                 pinnedElements[key].DoCleanup();
             }
         }
+
+        public PinnedElementView GetView(Type type)
+        {
+            PinnedElementView view = null;
+            pinnedElements.TryGetValue(type, out view);
+
+            return view;
+        }
         #endregion
     }
 }

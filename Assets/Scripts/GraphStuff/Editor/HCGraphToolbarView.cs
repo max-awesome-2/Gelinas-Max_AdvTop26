@@ -1,5 +1,6 @@
 using GraphProcessor;
 using UnityEditor;
+using UnityEngine.UIElements;
 using Status = UnityEngine.UIElements.DropdownMenuAction.Status;
 
 public class HCGraphToolbarView : ToolbarView
@@ -18,4 +19,24 @@ public class HCGraphToolbarView : ToolbarView
         AddButton("Show In Project", () => EditorGUIUtility.PingObject(graphView.graph), false);
     }
 
+    public void OnKeyDown(KeyDownEvent e)
+    {
+        PinnedPreviewView view = graphView.GetView(typeof(PinnedPreviewView)) as PinnedPreviewView;
+
+        if (view != null)
+        {
+            view.OnKeyDown(e);
+        }
+
+    }
+
+    public void OnKeyUp(KeyUpEvent e)
+    {
+        PinnedPreviewView view = graphView.GetView(typeof(PinnedPreviewView)) as PinnedPreviewView;
+
+        if (view != null)
+        {
+            view.OnKeyUp(e);
+        }
+    }
 }
