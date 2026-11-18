@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 89674ea440d27a04cb1a24c4f707f794
+guid: b2a21a3a4673249438d448eaf622cac1
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 4494868735695223566
-    second: coral_1_normal_2048_0
+      213: 2691441780622075891
+    second: coral_4_diffuse_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -96,11 +96,37 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: coral_1_normal_2048_0
+      name: coral_4_diffuse_0
       rect:
         serializedVersion: 2
         x: 0
@@ -115,8 +141,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: e0b7f1fdc4bf06e30800000000000000
-      internalID: 4494868735695223566
+      spriteID: 3f7af932a0ce95520800000000000000
+      internalID: 2691441780622075891
       vertices: []
       indices: 
       edges: []
@@ -135,7 +161,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      coral_1_normal_2048_0: 4494868735695223566
+      coral_4_diffuse_0: 2691441780622075891
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
