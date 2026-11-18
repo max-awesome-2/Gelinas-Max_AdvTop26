@@ -27,14 +27,6 @@ MonoBehaviour:
   - rid: 6380072755607634012
   - rid: 6380072755607634013
   edges:
-  - _guid: 77094409-1918-4c72-b3d2-4d23c00d35b1
-    owner: {fileID: 11400000}
-    inputNodeGUID: 00d205f4-ad0f-460d-b641-601bf9d4600f
-    outputNodeGUID: 9932b188-b45b-4ea5-89f1-9ebb8fb31d7a
-    inputFieldName: prev
-    outputFieldName: next
-    inputPortIdentifier: 
-    outputPortIdentifier: 
   - _guid: 40e0ac60-3a9b-4abc-b74a-41b8ddb85918
     owner: {fileID: 11400000}
     inputNodeGUID: f382466f-cd5a-46e0-9cb9-a1335305697e
@@ -75,14 +67,6 @@ MonoBehaviour:
     outputFieldName: next
     inputPortIdentifier: 
     outputPortIdentifier: 
-  - _guid: 7a7a5746-6c87-4554-96b2-8ea827bc8a80
-    owner: {fileID: 11400000}
-    inputNodeGUID: 2606e538-9601-49d3-84d8-00d90e9dca4c
-    outputNodeGUID: 8891b2df-9172-4eb3-8aa7-5afe4ee3e412
-    inputFieldName: prev
-    outputFieldName: next
-    inputPortIdentifier: 
-    outputPortIdentifier: 
   - _guid: da070816-9a9d-49e2-8e6e-08ce25ae06c8
     owner: {fileID: 11400000}
     inputNodeGUID: 92566d1f-7207-4478-8572-f6f2ea878164
@@ -115,13 +99,21 @@ MonoBehaviour:
     outputFieldName: next
     inputPortIdentifier: 
     outputPortIdentifier: 
+  - _guid: e5437a32-d885-4311-b86e-07ee6363903c
+    owner: {fileID: 11400000}
+    inputNodeGUID: 00d205f4-ad0f-460d-b641-601bf9d4600f
+    outputNodeGUID: 9932b188-b45b-4ea5-89f1-9ebb8fb31d7a
+    inputFieldName: prev
+    outputFieldName: next
+    inputPortIdentifier: 
+    outputPortIdentifier: 
   groups: []
   stackNodes: []
   pinnedElements:
   - position:
       serializedVersion: 2
-      x: 746
-      y: 145
+      x: 832
+      y: 201
       width: 282
       height: 327
     opened: 1
@@ -132,8 +124,8 @@ MonoBehaviour:
   serializedParameterList: []
   stickyNotes: []
   nodeInspectorReference: {fileID: 0}
-  position: {x: -34, y: -8, z: 0}
-  scale: {x: 0.5969037, y: 0.5969037, z: 1}
+  position: {x: -32, y: 3, z: 0}
+  scale: {x: 0.575456, y: 0.575456, z: 1}
   references:
     version: 2
     RefIds:
@@ -189,7 +181,7 @@ MonoBehaviour:
       data:
         nodeCustomName: 
         _guid: 9932b188-b45b-4ea5-89f1-9ebb8fb31d7a
-        computeOrder: 7
+        computeOrder: 6
         position:
           serializedVersion: 2
           x: 1253.2177
@@ -213,11 +205,11 @@ MonoBehaviour:
       data:
         nodeCustomName: 
         _guid: 00d205f4-ad0f-460d-b641-601bf9d4600f
-        computeOrder: 8
+        computeOrder: 7
         position:
           serializedVersion: 2
-          x: 1460.2178
-          y: 620.805
+          x: 1524.8085
+          y: 552.99994
           width: 153
           height: 136
         initialPosition:
@@ -237,11 +229,11 @@ MonoBehaviour:
       data:
         nodeCustomName: 
         _guid: f382466f-cd5a-46e0-9cb9-a1335305697e
-        computeOrder: 9
+        computeOrder: 8
         position:
           serializedVersion: 2
-          x: 1699.2177
-          y: 674.80493
+          x: 1763.8085
+          y: 607
           width: 153
           height: 112
         initialPosition:
@@ -285,7 +277,7 @@ MonoBehaviour:
       data:
         nodeCustomName: 
         _guid: f5513bc2-ad0b-431c-8bf9-5df78790ceb1
-        computeOrder: 10
+        computeOrder: 9
         position:
           serializedVersion: 2
           x: 851.49976
@@ -309,7 +301,7 @@ MonoBehaviour:
       data:
         nodeCustomName: 
         _guid: 29704d99-3c2f-471f-b6ce-f597faee5a02
-        computeOrder: 11
+        computeOrder: 10
         position:
           serializedVersion: 2
           x: 1004.4999
@@ -332,7 +324,7 @@ MonoBehaviour:
       data:
         nodeCustomName: 
         _guid: 9bc5dfae-c76f-4d5b-af9a-e420d19f4ec2
-        computeOrder: 6
+        computeOrder: 5
         position:
           serializedVersion: 2
           x: 1003
@@ -355,7 +347,7 @@ MonoBehaviour:
       data:
         nodeCustomName: 
         _guid: 9f31a6db-3af5-4503-96ac-85440b39f880
-        computeOrder: 4
+        computeOrder: 3
         position:
           serializedVersion: 2
           x: 928
@@ -381,7 +373,7 @@ MonoBehaviour:
       data:
         nodeCustomName: 
         _guid: af745092-8e06-4fd7-af27-54126ed9e16d
-        computeOrder: 3
+        computeOrder: 11
         position:
           serializedVersion: 2
           x: 691
@@ -397,7 +389,7 @@ MonoBehaviour:
         expanded: 0
         debug: 0
         nodeLock: 0
-        processed: 1
+        processed: 0
         calculatedRealtime: 0
         spawnIndex: 0
     - rid: 6380072755607634013
@@ -405,7 +397,7 @@ MonoBehaviour:
       data:
         nodeCustomName: 
         _guid: 92566d1f-7207-4478-8572-f6f2ea878164
-        computeOrder: 5
+        computeOrder: 4
         position:
           serializedVersion: 2
           x: 1108
