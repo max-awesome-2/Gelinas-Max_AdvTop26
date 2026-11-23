@@ -136,7 +136,16 @@ public class HCNodeClassGeneration
                 // now, write a node subclass representing this function
 
                 // start with the attribute tags
-                await streamWriter.WriteLineAsync(namespaceTab + $" [System.Serializable, NodeMenuItem(\"{nodeMenuPath}/{nodeName}\")]");
+                await streamWriter.WriteLineAsync(namespaceTab + $"[System.Serializable, NodeMenuItem(\"{nodeMenuPath}/{nodeName}\")]");
+
+                // transfer all of the HCPortTooltip tags over
+                var portTooltips = method.GetCustomAttributes<HCPortTooltip>();
+
+                foreach (var tooltip in portTooltips)
+                {
+                    await streamWriter.WriteLineAsync(namespaceTab + $"[HCPortTooltip(\"{tooltip.portName}\", \"{tooltip.portTooltip}\")]");
+                }
+
 
                 // then open the class definition
                 // inherit from HCNode if it's a single flow output type

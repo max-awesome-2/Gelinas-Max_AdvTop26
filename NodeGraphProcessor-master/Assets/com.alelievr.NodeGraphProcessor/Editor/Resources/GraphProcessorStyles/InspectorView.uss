@@ -12,6 +12,7 @@
     font-size: 13px;
     -unity-font-style: bold;
     margin-bottom: 8px;
+    white-space: normal;
 }
 
 .DescriptionLabel
@@ -19,6 +20,7 @@
     font-size: 11px;
     -unity-font-style: normal;
     margin-bottom: 8px;
+    white-space: normal;
 }
 
 .PlaceHolder

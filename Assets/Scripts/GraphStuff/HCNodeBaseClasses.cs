@@ -48,7 +48,6 @@ public class HCBaseNode : BaseNode
         // get all attributes of type HCPortTooltip attached to this class
         var portTooltips = GetType().GetCustomAttributes<HCPortTooltip>();
 
-        Debug.Log("count: " + portTooltips.Count());
         if (portTooltips.Count() == 0)
         {
             root.Add(new Label("This class has no defined port tooltips."));
@@ -68,7 +67,7 @@ public class HCBaseNode : BaseNode
 
             portDescriptionBox.Add(headerLabel);
 
-            HCPortTooltip tooltip = portTooltips.First(tooltipAttribute => tooltipAttribute.portName == port.fieldName);
+            HCPortTooltip tooltip = portTooltips.FirstOrDefault(tooltipAttribute => tooltipAttribute.portName == port.fieldName);
 
             if (tooltip != null)
             {

@@ -1054,10 +1054,11 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
-    public HCCommandHost Loop(DynamicParam<int> loopTo, string loopName = "Loop")
+    [HCPortTooltip("loopTo", "The number of times this loop should run. Leave as 0 for an infinite loop.")]
+    public HCCommandHost Loop(DynamicParam<int> loopTo)
     {
         // construction
-        return AddCommandToStack($"{LOOP_INDICATOR}{loopName}", loopTo.GetParamValue());
+        return AddCommandToStack($"{LOOP_INDICATOR}", loopTo.GetParamValue());
     }
 
     [HcConstruction]
