@@ -253,6 +253,7 @@ namespace GraphProcessor
                 node.OnNodeCreated();
                 //And move a bit the new node
                 node.initialPosition = new Rect(node.position.position + new Vector2(20, 20), node.initialPosition.size);
+                node.position = node.initialPosition;
 
                 var newNodeView = AddNode(node);
 
@@ -262,6 +263,7 @@ namespace GraphProcessor
                 copiedNodesMap[sourceGUID] = node;
 
                 //Select the new node
+                ClearSelection();
                 AddToSelection(nodeViewsPerNode[node]);
             }
 
