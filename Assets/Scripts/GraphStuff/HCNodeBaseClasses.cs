@@ -220,11 +220,14 @@ public static class RuntimeReflectionUtils
 /// <summary>
 /// The node that indicates the start of the graph.
 /// </summary>
-[System.Serializable, NodeMenuItem("Hyperchain/Start")]
+//[System.Serializable, NodeMenuItem("Hyperchain/Start")]
 public class StartNode : HCBaseNode
 {
     [Output(name = " ", allowMultiple = false)]
     public HCFlowNode next;
+
+    protected override NodeRenamePolicy DefaultRenamePolicy => NodeRenamePolicy.DISABLED;
+    public override bool deletable => false;
 
     public override string name => "Start";
 
