@@ -10,6 +10,25 @@ using static UnityEngine.Rendering.DebugUI;
 * This file contains definitions for the base classes that graph nodes should inherit from.
 */
 
+#region TypeConversions
+/// <summary>
+/// This is syntax provided by the package for creating port type conversions.
+/// Here I've defined int -> float and float -> int conversions so that the user can 
+/// connect int ports to float ports and vice versa, rather than having to run them
+/// through some kind of extra int -> float conversion node.
+/// 
+/// I'd really rather have only permitted int -> float conversions (since float -> int 
+/// could lead to data loss I'd rather make the player perform that conversion
+/// deliberately), but there's a bug in the package where everything crashes if
+/// you define a conversion one way but not the other way.
+/// </summary>
+public class CustomConvertions : ITypeAdapter
+{
+    public static float ConvertIntToFloat(int from) => from;
+    public static int ConvertFloatToInt(float from) => Mathf.RoundToInt(from);
+}
+
+#endregion
 
 public class HCBaseNode : BaseNode
 {
@@ -517,6 +536,26 @@ public class SinNode : HCLogicNode
 
         result = MathF.Sin(t * frequency) * amplitude;
     }
+}
+
+#endregion
+
+#region Getter Nodes
+
+[System.Serializable, NodeMenuItem("Logic/Getters/Get Spawn Index")]
+public class GetSpawnIndexNode : HCLogicNode
+{
+    [Output(name = "Spawn Index", allowMultiple = true)]
+    public float spawnIndex;
+
+    public override string name => "Get Spawn Index";
+
+    protected override void Process()
+    {
+        if (HCCommandHost.activeCommandHost != null)
+            spawnIndex = HCCommandHost.activeCommandHost.activeEntityInstance.spawnIndex;
+    }
+
 }
 
 #endregion

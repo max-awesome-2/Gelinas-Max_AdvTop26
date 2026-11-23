@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 3399e2a716e28d04bb078cd3f7634987
+guid: ac8f3bcc0ff383e41bcc90e98b8f2307
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -7731045905284892594
-    second: coral_2_normal_0
+      213: -305555484759502537
+    second: coral_4_inner_diffuse_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -96,17 +96,43 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: coral_2_normal_0
+      name: coral_4_inner_diffuse_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 1024
-        height: 1024
+        width: 2048
+        height: 2048
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +141,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: e487141c5bec5b490800000000000000
-      internalID: -7731045905284892594
+      spriteID: 731dcbfc7e272cbf0800000000000000
+      internalID: -305555484759502537
       vertices: []
       indices: 
       edges: []
@@ -135,7 +161,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      coral_2_normal_0: -7731045905284892594
+      coral_4_inner_diffuse_0: -305555484759502537
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

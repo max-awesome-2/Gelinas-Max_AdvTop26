@@ -6,6 +6,9 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
 
+/// <summary>
+/// The object that holds and renders the bullet behaviour preview.
+/// </summary>
 public class PinnedPreview
 {
     /// <summary>
@@ -30,12 +33,16 @@ public class PinnedPreview
 
     private List<IUpdateable> updateables;
 
+    // local time manager (since we can't use Time.time in editor mode)
     private EditorUpdateUtility timer;
 
+    // the instance of the whole preview template scene which exists in the preview window.
     private GameObject previewTemplateSceneInstance;
 
+    // the distance backwards on the Z axis that the camera should be placed
     private float cameraDistance = 10f;
 
+    // the player object
     private HCEditorPlayer previewPlayer;
 
     public void StartPreview()
@@ -94,6 +101,7 @@ public class PinnedPreview
     /// </summary>
     public void RenderPreview(VisualElement camContainer)
     {
+        // get the draw area
         var rectSize = camContainer.worldBound.size;
         GUILayout.BeginArea(new Rect(0, 0, rectSize.x, rectSize.y));
         var rect = new Rect(Vector2.zero, new Vector2(rectSize.x, rectSize.y));
@@ -142,10 +150,13 @@ public class PinnedPreview
 
         // close scene to prevent memory leak - https://docs.unity3d.com/6000.6/Documentation/ScriptReference/SceneManagement.EditorSceneManager.NewPreviewScene.html
         GameObject.DestroyImmediate(previewTemplateSceneInstance);
+        EditorSceneManager.ClosePreviewScene(previewScene);
+
         previewTemplateSceneInstance = null;
+
+        // reset other variables
         previewCam.Destroy();
         previewCam = null;
-        EditorSceneManager.ClosePreviewScene(previewScene);
 
         previewPlayer = null;
 
@@ -172,7 +183,7 @@ public class PinnedPreview
     }
 
     /// <summary>
-    /// Same as above.
+    /// Same as above but for key up.
     /// </summary>
     public void OnKeyUp(KeyUpEvent e)
     {

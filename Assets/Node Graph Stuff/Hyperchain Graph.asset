@@ -16,47 +16,93 @@ MonoBehaviour:
   nodes:
   - rid: 6380072710245450543
   - rid: 6380072710245450547
-  - rid: 6380072710245450548
   - rid: 6380072710245450549
   - rid: 6380072710245450550
   - rid: 6380072710245450551
+  - rid: 6380072755607634004
+  - rid: 6380072755607634005
+  - rid: 6380072755607634006
+  - rid: 6380072755607634009
+  - rid: 6380072755607634011
+  - rid: 6380072755607634012
+  - rid: 6380072755607634013
   edges:
-  - _guid: e8313891-a2a5-4447-9450-ae630abf0934
+  - _guid: 40e0ac60-3a9b-4abc-b74a-41b8ddb85918
     owner: {fileID: 11400000}
-    inputNodeGUID: 594283d1-49b4-49d8-be60-290c3754e440
+    inputNodeGUID: f382466f-cd5a-46e0-9cb9-a1335305697e
+    outputNodeGUID: 00d205f4-ad0f-460d-b641-601bf9d4600f
+    inputFieldName: prev
+    outputFieldName: next
+    inputPortIdentifier: 
+    outputPortIdentifier: 
+  - _guid: b96b4b73-50f5-44e2-adf5-25e006d35fad
+    owner: {fileID: 11400000}
+    inputNodeGUID: 2d5fb217-5efc-4c43-83ed-226e7bd13456
     outputNodeGUID: 44323940-d1d7-4275-a052-83547cdcb0c5
     inputFieldName: prev
     outputFieldName: next
     inputPortIdentifier: 
     outputPortIdentifier: 
-  - _guid: f56772c3-7b99-4538-b86c-c6cc2ffda241
+  - _guid: 65a37ca7-5ebc-4749-bf88-923360346bbf
     owner: {fileID: 11400000}
-    inputNodeGUID: d4b9bdec-642f-4b52-92a2-4772d9206f96
+    inputNodeGUID: 29704d99-3c2f-471f-b6ce-f597faee5a02
+    outputNodeGUID: f5513bc2-ad0b-431c-8bf9-5df78790ceb1
+    inputFieldName: prev
+    outputFieldName: next
+    inputPortIdentifier: 
+    outputPortIdentifier: 
+  - _guid: f014e287-2c0f-492e-9883-36ce4f9447c5
+    owner: {fileID: 11400000}
+    inputNodeGUID: 9bc5dfae-c76f-4d5b-af9a-e420d19f4ec2
     outputNodeGUID: 594283d1-49b4-49d8-be60-290c3754e440
     inputFieldName: prev
     outputFieldName: newFlow
     inputPortIdentifier: 
     outputPortIdentifier: 
-  - _guid: 1da5ce16-fc54-48c4-8db3-b7b90e3adcbf
+  - _guid: eef77de0-d758-4fc7-806a-dcdefbb8a858
     owner: {fileID: 11400000}
     inputNodeGUID: 9932b188-b45b-4ea5-89f1-9ebb8fb31d7a
-    outputNodeGUID: d4b9bdec-642f-4b52-92a2-4772d9206f96
+    outputNodeGUID: 9bc5dfae-c76f-4d5b-af9a-e420d19f4ec2
     inputFieldName: prev
     outputFieldName: next
     inputPortIdentifier: 
     outputPortIdentifier: 
-  - _guid: 77094409-1918-4c72-b3d2-4d23c00d35b1
+  - _guid: da070816-9a9d-49e2-8e6e-08ce25ae06c8
+    owner: {fileID: 11400000}
+    inputNodeGUID: 92566d1f-7207-4478-8572-f6f2ea878164
+    outputNodeGUID: 9f31a6db-3af5-4503-96ac-85440b39f880
+    inputFieldName: b
+    outputFieldName: product
+    inputPortIdentifier: 
+    outputPortIdentifier: 
+  - _guid: c60d3d79-a864-4ce4-817b-389ec6e98950
+    owner: {fileID: 11400000}
+    inputNodeGUID: 9932b188-b45b-4ea5-89f1-9ebb8fb31d7a
+    outputNodeGUID: 92566d1f-7207-4478-8572-f6f2ea878164
+    inputFieldName: value
+    outputFieldName: sum
+    inputPortIdentifier: 
+    outputPortIdentifier: 
+  - _guid: 920117de-0b2f-4727-8704-e87b5df7d565
+    owner: {fileID: 11400000}
+    inputNodeGUID: 594283d1-49b4-49d8-be60-290c3754e440
+    outputNodeGUID: 2d5fb217-5efc-4c43-83ed-226e7bd13456
+    inputFieldName: prev
+    outputFieldName: next
+    inputPortIdentifier: 
+    outputPortIdentifier: 
+  - _guid: d690987d-9da4-4c20-9f1a-a7ded19ca800
+    owner: {fileID: 11400000}
+    inputNodeGUID: f5513bc2-ad0b-431c-8bf9-5df78790ceb1
+    outputNodeGUID: 594283d1-49b4-49d8-be60-290c3754e440
+    inputFieldName: prev
+    outputFieldName: next
+    inputPortIdentifier: 
+    outputPortIdentifier: 
+  - _guid: e5437a32-d885-4311-b86e-07ee6363903c
     owner: {fileID: 11400000}
     inputNodeGUID: 00d205f4-ad0f-460d-b641-601bf9d4600f
     outputNodeGUID: 9932b188-b45b-4ea5-89f1-9ebb8fb31d7a
-    inputFieldName: prev
-    outputFieldName: next
-    inputPortIdentifier: 
-    outputPortIdentifier: 
-  - _guid: 40e0ac60-3a9b-4abc-b74a-41b8ddb85918
-    owner: {fileID: 11400000}
-    inputNodeGUID: f382466f-cd5a-46e0-9cb9-a1335305697e
-    outputNodeGUID: 00d205f4-ad0f-460d-b641-601bf9d4600f
     inputFieldName: prev
     outputFieldName: next
     inputPortIdentifier: 
@@ -66,8 +112,8 @@ MonoBehaviour:
   pinnedElements:
   - position:
       serializedVersion: 2
-      x: 293
-      y: 124
+      x: 832
+      y: 201
       width: 282
       height: 327
     opened: 1
@@ -78,8 +124,8 @@ MonoBehaviour:
   serializedParameterList: []
   stickyNotes: []
   nodeInspectorReference: {fileID: 0}
-  position: {x: -32, y: 91, z: 0}
-  scale: {x: 0.45274726, y: 0.45274726, z: 1}
+  position: {x: -32, y: 3, z: 0}
+  scale: {x: 0.575456, y: 0.575456, z: 1}
   references:
     version: 2
     RefIds:
@@ -91,8 +137,8 @@ MonoBehaviour:
         computeOrder: 0
         position:
           serializedVersion: 2
-          x: 137.52501
-          y: 301.13
+          x: 108.3
+          y: 353
           width: 150
           height: 93
         initialPosition:
@@ -110,11 +156,11 @@ MonoBehaviour:
       data:
         nodeCustomName: 
         _guid: 594283d1-49b4-49d8-be60-290c3754e440
-        computeOrder: 1
+        computeOrder: 2
         position:
           serializedVersion: 2
-          x: 402.55005
-          y: 247.20006
+          x: 595.0675
+          y: 461.00006
           width: 219
           height: 160
         initialPosition:
@@ -130,40 +176,16 @@ MonoBehaviour:
         parseID: 0
         in_newStackIndex: 0
         eType: 0
-    - rid: 6380072710245450548
-      type: {class: SetFacingDirectionNode, ns: , asm: Assembly-CSharp}
-      data:
-        nodeCustomName: 
-        _guid: d4b9bdec-642f-4b52-92a2-4772d9206f96
-        computeOrder: 2
-        position:
-          serializedVersion: 2
-          x: 692.30005
-          y: 408.25003
-          width: 100
-          height: 100
-        initialPosition:
-          serializedVersion: 2
-          x: 692.30005
-          y: 408.25003
-          width: 100
-          height: 100
-        expanded: 0
-        debug: 0
-        nodeLock: 0
-        processed: 1
-        parseID: 0
-        value: 90
     - rid: 6380072710245450549
       type: {class: SetSpeedNode, ns: , asm: Assembly-CSharp}
       data:
         nodeCustomName: 
         _guid: 9932b188-b45b-4ea5-89f1-9ebb8fb31d7a
-        computeOrder: 3
+        computeOrder: 6
         position:
           serializedVersion: 2
-          x: 903.7001
-          y: 446.90005
+          x: 1253.2177
+          y: 564.805
           width: 153
           height: 136
         initialPosition:
@@ -183,13 +205,13 @@ MonoBehaviour:
       data:
         nodeCustomName: 
         _guid: 00d205f4-ad0f-460d-b641-601bf9d4600f
-        computeOrder: 4
+        computeOrder: 7
         position:
           serializedVersion: 2
-          x: 1110.9001
-          y: 502.55005
-          width: 100
-          height: 100
+          x: 1524.8085
+          y: 552.99994
+          width: 153
+          height: 136
         initialPosition:
           serializedVersion: 2
           x: 1110.9001
@@ -207,13 +229,13 @@ MonoBehaviour:
       data:
         nodeCustomName: 
         _guid: f382466f-cd5a-46e0-9cb9-a1335305697e
-        computeOrder: 5
+        computeOrder: 8
         position:
           serializedVersion: 2
-          x: 1350.1001
-          y: 556.60004
-          width: 100
-          height: 100
+          x: 1763.8085
+          y: 607
+          width: 153
+          height: 112
         initialPosition:
           serializedVersion: 2
           x: 1350.1001
@@ -225,3 +247,174 @@ MonoBehaviour:
         nodeLock: 0
         processed: 1
         parseID: 0
+    - rid: 6380072755607634004
+      type: {class: LoopNode, ns: , asm: Assembly-CSharp}
+      data:
+        nodeCustomName: 
+        _guid: 2d5fb217-5efc-4c43-83ed-226e7bd13456
+        computeOrder: 1
+        position:
+          serializedVersion: 2
+          x: 333.30002
+          y: 408
+          width: 153
+          height: 160
+        initialPosition:
+          serializedVersion: 2
+          x: 78.2
+          y: 302.45
+          width: 100
+          height: 100
+        expanded: 0
+        debug: 0
+        nodeLock: 0
+        processed: 1
+        parseID: 0
+        loopName: test
+        loopTo: -1
+    - rid: 6380072755607634005
+      type: {class: WaitNode, ns: , asm: Assembly-CSharp}
+      data:
+        nodeCustomName: 
+        _guid: f5513bc2-ad0b-431c-8bf9-5df78790ceb1
+        computeOrder: 9
+        position:
+          serializedVersion: 2
+          x: 851.49976
+          y: 271.99997
+          width: 153
+          height: 136
+        initialPosition:
+          serializedVersion: 2
+          x: 618.7001
+          y: 203.55002
+          width: 100
+          height: 100
+        expanded: 0
+        debug: 0
+        nodeLock: 0
+        processed: 1
+        parseID: 0
+        time: 0.5
+    - rid: 6380072755607634006
+      type: {class: EndLoopNode, ns: , asm: Assembly-CSharp}
+      data:
+        nodeCustomName: 
+        _guid: 29704d99-3c2f-471f-b6ce-f597faee5a02
+        computeOrder: 10
+        position:
+          serializedVersion: 2
+          x: 1004.4999
+          y: 87.000015
+          width: 153
+          height: 112
+        initialPosition:
+          serializedVersion: 2
+          x: 839.50006
+          y: 88.55002
+          width: 100
+          height: 100
+        expanded: 0
+        debug: 0
+        nodeLock: 0
+        processed: 1
+        parseID: 0
+    - rid: 6380072755607634009
+      type: {class: FaceTowardsPlayerNode, ns: , asm: Assembly-CSharp}
+      data:
+        nodeCustomName: 
+        _guid: 9bc5dfae-c76f-4d5b-af9a-e420d19f4ec2
+        computeOrder: 5
+        position:
+          serializedVersion: 2
+          x: 1003
+          y: 529
+          width: 153
+          height: 112
+        initialPosition:
+          serializedVersion: 2
+          x: 916.4925
+          y: 558.095
+          width: 100
+          height: 100
+        expanded: 0
+        debug: 0
+        nodeLock: 0
+        processed: 1
+        parseID: 0
+    - rid: 6380072755607634011
+      type: {class: MultiplyNode, ns: , asm: Assembly-CSharp}
+      data:
+        nodeCustomName: 
+        _guid: 9f31a6db-3af5-4503-96ac-85440b39f880
+        computeOrder: 3
+        position:
+          serializedVersion: 2
+          x: 928
+          y: 719.5
+          width: 150
+          height: 135
+        initialPosition:
+          serializedVersion: 2
+          x: 1170.7001
+          y: 736.00006
+          width: 100
+          height: 100
+        expanded: 0
+        debug: 0
+        nodeLock: 0
+        processed: 1
+        calculatedRealtime: 0
+        a: 0
+        b: 2
+        product: 0
+    - rid: 6380072755607634012
+      type: {class: GetSpawnIndexNode, ns: , asm: Assembly-CSharp}
+      data:
+        nodeCustomName: 
+        _guid: af745092-8e06-4fd7-af27-54126ed9e16d
+        computeOrder: 11
+        position:
+          serializedVersion: 2
+          x: 691
+          y: 772.5
+          width: 150
+          height: 111
+        initialPosition:
+          serializedVersion: 2
+          x: 1064
+          y: 801
+          width: 100
+          height: 100
+        expanded: 0
+        debug: 0
+        nodeLock: 0
+        processed: 0
+        calculatedRealtime: 0
+        spawnIndex: 0
+    - rid: 6380072755607634013
+      type: {class: AddNode, ns: , asm: Assembly-CSharp}
+      data:
+        nodeCustomName: 
+        _guid: 92566d1f-7207-4478-8572-f6f2ea878164
+        computeOrder: 4
+        position:
+          serializedVersion: 2
+          x: 1108
+          y: 805.5
+          width: 150
+          height: 135
+        initialPosition:
+          serializedVersion: 2
+          x: 1299
+          y: 829
+          width: 100
+          height: 100
+        expanded: 0
+        debug: 0
+        nodeLock: 0
+        processed: 1
+        calculatedRealtime: 0
+        a: 1
+        b: 0
+        sum: 1

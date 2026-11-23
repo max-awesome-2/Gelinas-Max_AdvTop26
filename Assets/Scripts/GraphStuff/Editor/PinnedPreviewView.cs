@@ -5,6 +5,9 @@ using UnityEngine.SceneManagement;
 using UnityEditor.SceneManagement;
 using UnityEditor;
 
+/// <summary>
+/// The UI view element that holds the little preview window. This is the box that holds the 'Start Preview' and 'Stop Preview'.
+/// </summary>
 public class PinnedPreviewView : PinnedElementView
 {
     private VisualElement camContainer;
@@ -18,12 +21,14 @@ public class PinnedPreviewView : PinnedElementView
 
     protected override void Initialize(BaseGraphView graphView)
     {
+        // create buttons
         Button b = new Button(StartPreview) { name = "ActionButton", text = "Start Preview" };
         content.Add(b);
 
         b = new Button(StopPreview) { name = "ActionButton", text = "Stop Preview" };
         content.Add(b);
 
+        // set content organization variables
         content.style.flexDirection = FlexDirection.Column;
         content.style.flexGrow = 1;
         content.style.flexShrink = 0;
@@ -39,7 +44,13 @@ public class PinnedPreviewView : PinnedElementView
         // https://discussions.unity.com/t/listen-to-keyboard-events-on-editorwindow/139180
         content.RegisterCallback<KeyDownEvent>(evt =>
         {
-            Debug.Log("key pressed: " + evt.keyCode);
+            if (previewObject != null) previewObject.OnKeyDown(evt);
+        });
+
+        content.RegisterCallback<KeyUpEvent>(evt =>
+        {
+            if (previewObject != null) previewObject.OnKeyUp(evt);
+
         });
     }
 
@@ -89,6 +100,9 @@ public class PinnedPreviewView : PinnedElementView
         base.OnOpened();
     }
 
+    /// <summary>
+    /// Called when the whole graph window is closed.
+    /// </summary>
     public override void DoCleanup()
     {
         base.DoCleanup();
