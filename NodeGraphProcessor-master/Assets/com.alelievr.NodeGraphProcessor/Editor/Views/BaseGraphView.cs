@@ -300,7 +300,6 @@ namespace GraphProcessor
 
             foreach (var serializedEdge in data.copiedEdges)
             {
-                Debug.Log("EDGE");
                 var edge = JsonSerializer.Deserialize<SerializableEdge>(serializedEdge);
 
                 edge.Deserialize();
@@ -310,8 +309,10 @@ namespace GraphProcessor
                 copiedNodesMap.TryGetValue(edge.outputNode.GUID, out var oldOutputNode);
 
                 // We avoid to break the graph by replacing unique connections:
-                if (oldInputNode == null && !edge.inputPort.portData.acceptMultipleEdges || !edge.outputPort.portData.acceptMultipleEdges)
+                if ((oldInputNode == null && !edge.inputPort.portData.acceptMultipleEdges) || (oldOutputNode == null && !edge.outputPort.portData.acceptMultipleEdges))
+                {
                     continue;
+                }
 
                 oldInputNode = oldInputNode ?? edge.inputNode;
                 oldOutputNode = oldOutputNode ?? edge.outputNode;

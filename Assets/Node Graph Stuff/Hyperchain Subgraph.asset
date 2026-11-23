@@ -46,8 +46,8 @@ MonoBehaviour:
         computeOrder: 0
         position:
           serializedVersion: 2
-          x: 65
-          y: 146
+          x: 67
+          y: 143
           width: 84
           height: 42
         initialPosition:
