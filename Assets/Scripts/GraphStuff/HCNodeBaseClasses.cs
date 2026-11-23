@@ -32,6 +32,7 @@ public class CustomConvertions : ITypeAdapter
 
 public class HCBaseNode : BaseNode
 {
+    [HideInInspector]
     public bool processed = false;
 }
 
@@ -296,6 +297,7 @@ public class HCFlowNode : HCNode
     /// <summary>
     /// Temporary variable for testing - gonna use it to ensure that I'm able to parse the nodes in the correct order.
     /// </summary>
+    [HideInInspector]
     public int parseID;
 }
 
@@ -312,6 +314,9 @@ public class HCFlowSplitNode : HCFlowNode
     public HCFlowNode newFlow;
 }
 
+
+
+#region Special Hyperchain Nodes
 /// <summary>
 /// This node class is special because it contains an additional input port type that can accept any number of HCSpawnModifierNode connections.
 /// It corresponds to the HC function of the same name ("CreateNewSpawn") but I chose to give it a custom definition here because of that 
@@ -347,7 +352,6 @@ public class SpawnEntitiesNode : HCFlowSplitNode
 
     public override List<object> GetParameters()
     {
-        Debug.Log("adding spawnentityieis parameters");
         List<object> parameters = new List<object>();
 
         NodePort[] ports = GetAllPorts().ToArray();
@@ -383,7 +387,7 @@ public class SpawnEntitiesNode : HCFlowSplitNode
 
         if (manager == null) return;
 
-        EntitySpawn newSpawn = (EntitySpawn)m.Invoke(manager, executionParams);
+        HCEntitySpawn newSpawn = (HCEntitySpawn)m.Invoke(manager, executionParams);
 
         // call all our spawn modifiers on the returned spawn descriptor object
         var modifierPort = GetPort("modifiers", null);
@@ -397,7 +401,7 @@ public class SpawnEntitiesNode : HCFlowSplitNode
             HCSpawnModifierNode modifierNode = (HCSpawnModifierNode)edge.outputNode;
 
             // get the method represented by the node
-            MethodInfo modifierMethod = typeof(EntitySpawn).GetMethod(modifierNode.commandName);
+            MethodInfo modifierMethod = typeof(HCEntitySpawn).GetMethod(modifierNode.commandName);
             List<object> modifierParemeters = modifierNode.GetParameters();
             modifierMethod.Invoke(newSpawn, modifierParemeters.ToArray());
         }
@@ -405,6 +409,21 @@ public class SpawnEntitiesNode : HCFlowSplitNode
 
     }
 }
+
+[System.Serializable, NodeMenuItem("Hyperchain/Branch")]
+public class BranchNode : HCFlowSplitNode
+{
+    public override Color color => Color.gray;
+
+    public override string commandName => "Branch";
+
+    public override string name => "Branch";
+
+    [Input(name = "Condition", showAsDrawer = true)]
+    public System.Boolean condition;
+
+}
+#endregion
 
 #region Logic Nodes
 
@@ -427,6 +446,7 @@ public class HCLogicNode : HCCommandNode
     /// This is necessary to know because it tells us whether calculating this node's input at runtime will require
     /// an earlier realtime node's output to be recalculated.
     /// </summary>
+    [HideInInspector]
     public bool calculatedRealtime = false;
 
     /// <summary>
@@ -438,6 +458,7 @@ public class HCLogicNode : HCCommandNode
     }
 }
 
+#region Math Nodes
 /// <summary>
 /// Adds the two input floats and outputs the sum.
 /// </summary>
@@ -489,26 +510,24 @@ public class MultiplyNode : HCLogicNode
     }
 }
 
-[System.Serializable, NodeMenuItem("Logic/Math/Vector2")]
-public class Vector2Node : HCLogicNode
+[System.Serializable, NodeMenuItem("Logic/Math/Modulus")]
+public class ModulusNode : HCLogicNode
 {
 
-    [Input(name = "x"), ShowAsDrawer]
-    public float x;
+    [Input(name = "A"), ShowAsDrawer]
+    public float a;
 
-    [Input(name = "y"), ShowAsDrawer]
-    public float y;
+    [Input(name = "B"), ShowAsDrawer]
+    public float b;
 
-    [Output(name = "Vector", allowMultiple = true)]
-    public Vector2 vector;
+    [Output(name = "Result", allowMultiple = true)]
+    public float result;
 
-    public override string name => "Vector";
+    public override string name => "Mod";
 
     protected override void Process()
     {
-        //Debug.Log($"Processing mult: {a} + {b} = {a * b}");
-
-        vector = new Vector2(x, y);
+        result = a % b;
     }
 }
 
@@ -540,6 +559,138 @@ public class SinNode : HCLogicNode
 
 #endregion
 
+#region Type Construction
+[System.Serializable, NodeMenuItem("Logic/Math/Vector2")]
+public class Vector2Node : HCLogicNode
+{
+
+    [Input(name = "x"), ShowAsDrawer]
+    public float x;
+
+    [Input(name = "y"), ShowAsDrawer]
+    public float y;
+
+    [Output(name = "Vector", allowMultiple = true)]
+    public Vector2 vector;
+
+    public override string name => "Vector";
+
+    protected override void Process()
+    {
+        //Debug.Log($"Processing mult: {a} + {b} = {a * b}");
+
+        vector = new Vector2(x, y);
+    }
+}
+#endregion
+
+#region Boolean Operators
+[System.Serializable, NodeMenuItem("Logic/Boolean/Equals")]
+public class EqualsNode : HCLogicNode
+{
+
+    [Input(name = "A"), ShowAsDrawer]
+    public object a;
+
+    [Input(name = "B"), ShowAsDrawer]
+    public object b;
+
+    [Output(name = "Result", allowMultiple = true)]
+    public bool result;
+
+    public override string name => "EQUALS";
+
+    protected override void Process()
+    {
+        result = a == b;
+    }
+}
+
+[System.Serializable, NodeMenuItem("Logic/Boolean/Boolean AND")]
+public class AndNode : HCLogicNode
+{
+
+    [Input(name = "A"), ShowAsDrawer]
+    public bool a;
+
+    [Input(name = "B"), ShowAsDrawer]
+    public bool b;
+
+    [Output(name = "Result", allowMultiple = true)]
+    public bool result;
+
+    public override string name => "AND";
+
+    protected override void Process()
+    {
+        result = a && b;
+    }
+}
+
+[System.Serializable, NodeMenuItem("Logic/Boolean/Boolean OR")]
+public class OrNode : HCLogicNode
+{
+
+    [Input(name = "A"), ShowAsDrawer]
+    public bool a;
+
+    [Input(name = "B"), ShowAsDrawer]
+    public bool b;
+
+    [Output(name = "Result", allowMultiple = true)]
+    public bool result;
+
+    public override string name => "OR";
+
+    protected override void Process()
+    {
+        result = a || b;
+    }
+}
+
+[System.Serializable, NodeMenuItem("Logic/Boolean/Boolean XOR")]
+public class XorNode : HCLogicNode
+{
+
+    [Input(name = "A"), ShowAsDrawer]
+    public bool a;
+
+    [Input(name = "B"), ShowAsDrawer]
+    public bool b;
+
+    [Output(name = "Result", allowMultiple = true)]
+    public bool result;
+
+    public override string name => "XOR";
+
+    protected override void Process()
+    {
+        result = a || b && !(a&&b);
+    }
+}
+
+[System.Serializable, NodeMenuItem("Logic/Boolean/Boolean NOT")]
+public class NegationNode : HCLogicNode
+{
+
+    [Input(name = "A"), ShowAsDrawer]
+    public bool a;
+
+    [Output(name = "Result", allowMultiple = true)]
+    public bool result;
+
+    public override string name => "NOT";
+
+    protected override void Process()
+    {
+        result = !a;
+    }
+}
+#endregion
+
+
+#endregion
+
 #region Getter Nodes
 
 [System.Serializable, NodeMenuItem("Logic/Getters/Get Spawn Index")]
@@ -550,10 +701,15 @@ public class GetSpawnIndexNode : HCLogicNode
 
     public override string name => "Get Spawn Index";
 
+    public override bool realtime =>  true;
+
     protected override void Process()
     {
         if (HCCommandHost.activeCommandHost != null)
+        {
             spawnIndex = HCCommandHost.activeCommandHost.activeEntityInstance.spawnIndex;
+        }
+       
     }
 
 }

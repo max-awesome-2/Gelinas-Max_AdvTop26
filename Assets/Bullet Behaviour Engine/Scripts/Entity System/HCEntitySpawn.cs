@@ -4,7 +4,7 @@ using System;
 using System.Collections.Generic;
 using static UnityEngine.RuleTile.TilingRuleOutput;
 
-public class EntitySpawn
+public class HCEntitySpawn
 {
     /// <summary>
     /// Parent EntityParent.
@@ -56,7 +56,7 @@ public class EntitySpawn
 
     private HCPlayer player;
 
-    public EntitySpawn(EntityType entityType, HCCommandHost commandHost, int count, float directionOffset, int stackIndex)
+    public HCEntitySpawn(EntityType entityType, HCCommandHost commandHost, int count, float directionOffset, int stackIndex)
     {
         this.eType = entityType;
         this.count = count;
@@ -177,7 +177,7 @@ public class EntitySpawn
     /// <param name="minTime"></param>
     /// <param name="maxTime"></param>
     /// <returns></returns>
-    public EntitySpawn Stagger(float staggerTime, float staggerAccel = 0, float minTime = 0, float maxTime = 1)
+    public HCEntitySpawn Stagger(float staggerTime, float staggerAccel = 0, float minTime = 0, float maxTime = 1)
     {
         baseStaggerTime = staggerTime;
         staggerTimeAccel = staggerAccel;
@@ -188,7 +188,7 @@ public class EntitySpawn
     }
 
     [HcConstruction(HCNodeType.SpawnModifier)]
-    public EntitySpawn PointAtPlayer(bool p)
+    public HCEntitySpawn PointAtPlayer(bool p)
     {
         pointAtPlayer = p;
 
@@ -196,7 +196,7 @@ public class EntitySpawn
     }
 
     [HcConstruction(HCNodeType.SpawnModifier)]
-    public EntitySpawn SetPlayShootSound(bool p)
+    public HCEntitySpawn SetPlayShootSound(bool p)
     {
         playShootSound = p;
 
@@ -213,7 +213,7 @@ public class EntitySpawn
         return parentEntityManager;
     }
 
-    public EntitySpawn BindFloatToFunction(string attrName, Func<float, float> func, FuncTimeType timeType)
+    public HCEntitySpawn BindFloatToFunction(string attrName, Func<float, float> func, FuncTimeType timeType)
     {
         // NOTE - FuncTimeType is not implemented - for now, just use index
         activeFloatBindings[attrName] = func;
@@ -222,7 +222,7 @@ public class EntitySpawn
     }
 
     [HcConstruction(HCNodeType.SpawnModifier)]
-    public EntitySpawn SetSpawnPositionOffset(Vector3 offs)
+    public HCEntitySpawn SetSpawnPositionOffset(Vector3 offs)
     {
         spawnPosOffset = offs;
 
@@ -230,7 +230,7 @@ public class EntitySpawn
     }
 
     [HcConstruction(HCNodeType.SpawnModifier)]
-    public EntitySpawn SetSpawnPositionAbsolute(Vector3 pos)
+    public HCEntitySpawn SetSpawnPositionAbsolute(Vector3 pos)
     {
         spawnPosAbsolute = pos;
 
@@ -243,7 +243,7 @@ public class EntitySpawn
 
 
     [HcConstruction(HCNodeType.SpawnModifier)]
-    public EntitySpawn BindSpawnPositionToFunction(Func<float, Vector2> func, FuncTimeType timeType = FuncTimeType.SpawnIndex)
+    public HCEntitySpawn BindSpawnPositionToFunction(Func<float, Vector2> func, FuncTimeType timeType = FuncTimeType.SpawnIndex)
     {
         activeSpawnPosBinding = func;
 
@@ -298,28 +298,28 @@ public class EntitySpawn
     }
 
     [HcConstruction(HCNodeType.SpawnModifier)]
-    public EntitySpawn SetMirrorMode(MirrorMode mode)
+    public HCEntitySpawn SetMirrorMode(MirrorMode mode)
     {
         this.mirrorMode = mode;
         return this;
     }
 
     [HcConstruction(HCNodeType.SpawnModifier)]
-    public EntitySpawn SetMirrorSource(MirrorSource source)
+    public HCEntitySpawn SetMirrorSource(MirrorSource source)
     {
         this.mirrorSource = source;
         return this;
     }
 
     [HcConstruction(HCNodeType.SpawnModifier)]
-    public EntitySpawn SetMirrorSpawnMode(MirrorSpawnMode mode)
+    public HCEntitySpawn SetMirrorSpawnMode(MirrorSpawnMode mode)
     {
         this.mirrorSpawnMode = mode;
         return this;
     }
 
     [HcConstruction(HCNodeType.SpawnModifier)]
-    public EntitySpawn SetRadialSymmetry(int copies)
+    public HCEntitySpawn SetRadialSymmetry(int copies)
     {
         this.radialSymmetryCopyCount = copies;
         return this;
@@ -327,21 +327,21 @@ public class EntitySpawn
 
 
     [HcConstruction(HCNodeType.SpawnModifier)]
-    public EntitySpawn SetRadialOffset(float offset)
+    public HCEntitySpawn SetRadialOffset(float offset)
     {
         this.radialOffset = offset;
         return this;
     }
 
     [HcConstruction(HCNodeType.SpawnModifier)]
-    public EntitySpawn IncrementRadialOffset(float offset)
+    public HCEntitySpawn IncrementRadialOffset(float offset)
     {
         this.radialOffset += offset;
         return this;
     }
 
     [HcConstruction(HCNodeType.SpawnModifier)]
-    public EntitySpawn SetPlayerSafeguard(bool value)
+    public HCEntitySpawn SetPlayerSafeguard(bool value)
     {
         playerSafeguard = value;
         return this;
@@ -372,7 +372,7 @@ public enum FuncTimeType
 }
 
 
-public class EntitySpawnArc : EntitySpawn
+public class EntitySpawnArc : HCEntitySpawn
 {
 
     // Arc spawn variables

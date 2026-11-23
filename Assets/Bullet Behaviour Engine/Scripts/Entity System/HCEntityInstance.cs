@@ -158,9 +158,9 @@ public class HCEntityInstance : Poolable, IUpdateable
         }
     }
 
-    public class EntitySpawnInstance
+    public class HCEntitySpawnInstance
     {
-        public EntitySpawn spawn;
+        public HCEntitySpawn spawn;
         public int spawnIndex = 0;
 
         public float currentStaggerTime;
@@ -170,7 +170,7 @@ public class HCEntityInstance : Poolable, IUpdateable
         // compounds on top of the entityspawn radius
         public float additionalRadialOffset = 0;
 
-        public EntitySpawnInstance(EntitySpawn spawn, HCEntityInstance spawner)
+        public HCEntitySpawnInstance(HCEntitySpawn spawn, HCEntityInstance spawner)
         {
             this.spawn = spawn;
             this.spawner = spawner;
@@ -319,12 +319,12 @@ public class HCEntityInstance : Poolable, IUpdateable
     /// <summary>
     /// Dictionary of the active spawn instances, accessed by string id.
     /// </summary>
-    public Dictionary<string, EntitySpawnInstance> spawnInstances = new Dictionary<string, EntitySpawnInstance>();
+    public Dictionary<string, HCEntitySpawnInstance> spawnInstances = new Dictionary<string, HCEntitySpawnInstance>();
 
     /// <summary>
     /// The spawnInstance that is currently loaded.
     /// </summary>
-    public EntitySpawnInstance activeSpawnInstance = null;
+    public HCEntitySpawnInstance activeSpawnInstance = null;
 
     /// <summary>
     /// An update function which can be set to a lambda. 
@@ -1593,7 +1593,7 @@ public class HCEntityInstance : Poolable, IUpdateable
     /// </summary>
     /// <param name="count">Number of bullets to spawn.</param>
     /// <param name="spawnInstance">SpawnInstance to spawn bullets from.</param>
-    public void SpawnCountFromInstance(int count, EntitySpawnInstance spawnInstance)
+    public void SpawnCountFromInstance(int count, HCEntitySpawnInstance spawnInstance)
     {
         if (spawnInstance.spawn.baseStaggerTime > 0 || spawnInstance.spawn.staggerTimeAccel != 0)
         {
@@ -1601,7 +1601,7 @@ public class HCEntityInstance : Poolable, IUpdateable
             return;
         }
 
-        EntitySpawn sp = spawnInstance.spawn;
+        HCEntitySpawn sp = spawnInstance.spawn;
 
         for (int i = 0; i < count; i++)
         {
@@ -1615,7 +1615,7 @@ public class HCEntityInstance : Poolable, IUpdateable
     /// <param name="count">The number of bullets to spawn from the instance.</param>
     /// <param name="spawnInstance">The spawn instance to spawn bullets from.</param>
     /// <returns></returns>
-    private IEnumerator SpawnCountCoroutine(int count, EntitySpawnInstance spawnInstance)
+    private IEnumerator SpawnCountCoroutine(int count, HCEntitySpawnInstance spawnInstance)
     {
         for (int i = 0; i < count; i++)
         {
@@ -1631,7 +1631,7 @@ public class HCEntityInstance : Poolable, IUpdateable
         yield return null;
     }
 
-    private void SpawnOne(EntitySpawnInstance spawnInstance)
+    private void SpawnOne(HCEntitySpawnInstance spawnInstance)
     {
         spawnInstance.SpawnOne(spawnInstance.spawnIndex);
         spawnInstance.IncSpawnIndex();

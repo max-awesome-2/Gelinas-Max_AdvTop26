@@ -29,7 +29,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -48,8 +48,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   spriteRen: {fileID: 0}
   col: {fileID: 0}
-  manager: {fileID: 0}
+  commandHost: {fileID: 0}
+  player: {fileID: 0}
   spawnIndex: 0
+  radialSymmetryIndex: 0
   timeSinceSpawn: 0
   activeAnim: {fileID: 0}
   animFrameIndex: 0
@@ -60,7 +62,7 @@ MonoBehaviour:
   spawnedEntities: []
   rotationMode: 1
   baseSize: 1
-  velocityVector: {x: 0, y: 0, z: 0}
+  movementVector: {x: 0, y: 0, z: 0}
   baseSpeed: 0
   destroyOnScreenExit: 1
   basePosition: {x: 0, y: 0, z: 0}
@@ -71,6 +73,10 @@ MonoBehaviour:
   destroySpawnedEntitiesOnDeath: 0
   damage: 0
   doAutomaticSTUpdate: 1
+  despawning: 0
+  onDeathStack: -1
+  drops: []
+  bombImmune: 0
 --- !u!212 &2392133240824947624
 SpriteRenderer:
   serializedVersion: 2

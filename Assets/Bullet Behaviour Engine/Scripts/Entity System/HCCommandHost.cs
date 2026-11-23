@@ -76,7 +76,7 @@ public class HCCommandHost : MonoBehaviour
     /// </summary>
     private Stack<int> prevStackIndexStack = new Stack<int>();
 
-    public Dictionary<string, EntitySpawn> spawns = new Dictionary<string, EntitySpawn>();
+    public Dictionary<string, HCEntitySpawn> spawns = new Dictionary<string, HCEntitySpawn>();
 
     #endregion
 
@@ -299,7 +299,7 @@ public class HCCommandHost : MonoBehaviour
 
     // spawns
     // HUGE PROBLEM FUNCTION!!!
-    public EntitySpawn CreateNewSpawn(DynamicParam<EntityType> entityType, DynamicParam<string> id, int count, float directionOffset)
+    public HCEntitySpawn CreateNewSpawn(DynamicParam<EntityType> entityType, DynamicParam<string> id, int count, float directionOffset)
     {
         // TODO: get this command to somehow REPLACE itself
         AddCommandToStack("LoadSpawn", id);
@@ -310,7 +310,7 @@ public class HCCommandHost : MonoBehaviour
         GoToStackMeta(newStackIndex);
         SetStackIdentifer(id.GetParamValue());
 
-        EntitySpawn e = new EntitySpawn(entityType.GetParamValue(), this, count, directionOffset, newStackIndex);
+        HCEntitySpawn e = new HCEntitySpawn(entityType.GetParamValue(), this, count, directionOffset, newStackIndex);
 
         string idVal = id.GetParamValue();
         if (idVal != "")
@@ -331,7 +331,7 @@ public class HCCommandHost : MonoBehaviour
         return e;
     }
 
-    public EntitySpawn CreateNewSpawnArc_DOUBLE_INDENT(DynamicParam<EntityType> entityType, DynamicParam<string> id, int count, float directionOffset, float arcSizeDegs, float spawnDistance)
+    public HCEntitySpawn CreateNewSpawnArc_DOUBLE_INDENT(DynamicParam<EntityType> entityType, DynamicParam<string> id, int count, float directionOffset, float arcSizeDegs, float spawnDistance)
     {
         AddCommandToStack("LoadSpawn", id);
 
@@ -341,7 +341,7 @@ public class HCCommandHost : MonoBehaviour
         GoToStackMeta(newStackIndex);
         SetStackIdentifer(id.GetParamValue());
 
-        EntitySpawn e = new EntitySpawnArc(entityType.GetParamValue(), this, newStackIndex, count, directionOffset, arcSizeDegs, spawnDistance);
+        HCEntitySpawn e = new EntitySpawnArc(entityType.GetParamValue(), this, newStackIndex, count, directionOffset, arcSizeDegs, spawnDistance);
 
         string idVal = id.GetParamValue();
         if (idVal != "")
@@ -1416,7 +1416,7 @@ public class HCCommandHost : MonoBehaviour
                 }
 
                 // grab spawn group from parent.spawngroups
-                var sp = new EntitySpawnInstance(inst.commandHost.spawns[idValue], inst);
+                var sp = new HCEntitySpawnInstance(inst.commandHost.spawns[idValue], inst);
                 inst.spawnInstances.Add(idValue, sp);
                 inst.activeSpawnInstance = sp;
             }
@@ -1980,19 +1980,20 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
-    public HCCommandHost Print(DynamicParam<string> text, HCEntityInstance inst = null)
+    public HCCommandHost Print(DynamicParam<object> value, HCEntityInstance inst = null)
     {
         // construction
         if (inst == null)
         {
-            return AddCommandToStack(MethodBase.GetCurrentMethod().Name, text);
+            return AddCommandToStack(MethodBase.GetCurrentMethod().Name, value);
 
         }
 
         // runtime
         else
         {
-            print(inst.name + ": " + text.GetParamValue(inst));
+            if (value == null) return null;
+            print(inst.name + ": " + value.GetParamValue(inst).ToString());
 
             return null;
         }
@@ -2080,7 +2081,6 @@ public class HCCommandHost : MonoBehaviour
         }
     }
 
-    [HcConstruction]
     public HCCommandHost Branch(DynamicParam<bool> condition, HCEntityInstance inst = null)
     {
         int newStackIndex = AddNewStack();
