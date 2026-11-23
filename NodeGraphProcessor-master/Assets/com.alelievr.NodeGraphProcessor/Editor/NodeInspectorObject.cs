@@ -26,7 +26,7 @@ namespace GraphProcessor
             selectedNodeList = new VisualElement();
             selectedNodeList.styleSheets.Add(Resources.Load<StyleSheet>("GraphProcessorStyles/InspectorView"));
             root.Add(selectedNodeList);
-            placeholder = new Label("Select a node to show it's settings in the inspector");
+            placeholder = new Label("Select a node to show its settings in the inspector.");
             placeholder.AddToClassList("PlaceHolder");
             UpdateNodeInspectorList();
         }
@@ -49,7 +49,7 @@ namespace GraphProcessor
                 selectedNodeList.Add(CreateNodeBlock(nodeView));
         }
 
-        protected VisualElement CreateNodeBlock(BaseNodeView nodeView)
+        protected virtual VisualElement CreateNodeBlock(BaseNodeView nodeView)
         {
             var view = new VisualElement();
 

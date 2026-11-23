@@ -3,9 +3,11 @@ using GraphProcessor.EdgeProcessing;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Linq;
 using System.Reflection;
+using Unity.VisualScripting;
 using UnityEngine;
-using static UnityEngine.Rendering.DebugUI;
+using UnityEngine.UIElements;
 /*
 * This file contains definitions for the base classes that graph nodes should inherit from.
 */
@@ -32,8 +34,54 @@ public class CustomConvertions : ITypeAdapter
 
 public class HCBaseNode : BaseNode
 {
+    public override bool needsInspector => true;
+
     [HideInInspector]
     public bool processed = false;
+
+    public void DrawInspectorContainer(VisualElement root)
+    {
+        base.DrawControlsContainer(root);
+
+        var ports = GetAllPorts().ToArray();
+
+        // get all attributes of type HCPortTooltip attached to this class
+        var portTooltips = GetType().GetCustomAttributes<HCPortTooltip>();
+
+        Debug.Log("count: " + portTooltips.Count());
+        if (portTooltips.Count() == 0)
+        {
+            root.Add(new Label("This class has no defined port tooltips."));
+            return;
+        }
+
+        foreach (var port in ports)
+        {
+            var portDescriptionBox = new VisualElement();
+            portDescriptionBox.AddToClassList("PortBox");
+            portDescriptionBox.AddToClassList("Indented");
+
+            portDescriptionBox.AddToClassList(port.IsInput ? "InputPortBox" : "OutputPortBox");
+
+            var headerLabel = new Label($"{(port.IsInput ? "Input" : "Output")} Port: {port.portData.displayName} ({port.portData.displayType})");
+            headerLabel.AddToClassList("HeaderLabel");
+
+            portDescriptionBox.Add(headerLabel);
+
+            HCPortTooltip tooltip = portTooltips.First(tooltipAttribute => tooltipAttribute.portName == port.fieldName);
+
+            if (tooltip != null)
+            {
+                var description = new Label(tooltip.portTooltip);
+                description.AddToClassList("DescriptionLabel");
+
+                portDescriptionBox.Add(description);
+            }
+
+            root.Add(portDescriptionBox);
+
+        }
+    }
 }
 
 /// <summary>
@@ -221,10 +269,12 @@ public static class RuntimeReflectionUtils
 /// The node that indicates the start of the graph.
 /// </summary>
 //[System.Serializable, NodeMenuItem("Hyperchain/Start")]
-public class StartNode : HCBaseNode
+[System.Serializable]
+[HCPortTooltip("flowStart", "Execution flow starts from this port.")]
+public class HCStartNode : HCBaseNode
 {
-    [Output(name = " ", allowMultiple = false)]
-    public HCFlowNode next;
+    [Output(name = "Flow Start", allowMultiple = false)]
+    public HCFlowNode flowStart;
 
     protected override NodeRenamePolicy DefaultRenamePolicy => NodeRenamePolicy.DISABLED;
     public override bool deletable => false;

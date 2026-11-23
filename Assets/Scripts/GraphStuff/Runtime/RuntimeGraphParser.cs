@@ -1,9 +1,10 @@
-using System.Linq;
-using UnityEngine;
 using GraphProcessor;
-using System.Collections.Generic;
-using UnityEngine.InputSystem;
 using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using Unity.VisualScripting;
+using UnityEngine;
+using UnityEngine.InputSystem;
 
 public static class RuntimeGraphParser
 {
@@ -12,12 +13,14 @@ public static class RuntimeGraphParser
     {
         // create a copy of the graph so that edits to it don't affect the runtime simulation
         HCGraph graph = GameObject.Instantiate(originalGraph);
+        graph.hideFlags = HideFlags.HideAndDontSave ^ HideFlags.NotEditable;
+
 
         List<BaseNode> nodes = graph.nodes;
 
         // step 1: locate start node
         int startNodeCount = 0;
-        StartNode lastStartNode = null;
+        HCStartNode lastStartNode = null;
 
         List<HCBaseNode> hcNodes = new List<HCBaseNode>();
 
@@ -49,10 +52,10 @@ public static class RuntimeGraphParser
             }
 
             // count start nodes
-            if (node is StartNode)
+            if (node is HCStartNode)
             {
                 startNodeCount++;
-                lastStartNode = (StartNode)node;
+                lastStartNode = (HCStartNode)node;
             }
         }
 

@@ -7,9 +7,9 @@ using UnityEngine;
 public class HCGraph : BaseGraph
 {
     [NonSerialized]
-    private StartNode _startNode;
-    public StartNode StartNode =>
-                PropertyUtils.LazyLoad(ref _startNode, () => GraphUtils.FindNodeInGraphOfType<StartNode>(this));
+    private HCStartNode _startNode;
+    public HCStartNode StartNode =>
+                PropertyUtils.LazyLoad(ref _startNode, () => GraphUtils.FindNodeInGraphOfType<HCStartNode>(this));
 
     public override void Initialize()
     {
@@ -21,7 +21,7 @@ public class HCGraph : BaseGraph
             if (StartNode != null)
                 this.RemoveNode(StartNode);
 
-            _startNode = BaseNode.CreateFromType<StartNode>(new Vector2(300, 300));
+            _startNode = BaseNode.CreateFromType<HCStartNode>(new Vector2(300, 300));
             AddNode(_startNode);
         }
     }
