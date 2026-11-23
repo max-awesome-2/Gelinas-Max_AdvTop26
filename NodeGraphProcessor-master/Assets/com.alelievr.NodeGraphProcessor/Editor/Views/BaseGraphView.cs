@@ -238,6 +238,8 @@ namespace GraphProcessor
 
             var unserializedGroups = data.copiedGroups.Select(g => JsonSerializer.Deserialize<Group>(g)).ToList();
 
+            ClearSelection();
+
             foreach (var serializedNode in data.copiedNodes)
             {
                 var node = JsonSerializer.DeserializeNode(serializedNode);
@@ -263,7 +265,6 @@ namespace GraphProcessor
                 copiedNodesMap[sourceGUID] = node;
 
                 //Select the new node
-                ClearSelection();
                 AddToSelection(nodeViewsPerNode[node]);
             }
 
@@ -298,6 +299,7 @@ namespace GraphProcessor
 
             foreach (var serializedEdge in data.copiedEdges)
             {
+                Debug.Log("EDGE");
                 var edge = JsonSerializer.Deserialize<SerializableEdge>(serializedEdge);
 
                 edge.Deserialize();
