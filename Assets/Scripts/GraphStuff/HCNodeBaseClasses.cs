@@ -310,6 +310,7 @@ public class HCFlowSplitNode : HCFlowNode
 
     public override string name => "Flow Split";
 
+    [Vertical]
     [Output(name = "New Flow", allowMultiple = false)]
     public HCFlowNode newFlow;
 }
