@@ -8,8 +8,11 @@ using System.Collections;
 public static class RuntimeGraphParser
 {
 
-    public static IEnumerator ProcessGraph(HCGraph graph, HCCommandHost entityManager)
+    public static IEnumerator ProcessGraph(HCGraph originalGraph, HCCommandHost entityManager)
     {
+        // create a copy of the graph so that edits to it don't affect the runtime simulation
+        HCGraph graph = GameObject.Instantiate(originalGraph);
+
         List<BaseNode> nodes = graph.nodes;
 
         // step 1: locate start node
