@@ -18,4 +18,12 @@ public class HCSubGraphWindow : SubGraphWindow
         return graphWindow;
     }
 
+    protected override void InitializeWindow(BaseGraph graph)
+    {
+        base.InitializeWindow(graph);
+
+        titleContent = new GUIContent(graph.name);
+
+    }
+
 }

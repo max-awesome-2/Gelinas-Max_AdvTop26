@@ -15,6 +15,12 @@ namespace GraphProcessor
         internal string nodeCustomName = null; // The name of the node in case it was renamed by a user
 
         /// <summary>
+        /// Can this node be copied and pasted?
+        /// </summary>
+        public virtual bool copyable => true;
+
+
+        /// <summary>
         /// Name of the node, it will be displayed in the title section
         /// </summary>
         /// <returns></returns>

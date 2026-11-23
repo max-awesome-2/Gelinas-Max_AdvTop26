@@ -13,8 +13,18 @@ MonoBehaviour:
   m_Name: Hyperchain Graph 2
   m_EditorClassIdentifier: Assembly-CSharp::HCGraph
   serializedNodes: []
-  nodes: []
-  edges: []
+  nodes:
+  - rid: 5803128351439716469
+  - rid: 5803128351439716470
+  edges:
+  - _guid: 81313f93-0475-4272-a13f-ff31221d09b3
+    owner: {fileID: 11400000}
+    inputNodeGUID: 7541b38a-b173-4e7f-b1e7-4a75019f79bf
+    outputNodeGUID: 7c10734f-b103-4b3d-97b6-07e7be14f4dc
+    inputFieldName: prev
+    outputFieldName: flowStart
+    inputPortIdentifier: 
+    outputPortIdentifier: 
   groups: []
   stackNodes: []
   pinnedElements: []
@@ -26,4 +36,50 @@ MonoBehaviour:
   scale: {x: 1, y: 1, z: 1}
   references:
     version: 2
-    RefIds: []
+    RefIds:
+    - rid: 5803128351439716469
+      type: {class: HCStartNode, ns: , asm: Assembly-CSharp}
+      data:
+        nodeCustomName: 
+        _guid: 7c10734f-b103-4b3d-97b6-07e7be14f4dc
+        computeOrder: 0
+        position:
+          serializedVersion: 2
+          x: 299
+          y: 300.5
+          width: 94
+          height: 75
+        initialPosition:
+          serializedVersion: 2
+          x: 300
+          y: 300
+          width: 100
+          height: 100
+        expanded: 0
+        debug: 0
+        nodeLock: 0
+        processed: 0
+    - rid: 5803128351439716470
+      type: {class: LoopNode, ns: , asm: Assembly-CSharp}
+      data:
+        nodeCustomName: 
+        _guid: 7541b38a-b173-4e7f-b1e7-4a75019f79bf
+        computeOrder: 1
+        position:
+          serializedVersion: 2
+          x: 522
+          y: 339
+          width: 126
+          height: 123
+        initialPosition:
+          serializedVersion: 2
+          x: 500
+          y: 343
+          width: 100
+          height: 100
+        expanded: 0
+        debug: 0
+        nodeLock: 0
+        processed: 0
+        parseID: 0
+        loopTo: 0

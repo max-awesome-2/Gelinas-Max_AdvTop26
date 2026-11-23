@@ -242,9 +242,10 @@ namespace GraphProcessor
 
             foreach (var serializedNode in data.copiedNodes)
             {
+
                 var node = JsonSerializer.DeserializeNode(serializedNode);
 
-                if (node == null)
+                if (node == null || !node.copyable)
                     continue;
 
                 PropertyName sourceGUID = node.GUID;

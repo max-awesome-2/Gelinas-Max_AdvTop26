@@ -14,6 +14,7 @@ namespace GraphProcessor
         public override bool needsInspector => true;
         public override bool HideNodeInspectorBlock => true;
         public override Color color => Color.grey;
+        public override bool copyable => false;
 
         public SubGraph SubGraph => graph as SubGraph;
 

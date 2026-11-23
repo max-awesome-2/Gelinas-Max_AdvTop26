@@ -278,6 +278,8 @@ public class HCStartNode : HCBaseNode
     protected override NodeRenamePolicy DefaultRenamePolicy => NodeRenamePolicy.DISABLED;
     public override bool deletable => false;
 
+    public override bool copyable => false;
+
     public override string name => "Start";
 
 }
