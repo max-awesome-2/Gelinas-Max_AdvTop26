@@ -45,7 +45,7 @@ public class GameObjectPool
         newObject.transform.SetParent(parent);
 
         IUpdateable updateable = newObject.GetComponent<IUpdateable>();
-        if (updateable != null) updateablesList.Add(updateable);
+        if (updateable != null && updateablesList != null) updateablesList.Add(updateable);
 
         newObject.GetComponent<Poolable>().SetPool(this);
 
