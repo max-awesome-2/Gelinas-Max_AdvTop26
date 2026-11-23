@@ -377,12 +377,12 @@ public class HCFlowSplitNode : HCFlowNode
 /// It corresponds to the HC function of the same name ("CreateNewSpawn") but I chose to give it a custom definition here because of that 
 /// one main quirk that makes it unique from the rest of the HC functions.
 /// </summary>
-[System.Serializable, NodeMenuItem("Hyperchain/Spawn Entities")]
-public class SpawnEntitiesNode : HCFlowSplitNode
+[System.Serializable, NodeMenuItem("Hyperchain/Define Entity Spawn")]
+public class DefineEntitySpawn : HCFlowSplitNode
 {
     public override Color color => Color.lawnGreen;
 
-    public override string name => "Spawn Entities";
+    public override string name => "Define Entity Spawn";
 
     public override string commandName => "CreateNewSpawn";
 

@@ -297,8 +297,6 @@ public class HCCommandHost : MonoBehaviour
         return this;
     }
 
-    // spawns
-    // HUGE PROBLEM FUNCTION!!!
     public HCEntitySpawn CreateNewSpawn(DynamicParam<EntityType> entityType, DynamicParam<string> id, int count, float directionOffset)
     {
         // TODO: get this command to somehow REPLACE itself
