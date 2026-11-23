@@ -34,7 +34,7 @@ public class HCGraphWindow : BaseGraphWindow
     //[MenuItem("Window/Test Graph")]
     public static BaseGraphWindow Open()
     {
-        var graphWindow = GetWindow<HCGraphWindow>("Uhhh,", true, typeof(SceneView));
+        var graphWindow = GetWindow<HCGraphWindow>("HC Graph Editor", true, typeof(SceneView));
 
         // https://discussions.unity.com/t/listen-to-keyboard-events-on-editorwindow/139180
         graphWindow.rootVisualElement.RegisterCallback<KeyDownEvent>(evt =>
@@ -85,18 +85,8 @@ public class HCGraphWindow : BaseGraphWindow
 
     protected override void InitializeWindow(BaseGraph graph)
     {
-
-        Debug.Log("window initialized: " + graph.name);
-        if (graphView != null)
-        {
-            Debug.Log("GRAPH EXISTS - NEW GRAPH OPENED!");
-        } else
-        {
-            Debug.Log("No graph - OPENING FRESH");
-        }
-
         // Set the window title
-        titleContent = new GUIContent("Test Graph");
+        titleContent = new GUIContent(graph.name);
 
         // add custom toolbar view
        
@@ -117,9 +107,6 @@ public class HCGraphWindow : BaseGraphWindow
     {
         if (graphView != null)
         {
-            Debug.Log("graphview is not null - doing cleanup");
-
-
             // pass the cleanup call to our graphView, which passes it to all nested pinned elements (e.g. the preview window)
             graphView.DoCleanup();
         }
