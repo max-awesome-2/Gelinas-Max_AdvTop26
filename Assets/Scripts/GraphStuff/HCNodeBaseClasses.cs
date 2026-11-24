@@ -46,7 +46,7 @@ public class HCBaseNode : BaseNode
         var ports = GetAllPorts().ToArray();
 
         // get all attributes of type HCPortTooltip attached to this class
-        var portTooltips = GetType().GetCustomAttributes<HCPortTooltip>();
+        var portTooltips = GetType().GetCustomAttributes<HCPortTooltipAttribute>();
 
         if (portTooltips.Count() == 0)
         {
@@ -67,7 +67,7 @@ public class HCBaseNode : BaseNode
 
             portDescriptionBox.Add(headerLabel);
 
-            HCPortTooltip tooltip = portTooltips.FirstOrDefault(tooltipAttribute => tooltipAttribute.portName == port.fieldName);
+            HCPortTooltipAttribute tooltip = portTooltips.FirstOrDefault(tooltipAttribute => tooltipAttribute.portName == port.fieldName);
 
             if (tooltip != null)
             {
@@ -269,7 +269,7 @@ public static class RuntimeReflectionUtils
 /// </summary>
 //[System.Serializable, NodeMenuItem("Hyperchain/Start")]
 [System.Serializable]
-[HCPortTooltip("flowStart", "Execution flow starts from this port.")]
+[HCPortTooltipAttribute("flowStart", "Execution flow starts from this port.")]
 public class HCStartNode : HCBaseNode
 {
     [Output(name = "Flow Start", allowMultiple = false)]
@@ -396,7 +396,7 @@ public class DefineEntitySpawn : HCFlowSplitNode
     public float directionOffset;
 
     [Input(name = "Count"), ShowAsDrawer]
-    public int count;
+    public int count = 1;
 
     [Input(name = "Identifier"), ShowAsDrawer]
     public string identifier;

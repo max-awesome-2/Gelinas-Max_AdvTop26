@@ -299,6 +299,11 @@ public class HCCommandHost : MonoBehaviour
 
     public HCEntitySpawn CreateNewSpawn(DynamicParam<EntityType> entityType, DynamicParam<string> id, int count, float directionOffset)
     {
+        if (count == 0)
+        {
+            Debug.LogError("Define Entity Spawn: Count is set to 0. This is not allowed. Ensure that count is set to a number greater than zero.");
+        }
+
         // TODO: get this command to somehow REPLACE itself
         AddCommandToStack("LoadSpawn", id);
 
@@ -395,7 +400,7 @@ public class HCCommandHost : MonoBehaviour
     /// Spawn a single entity. This is mostly a shorthand command - if you're spawning more than one bullet, you should use CreateNewSpawn. 
     /// </summary>
     [HcConstruction(HCNodeType.FlowSplit)]
-    public HCCommandHost SpawnOne(EntityType eType = EntityType.Circle, int in_newStackIndex = 0, HCEntityInstance inst = null)
+    public HCCommandHost SpawnOne(EntityType eType = EntityType.Circle, HCEntityInstance inst = null)
     {
         // construction
         if (inst == null)
@@ -404,15 +409,26 @@ public class HCCommandHost : MonoBehaviour
             int newStackIndex = AddNewStack();
 
             // pass the new stack index along with other params
-            AddCommandToStack(MethodBase.GetCurrentMethod().Name, eType, newStackIndex);
+            AddCommandToStack(MethodBase.GetCurrentMethod().Name + "_RUNTIME", eType, newStackIndex);
 
             GoToStackMeta(newStackIndex);
 
             return this;
         }
 
-        // runtime
-        else
+        return null;
+    }
+
+    /// <summary>
+    /// DO NOT use this to write HC code! This should only be evoked at runtime.
+    /// </summary>
+    /// <param name="eType"></param>
+    /// <param name="in_newStackIndex"></param>
+    /// <param name="inst"></param>
+    /// <returns></returns>
+    public HCCommandHost SpawnOne_RUNTIME(EntityType eType = EntityType.Circle, int in_newStackIndex = 0, HCEntityInstance inst = null)
+    {
+        if (inst != null)
         {
             // testing - just spawn 1 guy
             HCEntityInstance i = hcManager.SpawnEntity(eType);
@@ -422,6 +438,8 @@ public class HCCommandHost : MonoBehaviour
 
             return null;
         }
+
+        return null;
     }
 
     #region OLD SPAWNS
@@ -1052,7 +1070,7 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
-    [HCPortTooltip("loopTo", "The number of times this loop should run. Leave as 0 for an infinite loop.")]
+    [HCPortTooltipAttribute("loopTo", "The number of times this loop should run. Leave as 0 for an infinite loop.")]
     public HCCommandHost Loop(DynamicParam<int> loopTo)
     {
         // construction

@@ -139,7 +139,7 @@ public class HCNodeClassGeneration
                 await streamWriter.WriteLineAsync(namespaceTab + $"[System.Serializable, NodeMenuItem(\"{nodeMenuPath}/{nodeName}\")]");
 
                 // transfer all of the HCPortTooltip tags over
-                var portTooltips = method.GetCustomAttributes<HCPortTooltip>();
+                var portTooltips = method.GetCustomAttributes<HCPortTooltipAttribute>();
 
                 foreach (var tooltip in portTooltips)
                 {
