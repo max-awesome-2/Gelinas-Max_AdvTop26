@@ -12,6 +12,8 @@ public class PinnedPreviewView : PinnedElementView
 {
     private VisualElement camContainer;
 
+    public HCGraphWindow parentWindow;
+
     public PinnedPreviewView()
     {
         title = "Preview";
@@ -59,7 +61,13 @@ public class PinnedPreviewView : PinnedElementView
     /// </summary>
     private void StartPreview()
     {
-        if (previewObject == null) previewObject = new PinnedPreview();
+        if (previewObject == null)
+        {
+            previewObject = new PinnedPreview();
+
+            // pass parentwindow reference along
+            previewObject.parentWindow = parentWindow;
+        }
 
         previewObject.StartPreview();
         

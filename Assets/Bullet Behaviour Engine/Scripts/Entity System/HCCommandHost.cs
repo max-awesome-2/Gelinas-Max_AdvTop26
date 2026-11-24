@@ -588,6 +588,7 @@ public class HCCommandHost : MonoBehaviour
         }
     }
 
+    [HCDefaultParamValue("visible", true)]
     [HcConstruction]
     public HCCommandHost SetVisible(DynamicParam<bool> visible, HCEntityInstance inst = null)
     {

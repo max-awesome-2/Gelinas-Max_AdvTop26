@@ -40,10 +40,12 @@ public class PinnedPreview
     private GameObject previewTemplateSceneInstance;
 
     // the distance backwards on the Z axis that the camera should be placed
-    private float cameraDistance = 10f;
+    private float cameraDistance = 20f;
 
     // the player object
     private HCEditorPlayer previewPlayer;
+
+    public HCGraphWindow parentWindow;
 
     public void StartPreview()
     {
@@ -87,8 +89,8 @@ public class PinnedPreview
 
         updateables.Add(previewPlayer);
 
-        // set its graph to our graph
-        // TODO: figure out how to get a reference to the graph in here
+        // pass it the graph that is currently active in the window
+        manager.SetGraph(parentWindow.GetActiveGraph());
 
         // manually start the game
         manager.ManualStart();

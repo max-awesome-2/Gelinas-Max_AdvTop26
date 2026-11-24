@@ -209,10 +209,10 @@ MonoBehaviour:
   pinnedElements:
   - position:
       serializedVersion: 2
-      x: 518
-      y: 63
-      width: 532
-      height: 494
+      x: 117
+      y: 31
+      width: 470
+      height: 566
     opened: 0
     editorType:
       serializedType: PinnedPreviewView, Assembly-CSharp-Editor, Version=0.0.0.0,
@@ -221,8 +221,8 @@ MonoBehaviour:
   serializedParameterList: []
   stickyNotes: []
   nodeInspectorReference: {fileID: 0}
-  position: {x: 36, y: 66, z: 0}
-  scale: {x: 0.65751624, y: 0.65751624, z: 1}
+  position: {x: 557, y: 326, z: 0}
+  scale: {x: 0.18690714, y: 0.18690714, z: 1}
   references:
     version: 2
     RefIds:
@@ -272,8 +272,8 @@ MonoBehaviour:
         processed: 0
         parseID: 0
         directionOffset: 0
-        count: 0
-        identifier: 
+        count: 1
+        identifier: test
         entityType: 0
     - rid: 8399452436008534100
       type: {class: SpawnOneNode, ns: , asm: Assembly-CSharp}

@@ -36,6 +36,11 @@ public class HCManager : MonoBehaviour
 
     [SerializeField] HCGraph graphToParse;
 
+    public void SetGraph(HCGraph newGraph)
+    {
+        graphToParse = newGraph;
+    }
+
     private void Start()
     {
         ManualStart();

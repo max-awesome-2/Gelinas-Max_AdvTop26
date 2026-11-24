@@ -12,10 +12,10 @@ public class ParallelNode : HCFlowSplitNode
 	public override string name => "Parallel";
 
 	[Input(name = "firstCommandIndex", showAsDrawer = true)]
-	public System.Int32 firstCommandIndex;
+	public System.Int32 firstCommandIndex = 0;
 
 	[Input(name = "gotoNewStackmeta", showAsDrawer = true)]
-	public System.Boolean gotoNewStackmeta;
+	public System.Boolean gotoNewStackmeta = true;
 
 	[Input(name = "stackID", showAsDrawer = true)]
 	public System.String stackID;
@@ -81,10 +81,10 @@ public class PickByTagNode : HCFlowNode
 	public override string name => "PickByTag";
 
 	[Input(name = "newStackIndex", showAsDrawer = true)]
-	public System.Int32 newStackIndex;
+	public System.Int32 newStackIndex = -1;
 
 	[Input(name = "newStackID", showAsDrawer = true)]
-	public System.String newStackID;
+	public System.String newStackID = "";
 
 	[Input(name = "tag", showAsDrawer = true)]
 	public System.String tag;
@@ -99,7 +99,7 @@ public class DespawnAllBulletsNode : HCFlowNode
 	public override string name => "DespawnAllBullets";
 
 	[Input(name = "bomb", showAsDrawer = true)]
-	public System.Boolean bomb;
+	public System.Boolean bomb = false;
 
 }
 
@@ -111,7 +111,7 @@ public class PerformOnDeathNode : HCFlowNode
 	public override string name => "PerformOnDeath";
 
 	[Input(name = "onDeathStack", showAsDrawer = true)]
-	public System.Int32 onDeathStack;
+	public System.Int32 onDeathStack = -1;
 
 }
 
@@ -148,7 +148,7 @@ public class SetVisibleNode : HCFlowNode
 	public override string name => "SetVisible";
 
 	[Input(name = "visible", showAsDrawer = true)]
-	public System.Boolean visible;
+	public System.Boolean visible = true;
 
 }
 
@@ -229,7 +229,7 @@ public class DieNode : HCFlowNode
 	public override string name => "Die";
 
 	[Input(name = "dropPickups", showAsDrawer = true)]
-	public System.Boolean dropPickups;
+	public System.Boolean dropPickups = true;
 
 }
 
@@ -271,7 +271,7 @@ public class DriftToNode : HCFlowNode
 	public override string name => "DriftTo";
 
 	[Input(name = "easeType", showAsDrawer = true)]
-	public LeanTweenType easeType;
+	public LeanTweenType easeType = LeanTweenType.easeInOutQuad;
 
 	[Input(name = "time", showAsDrawer = true)]
 	public System.Single time;
@@ -334,7 +334,7 @@ public class ClearOverlayPositionBindingsNode : HCFlowNode
 	public override string name => "ClearOverlayPositionBindings";
 
 	[Input(name = "applyToBase", showAsDrawer = true)]
-	public System.Boolean applyToBase;
+	public System.Boolean applyToBase = true;
 
 }
 
@@ -478,7 +478,7 @@ public class SpawnOneNode : HCFlowSplitNode
 	public override string name => "SpawnOne";
 
 	[Input(name = "eType", showAsDrawer = true)]
-	public EntityType eType;
+	public EntityType eType = EntityType.Circle;
 
 }
 
@@ -502,7 +502,7 @@ public class TweenFloatRelativeNode : HCFlowNode
 	public override string name => "TweenFloatRelative";
 
 	[Input(name = "easeType", showAsDrawer = true)]
-	public LeanTweenType easeType;
+	public LeanTweenType easeType = LeanTweenType.notUsed;
 
 	[Input(name = "time", showAsDrawer = true)]
 	public System.Single time;
@@ -727,7 +727,7 @@ public class FadeNode : HCFlowNode
 	public override string name => "Fade";
 
 	[Input(name = "easeType", showAsDrawer = true)]
-	public LeanTweenType easeType;
+	public LeanTweenType easeType = LeanTweenType.easeInSine;
 
 	[Input(name = "time", showAsDrawer = true)]
 	public System.Single time;
@@ -754,7 +754,7 @@ public class ClearOverlayBindingsNode : HCFlowNode
 	public override string name => "ClearOverlayBindings";
 
 	[Input(name = "applyToBase", showAsDrawer = true)]
-	public System.Boolean applyToBase;
+	public System.Boolean applyToBase = true;
 
 	[Input(name = "attr", showAsDrawer = true)]
 	public EntityFloatAttribute attr;
@@ -841,13 +841,13 @@ public class StaggerNode : HCSpawnModifierNode
 	public override string name => "Stagger";
 
 	[Input(name = "maxTime", showAsDrawer = true)]
-	public System.Single maxTime;
+	public System.Single maxTime = 1f;
 
 	[Input(name = "minTime", showAsDrawer = true)]
-	public System.Single minTime;
+	public System.Single minTime = 0f;
 
 	[Input(name = "staggerAccel", showAsDrawer = true)]
-	public System.Single staggerAccel;
+	public System.Single staggerAccel = 0f;
 
 	[Input(name = "staggerTime", showAsDrawer = true)]
 	public System.Single staggerTime;
@@ -934,7 +934,7 @@ public class SetAnimNode : HCFlowNode
 	public override string name => "SetAnim";
 
 	[Input(name = "goToAnim", showAsDrawer = true)]
-	public System.String goToAnim;
+	public System.String goToAnim = "";
 
 	[Input(name = "animName", showAsDrawer = true)]
 	public System.String animName;
@@ -1078,7 +1078,7 @@ public class DriftRelativeNode : HCFlowNode
 	public override string name => "DriftRelative";
 
 	[Input(name = "easeType", showAsDrawer = true)]
-	public LeanTweenType easeType;
+	public LeanTweenType easeType = LeanTweenType.easeInOutQuad;
 
 	[Input(name = "time", showAsDrawer = true)]
 	public System.Single time;
@@ -1144,7 +1144,7 @@ public class TweenFloatAbsoluteNode : HCFlowNode
 	public override string name => "TweenFloatAbsolute";
 
 	[Input(name = "easeType", showAsDrawer = true)]
-	public LeanTweenType easeType;
+	public LeanTweenType easeType = LeanTweenType.notUsed;
 
 	[Input(name = "time", showAsDrawer = true)]
 	public System.Single time;
@@ -1207,7 +1207,7 @@ public class TweenSpeedNode : HCFlowNode
 	public override string name => "TweenSpeed";
 
 	[Input(name = "easeType", showAsDrawer = true)]
-	public LeanTweenType easeType;
+	public LeanTweenType easeType = LeanTweenType.easeInOutQuad;
 
 	[Input(name = "time", showAsDrawer = true)]
 	public System.Single time;
@@ -1273,7 +1273,7 @@ public class BindSpawnPositionToFunctionNode : HCSpawnModifierNode
 	public override string name => "BindSpawnPositionToFunction";
 
 	[Input(name = "timeType", showAsDrawer = true)]
-	public FuncTimeType timeType;
+	public FuncTimeType timeType = FuncTimeType.SpawnIndex;
 
 	[Input(name = "func", showAsDrawer = true)]
 	public System.Single func;

@@ -13,6 +13,13 @@ public class HCGraphWindow : BaseGraphWindow
 
     public HCGraphToolbarView toolbarViewRef;
 
+    private HCGraph hcGraph;
+
+    public HCGraph GetActiveGraph()
+    {
+        return hcGraph;
+    }
+
 
     public override void InitializeGraph(BaseGraph graph)
     {
@@ -95,9 +102,16 @@ public class HCGraphWindow : BaseGraphWindow
         toolbarViewRef = new HCGraphToolbarView(graphView);
         graphView.Add(toolbarViewRef);
 
+        // set parent window reference
+        toolbarViewRef.parentWindow = this;
        
 
         rootView.Add(graphView);
+
+        if (graph is HCGraph hcGraph)
+        {
+            this.hcGraph = hcGraph;
+        }
 
     }
 

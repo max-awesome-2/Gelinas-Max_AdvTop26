@@ -165,11 +165,11 @@ MonoBehaviour:
   pinnedElements:
   - position:
       serializedVersion: 2
-      x: 1300
-      y: 133
-      width: 282
-      height: 327
-    opened: 1
+      x: 464
+      y: 130
+      width: 593
+      height: 652
+    opened: 0
     editorType:
       serializedType: PinnedPreviewView, Assembly-CSharp-Editor, Version=0.0.0.0,
         Culture=neutral, PublicKeyToken=null
@@ -177,7 +177,7 @@ MonoBehaviour:
   serializedParameterList: []
   stickyNotes: []
   nodeInspectorReference: {fileID: 0}
-  position: {x: 177, y: 61, z: 0}
+  position: {x: -22, y: 33, z: 0}
   scale: {x: 0.43232757, y: 0.43232757, z: 1}
   references:
     version: 2
@@ -375,7 +375,6 @@ MonoBehaviour:
         nodeLock: 0
         processed: 0
         parseID: 0
-        in_newStackIndex: 0
         eType: 0
     - rid: 5803128351439716468
       type: {class: HCStartNode, ns: , asm: Assembly-CSharp}

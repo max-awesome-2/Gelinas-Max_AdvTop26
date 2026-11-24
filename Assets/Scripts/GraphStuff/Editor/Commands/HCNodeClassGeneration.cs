@@ -103,6 +103,7 @@ public class HCNodeClassGeneration
             // If namespace exists, put a tab before each line from now on.
             string namespaceTab = (hasNamespace ? "\t" : "");
 
+
             // loop through each of the tagged methods
             foreach (MethodInfo method in methods)
             {
@@ -112,6 +113,9 @@ public class HCNodeClassGeneration
                 // grab the attribute
                 // we already know that the method has an attribute tag of this type so no need to validate that here
                 HcConstructionAttribute attr = method.GetCustomAttributes<HcConstructionAttribute>().ToArray()[0];
+
+                // while we're at it, grab the default value attributes
+                var defaultValueAttributes = method.GetCustomAttributes<HCDefaultParamValueAttribute>();
 
                 // get the flow output type (this will be used to determine which class we inherit from - HCNode (single flow output) or HCFlowSplitNode (double flow output))
                 HCNodeType outputType = attr.outputType;
@@ -189,7 +193,71 @@ public class HCNodeClassGeneration
                     // add the variable declaration
                     // Referenced https://stackoverflow.com/questions/907882/cast-a-property-to-its-actual-type-dynamically-using-reflection for converting default values - doesn't really work though - TODO figure out a better solution
                     //await streamWriter.WriteLineAsync(namespaceTab + "\t" + $"public {paramType.ToString()} {param.Name}{ ((param.HasDefaultValue && param.DefaultValue != null) ? (" = " + Convert.ChangeType(param.DefaultValue, paramType)).ToString() : "") };");
-                    await streamWriter.WriteLineAsync(namespaceTab + "\t" + $"public {paramType.ToString()} {param.Name};");
+                    await streamWriter.WriteAsync(namespaceTab + "\t" + $"public {paramType.ToString()} {param.Name}");
+
+                    // handle default value
+                    // there are only a handful of types that we can be sure will convert back into a string parseable by C#:
+                    Type[] defaultSafeTypes = new Type[] { typeof(string), typeof(int), typeof(float), typeof(bool) };
+
+                    // because DynamicParameter can't have a regular value, check if any default values are manually defined
+                    // with the HCDefaultParamValue attribute.
+                    HCDefaultParamValueAttribute defaultValueAttribute = defaultValueAttributes.FirstOrDefault(defaultValAttr => defaultValAttr.paramName == param.Name);
+
+                    // enum is also cool but we can't check that with array.contains, need to use IsEnum
+                    if ((param.HasDefaultValue || defaultValueAttribute != null) && (defaultSafeTypes.Contains(paramType) || paramType.IsEnum))
+                    {
+                        object defaultValue;
+                        if (defaultValueAttribute != null)
+                        {
+                            // first, assert that the type matches paramType
+                            if (defaultValueAttribute.defaultValue.GetType() == paramType)
+                            {
+                                defaultValue = defaultValueAttribute.defaultValue;
+                            } else
+                            {
+                                // ignore it if it's not the right type
+                                Debug.LogWarning($"Error in HCNode autogeneration (method {methodName}, param {param.Name}): {nameof(HCDefaultParamValueAttribute)} attribute " +
+                                    $"contained default value of type {defaultValueAttribute.defaultValue.GetType()}, but a value of type {paramType} was expected. Ignoring...");
+                                continue;
+                            }
+                        } else
+                        {
+                            defaultValue = param.DefaultValue;
+
+                        }
+
+                        string defaultValueString = "";
+
+                        if (paramType == typeof(float))
+                        {
+                            // make sure to include the f
+                            defaultValueString = defaultValue.ToString() + "f";
+                        } else if (paramType.IsEnum)
+                        {
+                            defaultValueString = $"{paramType.ToString()}.{defaultValue.ToString()}";
+                        }
+                        else if (paramType == typeof(string))
+                        {
+                            // for string we gotta include the quotes
+                            defaultValueString = $"\"{defaultValue.ToString()}\"";
+                        }
+                        else if (paramType == typeof(bool))
+                        {
+                            // bool by default becomes True / False so we have to remove the capital
+                            defaultValueString = defaultValue.ToString().ToLower();
+                        }
+                        else
+                        {
+                            // int is just cool by itself
+                            defaultValueString = defaultValue.ToString();
+                        }
+
+                        await streamWriter.WriteAsync($" = {defaultValueString}");
+
+
+                    }
+
+                    await streamWriter.WriteLineAsync(";");
                     await streamWriter.WriteLineAsync("");
 
 
