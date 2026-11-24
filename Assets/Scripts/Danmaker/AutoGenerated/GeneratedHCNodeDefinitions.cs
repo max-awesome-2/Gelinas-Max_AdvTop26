@@ -31,12 +31,24 @@ public class EndLoopNode : HCFlowNode
 
 }
 
-[System.Serializable, NodeMenuItem("Hyperchain/EndBranch")]
-public class EndBranchNode : HCFlowNode
+[System.Serializable, NodeMenuItem("Hyperchain/DespawnAllSpawned")]
+public class DespawnAllSpawnedNode : HCFlowNode
 {
-	public override string commandName => "EndBranch";
+	public override string commandName => "DespawnAllSpawned";
 
-	public override string name => "EndBranch";
+	public override string name => "DespawnAllSpawned";
+
+}
+
+[System.Serializable, NodeMenuItem("Hyperchain/SpawnModifiers/SetSpawnPositionOffset")]
+public class SetSpawnPositionOffsetNode : HCSpawnModifierNode
+{
+	public override string commandName => "SetSpawnPositionOffset";
+
+	public override string name => "SetSpawnPositionOffset";
+
+	[Input(name = "offs", showAsDrawer = true)]
+	public UnityEngine.Vector3 offs;
 
 }
 
@@ -49,6 +61,18 @@ public class SetRadialOffsetNode : HCSpawnModifierNode
 
 	[Input(name = "offset", showAsDrawer = true)]
 	public System.Single offset;
+
+}
+
+[System.Serializable, NodeMenuItem("Hyperchain/SpawnModifiers/SetMirrorSource")]
+public class SetMirrorSourceNode : HCSpawnModifierNode
+{
+	public override string commandName => "SetMirrorSource";
+
+	public override string name => "SetMirrorSource";
+
+	[Input(name = "source", showAsDrawer = true)]
+	public MirrorSource source;
 
 }
 
@@ -103,15 +127,15 @@ public class DespawnAllBulletsNode : HCFlowNode
 
 }
 
-[System.Serializable, NodeMenuItem("Hyperchain/PerformOnDeath")]
-public class PerformOnDeathNode : HCFlowNode
+[System.Serializable, NodeMenuItem("Hyperchain/SetRotationMode")]
+public class SetRotationModeNode : HCFlowNode
 {
-	public override string commandName => "PerformOnDeath";
+	public override string commandName => "SetRotationMode";
 
-	public override string name => "PerformOnDeath";
+	public override string name => "SetRotationMode";
 
-	[Input(name = "onDeathStack", showAsDrawer = true)]
-	public System.Int32 onDeathStack = -1;
+	[Input(name = "value", showAsDrawer = true)]
+	public EntityRotationMode value;
 
 }
 
@@ -152,33 +176,18 @@ public class SetVisibleNode : HCFlowNode
 
 }
 
-[System.Serializable, NodeMenuItem("Hyperchain/SetDestroySpawnedEntitiesOnDeath")]
-public class SetDestroySpawnedEntitiesOnDeathNode : HCFlowNode
+[System.Serializable, NodeMenuItem("Hyperchain/DropInstant")]
+public class DropInstantNode : HCFlowNode
 {
-	public override string commandName => "SetDestroySpawnedEntitiesOnDeath";
+	public override string commandName => "DropInstant";
 
-	public override string name => "SetDestroySpawnedEntitiesOnDeath";
+	public override string name => "DropInstant";
 
-	[Input(name = "value", showAsDrawer = true)]
-	public System.Boolean value;
+	[Input(name = "count", showAsDrawer = true)]
+	public System.Int32 count;
 
-}
-
-[System.Serializable, NodeMenuItem("Hyperchain/BossPhase")]
-public class BossPhaseNode : HCFlowNode
-{
-	public override string commandName => "BossPhase";
-
-	public override string name => "BossPhase";
-
-	[Input(name = "maxTime", showAsDrawer = true)]
-	public System.Single maxTime;
-
-	[Input(name = "hp", showAsDrawer = true)]
-	public System.Single hp;
-
-	[Input(name = "phaseName", showAsDrawer = true)]
-	public System.String phaseName;
+	[Input(name = "poolName", showAsDrawer = true)]
+	public System.String poolName;
 
 }
 
@@ -209,36 +218,36 @@ public class GrowInNode : HCFlowNode
 
 }
 
-[System.Serializable, NodeMenuItem("Hyperchain/SetIsPlayerProjectile")]
-public class SetIsPlayerProjectileNode : HCFlowNode
+[System.Serializable, NodeMenuItem("Hyperchain/SetRotation")]
+public class SetRotationNode : HCFlowNode
 {
-	public override string commandName => "SetIsPlayerProjectile";
+	public override string commandName => "SetRotation";
 
-	public override string name => "SetIsPlayerProjectile";
+	public override string name => "SetRotation";
+
+	[Input(name = "space", showAsDrawer = true)]
+	public UnityEngine.Space space;
 
 	[Input(name = "value", showAsDrawer = true)]
-	public System.Boolean value;
+	public System.Single value;
 
 }
 
-[System.Serializable, NodeMenuItem("Hyperchain/Die")]
-public class DieNode : HCFlowNode
+[System.Serializable, NodeMenuItem("Hyperchain/BossPhase")]
+public class BossPhaseNode : HCFlowNode
 {
-	public override string commandName => "Die";
+	public override string commandName => "BossPhase";
 
-	public override string name => "Die";
+	public override string name => "BossPhase";
 
-	[Input(name = "dropPickups", showAsDrawer = true)]
-	public System.Boolean dropPickups = true;
+	[Input(name = "maxTime", showAsDrawer = true)]
+	public System.Single maxTime;
 
-}
+	[Input(name = "hp", showAsDrawer = true)]
+	public System.Single hp;
 
-[System.Serializable, NodeMenuItem("Hyperchain/FreezeMovement")]
-public class FreezeMovementNode : HCFlowNode
-{
-	public override string commandName => "FreezeMovement";
-
-	public override string name => "FreezeMovement";
+	[Input(name = "phaseName", showAsDrawer = true)]
+	public System.String phaseName;
 
 }
 
@@ -251,15 +260,24 @@ public class DespawnNode : HCFlowNode
 
 }
 
-[System.Serializable, NodeMenuItem("Hyperchain/SetMovementDirection")]
-public class SetMovementDirectionNode : HCFlowNode
+[System.Serializable, NodeMenuItem("Hyperchain/ClearSymmetry")]
+public class ClearSymmetryNode : HCFlowNode
 {
-	public override string commandName => "SetMovementDirection";
+	public override string commandName => "ClearSymmetry";
 
-	public override string name => "SetMovementDirection";
+	public override string name => "ClearSymmetry";
 
-	[Input(name = "value", showAsDrawer = true)]
-	public System.Single value;
+}
+
+[System.Serializable, NodeMenuItem("Hyperchain/SpawnModifiers/SetSpawnPositionAbsolute")]
+public class SetSpawnPositionAbsoluteNode : HCSpawnModifierNode
+{
+	public override string commandName => "SetSpawnPositionAbsolute";
+
+	public override string name => "SetSpawnPositionAbsolute";
+
+	[Input(name = "pos", showAsDrawer = true)]
+	public UnityEngine.Vector3 pos;
 
 }
 
@@ -293,24 +311,36 @@ public class GotoStackByIDNode : HCFlowNode
 
 }
 
-[System.Serializable, NodeMenuItem("Hyperchain/SetBombImmune")]
-public class SetBombImmuneNode : HCFlowNode
+[System.Serializable, NodeMenuItem("Hyperchain/FreezeMovement")]
+public class FreezeMovementNode : HCFlowNode
 {
-	public override string commandName => "SetBombImmune";
+	public override string commandName => "FreezeMovement";
 
-	public override string name => "SetBombImmune";
-
-	[Input(name = "bombImmune", showAsDrawer = true)]
-	public System.Boolean bombImmune;
+	public override string name => "FreezeMovement";
 
 }
 
-[System.Serializable, NodeMenuItem("Hyperchain/DieBoss")]
-public class DieBossNode : HCFlowNode
+[System.Serializable, NodeMenuItem("Hyperchain/SetMovementDirection")]
+public class SetMovementDirectionNode : HCFlowNode
 {
-	public override string commandName => "DieBoss";
+	public override string commandName => "SetMovementDirection";
 
-	public override string name => "DieBoss";
+	public override string name => "SetMovementDirection";
+
+	[Input(name = "value", showAsDrawer = true)]
+	public System.Single value;
+
+}
+
+[System.Serializable, NodeMenuItem("Hyperchain/Die")]
+public class DieNode : HCFlowNode
+{
+	public override string commandName => "Die";
+
+	public override string name => "Die";
+
+	[Input(name = "dropPickups", showAsDrawer = true)]
+	public System.Boolean dropPickups = true;
 
 }
 
@@ -338,15 +368,30 @@ public class ClearOverlayPositionBindingsNode : HCFlowNode
 
 }
 
-[System.Serializable, NodeMenuItem("Hyperchain/SpawnModifiers/SetRadialSymmetry")]
-public class SetRadialSymmetryNode : HCSpawnModifierNode
+[System.Serializable, NodeMenuItem("Hyperchain/SpawnModifiers/SetMirrorMode")]
+public class SetMirrorModeNode : HCSpawnModifierNode
 {
-	public override string commandName => "SetRadialSymmetry";
+	public override string commandName => "SetMirrorMode";
 
-	public override string name => "SetRadialSymmetry";
+	public override string name => "SetMirrorMode";
 
-	[Input(name = "copies", showAsDrawer = true)]
-	public System.Int32 copies;
+	[Input(name = "mode", showAsDrawer = true)]
+	public MirrorMode mode;
+
+}
+
+[System.Serializable, NodeMenuItem("Hyperchain/SetFloatVariable")]
+public class SetFloatVariableNode : HCFlowNode
+{
+	public override string commandName => "SetFloatVariable";
+
+	public override string name => "SetFloatVariable";
+
+	[Input(name = "value", showAsDrawer = true)]
+	public System.Single value;
+
+	[Input(name = "variableName", showAsDrawer = true)]
+	public System.String variableName;
 
 }
 
@@ -362,18 +407,15 @@ public class SetSpriteNode : HCFlowNode
 
 }
 
-[System.Serializable, NodeMenuItem("Hyperchain/DropInstant")]
-public class DropInstantNode : HCFlowNode
+[System.Serializable, NodeMenuItem("Hyperchain/PerformOnDeath")]
+public class PerformOnDeathNode : HCFlowNode
 {
-	public override string commandName => "DropInstant";
+	public override string commandName => "PerformOnDeath";
 
-	public override string name => "DropInstant";
+	public override string name => "PerformOnDeath";
 
-	[Input(name = "count", showAsDrawer = true)]
-	public System.Int32 count;
-
-	[Input(name = "poolName", showAsDrawer = true)]
-	public System.String poolName;
+	[Input(name = "onDeathStack", showAsDrawer = true)]
+	public System.Int32 onDeathStack = -1;
 
 }
 
@@ -389,15 +431,15 @@ public class MakeKillableNode : HCFlowNode
 
 }
 
-[System.Serializable, NodeMenuItem("Hyperchain/SpawnModifiers/IncrementRadialOffset")]
-public class IncrementRadialOffsetNode : HCSpawnModifierNode
+[System.Serializable, NodeMenuItem("Hyperchain/SpawnModifiers/SetMirrorSpawnMode")]
+public class SetMirrorSpawnModeNode : HCSpawnModifierNode
 {
-	public override string commandName => "IncrementRadialOffset";
+	public override string commandName => "SetMirrorSpawnMode";
 
-	public override string name => "IncrementRadialOffset";
+	public override string name => "SetMirrorSpawnMode";
 
-	[Input(name = "offset", showAsDrawer = true)]
-	public System.Single offset;
+	[Input(name = "mode", showAsDrawer = true)]
+	public MirrorSpawnMode mode;
 
 }
 
@@ -437,24 +479,24 @@ public class DoDialogueNode : HCFlowNode
 
 }
 
-[System.Serializable, NodeMenuItem("Hyperchain/SpawnModifiers/SetPlayerSafeguard")]
-public class SetPlayerSafeguardNode : HCSpawnModifierNode
+[System.Serializable, NodeMenuItem("Hyperchain/SpawnModifiers/SetRadialSymmetry")]
+public class SetRadialSymmetryNode : HCSpawnModifierNode
 {
-	public override string commandName => "SetPlayerSafeguard";
+	public override string commandName => "SetRadialSymmetry";
 
-	public override string name => "SetPlayerSafeguard";
+	public override string name => "SetRadialSymmetry";
 
-	[Input(name = "value", showAsDrawer = true)]
-	public System.Boolean value;
+	[Input(name = "copies", showAsDrawer = true)]
+	public System.Int32 copies;
 
 }
 
-[System.Serializable, NodeMenuItem("Hyperchain/DoBossDeathEffects")]
-public class DoBossDeathEffectsNode : HCFlowNode
+[System.Serializable, NodeMenuItem("Hyperchain/EndBossPhase")]
+public class EndBossPhaseNode : HCFlowNode
 {
-	public override string commandName => "DoBossDeathEffects";
+	public override string commandName => "EndBossPhase";
 
-	public override string name => "DoBossDeathEffects";
+	public override string name => "EndBossPhase";
 
 }
 
@@ -477,20 +519,20 @@ public class SpawnOneNode : HCFlowSplitNode
 
 	public override string name => "SpawnOne";
 
-	[Input(name = "eType", showAsDrawer = true)]
-	public EntityType eType = EntityType.Circle;
+	[Input(name = "entityType", showAsDrawer = true)]
+	public EntityType entityType = EntityType.Circle;
 
 }
 
-[System.Serializable, NodeMenuItem("Hyperchain/SetSpeed")]
-public class SetSpeedNode : HCFlowNode
+[System.Serializable, NodeMenuItem("Hyperchain/SetCollideable")]
+public class SetCollideableNode : HCFlowNode
 {
-	public override string commandName => "SetSpeed";
+	public override string commandName => "SetCollideable";
 
-	public override string name => "SetSpeed";
+	public override string name => "SetCollideable";
 
-	[Input(name = "value", showAsDrawer = true)]
-	public System.Single value;
+	[Input(name = "colliderOn", showAsDrawer = true)]
+	public System.Boolean colliderOn;
 
 }
 
@@ -527,12 +569,15 @@ public class GotoMarkerNode : HCFlowNode
 
 }
 
-[System.Serializable, NodeMenuItem("Hyperchain/WaitForHealthBarDelay")]
-public class WaitForHealthBarDelayNode : HCFlowNode
+[System.Serializable, NodeMenuItem("Hyperchain/DoParticles")]
+public class DoParticlesNode : HCFlowNode
 {
-	public override string commandName => "WaitForHealthBarDelay";
+	public override string commandName => "DoParticles";
 
-	public override string name => "WaitForHealthBarDelay";
+	public override string name => "DoParticles";
+
+	[Input(name = "particleType", showAsDrawer = true)]
+	public ParticleType particleType;
 
 }
 
@@ -545,18 +590,6 @@ public class FaceAwayFromParentNode : HCFlowNode
 
 	[Input(name = "offset", showAsDrawer = true)]
 	public System.Single offset;
-
-}
-
-[System.Serializable, NodeMenuItem("Hyperchain/SpawnModifiers/SetSpawnPositionAbsolute")]
-public class SetSpawnPositionAbsoluteNode : HCSpawnModifierNode
-{
-	public override string commandName => "SetSpawnPositionAbsolute";
-
-	public override string name => "SetSpawnPositionAbsolute";
-
-	[Input(name = "pos", showAsDrawer = true)]
-	public UnityEngine.Vector3 pos;
 
 }
 
@@ -578,15 +611,30 @@ public class VaryFloatByNode : HCFlowNode
 
 }
 
-[System.Serializable, NodeMenuItem("Hyperchain/DoParticles")]
-public class DoParticlesNode : HCFlowNode
+[System.Serializable, NodeMenuItem("Hyperchain/StartBossCombat")]
+public class StartBossCombatNode : HCFlowNode
 {
-	public override string commandName => "DoParticles";
+	public override string commandName => "StartBossCombat";
 
-	public override string name => "DoParticles";
+	public override string name => "StartBossCombat";
 
-	[Input(name = "particleType", showAsDrawer = true)]
-	public ParticleType particleType;
+	[Input(name = "healthBarCount", showAsDrawer = true)]
+	public System.Int32 healthBarCount;
+
+	[Input(name = "bossName", showAsDrawer = true)]
+	public System.String bossName;
+
+}
+
+[System.Serializable, NodeMenuItem("Hyperchain/SpawnModifiers/IncrementRadialOffset")]
+public class IncrementRadialOffsetNode : HCSpawnModifierNode
+{
+	public override string commandName => "IncrementRadialOffset";
+
+	public override string name => "IncrementRadialOffset";
+
+	[Input(name = "offset", showAsDrawer = true)]
+	public System.Single offset;
 
 }
 
@@ -641,24 +689,24 @@ public class ClearBasePositionBindingNode : HCFlowNode
 
 }
 
-[System.Serializable, NodeMenuItem("Hyperchain/SpawnModifiers/SetPlayShootSound")]
-public class SetPlayShootSoundNode : HCSpawnModifierNode
-{
-	public override string commandName => "SetPlayShootSound";
-
-	public override string name => "SetPlayShootSound";
-
-	[Input(name = "p", showAsDrawer = true)]
-	public System.Boolean p;
-
-}
-
 [System.Serializable, NodeMenuItem("Hyperchain/FaceTowardsPlayer")]
 public class FaceTowardsPlayerNode : HCFlowNode
 {
 	public override string commandName => "FaceTowardsPlayer";
 
 	public override string name => "FaceTowardsPlayer";
+
+}
+
+[System.Serializable, NodeMenuItem("Hyperchain/SpawnModifiers/PointAtPlayer")]
+public class PointAtPlayerNode : HCSpawnModifierNode
+{
+	public override string commandName => "PointAtPlayer";
+
+	public override string name => "PointAtPlayer";
+
+	[Input(name = "p", showAsDrawer = true)]
+	public System.Boolean p;
 
 }
 
@@ -761,18 +809,30 @@ public class ClearOverlayBindingsNode : HCFlowNode
 
 }
 
-[System.Serializable, NodeMenuItem("Hyperchain/DropOnDeath")]
-public class DropOnDeathNode : HCFlowNode
+[System.Serializable, NodeMenuItem("Hyperchain/SetMaterialFloat")]
+public class SetMaterialFloatNode : HCFlowNode
 {
-	public override string commandName => "DropOnDeath";
+	public override string commandName => "SetMaterialFloat";
 
-	public override string name => "DropOnDeath";
+	public override string name => "SetMaterialFloat";
 
-	[Input(name = "count", showAsDrawer = true)]
-	public System.Int32 count;
+	[Input(name = "floatValue", showAsDrawer = true)]
+	public System.Single floatValue;
 
-	[Input(name = "poolName", showAsDrawer = true)]
-	public System.String poolName;
+	[Input(name = "floatName", showAsDrawer = true)]
+	public System.String floatName;
+
+}
+
+[System.Serializable, NodeMenuItem("Hyperchain/PlaySound")]
+public class PlaySoundNode : HCFlowNode
+{
+	public override string commandName => "PlaySound";
+
+	public override string name => "PlaySound";
+
+	[Input(name = "soundName", showAsDrawer = true)]
+	public System.String soundName;
 
 }
 
@@ -794,87 +854,42 @@ public class SetBasePositionBindingNode : HCFlowNode
 
 }
 
-[System.Serializable, NodeMenuItem("Hyperchain/SetRotation")]
-public class SetRotationNode : HCFlowNode
+[System.Serializable, NodeMenuItem("Hyperchain/SetIsPlayerProjectile")]
+public class SetIsPlayerProjectileNode : HCFlowNode
 {
-	public override string commandName => "SetRotation";
+	public override string commandName => "SetIsPlayerProjectile";
 
-	public override string name => "SetRotation";
+	public override string name => "SetIsPlayerProjectile";
 
-	[Input(name = "space", showAsDrawer = true)]
-	public UnityEngine.Space space;
+	[Input(name = "value", showAsDrawer = true)]
+	public System.Boolean value;
+
+}
+
+[System.Serializable, NodeMenuItem("Hyperchain/SpawnModifiers/BindSpawnPositionToFunction")]
+public class BindSpawnPositionToFunctionNode : HCSpawnModifierNode
+{
+	public override string commandName => "BindSpawnPositionToFunction";
+
+	public override string name => "BindSpawnPositionToFunction";
+
+	[Input(name = "timeType", showAsDrawer = true)]
+	public FuncTimeType timeType = FuncTimeType.SpawnIndex;
+
+	[Input(name = "func", showAsDrawer = true)]
+	public System.Single func;
+
+}
+
+[System.Serializable, NodeMenuItem("Hyperchain/SetDamage")]
+public class SetDamageNode : HCFlowNode
+{
+	public override string commandName => "SetDamage";
+
+	public override string name => "SetDamage";
 
 	[Input(name = "value", showAsDrawer = true)]
 	public System.Single value;
-
-}
-
-[System.Serializable, NodeMenuItem("Hyperchain/SpawnModifiers/SetMirrorMode")]
-public class SetMirrorModeNode : HCSpawnModifierNode
-{
-	public override string commandName => "SetMirrorMode";
-
-	public override string name => "SetMirrorMode";
-
-	[Input(name = "mode", showAsDrawer = true)]
-	public MirrorMode mode;
-
-}
-
-[System.Serializable, NodeMenuItem("Hyperchain/PlaySound")]
-public class PlaySoundNode : HCFlowNode
-{
-	public override string commandName => "PlaySound";
-
-	public override string name => "PlaySound";
-
-	[Input(name = "soundName", showAsDrawer = true)]
-	public System.String soundName;
-
-}
-
-[System.Serializable, NodeMenuItem("Hyperchain/SpawnModifiers/Stagger")]
-public class StaggerNode : HCSpawnModifierNode
-{
-	public override string commandName => "Stagger";
-
-	public override string name => "Stagger";
-
-	[Input(name = "maxTime", showAsDrawer = true)]
-	public System.Single maxTime = 1f;
-
-	[Input(name = "minTime", showAsDrawer = true)]
-	public System.Single minTime = 0f;
-
-	[Input(name = "staggerAccel", showAsDrawer = true)]
-	public System.Single staggerAccel = 0f;
-
-	[Input(name = "staggerTime", showAsDrawer = true)]
-	public System.Single staggerTime;
-
-}
-
-[System.Serializable, NodeMenuItem("Hyperchain/SpawnModifiers/SetMirrorSource")]
-public class SetMirrorSourceNode : HCSpawnModifierNode
-{
-	public override string commandName => "SetMirrorSource";
-
-	public override string name => "SetMirrorSource";
-
-	[Input(name = "source", showAsDrawer = true)]
-	public MirrorSource source;
-
-}
-
-[System.Serializable, NodeMenuItem("Hyperchain/SpawnModifiers/SetMirrorSpawnMode")]
-public class SetMirrorSpawnModeNode : HCSpawnModifierNode
-{
-	public override string commandName => "SetMirrorSpawnMode";
-
-	public override string name => "SetMirrorSpawnMode";
-
-	[Input(name = "mode", showAsDrawer = true)]
-	public MirrorSpawnMode mode;
 
 }
 
@@ -887,30 +902,30 @@ public class StopParallelsNode : HCFlowNode
 
 }
 
-[System.Serializable, NodeMenuItem("Hyperchain/StartBossCombat")]
-public class StartBossCombatNode : HCFlowNode
+[System.Serializable, NodeMenuItem("Hyperchain/DropOnDeath")]
+public class DropOnDeathNode : HCFlowNode
 {
-	public override string commandName => "StartBossCombat";
+	public override string commandName => "DropOnDeath";
 
-	public override string name => "StartBossCombat";
+	public override string name => "DropOnDeath";
 
-	[Input(name = "healthBarCount", showAsDrawer = true)]
-	public System.Int32 healthBarCount;
+	[Input(name = "count", showAsDrawer = true)]
+	public System.Int32 count;
 
-	[Input(name = "bossName", showAsDrawer = true)]
-	public System.String bossName;
+	[Input(name = "poolName", showAsDrawer = true)]
+	public System.String poolName;
 
 }
 
-[System.Serializable, NodeMenuItem("Hyperchain/SetRotationMode")]
-public class SetRotationModeNode : HCFlowNode
+[System.Serializable, NodeMenuItem("Hyperchain/SetDestroySpawnedEntitiesOnDeath")]
+public class SetDestroySpawnedEntitiesOnDeathNode : HCFlowNode
 {
-	public override string commandName => "SetRotationMode";
+	public override string commandName => "SetDestroySpawnedEntitiesOnDeath";
 
-	public override string name => "SetRotationMode";
+	public override string name => "SetDestroySpawnedEntitiesOnDeath";
 
 	[Input(name = "value", showAsDrawer = true)]
-	public EntityRotationMode value;
+	public System.Boolean value;
 
 }
 
@@ -938,18 +953,6 @@ public class SetAnimNode : HCFlowNode
 
 	[Input(name = "animName", showAsDrawer = true)]
 	public System.String animName;
-
-}
-
-[System.Serializable, NodeMenuItem("Hyperchain/SpawnModifiers/PointAtPlayer")]
-public class PointAtPlayerNode : HCSpawnModifierNode
-{
-	public override string commandName => "PointAtPlayer";
-
-	public override string name => "PointAtPlayer";
-
-	[Input(name = "p", showAsDrawer = true)]
-	public System.Boolean p;
 
 }
 
@@ -1004,12 +1007,12 @@ public class RemoveKillableNode : HCFlowNode
 
 }
 
-[System.Serializable, NodeMenuItem("Hyperchain/EndBossPhase")]
-public class EndBossPhaseNode : HCFlowNode
+[System.Serializable, NodeMenuItem("Hyperchain/DieBoss")]
+public class DieBossNode : HCFlowNode
 {
-	public override string commandName => "EndBossPhase";
+	public override string commandName => "DieBoss";
 
-	public override string name => "EndBossPhase";
+	public override string name => "DieBoss";
 
 }
 
@@ -1034,21 +1037,57 @@ public class ResetSpawnNode : HCFlowNode
 
 }
 
-[System.Serializable, NodeMenuItem("Hyperchain/DespawnAllSpawned")]
-public class DespawnAllSpawnedNode : HCFlowNode
-{
-	public override string commandName => "DespawnAllSpawned";
-
-	public override string name => "DespawnAllSpawned";
-
-}
-
 [System.Serializable, NodeMenuItem("Hyperchain/SetSize")]
 public class SetSizeNode : HCFlowNode
 {
 	public override string commandName => "SetSize";
 
 	public override string name => "SetSize";
+
+	[Input(name = "value", showAsDrawer = true)]
+	public System.Single value;
+
+}
+
+[System.Serializable, NodeMenuItem("Hyperchain/Print")]
+public class PrintNode : HCFlowNode
+{
+	public override string commandName => "Print";
+
+	public override string name => "Print";
+
+	[Input(name = "value", showAsDrawer = true)]
+	public System.Object value;
+
+}
+
+[System.Serializable, NodeMenuItem("Hyperchain/WaitForHealthBarDelay")]
+public class WaitForHealthBarDelayNode : HCFlowNode
+{
+	public override string commandName => "WaitForHealthBarDelay";
+
+	public override string name => "WaitForHealthBarDelay";
+
+}
+
+[System.Serializable, NodeMenuItem("Hyperchain/SpawnModifiers/SetPlayerSafeguard")]
+public class SetPlayerSafeguardNode : HCSpawnModifierNode
+{
+	public override string commandName => "SetPlayerSafeguard";
+
+	public override string name => "SetPlayerSafeguard";
+
+	[Input(name = "value", showAsDrawer = true)]
+	public System.Boolean value;
+
+}
+
+[System.Serializable, NodeMenuItem("Hyperchain/SetFacingDirection")]
+public class SetFacingDirectionNode : HCFlowNode
+{
+	public override string commandName => "SetFacingDirection";
+
+	public override string name => "SetFacingDirection";
 
 	[Input(name = "value", showAsDrawer = true)]
 	public System.Single value;
@@ -1103,36 +1142,45 @@ public class SetFloatAttributeNode : HCFlowNode
 
 }
 
-[System.Serializable, NodeMenuItem("Hyperchain/Print")]
-public class PrintNode : HCFlowNode
+[System.Serializable, NodeMenuItem("Hyperchain/SetStringVariable")]
+public class SetStringVariableNode : HCFlowNode
 {
-	public override string commandName => "Print";
+	public override string commandName => "SetStringVariable";
 
-	public override string name => "Print";
+	public override string name => "SetStringVariable";
 
 	[Input(name = "value", showAsDrawer = true)]
-	public System.Object value;
+	public System.String value;
+
+	[Input(name = "variableName", showAsDrawer = true)]
+	public System.String variableName;
 
 }
 
-[System.Serializable, NodeMenuItem("Hyperchain/SetFacingDirection")]
-public class SetFacingDirectionNode : HCFlowNode
+[System.Serializable, NodeMenuItem("Hyperchain/SetSpeed")]
+public class SetSpeedNode : HCFlowNode
 {
-	public override string commandName => "SetFacingDirection";
+	public override string commandName => "SetSpeed";
 
-	public override string name => "SetFacingDirection";
+	public override string name => "SetSpeed";
 
 	[Input(name = "value", showAsDrawer = true)]
 	public System.Single value;
 
 }
 
-[System.Serializable, NodeMenuItem("Hyperchain/ClearSymmetry")]
-public class ClearSymmetryNode : HCFlowNode
+[System.Serializable, NodeMenuItem("Hyperchain/SetBoolVariable")]
+public class SetBoolVariableNode : HCFlowNode
 {
-	public override string commandName => "ClearSymmetry";
+	public override string commandName => "SetBoolVariable";
 
-	public override string name => "ClearSymmetry";
+	public override string name => "SetBoolVariable";
+
+	[Input(name = "value", showAsDrawer = true)]
+	public System.Boolean value;
+
+	[Input(name = "variableName", showAsDrawer = true)]
+	public System.String variableName;
 
 }
 
@@ -1157,15 +1205,15 @@ public class TweenFloatAbsoluteNode : HCFlowNode
 
 }
 
-[System.Serializable, NodeMenuItem("Hyperchain/SpawnModifiers/SetSpawnPositionOffset")]
-public class SetSpawnPositionOffsetNode : HCSpawnModifierNode
+[System.Serializable, NodeMenuItem("Hyperchain/SpawnModifiers/SetPlayShootSound")]
+public class SetPlayShootSoundNode : HCSpawnModifierNode
 {
-	public override string commandName => "SetSpawnPositionOffset";
+	public override string commandName => "SetPlayShootSound";
 
-	public override string name => "SetSpawnPositionOffset";
+	public override string name => "SetPlayShootSound";
 
-	[Input(name = "offs", showAsDrawer = true)]
-	public UnityEngine.Vector3 offs;
+	[Input(name = "p", showAsDrawer = true)]
+	public System.Boolean p;
 
 }
 
@@ -1217,15 +1265,18 @@ public class TweenSpeedNode : HCFlowNode
 
 }
 
-[System.Serializable, NodeMenuItem("Hyperchain/SetCollideable")]
-public class SetCollideableNode : HCFlowNode
+[System.Serializable, NodeMenuItem("Hyperchain/SetIntVariable")]
+public class SetIntVariableNode : HCFlowNode
 {
-	public override string commandName => "SetCollideable";
+	public override string commandName => "SetIntVariable";
 
-	public override string name => "SetCollideable";
+	public override string name => "SetIntVariable";
 
-	[Input(name = "colliderOn", showAsDrawer = true)]
-	public System.Boolean colliderOn;
+	[Input(name = "value", showAsDrawer = true)]
+	public System.Int32 value;
+
+	[Input(name = "variableName", showAsDrawer = true)]
+	public System.String variableName;
 
 }
 
@@ -1253,30 +1304,24 @@ public class IncrementSpawnRadialOffsetNode : HCFlowNode
 
 }
 
-[System.Serializable, NodeMenuItem("Hyperchain/SetDamage")]
-public class SetDamageNode : HCFlowNode
+[System.Serializable, NodeMenuItem("Hyperchain/EndBranch")]
+public class EndBranchNode : HCFlowNode
 {
-	public override string commandName => "SetDamage";
+	public override string commandName => "EndBranch";
 
-	public override string name => "SetDamage";
-
-	[Input(name = "value", showAsDrawer = true)]
-	public System.Single value;
+	public override string name => "EndBranch";
 
 }
 
-[System.Serializable, NodeMenuItem("Hyperchain/SpawnModifiers/BindSpawnPositionToFunction")]
-public class BindSpawnPositionToFunctionNode : HCSpawnModifierNode
+[System.Serializable, NodeMenuItem("Hyperchain/SetBombImmune")]
+public class SetBombImmuneNode : HCFlowNode
 {
-	public override string commandName => "BindSpawnPositionToFunction";
+	public override string commandName => "SetBombImmune";
 
-	public override string name => "BindSpawnPositionToFunction";
+	public override string name => "SetBombImmune";
 
-	[Input(name = "timeType", showAsDrawer = true)]
-	public FuncTimeType timeType = FuncTimeType.SpawnIndex;
-
-	[Input(name = "func", showAsDrawer = true)]
-	public System.Single func;
+	[Input(name = "bombImmune", showAsDrawer = true)]
+	public System.Boolean bombImmune;
 
 }
 
@@ -1313,18 +1358,33 @@ public class WaitRandomNode : HCFlowNode
 
 }
 
-[System.Serializable, NodeMenuItem("Hyperchain/SetMaterialFloat")]
-public class SetMaterialFloatNode : HCFlowNode
+[System.Serializable, NodeMenuItem("Hyperchain/DoBossDeathEffects")]
+public class DoBossDeathEffectsNode : HCFlowNode
 {
-	public override string commandName => "SetMaterialFloat";
+	public override string commandName => "DoBossDeathEffects";
 
-	public override string name => "SetMaterialFloat";
+	public override string name => "DoBossDeathEffects";
 
-	[Input(name = "floatValue", showAsDrawer = true)]
-	public System.Single floatValue;
+}
 
-	[Input(name = "floatName", showAsDrawer = true)]
-	public System.String floatName;
+[System.Serializable, NodeMenuItem("Hyperchain/SpawnModifiers/Stagger")]
+public class StaggerNode : HCSpawnModifierNode
+{
+	public override string commandName => "Stagger";
+
+	public override string name => "Stagger";
+
+	[Input(name = "maxTime", showAsDrawer = true)]
+	public System.Single maxTime = 1f;
+
+	[Input(name = "minTime", showAsDrawer = true)]
+	public System.Single minTime = 0f;
+
+	[Input(name = "staggerAccel", showAsDrawer = true)]
+	public System.Single staggerAccel = 0f;
+
+	[Input(name = "staggerTime", showAsDrawer = true)]
+	public System.Single staggerTime;
 
 }
 

@@ -141,7 +141,6 @@ public static class RuntimeGraphParser
                     // later: call Back_META() on the EntityManager here to indicate we're going back to the previous stack before we continue
                     if (entityManager != null)
                     {
-                        Debug.Log("BACK");
                         entityManager.BackMeta();
                     }
 

@@ -1769,6 +1769,7 @@ public class HCEntityInstance : Poolable, IUpdateable
         // success has to be false here
         if (spawnedBy == null)
         {
+            print("FAILED TO FIND VARIABLE");
             return default(T);
         } else
         {

@@ -118,15 +118,12 @@ public class HCNode : HCCommandNode
             NodePort p = ports[i];
             NodePort nextPort = ports[i + 1];
 
-            Debug.Log("port name: " + p.fieldName);
-
             // assuming one connected node - TODO, handle the SpawnModifiers port (which can take multiple inputs)
             if (p.IsInput && nextPort.IsInput)
             {
                 // if the connecting node is a realtime node, that means we need to recalculate it every time this node's command is called at runtime
                 // so, add a dynamicparam lambda here instead of the value itself
                 var edges = p.GetEdges();
-                Debug.Log("edgecount: " + edges.Count);
                 if (edges.Count > 0)
                 {
                     Debug.Log(edges[0].outputPort.fieldName);
@@ -768,6 +765,96 @@ public class GetSpawnIndexNode : HCLogicNode
     }
 
 }
+
+[System.Serializable, NodeMenuItem("Logic/Getters/Get Float Variable")]
+public class GetFloatVariableNode : HCLogicNode
+{
+    [Input(name = "Variable Name", showAsDrawer = true)]
+    public string variableName;
+
+    [Output(name = "Value", allowMultiple = true)]
+    public float value;
+
+    public override string name => "Get Float Variable";
+
+    public override bool realtime => true;
+
+    protected override void Process()
+    {
+        if (HCCommandHost.activeCommandHost != null)
+        {
+            value = HCCommandHost.activeCommandHost.activeEntityInstance.GetVariable<float>(variableName);
+        }
+    }
+}
+
+[System.Serializable, NodeMenuItem("Logic/Getters/Get Int Variable")]
+public class GetIntVariableNode : HCLogicNode
+{
+    [Input(name = "Variable Name", showAsDrawer = true)]
+    public string variableName;
+
+    [Output(name = "Value", allowMultiple = true)]
+    public int value;
+
+    public override string name => "Get Int Variable";
+
+    public override bool realtime => true;
+
+    protected override void Process()
+    {
+        if (HCCommandHost.activeCommandHost != null)
+        {
+            value = HCCommandHost.activeCommandHost.activeEntityInstance.GetVariable<int>(variableName);
+            Debug.Log("Got value: " + value);
+        }
+    }
+}
+
+[System.Serializable, NodeMenuItem("Logic/Getters/Get String Variable")]
+public class GetStringVariableNode : HCLogicNode
+{
+    [Input(name = "Variable Name", showAsDrawer = true)]
+    public string variableName;
+
+    [Output(name = "Value", allowMultiple = true)]
+    public string value;
+
+    public override string name => "Get String Variable";
+
+    public override bool realtime => true;
+
+    protected override void Process()
+    {
+        if (HCCommandHost.activeCommandHost != null)
+        {
+            value = HCCommandHost.activeCommandHost.activeEntityInstance.GetVariable<string>(variableName);
+        }
+    }
+}
+
+[System.Serializable, NodeMenuItem("Logic/Getters/Get Bool Variable")]
+public class GetBoolVariableNode : HCLogicNode
+{
+    [Input(name = "Variable Name", showAsDrawer = true)]
+    public string variableName;
+
+    [Output(name = "Value", allowMultiple = true)]
+    public bool value;
+
+    public override string name => "Get Bool Variable";
+
+    public override bool realtime => true;
+
+    protected override void Process()
+    {
+        if (HCCommandHost.activeCommandHost != null)
+        {
+            value = HCCommandHost.activeCommandHost.activeEntityInstance.GetVariable<bool>(variableName);
+        }
+    }
+}
+
 
 #endregion
 

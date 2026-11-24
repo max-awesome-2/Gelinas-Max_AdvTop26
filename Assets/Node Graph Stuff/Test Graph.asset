@@ -221,8 +221,8 @@ MonoBehaviour:
   serializedParameterList: []
   stickyNotes: []
   nodeInspectorReference: {fileID: 0}
-  position: {x: 557, y: 326, z: 0}
-  scale: {x: 0.18690714, y: 0.18690714, z: 1}
+  position: {x: -3298, y: -1337, z: 0}
+  scale: {x: 1.15, y: 1.15, z: 1}
   references:
     version: 2
     RefIds:
@@ -298,7 +298,7 @@ MonoBehaviour:
         nodeLock: 0
         processed: 0
         parseID: 0
-        eType: 0
+        entityType: 0
     - rid: 8399452436008534101
       type: {class: SetFacingDirectionNode, ns: , asm: Assembly-CSharp}
       data:
@@ -643,7 +643,7 @@ MonoBehaviour:
         parseID: 0
         combineType: 0
         binding: 0
-        attr: 0
+        attr: 1
     - rid: 8399452436008534117
       type: {class: GameTimeNode, ns: , asm: Assembly-CSharp}
       data:
@@ -719,7 +719,7 @@ MonoBehaviour:
         parseID: 0
         combineType: 0
         binding: 0
-        attr: 2
+        attr: 0
     - rid: 8399452436008534120
       type: {class: SinNode, ns: , asm: Assembly-CSharp}
       data:
@@ -744,6 +744,6 @@ MonoBehaviour:
         processed: 0
         calculatedRealtime: 0
         t: 0
-        frequency: 4
-        amplitude: 2
+        frequency: 6
+        amplitude: 1
         result: 0

@@ -209,11 +209,11 @@ MonoBehaviour:
   pinnedElements:
   - position:
       serializedVersion: 2
-      x: 245
-      y: 468
+      x: 90
+      y: 275
       width: 277
       height: 282
-    opened: 0
+    opened: 1
     editorType:
       serializedType: PinnedPreviewView, Assembly-CSharp-Editor, Version=0.0.0.0,
         Culture=neutral, PublicKeyToken=null
@@ -221,8 +221,8 @@ MonoBehaviour:
   serializedParameterList: []
   stickyNotes: []
   nodeInspectorReference: {fileID: 0}
-  position: {x: 0, y: 83, z: 0}
-  scale: {x: 0.2842624, y: 0.2842624, z: 1}
+  position: {x: -2154, y: -827, z: 0}
+  scale: {x: 0.7561437, y: 0.7561437, z: 1}
   references:
     version: 2
     RefIds:
@@ -271,7 +271,7 @@ MonoBehaviour:
         nodeLock: 0
         processed: 0
         parseID: 0
-        eType: 0
+        entityType: 0
     - rid: 5302609753032097960
       type: {class: SetFacingDirectionNode, ns: , asm: Assembly-CSharp}
       data:
@@ -701,10 +701,10 @@ MonoBehaviour:
         computeOrder: 19
         position:
           serializedVersion: 2
-          x: 3104.5652
-          y: 1486.5
-          width: 100
-          height: 100
+          x: 3071.9382
+          y: 1565.0278
+          width: 156
+          height: 123
         initialPosition:
           serializedVersion: 2
           x: 3104.5652
@@ -717,8 +717,8 @@ MonoBehaviour:
         processed: 0
         calculatedRealtime: 0
         t: 0
-        frequency: 4
-        amplitude: 2
+        frequency: 8
+        amplitude: 0
         result: 0
     - rid: 5302609753032097978
       type: {class: DefineEntitySpawn, ns: , asm: Assembly-CSharp}

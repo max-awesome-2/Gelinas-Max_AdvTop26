@@ -400,7 +400,7 @@ public class HCCommandHost : MonoBehaviour
     /// Spawn a single entity. This is mostly a shorthand command - if you're spawning more than one bullet, you should use CreateNewSpawn. 
     /// </summary>
     [HcConstruction(HCNodeType.FlowSplit)]
-    public HCCommandHost SpawnOne(EntityType eType = EntityType.Circle, HCEntityInstance inst = null)
+    public HCCommandHost SpawnOne(EntityType entityType = EntityType.Circle, HCEntityInstance inst = null)
     {
         // construction
         if (inst == null)
@@ -409,7 +409,7 @@ public class HCCommandHost : MonoBehaviour
             int newStackIndex = AddNewStack();
 
             // pass the new stack index along with other params
-            AddCommandToStack(MethodBase.GetCurrentMethod().Name + "_RUNTIME", eType, newStackIndex);
+            AddCommandToStack(MethodBase.GetCurrentMethod().Name + "_RUNTIME", entityType, newStackIndex);
 
             GoToStackMeta(newStackIndex);
 
@@ -1956,27 +1956,83 @@ public class HCCommandHost : MonoBehaviour
         }
     }
 
-
-    // PROBLEM FUNCTION!!!
-
-    //[HcConstruction]
-    public HCCommandHost SetVariable<T>(string variableName, DynamicParam<T> value, HCEntityInstance inst = null)
+    [HcConstruction]
+    public HCCommandHost SetFloatVariable( string variableName, DynamicParam<float> value, HCEntityInstance inst = null)
     {
         // construction
         if (inst == null)
         {
-            return AddGenericCommandToStack(MethodBase.GetCurrentMethod().Name, typeof(T), name, value);
+            return AddCommandToStack(MethodBase.GetCurrentMethod().Name, variableName, value);
 
         }
 
         // runtime
         else
         {
-            inst.SetVariable<T>(name, value.GetParamValue(inst));
+            inst.SetVariable(name, value.GetParamValue(inst));
 
             return null;
         }
     }
+
+    [HcConstruction]
+    public HCCommandHost SetIntVariable(string variableName, DynamicParam<int> value, HCEntityInstance inst = null)
+    {
+        // construction
+        if (inst == null)
+        {
+            return AddCommandToStack(MethodBase.GetCurrentMethod().Name, variableName, value);
+
+        }
+
+        // runtime
+        else
+        {
+            print("SETTING INT VARIABLE: " + variableName + ", VALUE: " + value.GetParamValue(inst));
+            inst.SetVariable(name, value.GetParamValue(inst));
+
+            return null;
+        }
+    }
+
+    [HcConstruction]
+    public HCCommandHost SetStringVariable(string variableName, DynamicParam<string> value, HCEntityInstance inst = null)
+    {
+        // construction
+        if (inst == null)
+        {
+            return AddCommandToStack(MethodBase.GetCurrentMethod().Name, variableName, value);
+
+        }
+
+        // runtime
+        else
+        {
+            inst.SetVariable(name, value.GetParamValue(inst));
+
+            return null;
+        }
+    }
+
+    [HcConstruction]
+    public HCCommandHost SetBoolVariable(string variableName, DynamicParam<bool> value, HCEntityInstance inst = null)
+    {
+        // construction
+        if (inst == null)
+        {
+            return AddCommandToStack(MethodBase.GetCurrentMethod().Name, variableName, value);
+
+        }
+
+        // runtime
+        else
+        {
+            inst.SetVariable(name, value.GetParamValue(inst));
+
+            return null;
+        }
+    }
+
 
     [HcConstruction]
     public HCCommandHost SetCollideable(DynamicParam<bool> colliderOn, HCEntityInstance inst = null)
