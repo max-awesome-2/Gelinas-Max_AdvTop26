@@ -113,7 +113,7 @@ public class HCManager : MonoBehaviour
 
 
         // parse the graph
-        StartCoroutine(RuntimeGraphParser.ProcessGraph(graphToParse, activeCommandHost));
+        RuntimeGraphParser.ProcessGraph(graphToParse, activeCommandHost);
 
 
         // spawn a host entity for the entity manager

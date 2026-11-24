@@ -203,16 +203,6 @@ public class HCEntitySpawn
         return this;
     }
 
-    /// <summary>
-    /// Called when we're done working on this entity spawn - returns parent, which has already gone to this spawn's behavour stack.
-    /// </summary>
-    /// <returns></returns>
-    public HCCommandHost DoneSpawnDescription()
-    {
-        // TODO: remove this function if and when we phase out hard coding hyperchain
-        return parentEntityManager;
-    }
-
     public HCEntitySpawn BindFloatToFunction(string attrName, Func<float, float> func, FuncTimeType timeType)
     {
         // NOTE - FuncTimeType is not implemented - for now, just use index

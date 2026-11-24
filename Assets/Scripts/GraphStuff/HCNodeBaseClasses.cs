@@ -112,6 +112,8 @@ public class HCNode : HCCommandNode
 
         NodePort[] ports = GetAllPorts().ToArray();
 
+        Debug.Log("GETTING PARAMS FOR NODE: " + GetType().ToString());
+
         // it should be safe to loop to the second last port since the last one will always be the flow output
         for (int i = 0; i < ports.Length - 1; i++)
         {
@@ -235,7 +237,6 @@ public class HCNode : HCCommandNode
 
     public virtual void AddCommand(HCCommandHost manager)
     {
-
         MethodInfo m = GetCommandInfo(out object[] executionParams);
 
         if (manager == null) return;
@@ -371,7 +372,7 @@ public class HCFlowSplitNode : HCFlowNode
 #region Special Hyperchain Nodes
 /// <summary>
 /// This node class is special because it contains an additional input port type that can accept any number of HCSpawnModifierNode connections.
-/// It corresponds to the HC function of the same name ("CreateNewSpawn") but I chose to give it a custom definition here because of that 
+/// It corresponds to the HC function "CreateNewSpawn" but I chose to give it a custom definition here because of that 
 /// one main quirk that makes it unique from the rest of the HC functions.
 /// </summary>
 [System.Serializable, NodeMenuItem("Hyperchain/Define Entity Spawn")]
@@ -408,6 +409,28 @@ public class DefineEntitySpawn : HCFlowSplitNode
 
         NodePort[] ports = GetAllPorts().ToArray();
 
+        #region Construct Spawn Modifier Action
+        // call all our spawn modifiers on the returned spawn descriptor object
+        var modifierPort = GetPort("modifiers", null);
+
+        var edges = modifierPort.GetEdges();
+
+        // this action will be saved and used to modify the entitySpawn created in CreateNewSpawn
+        Action<HCEntitySpawn> spawnModificationAction = entitySpawn =>
+        {
+            foreach (var edge in edges)
+            {
+                // only HCSpawnModifierNodes can connect to that port, so we can safely cast
+                HCSpawnModifierNode modifierNode = (HCSpawnModifierNode)edge.outputNode;
+
+                // get the method represented by the node
+                MethodInfo modifierMethod = typeof(HCEntitySpawn).GetMethod(modifierNode.commandName);
+                List<object> modifierParemeters = modifierNode.GetParameters();
+                modifierMethod.Invoke(entitySpawn, modifierParemeters.ToArray());
+            }
+        };
+        #endregion
+
         // it should be safe to loop to the second last port since the last one will always be the flow output
         for (int i = 0; i < ports.Length - 1; i++)
         {
@@ -430,36 +453,12 @@ public class DefineEntitySpawn : HCFlowSplitNode
             }
         }
 
+        // INSERT the modification action at index 1
+        parameters.Insert(1, spawnModificationAction);
+
         return parameters;
     }
 
-    public override void AddCommand(HCCommandHost manager)
-    {
-        MethodInfo m = GetCommandInfo(out object[] executionParams);
-
-        if (manager == null) return;
-
-        HCEntitySpawn newSpawn = (HCEntitySpawn)m.Invoke(manager, executionParams);
-
-        // call all our spawn modifiers on the returned spawn descriptor object
-        var modifierPort = GetPort("modifiers", null);
-
-        var edges = modifierPort.GetEdges();
-
-        foreach (var edge in edges)
-        {
-            // only HCSpawnModifierNodes can connect to that port, so we can safely cast
-            Debug.Log(edge.outputNode.name);
-            HCSpawnModifierNode modifierNode = (HCSpawnModifierNode)edge.outputNode;
-
-            // get the method represented by the node
-            MethodInfo modifierMethod = typeof(HCEntitySpawn).GetMethod(modifierNode.commandName);
-            List<object> modifierParemeters = modifierNode.GetParameters();
-            modifierMethod.Invoke(newSpawn, modifierParemeters.ToArray());
-        }
-
-
-    }
 }
 
 [System.Serializable, NodeMenuItem("Hyperchain/Branch")]
@@ -805,6 +804,8 @@ public class GetIntVariableNode : HCLogicNode
     {
         if (HCCommandHost.activeCommandHost != null)
         {
+            Debug.Log("there IS an active commandhost");
+
             value = HCCommandHost.activeCommandHost.activeEntityInstance.GetVariable<int>(variableName);
             Debug.Log("Got value: " + value);
         }

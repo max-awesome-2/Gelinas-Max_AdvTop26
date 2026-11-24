@@ -91,14 +91,6 @@ MonoBehaviour:
     outputFieldName: newFlow
     inputPortIdentifier: 
     outputPortIdentifier: 
-  - _guid: 9f5f961f-e904-445d-9f5a-8f9fe1ca8ef7
-    owner: {fileID: 11400000}
-    inputNodeGUID: c66a003b-f4e5-4482-8c97-9ef46737b311
-    outputNodeGUID: 93102b9d-e36a-408c-bb6f-eb57306ae255
-    inputFieldName: copies
-    outputFieldName: value
-    inputPortIdentifier: 
-    outputPortIdentifier: 
   - _guid: 1e72d208-cf65-42da-87bc-e8fc2500b1a2
     owner: {fileID: 11400000}
     inputNodeGUID: 28f14299-1df0-44e4-9abd-bef4d92bf0f7
@@ -123,13 +115,21 @@ MonoBehaviour:
     outputFieldName: next
     inputPortIdentifier: 
     outputPortIdentifier: 
+  - _guid: d4eaa44d-dc67-4d8a-acc2-0e7dc727b42e
+    owner: {fileID: 11400000}
+    inputNodeGUID: c66a003b-f4e5-4482-8c97-9ef46737b311
+    outputNodeGUID: 93102b9d-e36a-408c-bb6f-eb57306ae255
+    inputFieldName: copies
+    outputFieldName: value
+    inputPortIdentifier: 
+    outputPortIdentifier: 
   groups: []
   stackNodes: []
   pinnedElements:
   - position:
       serializedVersion: 2
-      x: 911
-      y: 230
+      x: 11
+      y: 183
       width: 375
       height: 394
     opened: 1
@@ -140,8 +140,8 @@ MonoBehaviour:
   serializedParameterList: []
   stickyNotes: []
   nodeInspectorReference: {fileID: 0}
-  position: {x: -251, y: -91, z: 0}
-  scale: {x: 0.57175326, y: 0.57175326, z: 1}
+  position: {x: -308, y: -364, z: 0}
+  scale: {x: 0.65751624, y: 0.65751624, z: 1}
   references:
     version: 2
     RefIds:
@@ -360,7 +360,7 @@ MonoBehaviour:
         debug: 0
         nodeLock: 0
         processed: 0
-        copies: 1
+        copies: 5
     - rid: 5302609777906155607
       type: {class: TweenSpeedNode, ns: , asm: Assembly-CSharp}
       data:

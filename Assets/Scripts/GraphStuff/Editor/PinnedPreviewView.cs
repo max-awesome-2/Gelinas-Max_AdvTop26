@@ -65,9 +65,10 @@ public class PinnedPreviewView : PinnedElementView
         {
             previewObject = new PinnedPreview();
 
-            // pass parentwindow reference along
-            previewObject.parentWindow = parentWindow;
         }
+
+        // pass parentwindow reference along
+        previewObject.parentWindow = parentWindow;
 
         previewObject.StartPreview();
         

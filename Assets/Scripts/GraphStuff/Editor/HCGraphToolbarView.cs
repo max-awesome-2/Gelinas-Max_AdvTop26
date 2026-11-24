@@ -29,6 +29,11 @@ public class HCGraphToolbarView : ToolbarView
 
         });
 
+        // if view is already open on initialization (e.g. we close the window with it open, then reopen)
+        // then pass it the parentwindow reference
+        PinnedPreviewView view = graphView.GetView(typeof(PinnedPreviewView)) as PinnedPreviewView;
+        if (view != null) view.parentWindow = parentWindow;
+
         AddButton("Show In Project", () => EditorGUIUtility.PingObject(graphView.graph), false);
     }
 

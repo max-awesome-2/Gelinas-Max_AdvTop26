@@ -61,7 +61,7 @@ public class HCEntityInstance : Poolable, IUpdateable
         /// </summary>
         public bool executing = true;
 
-        public StackTraversal(int stackIndex, int nextCommandIndex = 0, bool printStuff = false)
+        public StackTraversal(int stackIndex, int nextCommandIndex = 0, bool printStuff = true)
         {
             this.stackIndex = stackIndex;
             this.nextCommandIndex = nextCommandIndex;
@@ -1709,7 +1709,7 @@ public class HCEntityInstance : Poolable, IUpdateable
         return 0;
     }
 
-    public void SetVariable<T>(string name, T value)
+    public void SetVariable<T>(string variableName, T value)
     {
         if (varDict == null)
         {
@@ -1717,51 +1717,62 @@ public class HCEntityInstance : Poolable, IUpdateable
         }
 
         System.Type varType = typeof(T);
+        print("VARTYPE: " + varType.ToString());
+        print("varname: " + variableName);
         
         if (varDict.ContainsKey(varType))
         {
-            varDict[varType].Add(name, value);
+            varDict[varType].Add(variableName, value);
         } else
         {
-            varDict[varType] = new Dictionary<string, object>() { { name, value } };
+            varDict[varType] = new Dictionary<string, object>() { { variableName, value } };
         }
     }
 
-    public T GetVariable<T>(string name)
+    public T GetVariable<T>(string variableName)
     {
-       
-        T outVal = SeekVariable<T>(name, out bool success);
+        Debug.Log($"seeking varaible with name {variableName} and type = {typeof(T).ToString()}");
+        T outVal = SeekVariable<T>(variableName, out bool success);
 
         if (!success)
         {
-            Debug.LogError($"GetVariable<{typeof(T).ToString()}>(name={name}) called on entity, but no variable with that name and type is visible in this scope!");
+            Debug.LogError($"GetVariable<{typeof(T).ToString()}>(name={variableName}) called on entity, but no variable with that name and type is visible in this scope!");
         }
 
         return outVal;
     }
 
-    public T SeekVariable<T>(string name, out bool success)
+    public T SeekVariable<T>(string variableName, out bool success)
     {
 
         if (varDict == null)
         {
+            print("vardict is null");
             success = false;
         }
         else if (!varDict.ContainsKey(typeof(T)))
         {
+            print("vardict doesn't contain type " + (typeof(T)));
             success = false;
         }
         else
         {
             Dictionary<string, object> typeDict = varDict[typeof(T)];
 
-            if (typeDict.ContainsKey(name))
+            if (typeDict.ContainsKey(variableName))
             {
                 success = true;
-                return (T)varDict[typeof(T)][name];
+                return (T)varDict[typeof(T)][variableName];
             }
             else
             {
+                print("vardict contains entry for type but no entry for name " + variableName);
+
+                foreach (string key in typeDict.Keys)
+                {
+                    print("key: " + key);
+                }
+
                 success = false;
             }
         }
@@ -1773,7 +1784,7 @@ public class HCEntityInstance : Poolable, IUpdateable
             return default(T);
         } else
         {
-            return spawnedBy.SeekVariable<T>(name, out success);
+            return spawnedBy.SeekVariable<T>(variableName, out success);
         }
     }
 
@@ -1821,6 +1832,11 @@ public class HCEntityInstance : Poolable, IUpdateable
         if (parent.varDict == null)
         {
             return;
+        }
+
+        if (varDict == null)
+        {
+            varDict = new Dictionary<System.Type, Dictionary<string, object>>();
         }
 
         // save all their variables

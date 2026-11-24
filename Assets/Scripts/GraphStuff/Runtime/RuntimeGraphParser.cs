@@ -2,15 +2,16 @@ using GraphProcessor;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
-using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public static class RuntimeGraphParser
 {
 
-    public static IEnumerator ProcessGraph(HCGraph originalGraph, HCCommandHost entityManager)
+    public static void ProcessGraph(HCGraph originalGraph, HCCommandHost entityManager)
     {
+        // on start parse, reset instance of HCCommandHost.activehost
+        HCCommandHost.activeCommandHost = null;
+
         // create a copy of the graph so that edits to it don't affect the runtime simulation
         HCGraph graph = GameObject.Instantiate(originalGraph);
         graph.hideFlags = HideFlags.HideAndDontSave ^ HideFlags.NotEditable;
@@ -81,11 +82,11 @@ public static class RuntimeGraphParser
         if (startNodeCount > 1)
         {
             Debug.LogError($"Parsing failure: the graph {graph.name} contains multiple Start nodes. Ensure that the graph contains exactly one Start node.");
-            yield break;
+            return;
         } else if (startNodeCount < 1)
         {
-            Debug.LogError($"Parsing failure: the graph {graph.name} contains multiple no Start node. Ensure that the graph contains exactly one Start node.");
-            yield break;
+            Debug.LogError($"Parsing failure: the graph {graph.name} contains no Start node. Ensure that the graph contains exactly one Start node.");
+            return;
         }
 
         HCFlowNode currentNode;
@@ -96,13 +97,13 @@ public static class RuntimeGraphParser
         if (nodesFromStart.Count < 1)
         {
             // stop, but don't necessarily alert the user as this isn't really an error
-            yield break;
+            return;
         }
         HCFlowNode nextNode = (HCFlowNode)nodesFromStart[0];
 
         while (true)
         {
-            yield return null;
+        
             if (nextNode != null)
             {
                 // set currentnode to nextnode

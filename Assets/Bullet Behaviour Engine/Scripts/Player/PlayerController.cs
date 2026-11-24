@@ -113,18 +113,21 @@ public class PlayerController : HCPlayer
         shotManager
         .CreateNewStack()
             .SetStackIdentifer(ConstructPowerTierStackIdentifier(0)) // this line is what identifies the stack as a given tier's shot pattern
-            .CreateNewSpawn(EntityType.Circle, "pl_t0_1", 1, 0)
-                .BindSpawnPositionToFunction((float val) =>
-                {
-                    return new Vector2(-0.2f, 0.3f);
-                }, FuncTimeType.SpawnIndex)
-                .SetMirrorMode(MirrorMode.yAxis)
-                .SetPlayerSafeguard(false)
-                .SetPlayShootSound(false)
-                .DoneSpawnDescription()
-                    .GotoStackByID("player_shot_definition_basic")
-                    .SetColor(Color.yellow)
-                    .BackMeta()
+            .CreateNewSpawn(EntityType.Circle, entitySpawn =>
+            {
+                entitySpawn.BindSpawnPositionToFunction((float val) =>
+                  {
+                      return new Vector2(-0.2f, 0.3f);
+                  }, FuncTimeType.SpawnIndex)
+               .SetMirrorMode(MirrorMode.yAxis)
+               .SetPlayerSafeguard(false)
+               .SetPlayShootSound(false);
+            },
+            "pl_t0_1", 1, 0)
+              
+                .GotoStackByID("player_shot_definition_basic")
+                .SetColor(Color.yellow)
+                .BackMeta()
             .Loop(-1)
             .SpawnRatio(1)
             .PlaySound("player_shoot")
@@ -136,18 +139,20 @@ public class PlayerController : HCPlayer
         shotManager
         .CreateNewStack()
             .SetStackIdentifer(ConstructPowerTierStackIdentifier(1))
-            .CreateNewSpawn(EntityType.Circle, "pl_t1_1", 1, 0)
-                .BindSpawnPositionToFunction((float val) =>
-                {
-                    return new Vector2(-0.2f, 0.3f);
-                }, FuncTimeType.SpawnIndex)
+            .CreateNewSpawn(EntityType.Circle, e =>
+            {
+                e.BindSpawnPositionToFunction((float val) =>
+                 {
+                     return new Vector2(-0.2f, 0.3f);
+                 }, FuncTimeType.SpawnIndex)
                 .SetMirrorMode(MirrorMode.yAxis)
                 .SetPlayerSafeguard(false)
-                .SetPlayShootSound(false)
-                .DoneSpawnDescription()
-                    .GotoStackByID("player_shot_definition_basic")
-                    .SetColor(Color.yellow)
-                    .BackMeta()
+                .SetPlayShootSound(false);
+            },
+            "pl_t1_1", 1, 0)
+                .GotoStackByID("player_shot_definition_basic")
+                .SetColor(Color.yellow)
+                .BackMeta()
             .Loop(-1)
             .SpawnRatio(1)
             .PlaySound("player_shoot")

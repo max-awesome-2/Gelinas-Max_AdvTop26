@@ -1,3 +1,4 @@
+using SolidUtilities;
 using System.Collections.Generic;
 using System.Reflection;
 using Unity.VisualScripting;
@@ -297,41 +298,66 @@ public class HCCommandHost : MonoBehaviour
         return this;
     }
 
-    public HCEntitySpawn CreateNewSpawn(DynamicParam<EntityType> entityType, DynamicParam<string> id, int count, float directionOffset)
+    public HCCommandHost CreateNewSpawn(DynamicParam<EntityType> entityType, System.Action<HCEntitySpawn> modificationAction, DynamicParam<string> id, DynamicParam<int> count, DynamicParam<float> directionOffset, HCEntityInstance inst = null)
     {
-        if (count == 0)
+        if (inst == null)
         {
-            Debug.LogError("Define Entity Spawn: Count is set to 0. This is not allowed. Ensure that count is set to a number greater than zero.");
+            // TODO: check if node is realtime... somehow... if not, then do the old code (creating the spawn here, saving it, then adding a loadspawn command)
+
+
+            AddCommandToStack(MethodBase.GetCurrentMethod().Name, entityType, modificationAction, id, count, directionOffset);
         }
-
-        // TODO: get this command to somehow REPLACE itself
-        AddCommandToStack("LoadSpawn", id);
-
-        // create a new stack for the spawn and go to it
-        // SET ITS ID TO MATCH THE SPAWN'S ID
-        int newStackIndex = AddNewStack();
-        GoToStackMeta(newStackIndex);
-        SetStackIdentifer(id.GetParamValue());
-
-        HCEntitySpawn e = new HCEntitySpawn(entityType.GetParamValue(), this, count, directionOffset, newStackIndex);
-
-        string idVal = id.GetParamValue();
-        if (idVal != "")
+        else
         {
-            if (spawns.ContainsKey(idVal))
+            print("CREATING SPAWN");
+
+            int countVal = count.GetParamValue(inst);
+            float directionOffsetVal = directionOffset.GetParamValue(inst);
+
+            if (countVal == 0)
             {
-                Debug.LogWarning($"another spawn already exists with the name {idVal} so we're just not gonna put it in the master list.");
-            } else
-            {
-                spawns.Add(idVal, e);
+                Debug.LogError("Define Entity Spawn: Count is set to 0. This is not allowed. Ensure that count is set to a number greater than zero.");
             }
+
+            // TODO: get this command to somehow REPLACE itself
+            //AddCommandToStack("LoadSpawn", id); -> this works if none of the input values are realtime!!!!!!
+
+            // create a new stack for the spawn and go to it
+            // SET ITS ID TO MATCH THE SPAWN'S ID
+            int newStackIndex = AddNewStack();
+            GoToStackMeta(newStackIndex);
+            SetStackIdentifer(id.GetParamValue());
+
+            HCEntitySpawn e = new HCEntitySpawn(entityType.GetParamValue(), this, countVal, directionOffsetVal, newStackIndex);
+
+            // perform the modification lambda on our entity spawn
+            // this action will contain all the spawnmodifier calls
+            if (modificationAction != null)
+            {
+                modificationAction(e);
+            }
+
+            string idVal = id.GetParamValue();
+            if (idVal != "")
+            {
+                if (spawns.ContainsKey(idVal))
+                {
+                    //Debug.LogWarning($"another spawn already exists with the name {idVal} so we're just not gonna put it in the master list.");
+                    // overwrite it lol
+                    spawns[idVal] = e;
+                }
+                else
+                {
+                    spawns.Add(idVal, e);
+                }
+            }
+
+            print("CALLING LOAD SPAWN");
+            LoadSpawn(idVal, inst);
         }
 
-        //EntitySpawnGroup g = new EntitySpawnGroup();
-        //g.AddSpawn(e);
 
-
-        return e;
+        return this;
     }
 
     public HCEntitySpawn CreateNewSpawnArc_DOUBLE_INDENT(DynamicParam<EntityType> entityType, DynamicParam<string> id, int count, float directionOffset, float arcSizeDegs, float spawnDistance)
@@ -501,6 +527,7 @@ public class HCCommandHost : MonoBehaviour
         // runtime
         else
         {
+            print("DESPAWNING");
             inst.Despawn();
             return null;
         }
@@ -1419,6 +1446,7 @@ public class HCCommandHost : MonoBehaviour
             string idValue = id.GetParamValue(inst);
             if (inst.spawnInstances.ContainsKey(idValue))
             {
+                print("SETTING ACTIVE SPAWN INSTANCE");
                 inst.activeSpawnInstance = inst.spawnInstances[idValue];
             }
             else
@@ -1485,7 +1513,7 @@ public class HCCommandHost : MonoBehaviour
         {
             if (inst.activeSpawnInstance == null)
             {
-                Debug.LogError("SpawnRatio called with no active spawnInstance loaded!");
+                Debug.LogError("SpawnCount called with no active spawnInstance loaded!");
                 return null;
             }
 
@@ -1957,7 +1985,7 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
-    public HCCommandHost SetFloatVariable( string variableName, DynamicParam<float> value, HCEntityInstance inst = null)
+    public HCCommandHost SetFloatVariable(DynamicParam<string> variableName, DynamicParam<float> value, HCEntityInstance inst = null)
     {
         // construction
         if (inst == null)
@@ -1969,14 +1997,14 @@ public class HCCommandHost : MonoBehaviour
         // runtime
         else
         {
-            inst.SetVariable(name, value.GetParamValue(inst));
+            inst.SetVariable(variableName.GetParamValue(inst), value.GetParamValue(inst));
 
             return null;
         }
     }
 
     [HcConstruction]
-    public HCCommandHost SetIntVariable(string variableName, DynamicParam<int> value, HCEntityInstance inst = null)
+    public HCCommandHost SetIntVariable(DynamicParam<string> variableName, DynamicParam<int> value, HCEntityInstance inst = null)
     {
         // construction
         if (inst == null)
@@ -1988,15 +2016,14 @@ public class HCCommandHost : MonoBehaviour
         // runtime
         else
         {
-            print("SETTING INT VARIABLE: " + variableName + ", VALUE: " + value.GetParamValue(inst));
-            inst.SetVariable(name, value.GetParamValue(inst));
+            inst.SetVariable(variableName.GetParamValue(inst), value.GetParamValue(inst));
 
             return null;
         }
     }
 
     [HcConstruction]
-    public HCCommandHost SetStringVariable(string variableName, DynamicParam<string> value, HCEntityInstance inst = null)
+    public HCCommandHost SetStringVariable(DynamicParam<string> variableName, DynamicParam<string> value, HCEntityInstance inst = null)
     {
         // construction
         if (inst == null)
@@ -2008,14 +2035,14 @@ public class HCCommandHost : MonoBehaviour
         // runtime
         else
         {
-            inst.SetVariable(name, value.GetParamValue(inst));
+            inst.SetVariable(variableName.GetParamValue(inst), value.GetParamValue(inst));
 
             return null;
         }
     }
 
     [HcConstruction]
-    public HCCommandHost SetBoolVariable(string variableName, DynamicParam<bool> value, HCEntityInstance inst = null)
+    public HCCommandHost SetBoolVariable(DynamicParam<string> variableName, DynamicParam<bool> value, HCEntityInstance inst = null)
     {
         // construction
         if (inst == null)
@@ -2027,7 +2054,7 @@ public class HCCommandHost : MonoBehaviour
         // runtime
         else
         {
-            inst.SetVariable(name, value.GetParamValue(inst));
+            inst.SetVariable(variableName.GetParamValue(inst), value.GetParamValue(inst));
 
             return null;
         }
