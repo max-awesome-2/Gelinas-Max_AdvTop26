@@ -2657,13 +2657,13 @@ public class BehaviourCommand
 
 public enum EntityFloatAttribute
 {
-    movementDirection, facingDirection, speed, size
+    speed, movementDirection, facingDirection, size
 }
 
 public enum EntityRotationMode
 {
     /// <summary>
-    /// The entity will not automatically rotate. It will keep its starting rotation, or any rotate set for it with SetRotation.
+    /// The entity will not automatically rotate. It will keep its starting rotation unless its rotation is changed with SetRotation.
     /// </summary>
     StaticRotation,
     /// <summary>
