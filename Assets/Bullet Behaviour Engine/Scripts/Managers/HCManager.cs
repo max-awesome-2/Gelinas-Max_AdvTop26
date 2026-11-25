@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections.Generic;
+using UnityEngine.Events;
 
 public class HCManager : MonoBehaviour
 {
@@ -13,6 +14,8 @@ public class HCManager : MonoBehaviour
     public Spawner spawner;
 
     public PlayAreaManager playAreaManager;
+
+    [SerializeField] UnityEvent onInitialization;
 
     public ParticleManager particleManager;
 
@@ -57,6 +60,9 @@ public class HCManager : MonoBehaviour
         playAreaManager.Initialize();
 
         particleManager.Initialize();
+
+        print("invoking event");
+        onInitialization.Invoke();
 
         if (Curtain.instance != null)
         {
