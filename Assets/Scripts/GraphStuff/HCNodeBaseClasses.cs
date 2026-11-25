@@ -139,7 +139,6 @@ public class HCNode : HCCommandNode
 
                 if (edges.Count > 0 && edges[0].outputNode is HCLogicNode logicNode && (logicNode.calculatedRealtime))
                 {
-                    Debug.Log(logicNode.realtime);
                     // we actually don't need to get / use any types here! the implicit TypelessDynamicParam => DynamicParam<T> operator declared in DynamicParam
                     // takes care of the conversion automatically with the implicit operator detection code we have in GetComandInfo
                     TypelessDynamicParam typelessDynamicParam = new TypelessDynamicParam(() => 
@@ -154,7 +153,7 @@ public class HCNode : HCCommandNode
                         return p.fieldInfo.GetValue(p.fieldOwner); 
                     });
 
-                    Debug.Log($"\tAdding typeless dynamic parameter for param {p.fieldName}");
+                    //Debug.Log($"\tAdding typeless dynamic parameter for param {p.fieldName}");
 
                     parameters.Add(typelessDynamicParam);
 
@@ -164,7 +163,8 @@ public class HCNode : HCCommandNode
                     string fieldName = p.fieldName;
                     object value = p.fieldInfo.GetValue(p.fieldOwner);
                     parameters.Add(value);
-                    Debug.Log($"\tAdding value {value} for param {fieldName}");
+
+                    //Debug.Log($"\tAdding value {value} for param {fieldName}");
                 }
 
             }
@@ -180,7 +180,7 @@ public class HCNode : HCCommandNode
 
     protected virtual MethodInfo GetCommandInfo(out object[] executionParams)
     {
-        Debug.Log($"adding command: {commandName}");
+        //Debug.Log($"adding command: {commandName}");
 
         List<object> parameters = GetParameters();
 
@@ -314,7 +314,8 @@ public class HCSpawnModifierNode : HCNode
                 string fieldName = p.fieldName;
                 object value = p.fieldInfo.GetValue(p.fieldOwner);
                 parameters.Add(value);
-                Debug.Log($"\tAdding value {value} for param {fieldName}");
+
+                //Debug.Log($"\tAdding value {value} for param {fieldName}");
             }
             else
             {

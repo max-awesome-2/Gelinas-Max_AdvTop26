@@ -131,8 +131,6 @@ public class HCGraphWindow : BaseGraphWindow
     {
         base.OnDisable();
 
-        Debug.Log("window disabled");
-
         // notify graph view that window is closing, so we can dispose preview scenes etc.
         GraphCleanup();
 
@@ -147,8 +145,6 @@ public class HCGraphWindow : BaseGraphWindow
     protected override void OnEnable()
     {
         base.OnEnable();
-
-        Debug.Log("window enabled");
 
     }
 

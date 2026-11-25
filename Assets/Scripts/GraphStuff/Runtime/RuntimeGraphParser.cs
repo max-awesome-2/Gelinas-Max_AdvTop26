@@ -180,13 +180,10 @@ public static class RuntimeGraphParser
         // if this is a logic node, inherit realtimeiness from previous nodes in logic tree
         if (node is HCLogicNode logicNode)
         {
-            Debug.Log("PROCESSING LOGIC NODE: " + logicNode.realtime);
             // if this node is inherently a realtime node, pass the realtimeiness to the calculatedRealtime bool
             if (logicNode.realtime)
             {
-                Debug.Log("setting calcrealtime to true");
                 logicNode.calculatedRealtime = true;
-                Debug.Log(logicNode.calculatedRealtime);
             }
             else
             {
@@ -194,7 +191,6 @@ public static class RuntimeGraphParser
                 if (prevNodes.Any(node => node is HCLogicNode prevLogicNode && prevLogicNode.calculatedRealtime))
                 {
                     logicNode.calculatedRealtime = true;
-                    Debug.Log("setting calced realtime to true");
                 }
             }
 
