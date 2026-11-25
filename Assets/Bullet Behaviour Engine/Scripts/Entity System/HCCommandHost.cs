@@ -1,11 +1,8 @@
-using SolidUtilities;
 using System.Collections.Generic;
 using System.Reflection;
 using Unity.VisualScripting;
-using UnityEditor;
 using UnityEngine;
 using static HCEntityInstance;
-using static UnityEditor.PlayerSettings;
 
 public class HCCommandHost : MonoBehaviour
 {
@@ -139,14 +136,14 @@ public class HCCommandHost : MonoBehaviour
         #endregion
 
         List<BehaviourCommand> stack = stacks[stackIndex];
-        
+
         /*
         print("stackindex: " + stackIndex);
         print("commandindex: " + commandIndex);
         print("stack count: " + stacks.Count);
         print("count in target stack: " + stacks[stackIndex].Count);
         */
-        
+
         return commandIndex >= stack.Count ? null : stack[commandIndex];
     }
 
@@ -304,13 +301,25 @@ public class HCCommandHost : MonoBehaviour
         {
             // TODO: check if node is realtime... somehow... if not, then do the old code (creating the spawn here, saving it, then adding a loadspawn command)
 
+            // create a new stack for the spawn and go to it
+            // SET ITS ID TO MATCH THE SPAWN'S ID
+            int newStackIndex = AddNewStack();
 
-            AddCommandToStack(MethodBase.GetCurrentMethod().Name, entityType, modificationAction, id, count, directionOffset);
+            AddCommandToStack(MethodBase.GetCurrentMethod().Name + "_RUNTIME", entityType, modificationAction, id, count, directionOffset, newStackIndex);
+
+            GoToStackMeta(newStackIndex);
+            SetStackIdentifer(id.GetParamValue());
+
+
         }
-        else
-        {
-            print("CREATING SPAWN");
 
+        return this;
+    }
+
+    public HCCommandHost CreateNewSpawn_RUNTIME(DynamicParam<EntityType> entityType, System.Action<HCEntitySpawn> modificationAction, DynamicParam<string> id, DynamicParam<int> count, DynamicParam<float> directionOffset, int newStackIndex, HCEntityInstance inst = null)
+    {
+        if (inst != null)
+        {
             int countVal = count.GetParamValue(inst);
             float directionOffsetVal = directionOffset.GetParamValue(inst);
 
@@ -321,12 +330,6 @@ public class HCCommandHost : MonoBehaviour
 
             // TODO: get this command to somehow REPLACE itself
             //AddCommandToStack("LoadSpawn", id); -> this works if none of the input values are realtime!!!!!!
-
-            // create a new stack for the spawn and go to it
-            // SET ITS ID TO MATCH THE SPAWN'S ID
-            int newStackIndex = AddNewStack();
-            GoToStackMeta(newStackIndex);
-            SetStackIdentifer(id.GetParamValue());
 
             HCEntitySpawn e = new HCEntitySpawn(entityType.GetParamValue(), this, countVal, directionOffsetVal, newStackIndex);
 
@@ -352,10 +355,8 @@ public class HCCommandHost : MonoBehaviour
                 }
             }
 
-            print("CALLING LOAD SPAWN");
             LoadSpawn(idVal, inst);
         }
-
 
         return this;
     }
@@ -527,7 +528,6 @@ public class HCCommandHost : MonoBehaviour
         // runtime
         else
         {
-            print("DESPAWNING");
             inst.Despawn();
             return null;
         }
@@ -1446,7 +1446,6 @@ public class HCCommandHost : MonoBehaviour
             string idValue = id.GetParamValue(inst);
             if (inst.spawnInstances.ContainsKey(idValue))
             {
-                print("SETTING ACTIVE SPAWN INSTANCE");
                 inst.activeSpawnInstance = inst.spawnInstances[idValue];
             }
             else
@@ -2349,7 +2348,7 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
-    public HCCommandHost PerformOnDeath( int onDeathStack = -1, HCEntityInstance inst = null)
+    public HCCommandHost PerformOnDeath(int onDeathStack = -1, HCEntityInstance inst = null)
     {
         // construction
         if (inst == null)
@@ -2469,7 +2468,8 @@ public class HCCommandHost : MonoBehaviour
             if (inst.GetComponent<EnemyHealth>() != null)
             {
                 Debug.Log("Tried to make regular enemy into boss, which is not supported. Call RemoveKillable first if you want to do this!");
-            } else
+            }
+            else
             {
                 BossHealth bh = inst.GetComponent<BossHealth>();
 
@@ -2649,7 +2649,7 @@ public class HCCommandHost : MonoBehaviour
             MaterialPropertyBlock mpb = new MaterialPropertyBlock();
             mpb.SetFloat(floatName.GetParamValue(), floatValue.GetParamValue());
             inst.spriteRen.SetPropertyBlock(mpb);
-            
+
             return null;
         }
     }

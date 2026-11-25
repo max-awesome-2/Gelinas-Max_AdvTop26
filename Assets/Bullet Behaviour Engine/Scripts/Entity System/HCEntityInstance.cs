@@ -61,7 +61,7 @@ public class HCEntityInstance : Poolable, IUpdateable
         /// </summary>
         public bool executing = true;
 
-        public StackTraversal(int stackIndex, int nextCommandIndex = 0, bool printStuff = true)
+        public StackTraversal(int stackIndex, int nextCommandIndex = 0, bool printStuff = false)
         {
             this.stackIndex = stackIndex;
             this.nextCommandIndex = nextCommandIndex;
@@ -892,7 +892,7 @@ public class HCEntityInstance : Poolable, IUpdateable
 
         BehaviourCommand nextComm = commandHost.GetCommand(t.nextCommandIndex, t.stackIndex);
 
-        if (t.printStuff)
+        if (t.printStuff && nextComm != null)
         {
             print("nextcomm: " + nextComm.command);
         }
