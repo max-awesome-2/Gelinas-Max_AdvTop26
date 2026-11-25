@@ -407,6 +407,8 @@ public class HCCommandHost : MonoBehaviour
     /// <param name="time"></param>
     /// <returns></returns>
     [HcConstruction]
+    [HCNodeDescription("Pauses execution for the given amount of time.")]
+    [HCPortTooltip("time", "The number of seconds to pause for.")]
     public HCCommandHost Wait(DynamicParam<float> time)
     {
         return AddCommandToStack(MethodBase.GetCurrentMethod().Name, time);
@@ -515,7 +517,6 @@ public class HCCommandHost : MonoBehaviour
     /// <summary>
     /// Despawns this entity (NOTE - this fades the entity out over a fraction of a second and plays particle effects. If you need to INSTANTLY delete an entity, use DespawnInstant).
     /// </summary>
-    [HcConstruction]
     public HCCommandHost Despawn(HCEntityInstance inst = null)
     {
 
@@ -538,7 +539,6 @@ public class HCCommandHost : MonoBehaviour
     /// </summary>
     /// <param name="inst"></param>
     /// <returns></returns>
-    [HcConstruction]
     public HCCommandHost DespawnInstant(HCEntityInstance inst = null)
     {
 
@@ -2089,6 +2089,8 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
+    [HCNodeDescription("This node prints / logs the given value to the Unity editor console.")]
+    [HCPortTooltip("value", "The value to be printed to the console.")]
     public HCCommandHost Print(DynamicParam<object> value, HCEntityInstance inst = null)
     {
         // construction
@@ -2212,27 +2214,6 @@ public class HCCommandHost : MonoBehaviour
             {
                 GotoStack(newStackIndex, inst);
             }
-        }
-    }
-
-    [HcConstruction]
-    public HCCommandHost EndBranch(HCEntityInstance inst = null)
-    {
-        // construction
-        if (inst == null)
-        {
-            AddCommandToStack(MethodBase.GetCurrentMethod().Name);
-
-            BackMeta();
-            return this;
-        }
-
-        // runtime
-        else
-        {
-            inst.currentStackTraversal.GoToPreviousStack();
-
-            return null;
         }
     }
 

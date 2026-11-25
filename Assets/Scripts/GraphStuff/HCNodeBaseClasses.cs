@@ -320,33 +320,39 @@ public class HCSpawnModifierNode : HCNode
     }
 }
 
+[HCPortTooltip("prev", "The previous node in the execution flow.")]
 /// <summary>
 /// Base class to define nodes that have one flow input and one flow output.
 /// </summary>
-public class HCFlowNode : HCNode
+public class HCFlowTerminationNode : HCNode
 {
 
     public override Color color => Color.lightGoldenRodYellow;
 
     /// <summary>
-    /// The next node in the execution flow. Allow multiple is false because flow is one-way - only one node can be executing at a time.
-    /// </summary>
-    [Output(name = " ", allowMultiple = false)]
-    public HCFlowNode next;
-
-    /// <summary>
     /// The previous node in the execution flow.
     /// </summary>
-    [Input(name = " ")]
+    [Input(name = "Prev")]
     public HCFlowNode prev;
-
-    /// <summary>
-    /// Temporary variable for testing - gonna use it to ensure that I'm able to parse the nodes in the correct order.
-    /// </summary>
-    [HideInInspector]
-    public int parseID;
 }
 
+[HCPortTooltip("next", "The next node in the execution flow.")]
+/// <summary>
+/// Base class to define nodes that have one flow input and one flow output.
+/// </summary>
+public class HCFlowNode : HCFlowTerminationNode
+{
+
+    /// <summary>
+    /// The next node in the execution flow. Allow multiple is false because flow is one-way - only one node can be executing at a time.
+    /// </summary>
+    [Output(name = "Next", allowMultiple = false)]
+    public HCFlowNode next;
+
+}
+
+
+[HCPortTooltip("newFlow", "A new execution flow branch. The exact usage depends on the node type.")]
 /// <summary>
 /// A node class representing an HC node that creates a new flow alongside continuing the old flow. 
 /// </summary>
@@ -456,6 +462,8 @@ public class DefineEntitySpawn : HCFlowSplitNode
 }
 
 [System.Serializable, NodeMenuItem("Hyperchain/Branch")]
+[HCNodeDescription("This node branches into a separate execution flow (bottom port) if the given condition is true. If it is false, it continues along the current execution flow.")]
+[HCPortTooltip("condition", "The branching condition.")]
 public class BranchNode : HCFlowSplitNode
 {
     public override Color color => Color.gray;
@@ -468,6 +476,18 @@ public class BranchNode : HCFlowSplitNode
     public System.Boolean condition;
 
 }
+
+// Despawn is special because it has no next flow
+[HCNodeDescription("Despawns this entity.")]
+[System.Serializable, NodeMenuItem("Hyperchain/Despawn")]
+public class DespawnNode : HCFlowTerminationNode
+{
+    public override string commandName => "Despawn";
+
+    public override string name => "Despawn";
+
+}
+
 #endregion
 
 #region Logic Nodes
