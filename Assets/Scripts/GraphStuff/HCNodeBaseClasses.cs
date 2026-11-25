@@ -26,7 +26,7 @@ using UnityEngine.UIElements;
 /// </summary>
 public class CustomConvertions : ITypeAdapter
 {
-    public static float ConvertIntToFloat(int from) => from;
+    //public static float ConvertIntToFloat(int from) => from;
     public static int ConvertFloatToInt(float from) => Mathf.RoundToInt(from);
 }
 
@@ -48,22 +48,15 @@ public class HCBaseNode : BaseNode
         // get description attribute, if it exists
         var descriptionAttr = GetType().GetCustomAttribute<HCNodeDescriptionAttribute>();
 
-        if (descriptionAttr != null)
-        {
-            var description = new Label(descriptionAttr.description);
-            description.AddToClassList("DescriptionLabel");
+        string descriptionText = descriptionAttr == null ? "This node has no description." : descriptionAttr.description;
 
-            root.Add(description);
-        }
+        var description = new Label(descriptionText);
+        description.AddToClassList("DescriptionLabel");
+
+        root.Add(description);
 
         // get all attributes of type HCPortTooltip attached to this class
         var portTooltips = GetType().GetCustomAttributes<HCPortTooltipAttribute>();
-
-        if (portTooltips.Count() == 0)
-        {
-            root.Add(new Label("This class has no defined port tooltips."));
-            return;
-        }
 
         foreach (var port in ports)
         {
@@ -82,10 +75,10 @@ public class HCBaseNode : BaseNode
 
             if (tooltip != null)
             {
-                var description = new Label(tooltip.portTooltip);
-                description.AddToClassList("DescriptionLabel");
+                var tooltipText = new Label(tooltip.portTooltip);
+                tooltipText.AddToClassList("DescriptionLabel");
 
-                portDescriptionBox.Add(description);
+                portDescriptionBox.Add(tooltipText);
             }
 
             root.Add(portDescriptionBox);
