@@ -61,7 +61,6 @@ public class HCManager : MonoBehaviour
 
         particleManager.Initialize();
 
-        print("invoking event");
         onInitialization.Invoke();
 
         if (Curtain.instance != null)

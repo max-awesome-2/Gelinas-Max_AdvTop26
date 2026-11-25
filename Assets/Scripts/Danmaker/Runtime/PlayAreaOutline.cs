@@ -31,7 +31,6 @@ public class PlayAreaOutline : MonoBehaviour
 
             lineRen.SetPositions(points);
 
-            print("yep: " + lineRen.positionCount);
         }
     }
 

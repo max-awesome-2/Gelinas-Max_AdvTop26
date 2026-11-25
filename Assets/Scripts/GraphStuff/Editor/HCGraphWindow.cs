@@ -1,4 +1,5 @@
 using GraphProcessor;
+using Unity.VisualScripting;
 using UnityEditor;
 using UnityEditor.Callbacks;
 using UnityEngine;
@@ -43,6 +44,17 @@ public class HCGraphWindow : BaseGraphWindow
     {
         var graphWindow = GetWindow<HCGraphWindow>("HC Graph Editor", true, typeof(SceneView));
 
+        graphWindow.Show();
+
+        return graphWindow;
+    }
+
+    /// <summary>
+    /// Registers keyup / keydown callbacks to this window. Events are passed down to the PinnedPreview.
+    /// </summary>
+    /// <param name="graphWindow"></param>
+    private static void RegisterKeypressCallbacks(HCGraphWindow graphWindow)
+    {
         // https://discussions.unity.com/t/listen-to-keyboard-events-on-editorwindow/139180
         graphWindow.rootVisualElement.RegisterCallback<KeyDownEvent>(evt =>
         {
@@ -61,10 +73,6 @@ public class HCGraphWindow : BaseGraphWindow
                 graphWindow.toolbarViewRef.OnKeyUp(evt);
             }
         });
-
-        graphWindow.Show();
-
-        return graphWindow;
     }
 
     [OnOpenAsset]
@@ -93,6 +101,8 @@ public class HCGraphWindow : BaseGraphWindow
 
     protected override void InitializeWindow(BaseGraph graph)
     {
+        RegisterKeypressCallbacks(this);
+
         // Set the window title
         titleContent = new GUIContent(graph.name);
 
@@ -145,7 +155,6 @@ public class HCGraphWindow : BaseGraphWindow
     protected override void OnEnable()
     {
         base.OnEnable();
-
     }
 
 

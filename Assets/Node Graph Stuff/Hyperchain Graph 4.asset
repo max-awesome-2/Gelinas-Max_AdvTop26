@@ -173,10 +173,10 @@ MonoBehaviour:
   pinnedElements:
   - position:
       serializedVersion: 2
-      x: 346
-      y: 196
-      width: 441
-      height: 349
+      x: 48
+      y: 59
+      width: 382
+      height: 319
     opened: 1
     editorType:
       serializedType: PinnedPreviewView, Assembly-CSharp-Editor, Version=0.0.0.0,
@@ -185,8 +185,8 @@ MonoBehaviour:
   serializedParameterList: []
   stickyNotes: []
   nodeInspectorReference: {fileID: 0}
-  position: {x: -77, y: -99, z: 0}
-  scale: {x: 0.50168675, y: 0.50168675, z: 1}
+  position: {x: -162, y: -198, z: 0}
+  scale: {x: 0.89638555, y: 0.89638555, z: 1}
   references:
     version: 2
     RefIds:
