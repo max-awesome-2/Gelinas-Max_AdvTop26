@@ -148,7 +148,9 @@ public class HCNode : HCCommandNode
                         // TODO: come up with a way to make sure this only gets called once per frame per node per entity (??!!?!)
                         logicNode.UpdateRealtimeOutputs();
                         object val = p.fieldInfo.GetValue(p.fieldOwner);
+
                         //Debug.Log("retrieving realtime value: " + val);
+
                         return p.fieldInfo.GetValue(p.fieldOwner); 
                     });
 
@@ -385,7 +387,7 @@ public class DefineEntitySpawn : HCFlowSplitNode
     /// <summary>
     /// This port can accept any number of connections from HCSpawnModifierNodes.
     /// </summary>
-    [MultiEdgeInput("Spawn Modifiers", EdgeProcessOrder.TOP_TO_BOTTOM)]
+    [MultiEdgeInput("Spawn Modifiers")]
     public HCSpawnModifierNode modifiers;
 
     [Input(name = "Direction Offset"), ShowAsDrawer]
