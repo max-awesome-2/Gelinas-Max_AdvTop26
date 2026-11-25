@@ -15,7 +15,7 @@ public class HCEntityInstance : Poolable, IUpdateable
     public static float ZERO_ANGLE_OFFSET = -90; // makes it so an angle of 0 is facing down
 
     // default attribute values
-    private static float DEFAULT_ENTITY_SIZE = 0;
+    private static float DEFAULT_ENTITY_SIZE = 1;
     private static int DEFAULT_ENTITY_SORTING_ORDER = 10;
 
     public static string DESPAWN_STACK_IDENTIFIER = "%DESPAWN%";
@@ -61,7 +61,7 @@ public class HCEntityInstance : Poolable, IUpdateable
         /// </summary>
         public bool executing = true;
 
-        public StackTraversal(int stackIndex, int nextCommandIndex = 0, bool printStuff = true)
+        public StackTraversal(int stackIndex, int nextCommandIndex = 0, bool printStuff = false)
         {
             this.stackIndex = stackIndex;
             this.nextCommandIndex = nextCommandIndex;
@@ -885,23 +885,18 @@ public class HCEntityInstance : Poolable, IUpdateable
     /// </summary>
     public static void ExecuteUntilWait(StackTraversal t, HCCommandHost commandHost, List<StackTraversal> stackTraversals, HCEntityInstance inst, out StackTraversal currentStackTraversal, int indexInStacksList)
     {
-        print("executeuntilwait called");
-
         // inform the manager that we're starting execution
         commandHost.SetActiveEntityInstance(inst);
-        print("2");
 
         currentStackTraversal = t;
 
         BehaviourCommand nextComm = commandHost.GetCommand(t.nextCommandIndex, t.stackIndex);
 
-        print("3");
-
         int attempts = 0, maxAttempts = 1000;
 
         while (!(t.nextCommandTimer > t.t) && nextComm != null && !t.cancelled)
         {
-            print("4");
+            commandHost.SetActiveEntityInstance(inst);
             nextComm = commandHost.GetCommand(t.nextCommandIndex, t.stackIndex);
 
             if (t.printStuff && nextComm != null)
@@ -965,7 +960,6 @@ public class HCEntityInstance : Poolable, IUpdateable
         }
 
         // inform the manager that we're finishing execution
-        print("clearing entity instance");
         commandHost.ClearActiveEntityInstance();
     }
 

@@ -42,7 +42,7 @@ public class HCEntitySpawn
     private MirrorSpawnMode mirrorSpawnMode = MirrorSpawnMode.All;
 
     // radial symmetry uses the spawner's position as origin by default
-    private int radialSymmetryCopyCount = 1;
+    public int radialSymmetryCopyCount = 1;
 
     private float radialOffset = 0;
 

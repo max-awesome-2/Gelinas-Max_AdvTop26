@@ -355,7 +355,7 @@ public class HCCommandHost : MonoBehaviour
                 }
             }
 
-            LoadSpawn(idVal, inst);
+            LoadSpawn_RUNTIME(idVal, inst, true);
         }
 
         return this;
@@ -1432,20 +1432,26 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
+    [HCNodeDescription("Loads a defined Entity Spawn from the provided Id.")]
     public HCCommandHost LoadSpawn(DynamicParam<string> id, HCEntityInstance inst = null)
     {
 
         // construction
         if (inst == null)
         {
-            return AddCommandToStack(MethodBase.GetCurrentMethod().Name, id);
+            return AddCommandToStack(MethodBase.GetCurrentMethod().Name + "_RUNTIME", id, false);
         }
 
-        // runtime
-        else
+        return this;
+    }
+
+    public HCCommandHost LoadSpawn_RUNTIME(DynamicParam<string> id, HCEntityInstance inst = null, bool forceNewUpdate = false)
+    {
+
+        if (inst != null)
         {
             string idValue = id.GetParamValue(inst);
-            if (inst.spawnInstances.ContainsKey(idValue))
+            if (!forceNewUpdate && inst.spawnInstances.ContainsKey(idValue))
             {
                 inst.activeSpawnInstance = inst.spawnInstances[idValue];
             }
@@ -1463,11 +1469,13 @@ public class HCCommandHost : MonoBehaviour
 
                 // grab spawn group from parent.spawngroups
                 var sp = new HCEntitySpawnInstance(inst.commandHost.spawns[idValue], inst);
-                inst.spawnInstances.Add(idValue, sp);
+                inst.spawnInstances[idValue] = sp;
                 inst.activeSpawnInstance = sp;
             }
             return null;
         }
+
+        return this;
     }
 
     [HcConstruction]
@@ -2686,7 +2694,6 @@ public class HCCommandHost : MonoBehaviour
     /// <param name="inst"></param>
     public void SetActiveEntityInstance(HCEntityInstance inst)
     {
-        print("setting active entity instance");
         activeEntityInstance = inst;
         activeCommandHost = this;
     }

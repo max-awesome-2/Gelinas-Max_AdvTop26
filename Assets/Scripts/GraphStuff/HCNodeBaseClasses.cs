@@ -123,8 +123,6 @@ public class HCNode : HCCommandNode
 
         NodePort[] ports = GetAllPorts().ToArray();
 
-        Debug.Log("GETTING PARAMS FOR NODE: " + GetType().ToString());
-
         // it should be safe to loop to the second last port since the last one will always be the flow output
         for (int i = 0; i < ports.Length - 1; i++)
         {
@@ -137,18 +135,7 @@ public class HCNode : HCCommandNode
                 // if the connecting node is a realtime node, that means we need to recalculate it every time this node's command is called at runtime
                 // so, add a dynamicparam lambda here instead of the value itself
                 var edges = p.GetEdges();
-                if (edges.Count > 0)
-                {
-                    Debug.Log(edges[0].outputPort.fieldName);
 
-                    if (edges[0].outputNode is HCLogicNode lnode)
-                    {
-                        Debug.Log("realtime: " + lnode.realtime);
-                        Debug.Log("calcrealtime: " + lnode.calculatedRealtime);
-                    }
-
-
-                }
 
                 if (edges.Count > 0 && edges[0].outputNode is HCLogicNode logicNode && (logicNode.calculatedRealtime))
                 {
@@ -161,7 +148,7 @@ public class HCNode : HCCommandNode
                         // TODO: come up with a way to make sure this only gets called once per frame per node per entity (??!!?!)
                         logicNode.UpdateRealtimeOutputs();
                         object val = p.fieldInfo.GetValue(p.fieldOwner);
-                        Debug.Log("retrieving realtime value: " + val);
+                        //Debug.Log("retrieving realtime value: " + val);
                         return p.fieldInfo.GetValue(p.fieldOwner); 
                     });
 
@@ -455,7 +442,7 @@ public class DefineEntitySpawn : HCFlowSplitNode
                 if (fieldName == "modifiers") continue; // skip the modifiers input here
                 object value = p.fieldInfo.GetValue(p.fieldOwner);
                 parameters.Add(value);
-                Debug.Log($"\tAdding value {value} for param {fieldName}");
+                //Debug.Log($"\tAdding value {value} for param {fieldName}");
             }
             else
             {
@@ -817,7 +804,6 @@ public class GetIntVariableNode : HCLogicNode
         {
             if (HCCommandHost.activeCommandHost.activeEntityInstance == null)
             {
-                Debug.Log("no active entity!!!!!");
                 return;
             }
             value = HCCommandHost.activeCommandHost.activeEntityInstance.GetVariable<int>(variableName);
