@@ -326,6 +326,13 @@ public class LeanTween : MonoBehaviour {
             tweensFinished = new int[maxTweens];
             tweensFinishedIds = new int[maxTweens];
             _tweenEmpty = new GameObject();
+
+            #region Added for Danmaker Hyperchain
+
+            _tweenEmpty.hideFlags = HideFlags.HideAndDontSave;
+
+            #endregion
+
             _tweenEmpty.name = "~LeanTween";
             _tweenEmpty.AddComponent(typeof(LeanTween));
             _tweenEmpty.isStatic = true;
