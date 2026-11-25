@@ -617,6 +617,8 @@ public class HCCommandHost : MonoBehaviour
 
     [HCDefaultParamValue("visible", true)]
     [HcConstruction]
+    [HCNodeDescription("This node sets the visibility of this entity's SpriteRenderer.")]
+    [HCPortTooltip("visible", "Visibility of the SpriteRenderer.")]
     public HCCommandHost SetVisible(DynamicParam<bool> visible, HCEntityInstance inst = null)
     {
 
@@ -639,6 +641,7 @@ public class HCCommandHost : MonoBehaviour
     /// Binds the base value of an attribute to the given function.
     /// </summary>
     [HcConstruction]
+    [HCPortTooltip("attr", "The attribute to attach the binding to.")]
     public HCCommandHost SetBaseBinding(EntityFloatAttribute attr, DynamicParam<float> binding, BindingCombine combineType, HCEntityInstance inst = null)
     {
 
