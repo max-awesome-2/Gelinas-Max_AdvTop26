@@ -45,6 +45,17 @@ public class HCBaseNode : BaseNode
 
         var ports = GetAllPorts().ToArray();
 
+        // get description attribute, if it exists
+        var descriptionAttr = GetType().GetCustomAttribute<HCNodeDescriptionAttribute>();
+
+        if (descriptionAttr != null)
+        {
+            var description = new Label(descriptionAttr.description);
+            description.AddToClassList("DescriptionLabel");
+
+            root.Add(description);
+        }
+
         // get all attributes of type HCPortTooltip attached to this class
         var portTooltips = GetType().GetCustomAttributes<HCPortTooltipAttribute>();
 
@@ -804,10 +815,12 @@ public class GetIntVariableNode : HCLogicNode
     {
         if (HCCommandHost.activeCommandHost != null)
         {
-            Debug.Log("there IS an active commandhost");
-
+            if (HCCommandHost.activeCommandHost.activeEntityInstance == null)
+            {
+                Debug.Log("no active entity!!!!!");
+                return;
+            }
             value = HCCommandHost.activeCommandHost.activeEntityInstance.GetVariable<int>(variableName);
-            Debug.Log("Got value: " + value);
         }
     }
 }

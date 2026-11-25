@@ -61,7 +61,7 @@ public class HCEntityInstance : Poolable, IUpdateable
         /// </summary>
         public bool executing = true;
 
-        public StackTraversal(int stackIndex, int nextCommandIndex = 0, bool printStuff = false)
+        public StackTraversal(int stackIndex, int nextCommandIndex = 0, bool printStuff = true)
         {
             this.stackIndex = stackIndex;
             this.nextCommandIndex = nextCommandIndex;
@@ -885,23 +885,29 @@ public class HCEntityInstance : Poolable, IUpdateable
     /// </summary>
     public static void ExecuteUntilWait(StackTraversal t, HCCommandHost commandHost, List<StackTraversal> stackTraversals, HCEntityInstance inst, out StackTraversal currentStackTraversal, int indexInStacksList)
     {
+        print("executeuntilwait called");
+
         // inform the manager that we're starting execution
         commandHost.SetActiveEntityInstance(inst);
+        print("2");
 
         currentStackTraversal = t;
 
         BehaviourCommand nextComm = commandHost.GetCommand(t.nextCommandIndex, t.stackIndex);
 
-        if (t.printStuff && nextComm != null)
-        {
-            print("nextcomm: " + nextComm.command);
-        }
+        print("3");
 
         int attempts = 0, maxAttempts = 1000;
 
         while (!(t.nextCommandTimer > t.t) && nextComm != null && !t.cancelled)
         {
+            print("4");
             nextComm = commandHost.GetCommand(t.nextCommandIndex, t.stackIndex);
+
+            if (t.printStuff && nextComm != null)
+            {
+                print("nextcomm: " + nextComm.command);
+            }
 
             if (nextComm == null) break;
 
@@ -959,6 +965,7 @@ public class HCEntityInstance : Poolable, IUpdateable
         }
 
         // inform the manager that we're finishing execution
+        print("clearing entity instance");
         commandHost.ClearActiveEntityInstance();
     }
 
@@ -1717,12 +1724,10 @@ public class HCEntityInstance : Poolable, IUpdateable
         }
 
         System.Type varType = typeof(T);
-        print("VARTYPE: " + varType.ToString());
-        print("varname: " + variableName);
         
         if (varDict.ContainsKey(varType))
         {
-            varDict[varType].Add(variableName, value);
+            varDict[varType][variableName] = value;
         } else
         {
             varDict[varType] = new Dictionary<string, object>() { { variableName, value } };
@@ -1731,7 +1736,6 @@ public class HCEntityInstance : Poolable, IUpdateable
 
     public T GetVariable<T>(string variableName)
     {
-        Debug.Log($"seeking varaible with name {variableName} and type = {typeof(T).ToString()}");
         T outVal = SeekVariable<T>(variableName, out bool success);
 
         if (!success)
@@ -1747,12 +1751,10 @@ public class HCEntityInstance : Poolable, IUpdateable
 
         if (varDict == null)
         {
-            print("vardict is null");
             success = false;
         }
         else if (!varDict.ContainsKey(typeof(T)))
         {
-            print("vardict doesn't contain type " + (typeof(T)));
             success = false;
         }
         else
@@ -1766,13 +1768,6 @@ public class HCEntityInstance : Poolable, IUpdateable
             }
             else
             {
-                print("vardict contains entry for type but no entry for name " + variableName);
-
-                foreach (string key in typeDict.Keys)
-                {
-                    print("key: " + key);
-                }
-
                 success = false;
             }
         }
@@ -1780,7 +1775,6 @@ public class HCEntityInstance : Poolable, IUpdateable
         // success has to be false here
         if (spawnedBy == null)
         {
-            print("FAILED TO FIND VARIABLE");
             return default(T);
         } else
         {

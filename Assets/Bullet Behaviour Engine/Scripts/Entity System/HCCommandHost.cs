@@ -1098,7 +1098,8 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
-    [HCPortTooltipAttribute("loopTo", "The number of times this loop should run. Leave as 0 for an infinite loop.")]
+    [HCNodeDescription("This node creates a loop between itself and the first defined EndLoop node.")]
+    [HCPortTooltip("loopTo", "The number of times this loop should run. Leave as 0 for an infinite loop.")]
     public HCCommandHost Loop(DynamicParam<int> loopTo)
     {
         // construction
@@ -2685,6 +2686,7 @@ public class HCCommandHost : MonoBehaviour
     /// <param name="inst"></param>
     public void SetActiveEntityInstance(HCEntityInstance inst)
     {
+        print("setting active entity instance");
         activeEntityInstance = inst;
         activeCommandHost = this;
     }

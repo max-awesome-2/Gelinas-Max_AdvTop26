@@ -142,6 +142,14 @@ public class HCNodeClassGeneration
                 // start with the attribute tags
                 await streamWriter.WriteLineAsync(namespaceTab + $"[System.Serializable, NodeMenuItem(\"{nodeMenuPath}/{nodeName}\")]");
 
+                // add the description tag if the original method has one
+                var descriptionAttr = method.GetCustomAttribute<HCNodeDescriptionAttribute>();
+
+                if (descriptionAttr != null)
+                {
+                    await streamWriter.WriteLineAsync(namespaceTab + $"[{nameof(HCNodeDescriptionAttribute)}(\"{descriptionAttr.description}\")]");
+                }
+
                 // transfer all of the HCPortTooltip tags over
                 var portTooltips = method.GetCustomAttributes<HCPortTooltipAttribute>();
 

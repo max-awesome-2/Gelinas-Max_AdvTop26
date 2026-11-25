@@ -1,4 +1,5 @@
 using System;
+using Unity.VisualScripting;
 using UnityEngine;
 
 /// <summary>
@@ -14,6 +15,20 @@ public class HCPortTooltipAttribute : Attribute
     {
         this.portName = portName;
         this.portTooltip = portTooltip;
+    }
+}
+
+/// <summary>
+/// This attribute can be placed on an HCConstruction-tagged method or on a direct HC node definition.
+/// </summary>
+[AttributeUsage(AttributeTargets.All, Inherited = false, AllowMultiple = false)]
+public class HCNodeDescriptionAttribute : Attribute
+{
+    public string description;
+
+    public HCNodeDescriptionAttribute(string description)
+    {
+        this.description = description;
     }
 }
 
