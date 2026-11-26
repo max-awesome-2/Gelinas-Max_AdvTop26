@@ -32,7 +32,7 @@ public class DynamicParam<T>
         wrappedTypelessParam = tdp;
     }
 
-    public T GetParamValue(HCEntityInstance inst = null)
+    public T GetParamValue()
     {
         if (paramType == DynamicParamType.Direct) return paramValue;
         else if (paramType == DynamicParamType.Dynamic) return paramOutputFunc();

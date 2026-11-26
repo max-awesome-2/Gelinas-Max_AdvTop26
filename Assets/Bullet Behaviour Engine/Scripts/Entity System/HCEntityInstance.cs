@@ -975,13 +975,13 @@ public class HCEntityInstance : Poolable, IUpdateable
         // handle wait manually        
         if (bc.command.Equals("Wait"))
         {
-            t.nextCommandTimer = t.t + ((DynamicParam<float>)bc.parameters[0]).GetParamValue(inst);
+            t.nextCommandTimer = t.t + ((DynamicParam<float>)bc.parameters[0]).GetParamValue();
             return false;
             //return true;
         }
         else if (bc.command.Equals("WaitRandom"))
         {
-            t.nextCommandTimer = t.t + Random.Range(((DynamicParam<float>)bc.parameters[0]).GetParamValue(inst), ((DynamicParam<float>)bc.parameters[1]).GetParamValue(inst));
+            t.nextCommandTimer = t.t + Random.Range(((DynamicParam<float>)bc.parameters[0]).GetParamValue(), ((DynamicParam<float>)bc.parameters[1]).GetParamValue());
             return false;
             //return true;
         }
