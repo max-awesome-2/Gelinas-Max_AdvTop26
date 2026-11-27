@@ -3,7 +3,6 @@ using GraphProcessor.EdgeProcessing;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Linq;
 using System.Reflection;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -155,6 +154,7 @@ public class HCNode : HCCommandNode
                 {
                     string fieldName = p.fieldName;
                     object value = p.fieldInfo.GetValue(p.fieldOwner);
+
                     parameters.Add(value);
 
                     //Debug.Log($"\tAdding value {value} for param {fieldName}");
@@ -189,7 +189,6 @@ public class HCNode : HCCommandNode
         {
 
             // perform implicit conversions first
-            // TODO: get rid of this ugly block once we get rid of DynamicParam once and for all
             object inParam = parameters[i];
 
             if (inParam == null) continue;
@@ -199,10 +198,19 @@ public class HCNode : HCCommandNode
 
             object convertedParam = inParam;
 
-            if (inParamType != expectedParamType && RuntimeReflectionUtils.TargetTypeHasImplicitConversion(inParamType, expectedParamType))
+            if (inParamType != expectedParamType)
             {
-                var converter = expectedParamType.GetMethod("op_Implicit", new[] { inParam.GetType() });
-                convertedParam = converter.Invoke(null, new[] { inParam });
+                //Debug.Log(GetType().ToString() + ": paramtype does not match expected");
+                if (RuntimeReflectionUtils.TargetTypeHasImplicitConversion(inParamType, expectedParamType))
+                {
+                    var converter = expectedParamType.GetMethod("op_Implicit", new[] { inParam.GetType() });
+                    convertedParam = converter.Invoke(null, new[] { inParam });
+                } else
+                {
+                    var converted = inParam.ConvertTo(expectedParamType);
+
+                    if (converted != null) convertedParam = converted;
+                }
             }
 
             executionParams[i] = convertedParam;

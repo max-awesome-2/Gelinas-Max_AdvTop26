@@ -61,11 +61,13 @@ public class HCEntityInstance : Poolable, IUpdateable
         /// </summary>
         public bool executing = true;
 
-        public StackTraversal(int stackIndex, int nextCommandIndex = 0, bool printStuff = false)
+        public string branchId;
+
+        public StackTraversal(int stackIndex, int nextCommandIndex = 0, string branchId = "", bool printStuff = false)
         {
             this.stackIndex = stackIndex;
             this.nextCommandIndex = nextCommandIndex;
-
+            this.branchId = branchId;
             this.printStuff = printStuff;
         }
 
@@ -754,6 +756,9 @@ public class HCEntityInstance : Poolable, IUpdateable
         StackTraversal t;
         for (int i = stackTraversals.Count - 1; i >= 0; i--)
         {
+            // this can happen if StopParallels is called on a parallel, and then the flow branch ends in the same frame.
+            if (stackTraversals.Count == 0) return;
+
             t = stackTraversals[i];
 
             // increment timer
@@ -1190,11 +1195,9 @@ public class HCEntityInstance : Poolable, IUpdateable
     private void CleanBaseTraversal()
     {
         // clear all parallels
-        commandHost.StopParallels(this);
+        commandHost.StopParallels(false, this);
         currentStackTraversal.loopTraversals.Clear();
         currentStackTraversal.SetNextCommandTimer(-Mathf.Infinity, false);
-
-
     }
 
     public void OnDeath(bool dropPickups = true)
@@ -1885,7 +1888,7 @@ public class HCEntityInstance : Poolable, IUpdateable
     public void BreakCurrentPhase()
     {
         // stop parallels, clear loop traversals, and skip to phase end marker
-         commandHost.StopParallels(this);
+         commandHost.StopParallels(false);
 
         currentStackTraversal.loopTraversals.Clear();
 
@@ -1949,6 +1952,17 @@ public class HCEntityInstance : Poolable, IUpdateable
         var c = commandHost.GetCommand(currentStackTraversal.nextCommandIndex, currentStackTraversal.stackIndex);
         print("command: " + c);
         print("command text: " + c.command);
+    }
+
+    public void RemoveTraversalById(string traversalId)
+    {
+        for (int i = stackTraversals.Count - 1; i >= 0; i--)
+        {
+            if (stackTraversals[i].branchId == traversalId)
+            {
+                stackTraversals.RemoveAt(i);
+            }
+        }
     }
 
 }

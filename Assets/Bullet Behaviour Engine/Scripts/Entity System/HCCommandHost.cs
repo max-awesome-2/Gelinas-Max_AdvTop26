@@ -942,35 +942,21 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction(HCNodeType.FlowSplit)]
-    /// <summary>
-    /// Indicates the beginning of a parallel behaviour.
-    /// </summary>
-    public HCCommandHost Parallel(string stackID, bool gotoNewStackmeta = true, int firstCommandIndex = 0)
+    [HCNodeDescription("This node creates a new parallel flow branch for this entity. The parallel branch is executed CONCURRENTLY with the root flow (like a coroutine). There is no limit to the number of parallel branches that a single entity can run at once.")]
+    [HCPortTooltip("branchId", "The unique Id that will be assigned to the new branch. This can be used with StopParallel to stop a specific parallel flow branch. If you don't need to use StopParallel, then you can leave this blank.")]
+    public HCCommandHost Parallel(DynamicParam<string> branchId)
     {
 
         // construction
 
-        int nextStackIndex = -1;
-        if (stackIDs.ContainsKey(stackID))
-        {
-            nextStackIndex = stackIDs[stackID];
-        }
-        else
-        {
-            nextStackIndex = stacks.Count;
+        int nextStackIndex = AddNewStack();
 
-            stacks.Add(new List<BehaviourCommand>());
-
-            stackIDs[stackID] = nextStackIndex;
-        }
 
         // this is definitely bad practice, but not really any other way to make construction + runtime versions with different signatures
-        AddCommandToStack("Parallel_RUNTIME", nextStackIndex, firstCommandIndex);
+        AddCommandToStack("Parallel_RUNTIME", nextStackIndex, branchId);
 
-        if (gotoNewStackmeta)
-        {
-            GoToStackMeta(nextStackIndex);
-        }
+        GoToStackMeta(nextStackIndex);
+        
 
         return this;
     }
@@ -978,11 +964,11 @@ public class HCCommandHost : MonoBehaviour
     /// <summary>
     /// This function is for INTERNAL use, DO NOT use it while writing hyperchain manually!
     /// </summary>
-    public void Parallel_RUNTIME(int nextStackIndex, int firstCommandIndex, HCEntityInstance inst)
+    public void Parallel_RUNTIME(int nextStackIndex, DynamicParam<string> branchId, HCEntityInstance inst)
     {
         if (inst != null)
         {
-            StackTraversal st = new StackTraversal(nextStackIndex, firstCommandIndex);
+            StackTraversal st = new StackTraversal(nextStackIndex, 0, branchId.GetParamValue());
             inst.stackTraversals.Add(st);
             HCEntityInstance.ExecuteUntilWait(st, inst.commandHost, inst.stackTraversals, inst, out inst.currentStackTraversal, inst.stackTraversals.Count - 1);
 
@@ -991,6 +977,31 @@ public class HCCommandHost : MonoBehaviour
         {
             Debug.LogError("Parellel_RUNTIME called with a null EntityInstance?");
         }
+    }
+
+    [HcConstruction]
+    [HCNodeDescription("If an active parallel flow branch with the given branchId exists on this entity, it will be stopped instantly.")]
+    public HCCommandHost StopParallel(DynamicParam<string> branchId, HCEntityInstance inst = null)
+    {
+
+        // construction
+        if (inst == null)
+        {
+            return AddCommandToStack(MethodBase.GetCurrentMethod().Name, branchId);
+        }
+
+        // runtime
+        else
+        {
+            string branchIdVal = branchId.GetParamValue();
+
+            if (branchIdVal != "")
+            {
+                inst.RemoveTraversalById(branchIdVal);
+            }
+        }
+
+        return this;
     }
 
     /// <summary>
@@ -1026,6 +1037,7 @@ public class HCCommandHost : MonoBehaviour
                         inst.stackTraversals.RemoveAt(i);
                     }
                 }
+
             } else
             {
                 // just get rid of all stack traversals except the first one
