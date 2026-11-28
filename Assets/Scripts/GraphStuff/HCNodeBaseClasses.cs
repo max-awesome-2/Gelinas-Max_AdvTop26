@@ -133,7 +133,7 @@ public class HCNode : HCCommandNode
                 {
                     // we actually don't need to get / use any types here! the implicit TypelessDynamicParam => DynamicParam<T> operator declared in DynamicParam
                     // takes care of the conversion automatically with the implicit operator detection code we have in GetComandInfo
-                    TypelessDynamicParam typelessDynamicParam = new TypelessDynamicParam(() => 
+                    TypelessDynamicParam typelessDynamicParam = new TypelessDynamicParam(() =>
                     {
                         // make sure to update all realtime branches of input's logic tree
                         // TODO: come up with a way to make sure this only gets called once per frame per node per entity (??!!?!)
@@ -142,7 +142,7 @@ public class HCNode : HCCommandNode
 
                         //Debug.Log("retrieving realtime value: " + val);
 
-                        return p.fieldInfo.GetValue(p.fieldOwner); 
+                        return p.fieldInfo.GetValue(p.fieldOwner);
                     });
 
                     //Debug.Log($"\tAdding typeless dynamic parameter for param {p.fieldName}");
@@ -205,7 +205,8 @@ public class HCNode : HCCommandNode
                 {
                     var converter = expectedParamType.GetMethod("op_Implicit", new[] { inParam.GetType() });
                     convertedParam = converter.Invoke(null, new[] { inParam });
-                } else
+                }
+                else
                 {
                     var converted = inParam.ConvertTo(expectedParamType);
 
@@ -743,7 +744,7 @@ public class XorNode : HCLogicNode
 
     protected override void Process()
     {
-        result = a || b && !(a&&b);
+        result = a || b && !(a && b);
     }
 }
 
@@ -779,7 +780,7 @@ public class GetSpawnIndexNode : HCLogicNode
 
     public override string name => "Get Spawn Index";
 
-    public override bool realtime =>  true;
+    public override bool realtime => true;
 
     protected override void Process()
     {
@@ -787,7 +788,7 @@ public class GetSpawnIndexNode : HCLogicNode
         {
             spawnIndex = HCCommandHost.activeCommandHost.activeEntityInstance.spawnIndex;
         }
-       
+
     }
 
 }
@@ -957,7 +958,41 @@ public class FloatNode : HCLogicNode
     {
         value = inValue;
     }
+}
 
+
+[System.Serializable, NodeMenuItem("Logic/Constants/String")]
+public class StringNode : HCLogicNode
+{
+    [Output(name = " ", allowMultiple = true)]
+    public string value;
+
+    [Input(name = " "), ShowAsDrawer]
+    public string inValue;
+
+
+    public override string name => "String Constant";
+    protected override void Process()
+    {
+        value = inValue;
+    }
+}
+
+[System.Serializable, NodeMenuItem("Logic/Constants/Bool")]
+public class BoolNode : HCLogicNode
+{
+    [Output(name = " ", allowMultiple = true)]
+    public string value;
+
+    [Input(name = " "), ShowAsDrawer]
+    public string inValue;
+
+
+    public override string name => "Bool Constant";
+    protected override void Process()
+    {
+        value = inValue;
+    }
 }
 
 #endregion
@@ -984,7 +1019,7 @@ public static class HCNodeHelperFunctions
         {
             if (n is HCLogicNode logicNode)
             {
-                ProcessRecursiveRealtime(logicNode);    
+                ProcessRecursiveRealtime(logicNode);
             }
         }
 
