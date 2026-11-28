@@ -92,6 +92,7 @@ public class HCCommandHost : MonoBehaviour
     /// <param name="parameters"></param>
     public HCCommandHost AddCommandToStack(string commandName, params object[] parameters)
     {
+        //print($"ADDING COMMAND {commandName} TO STACK {currentStackIndex} at index {stacks[currentStackIndex].Count}");
         stacks[currentStackIndex].Add(new BehaviourCommand(commandName, parameters));
 
         return this;
@@ -517,6 +518,8 @@ public class HCCommandHost : MonoBehaviour
     /// <summary>
     /// Despawns this entity (NOTE - this fades the entity out over a fraction of a second and plays particle effects. If you need to INSTANTLY delete an entity, use DespawnInstant).
     /// </summary>
+    [HcConstruction(HCNodeType.FlowTermination)]
+    [HCNodeDescription("Despawns this entity.")]
     public HCCommandHost Despawn(HCEntityInstance inst = null)
     {
 
@@ -1133,14 +1136,73 @@ public class HCCommandHost : MonoBehaviour
 
     public HCCommandHost Loop(DynamicParam<int> loopTo)
     {
-        // construction
-        return AddCommandToStack($"{LOOP_INDICATOR}", loopTo.GetParamValue());
+        int newStackIndex = AddNewStack();
+
+        AddCommandToStack(nameof(Loop_RUNTIME), loopTo, newStackIndex);
+
+        GoToStackMeta(newStackIndex);
+
+        return this;
+    }
+
+    /// <summary>
+    /// This function is for INTERNAL use, DO NOT use it while writing hyperchain manually!
+    /// </summary>
+    public void Loop_RUNTIME(DynamicParam<int> loopTo, int newStackIndex, HCEntityInstance inst)
+    {
+        if (inst != null)
+        {
+
+            var traversal = inst.currentStackTraversal;
+            traversal.loopTraversals.Push(new LoopTraversal(loopTo.GetParamValue(), traversal.stackIndex, traversal.nextCommandIndex, newStackIndex));
+            traversal.GoToNewStack(newStackIndex);
+
+
+        }
     }
 
     public HCCommandHost EndLoop(HCEntityInstance inst = null)
     {
 
         return AddMarker(LOOP_END_TAG, MARKER_INDICATOR);
+    }
+
+    [HcConstruction(HCNodeType.FlowTermination)]
+    [HCNodeDescription("Breaks out of the innermost active loop.")]
+    public HCCommandHost Break(HCEntityInstance inst = null)
+    {
+        // construction
+        if (inst == null)
+        {
+            AddCommandToStack(MethodBase.GetCurrentMethod().Name);
+        }
+
+        // runtime
+        else
+        {
+            HCEntityInstance.OnLoopBreak(inst.currentStackTraversal, this);
+        }
+
+        return this;
+    }
+
+    [HcConstruction(HCNodeType.FlowTermination)]
+    [HCNodeDescription("Continues to the next iteration of the innermost active loop.")]
+    public HCCommandHost Continue(HCEntityInstance inst = null)
+    {
+        // construction
+        if (inst == null)
+        {
+            AddCommandToStack(MethodBase.GetCurrentMethod().Name);
+        }
+
+        // runtime
+        else
+        {
+            HCEntityInstance.OnLoopContinue(inst.currentStackTraversal, this);
+        }
+
+        return this;
     }
 
 
@@ -2512,7 +2574,6 @@ public class HCCommandHost : MonoBehaviour
     }
 
     // PROBLEM FUNCTION!!! ??
-    [HcConstruction]
     public HCCommandHost BossPhase(DynamicParam<string> phaseName, DynamicParam<float> hp, DynamicParam<float> maxTime, HCEntityInstance inst = null)
     {
         // construction
@@ -2538,7 +2599,7 @@ public class HCCommandHost : MonoBehaviour
             }
 
             // phases are just infinite loops
-            inst.currentStackTraversal.loopTraversals.Push(new LoopTraversal(-1, true));
+            //Loop_RUNTIME(0); warning for when I try to fix this: this line is NOT the original implementation
 
             return null;
         }

@@ -131,10 +131,9 @@ public class HCNodeClassGeneration
                     subclass = typeof(HCSpawnModifierNode).ToString();
                     nodeMenuPath += "/SpawnModifiers";
                 }
-                else if (outputType == HCNodeType.Logic)
+                else if (outputType == HCNodeType.FlowTermination)
                 {
-                    subclass = typeof(HCLogicNode).ToString();
-                    nodeMenuPath = "Logic";
+                    subclass = typeof(HCFlowTerminationNode).ToString();
                 }
 
                 // now, write a node subclass representing this function
@@ -169,14 +168,6 @@ public class HCNodeClassGeneration
                 await streamWriter.WriteLineAsync("");
                 await streamWriter.WriteLineAsync(namespaceTab + "\t" + $"public override string name => \"{nodeName}\";");
                 await streamWriter.WriteLineAsync("");
-
-                // if this is a logic node, override the realtime bool
-                if (outputType == HCNodeType.Logic)
-                {
-                    // make sure to turn the bool to lowercase as bool.tostring capitalizes it by default which will cause compiler error
-                    await streamWriter.WriteLineAsync(namespaceTab + "\t" + $"public override bool realtime => {attr.realtime.ToString().ToLower()};");
-                    await streamWriter.WriteLineAsync("");
-                }
 
                 // now add ports for each parameter - reverse the order because they get read in the opposite order when gathering port inputs
                 foreach (ParameterInfo param in method.GetParameters().Reverse())

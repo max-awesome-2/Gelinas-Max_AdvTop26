@@ -146,22 +146,17 @@ public static class RuntimeGraphParser
                     {
                         if (lastFlowSplitOrigin is LoopNode loopNode)
                         {
-                            // loop node doesn't actually create a new branch, so just add the endloop tag
+                            // make sure to add the endloop tag at the end of the loop branch
                             commandHost.EndLoop();
-                        } else
-                        {
-                            commandHost.BackMeta();
                         }
-                    }
-                 
-                     
 
-                    // need to have a break condition here in case the root flow has no nodes in it
-                    if (nextNode == null) break;
+                        commandHost.BackMeta();
+
+                    }
+
                 } else
                 {
                     // if flow stack is empty, parsing is complete!
-                    //Debug.Log("Parsing complete!");
                     break;
                 }
             }
@@ -229,7 +224,6 @@ public static class RuntimeGraphParser
         } else
         {
             // we can safely cast because the 'next' output port is of type
-            Debug.Log(edges[0].inputNode.GetType().ToString());
             return (HCNode) edges[0].inputNode;
         }
 

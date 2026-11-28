@@ -83,7 +83,12 @@ public class HCEntityInstance : Poolable, IUpdateable
 
             // usually we start at -1 because, if this was called in executeuntilwait, index will be incremented immediately after this command is executed
             // we want to start at zero when sending a new stack traversal directly to a stack from an external command (NOT executeuntilwait)
-            nextCommandIndex = isExternalCommand ? 0 : -1; 
+            ResetNextCommandIndex(isExternalCommand);
+        }
+
+        public void ResetNextCommandIndex(bool isExternalCommand)
+        {
+            nextCommandIndex = isExternalCommand ? 0 : -1;
         }
 
         public void GoToPreviousStack()
@@ -113,6 +118,24 @@ public class HCEntityInstance : Poolable, IUpdateable
             print("Stack index: " + stackIndex);
             print("Next command index: " + nextCommandIndex);
         }
+
+        public void TraverseNext()
+        {
+            if (printStuff) print("Traversing next");
+            nextCommandIndex++;
+        }
+
+        public void GetPreviousStackInfo(out int stackIndex, out int nextCommandIndex)
+        {
+            stackIndex = previousStackIndices.Peek();
+            nextCommandIndex = previousStackCommandIndices.Peek();
+        }
+
+        public void PopPreviousStackInfo()
+        {
+            previousStackIndices.Pop();
+            previousStackCommandIndices.Pop();
+        }
     }
 
     public class LoopTraversal
@@ -129,10 +152,21 @@ public class HCEntityInstance : Poolable, IUpdateable
 
         public bool isPhase;
 
-        public LoopTraversal(int max, bool phase = false)
+        // The stack & command index at which the loop began
+        // this is necessary to keep in case a loop (somehow) spans across multiple 
+        public int startStackIndex;
+        public int startCommandIndex;
+
+        public int loopStackIndex;
+
+        public LoopTraversal(int max, int startStackIndex, int startCommandIndex, int loopStackIndex, bool phase = false)
         {
             this.max = max;
             isPhase = phase;
+
+            this.startStackIndex = startStackIndex;
+            this.startCommandIndex = startCommandIndex;
+            this.loopStackIndex = loopStackIndex;
         }
 
         /// <summary>
@@ -890,6 +924,7 @@ public class HCEntityInstance : Poolable, IUpdateable
     /// </summary>
     public static void ExecuteUntilWait(StackTraversal t, HCCommandHost commandHost, List<StackTraversal> stackTraversals, HCEntityInstance inst, out StackTraversal currentStackTraversal, int indexInStacksList)
     {
+
         // inform the manager that we're starting execution
         commandHost.SetActiveEntityInstance(inst);
 
@@ -901,6 +936,11 @@ public class HCEntityInstance : Poolable, IUpdateable
 
         while (!(t.nextCommandTimer > t.t) && nextComm != null && !t.cancelled)
         {
+            if (t.printStuff)
+            {
+                print($"nextCommandIndex: {t.nextCommandIndex} (stackindex {t.stackIndex})");
+            }
+            
             commandHost.SetActiveEntityInstance(inst);
             nextComm = commandHost.GetCommand(t.nextCommandIndex, t.stackIndex);
 
@@ -925,17 +965,13 @@ public class HCEntityInstance : Poolable, IUpdateable
                 // todo: change this to a special marker enum?
                 if (mText.Equals(HCCommandHost.LOOP_END_TAG) || mText.Equals(HCCommandHost.PHASE_END_TAG))
                 {
+                    if (t.printStuff) print("Hit loop end tag");
                     OnLoopEnd(t, commandHost);
                 }
-                else
-                {
-                    t.nextCommandIndex++;
-                }
+
+                t.TraverseNext();
+
                 continue;
-            }
-            else if (nextComm.command.StartsWith(HCCommandHost.LOOP_INDICATOR))
-            {
-                t.loopTraversals.Push(new LoopTraversal((int)nextComm.parameters[0]));
             }
             else
             {
@@ -948,7 +984,7 @@ public class HCEntityInstance : Poolable, IUpdateable
 
             // TODO: figure out a way to check whether a command will go to next, or GOTO somewhere else in the stack
            
-            t.nextCommandIndex++;
+            t.TraverseNext();
             
 
         }
@@ -1102,39 +1138,57 @@ public class HCEntityInstance : Poolable, IUpdateable
         return outValue;
     }
 
-    private static void OnLoopEnd(StackTraversal t, HCCommandHost manager)
+    public static void OnLoopContinue(StackTraversal t, HCCommandHost commandHost)
     {
+        // continue is just ending the loop early
+        OnLoopEnd(t, commandHost);
+    }
 
+    public static void OnLoopBreak(StackTraversal t, HCCommandHost commandHost)
+    {
+        OnLoopEnd(t, commandHost, true);
+    }
+
+    private static void OnLoopEnd(StackTraversal t, HCCommandHost commandHost, bool doBreak = false)
+    {
 
         if (t.loopTraversals.Count > 0)
         {
-            if (t.loopTraversals.Peek().OnLoopEnd())
+            var topLoopTraversal = t.loopTraversals.Peek();
+
+            if (doBreak || t.loopTraversals.Peek().OnLoopEnd())
             {
+                //print("toplooptraversal commandindex: " + topLoopTraversal.startCommandIndex);
+
+                // so, it's possible that we could have gone through even more new stacks during the loop - for example, a branch statement into a break.
+                // to deal with that possibility, we have to keep going through down the branch stack until the branch index and next command index match our 
+                // top loop traversal's origin branch index + command index.
+
+                while (!(t.stackIndex == topLoopTraversal.startStackIndex && t.nextCommandIndex == topLoopTraversal.startCommandIndex))
+                {
+
+                    t.GoToPreviousStack();
+                }
+
                 // terminate loop
                 t.loopTraversals.Pop();
-                //t.nextCommandIndex++;
             }
             else
             {
-                // return to start of loop
-                bool loopStartFound = false;
-
-                List<BehaviourCommand> stack = manager.stacks[t.stackIndex];
-                for (int i = t.nextCommandIndex - 1; i >= 0; i--)
+                //print("toplooptraversal loopstackindex: " + topLoopTraversal.loopStackIndex);
+                // pop stacks until we end up back in the loop stack
+                while (t.stackIndex != topLoopTraversal.loopStackIndex)
                 {
-                    string c = stack[i].command;
-                    if (c.StartsWith(HCCommandHost.LOOP_INDICATOR) || c.Equals("BossPhase"))
-                    {
-                        loopStartFound = true;
-                        t.nextCommandIndex = i;
-                        break;
-                    }
+                    t.GetPreviousStackInfo(out int stackind, out int commandind);
+                    //print($"POPPING BACK TO STACK {stackind} COMMAND {commandind}");
+
+                    t.GoToPreviousStack();
+
                 }
 
-                if (!loopStartFound)
-                {
-                    Debug.LogWarning("On end of loop, tried to return to loop start - no loop start marker found.");
-                }
+                // go back to the top of the loop stack
+                t.ResetNextCommandIndex(false);
+
             }
         }
         else
@@ -1142,7 +1196,6 @@ public class HCEntityInstance : Poolable, IUpdateable
             Debug.LogWarning("Hit an EndLoop marker, but the loopTraversals stack is empty!");
         }
 
-        t.nextCommandIndex++;
     }
 
     public bool HasTag(string t)

@@ -501,17 +501,6 @@ public class LoopNode : HCFlowSplitNode
 
 }
 
-// Despawn is special because it has no next flow
-[HCNodeDescription("Despawns this entity.")]
-[System.Serializable, NodeMenuItem("Hyperchain/Despawn")]
-public class DespawnNode : HCFlowTerminationNode
-{
-    public override string commandName => "Despawn";
-
-    public override string name => "Despawn";
-
-}
-
 #endregion
 
 #region Logic Nodes
@@ -691,7 +680,7 @@ public class EqualsNode : HCLogicNode
 
     protected override void Process()
     {
-        result = a == b;
+        result = a.Equals(b);
     }
 }
 
