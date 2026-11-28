@@ -793,6 +793,97 @@ public class GetSpawnIndexNode : HCLogicNode
 
 }
 
+[System.Serializable, NodeMenuItem("Logic/Getters/Get Position")]
+[HCNodeDescription("Gets the position of the active entity.")]
+public class GetPositionNode : HCLogicNode
+{
+    [Output(name = "Position", allowMultiple = true)]
+    public Vector2 entityPosition;
+
+    public override string name => "Get Position";
+
+    public override bool realtime => true;
+
+    protected override void Process()
+    {
+        if (HCCommandHost.activeCommandHost != null)
+        {
+            entityPosition = HCCommandHost.activeCommandHost.activeEntityInstance.transform.position;
+        }
+    }
+}
+
+[System.Serializable, NodeMenuItem("Logic/Getters/Get Player Position")]
+[HCNodeDescription("Gets the position of the active player object.")]
+public class GetPlayerPositionNode : HCLogicNode
+{
+    [Output(name = "Position", allowMultiple = true)]
+    public Vector2 playerPosition;
+
+    public override string name => "Get Player Position";
+
+    public override bool realtime => true;
+
+    protected override void Process()
+    {
+        if (HCCommandHost.activeCommandHost != null)
+        {
+            playerPosition = HCCommandHost.activeCommandHost.hcManager.player.transform.position;
+        }
+    }
+}
+
+[System.Serializable, NodeMenuItem("Logic/Getters/Get Float Attribute Value")]
+[HCNodeDescription("Gets the value of the specified float attribute on the active entity.")]
+[HCPortTooltip("attribute", "The attribute whose value to retrieve.")]
+[HCPortTooltip("getBaseValue", "If true, this node will return the value unmodified by bindings & symmetry.")]
+
+public class GetFloatAttributeNode : HCLogicNode
+{
+    [Input(name = "Attribute", showAsDrawer = true)]
+    public EntityFloatAttribute attribute;
+
+    [Input(name = "Get Base Value", showAsDrawer = true)]
+    public bool getBaseValue = false;
+
+    [Output(name = "Value", allowMultiple = true)]
+    public float value;
+
+    public override string name => "Get Float Attribute Value";
+
+    public override bool realtime => true;
+
+    protected override void Process()
+    {
+        if (HCCommandHost.activeCommandHost != null)
+        {
+            value = HCCommandHost.activeCommandHost.activeEntityInstance.GetFloat(attribute, getBaseValue);
+        }
+    }
+}
+
+[System.Serializable, NodeMenuItem("Logic/Getters/Get Loop Iteration")]
+[HCNodeDescription("Returns the current iteration number of the innermost active loop (first iteration is 0).")]
+public class GetLoopIterationNode : HCLogicNode
+{
+    [Output(name = "Loop Iteration", allowMultiple = true)]
+    public int spawnIndex;
+
+    public override string name => "Get Loop Iteration";
+
+    public override bool realtime => true;
+
+    protected override void Process()
+    {
+        if (HCCommandHost.activeCommandHost != null)
+        {
+            spawnIndex = HCCommandHost.activeCommandHost.activeEntityInstance.GetCurrentLoopIteration();
+        }
+
+    }
+
+}
+
 [System.Serializable, NodeMenuItem("Logic/Getters/Get Float Variable")]
 public class GetFloatVariableNode : HCLogicNode
 {
