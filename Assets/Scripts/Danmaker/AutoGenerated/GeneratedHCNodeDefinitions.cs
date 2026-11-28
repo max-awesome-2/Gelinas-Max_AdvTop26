@@ -728,14 +728,6 @@ public class ClearOverlayBindingsNode : HCFlowNode
 
 }
 
-[System.Serializable, NodeMenuItem("Hyperchain/EndLoop")]
-public class EndLoopNode : HCFlowNode
-{
-	public override string commandName => "EndLoop";
-
-	public override string name => "EndLoop";
-
-}
 
 [System.Serializable, NodeMenuItem("Hyperchain/LoadSpawn")]
 [HCNodeDescriptionAttribute("Loads a defined Entity Spawn from the provided Id.")]
@@ -747,20 +739,6 @@ public class LoadSpawnNode : HCFlowNode
 
 	[Input(name = "id", showAsDrawer = true)]
 	public System.String id;
-
-}
-
-[System.Serializable, NodeMenuItem("Hyperchain/Loop")]
-[HCNodeDescriptionAttribute("This node creates a loop between itself and the first defined EndLoop node.")]
-[HCPortTooltip("loopTo", "The number of times this loop should run. Leave as 0 for an infinite loop.")]
-public class LoopNode : HCFlowNode
-{
-	public override string commandName => "Loop";
-
-	public override string name => "Loop";
-
-	[Input(name = "loopTo", showAsDrawer = true)]
-	public System.Int32 loopTo;
 
 }
 

@@ -1131,16 +1131,12 @@ public class HCCommandHost : MonoBehaviour
         }
     }
 
-    [HcConstruction]
-    [HCNodeDescription("This node creates a loop between itself and the first defined EndLoop node.")]
-    [HCPortTooltip("loopTo", "The number of times this loop should run. Leave as 0 for an infinite loop.")]
     public HCCommandHost Loop(DynamicParam<int> loopTo)
     {
         // construction
         return AddCommandToStack($"{LOOP_INDICATOR}", loopTo.GetParamValue());
     }
 
-    [HcConstruction]
     public HCCommandHost EndLoop(HCEntityInstance inst = null)
     {
 

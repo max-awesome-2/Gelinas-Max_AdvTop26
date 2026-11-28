@@ -485,6 +485,22 @@ public class BranchNode : HCFlowSplitNode
 
 }
 
+[System.Serializable, NodeMenuItem("Hyperchain/Loop")]
+[HCNodeDescription("This node repeats the behaviour defined in the offshoot flow branch <Iterations>times before continuing along the root flow branch.")]
+[HCPortTooltip("Iterations", "The number of times this loop should run before continuing along the root flow branch. Leave as 0 for an infinite loop.")]
+public class LoopNode : HCFlowSplitNode
+{
+    public override Color color => Color.gray;
+
+    public override string commandName => "Loop";
+
+    public override string name => "Loop";
+
+    [Input(name = "Iterations", showAsDrawer = true)]
+    public int loopTo;
+
+}
+
 // Despawn is special because it has no next flow
 [HCNodeDescription("Despawns this entity.")]
 [System.Serializable, NodeMenuItem("Hyperchain/Despawn")]
