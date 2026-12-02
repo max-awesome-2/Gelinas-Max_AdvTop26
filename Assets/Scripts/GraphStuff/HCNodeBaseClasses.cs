@@ -538,6 +538,7 @@ public class HCLogicNode : HCCommandNode
 }
 
 #region Math Nodes
+
 /// <summary>
 /// Adds the two input floats and outputs the sum.
 /// </summary>
@@ -560,6 +561,27 @@ public class AddNode : HCLogicNode
     {
         //Debug.Log($"Processing add: {a} + {b} = {a + b}");
         sum = a + b;
+    }
+}
+
+[System.Serializable, NodeMenuItem("Logic/Math/Subtract")]
+public class SubtractNode : HCLogicNode
+{
+
+    [Input(name = "A"), ShowAsDrawer]
+    public float a;
+
+    [Input(name = "B"), ShowAsDrawer]
+    public float b;
+
+    [Output(name = "Result", allowMultiple = true)]
+    public float result;
+
+    public override string name => "Subtract";
+
+    protected override void Process()
+    {
+        result = a - b;
     }
 }
 
@@ -636,6 +658,92 @@ public class SinNode : HCLogicNode
     }
 }
 
+[System.Serializable, NodeMenuItem("Logic/Math/Max")]
+public class MaxNode : HCLogicNode
+{
+
+    [Input(name = "A"), ShowAsDrawer]
+    public float a;
+
+    [Input(name = "B"), ShowAsDrawer]
+    public float b;
+
+    [Output(name = "Max", allowMultiple = true)]
+    public float max;
+
+    public override string name => "Max";
+
+    protected override void Process()
+    {
+        max = Mathf.Max(a, b);
+    }
+}
+
+[System.Serializable, NodeMenuItem("Logic/Math/Min")]
+public class MinNode : HCLogicNode
+{
+
+    [Input(name = "A"), ShowAsDrawer]
+    public float a;
+
+    [Input(name = "B"), ShowAsDrawer]
+    public float b;
+
+    [Output(name = "Min", allowMultiple = true)]
+    public float min;
+
+    public override string name => "Min";
+
+    protected override void Process()
+    {
+        min = Mathf.Min(a, b);
+    }
+}
+
+
+[System.Serializable, NodeMenuItem("Logic/Math/Round")]
+public class RoundNode : HCLogicNode
+{
+
+    [Input(name = "Value"), ShowAsDrawer]
+    public float value;
+
+    [Output(name = "Rounded", allowMultiple = true)]
+    public float rounded;
+
+    public override string name => "Round";
+
+    protected override void Process()
+    {
+        rounded = Mathf.Round(value);
+    }
+}
+
+[System.Serializable, NodeMenuItem("Logic/Math/Clamp")]
+public class ClampNode : HCLogicNode
+{
+
+    [Input(name = "Value"), ShowAsDrawer]
+    public float value;
+
+    [Input(name = "Min"), ShowAsDrawer]
+    public float min = 0;
+
+    [Input(name = "Max"), ShowAsDrawer]
+    public float max = 1;
+
+    [Output(name = "Result", allowMultiple = true)]
+    public float result;
+
+    public override string name => "Round";
+
+    protected override void Process()
+    {
+        result = Mathf.Clamp(value, min, max);
+    }
+}
+
+
 [System.Serializable, NodeMenuItem("Logic/Math/Distance")]
 public class DistanceNode : HCLogicNode
 {
@@ -654,6 +762,52 @@ public class DistanceNode : HCLogicNode
     protected override void Process()
     {
         distance = Vector2.Distance(origin, destination);
+    }
+}
+
+/// <summary>
+/// Adds the two input floats and outputs the sum.
+/// </summary>
+[System.Serializable, NodeMenuItem("Logic/Math/Add Vectors")]
+public class VectorAddNode : HCLogicNode
+{
+
+    [Input(name = "A"), ShowAsDrawer]
+    public Vector2 a;
+
+    [Input(name = "B"), ShowAsDrawer]
+    public Vector2 b;
+
+    [Output(name = "Sum", allowMultiple = true)]
+    public Vector2 sum;
+
+    public override string name => "Add Vectors";
+
+    protected override void Process()
+    {
+        //Debug.Log($"Processing add: {a} + {b} = {a + b}");
+        sum = a + b;
+    }
+}
+
+[System.Serializable, NodeMenuItem("Logic/Math/Subtract Vectors")]
+public class VectorSubtractNode : HCLogicNode
+{
+
+    [Input(name = "A"), ShowAsDrawer]
+    public Vector2 a;
+
+    [Input(name = "B"), ShowAsDrawer]
+    public Vector2 b;
+
+    [Output(name = "Result", allowMultiple = true)]
+    public Vector2 result;
+
+    public override string name => "Subtract Vectors";
+
+    protected override void Process()
+    {
+        result = a - b;
     }
 }
 
@@ -680,6 +834,7 @@ public class Vector2Node : HCLogicNode
         vector = new Vector2(x, y);
     }
 }
+
 #endregion
 
 #region Boolean Operators
