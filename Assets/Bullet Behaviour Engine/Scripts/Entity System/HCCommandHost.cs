@@ -18,6 +18,8 @@ public class HCCommandHost : MonoBehaviour
     public static string LOOP_END_TAG = "EndLoop";
     public static string PHASE_END_TAG = "EndPhase";
 
+    public static string FUNCTION_NAME_TAG = "*FUNCTION* ";
+
     #endregion
 
     #region Persistent Variables
@@ -2762,6 +2764,35 @@ public class HCCommandHost : MonoBehaviour
             MaterialPropertyBlock mpb = new MaterialPropertyBlock();
             mpb.SetFloat(floatName.GetParamValue(), floatValue.GetParamValue());
             inst.spriteRen.SetPropertyBlock(mpb);
+
+            return null;
+        }
+    }
+
+    public HCCommandHost ExecuteFlowFunction(DynamicParam<string> functionName, HCEntityInstance inst = null)
+    {
+        // construction
+        if (inst == null)
+        {
+            AddCommandToStack(MethodBase.GetCurrentMethod().Name, functionName);
+
+            return this;
+        }
+
+        // runtime
+        else
+        {
+            string functionNameVal = functionName.GetParamValue();
+
+            int targetStackIndex = GetStackIndexById(FUNCTION_NAME_TAG + functionNameVal);
+
+            if (targetStackIndex == -1)
+            {
+                Debug.LogError($"No flow function is defined with the name '{functionNameVal}'! Are you sure there is a Define Flow Function node with this function name?" );
+            } else
+            {
+                GotoStack(targetStackIndex);
+            }
 
             return null;
         }
