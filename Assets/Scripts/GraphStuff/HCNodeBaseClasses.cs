@@ -652,8 +652,6 @@ public class SinNode : HCLogicNode
 
     protected override void Process()
     {
-        //Debug.Log($"Processing mult: {a} + {b} = {a * b}");
-
         result = Mathf.Sin(t * frequency) * amplitude;
     }
 }
@@ -785,7 +783,6 @@ public class VectorAddNode : HCLogicNode
 
     protected override void Process()
     {
-        //Debug.Log($"Processing add: {a} + {b} = {a + b}");
         sum = a + b;
     }
 }
@@ -814,7 +811,7 @@ public class VectorSubtractNode : HCLogicNode
 #endregion
 
 #region Type Construction
-[System.Serializable, NodeMenuItem("Logic/Math/Vector2")]
+[System.Serializable, NodeMenuItem("Constants/Vector2")]
 public class Vector2Node : HCLogicNode
 {
 
@@ -832,6 +829,54 @@ public class Vector2Node : HCLogicNode
     protected override void Process()
     {
         vector = new Vector2(x, y);
+    }
+}
+
+[System.Serializable, NodeMenuItem("Constants/Color (RGB)")]
+public class ColorRGBNode : HCLogicNode
+{
+
+    [Input(name = "R"), ShowAsDrawer]
+    public float r;
+
+    [Input(name = "G"), ShowAsDrawer]
+    public float g;
+
+    [Input(name = "B"), ShowAsDrawer]
+    public float b;
+
+    [Output(name = "Color", allowMultiple = true)]
+    public Color outputColor;
+
+    public override string name => "Color (RGB)";
+
+    protected override void Process()
+    {
+        outputColor = new Color(r, g, b);
+    }
+}
+
+[System.Serializable, NodeMenuItem("Constants/Color (HSV)")]
+public class ColorHSVNode : HCLogicNode
+{
+
+    [Input(name = "H"), ShowAsDrawer]
+    public float h;
+
+    [Input(name = "S"), ShowAsDrawer]
+    public float s;
+
+    [Input(name = "V"), ShowAsDrawer]
+    public float v;
+
+    [Output(name = "Color", allowMultiple = true)]
+    public Color outputColor;
+
+    public override string name => "Color (HSV)";
+
+    protected override void Process()
+    {
+        outputColor = Color.HSVToRGB(h, s, v);
     }
 }
 
