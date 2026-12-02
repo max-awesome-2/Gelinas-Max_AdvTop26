@@ -632,7 +632,28 @@ public class SinNode : HCLogicNode
     {
         //Debug.Log($"Processing mult: {a} + {b} = {a * b}");
 
-        result = MathF.Sin(t * frequency) * amplitude;
+        result = Mathf.Sin(t * frequency) * amplitude;
+    }
+}
+
+[System.Serializable, NodeMenuItem("Logic/Math/Distance")]
+public class DistanceNode : HCLogicNode
+{
+
+    [Input(name = "Origin"), ShowAsDrawer]
+    public Vector2 origin;
+
+    [Input(name = "Destination"), ShowAsDrawer]
+    public Vector2 destination;
+
+    [Output(name = "Distance", allowMultiple = true)]
+    public float distance;
+
+    public override string name => "Distance";
+
+    protected override void Process()
+    {
+        distance = Vector2.Distance(origin, destination);
     }
 }
 
@@ -656,8 +677,6 @@ public class Vector2Node : HCLogicNode
 
     protected override void Process()
     {
-        //Debug.Log($"Processing mult: {a} + {b} = {a * b}");
-
         vector = new Vector2(x, y);
     }
 }
@@ -767,6 +786,28 @@ public class NegationNode : HCLogicNode
 }
 #endregion
 
+#region Random
+[System.Serializable, NodeMenuItem("Logic/Random/Random Range")]
+public class RandomValueNode : HCLogicNode
+{
+
+    [Input(name = "Min"), ShowAsDrawer]
+    public float min = 0;
+
+    [Input(name = "Max"), ShowAsDrawer]
+    public float max = 1;
+
+    [Output(name = "Value", allowMultiple = true)]
+    public float value;
+
+    public override string name => "Random Range";
+
+    protected override void Process()
+    {
+        value = UnityEngine.Random.Range(min, max);
+    }
+}
+#endregion
 
 #endregion
 
