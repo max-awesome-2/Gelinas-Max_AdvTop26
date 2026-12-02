@@ -845,6 +845,9 @@ public class ColorRGBNode : HCLogicNode
     [Input(name = "B"), ShowAsDrawer]
     public float b;
 
+    [Input(name = "A"), ShowAsDrawer]
+    public float a;
+
     [Output(name = "Color", allowMultiple = true)]
     public Color outputColor;
 
@@ -852,7 +855,7 @@ public class ColorRGBNode : HCLogicNode
 
     protected override void Process()
     {
-        outputColor = new Color(r, g, b);
+        outputColor = new Color(r, g, b, a);
     }
 }
 
@@ -869,6 +872,9 @@ public class ColorHSVNode : HCLogicNode
     [Input(name = "V"), ShowAsDrawer]
     public float v;
 
+    [Input(name = "A"), ShowAsDrawer]
+    public float a;
+
     [Output(name = "Color", allowMultiple = true)]
     public Color outputColor;
 
@@ -877,6 +883,7 @@ public class ColorHSVNode : HCLogicNode
     protected override void Process()
     {
         outputColor = Color.HSVToRGB(h, s, v);
+        outputColor.a = a;
     }
 }
 
