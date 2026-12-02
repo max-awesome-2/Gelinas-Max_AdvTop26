@@ -1331,6 +1331,9 @@ public class HCEntityInstance : Poolable, IUpdateable
 
         #region Resetting Variables
 
+        spriteRen.flipX = false;
+        spriteRen.flipY = false;
+
         drops = null;
 
         bombImmune = false;

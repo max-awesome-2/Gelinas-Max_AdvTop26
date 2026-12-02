@@ -2767,6 +2767,46 @@ public class HCCommandHost : MonoBehaviour
         }
     }
 
+    [HcConstruction]
+    public HCCommandHost SetSpriteFlippedX(DynamicParam<bool> flippedX, HCEntityInstance inst = null)
+    {
+        // construction
+        if (inst == null)
+        {
+            AddCommandToStack(MethodBase.GetCurrentMethod().Name, flippedX);
+
+            return this;
+        }
+
+        // runtime
+        else
+        {
+            inst.spriteRen.flipX = flippedX.GetParamValue();
+
+            return null;
+        }
+    }
+
+    [HcConstruction]
+    public HCCommandHost SetSpriteFlippedY(DynamicParam<bool> flippedY, HCEntityInstance inst = null)
+    {
+        // construction
+        if (inst == null)
+        {
+            AddCommandToStack(MethodBase.GetCurrentMethod().Name, flippedY);
+
+            return this;
+        }
+
+        // runtime
+        else
+        {
+            inst.spriteRen.flipY = flippedY.GetParamValue();
+
+            return null;
+        }
+    }
+
     #endregion
 
     #endregion
