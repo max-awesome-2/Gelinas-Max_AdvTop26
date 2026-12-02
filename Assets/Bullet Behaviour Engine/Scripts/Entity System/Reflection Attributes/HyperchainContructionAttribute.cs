@@ -41,9 +41,9 @@ public enum HCNodeType
     SpawnModifier,
 
     /// <summary>
-    /// This type has no flow input or output - it covers all other logic nodes (math, realtime value retrieval, etc.)
+    /// This type of node has a flow input but no flow ouput - e.g. Despawn, Break Loop.
     /// </summary>
-    Logic
+    FlowTermination
 }
 
 

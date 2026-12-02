@@ -7,7 +7,7 @@ using UnityEngine;
 public static class RuntimeGraphParser
 {
 
-    public static void ProcessGraph(HCGraph originalGraph, HCCommandHost entityManager)
+    public static void ProcessGraph(HCGraph originalGraph, HCCommandHost commandHost)
     {
         // on start parse, reset instance of HCCommandHost.activehost
         HCCommandHost.activeCommandHost = null;
@@ -65,9 +65,9 @@ public static class RuntimeGraphParser
         {
 
             // if it's a leaf node:
-            if (node is HCFlowNode flowNode)
+            if (node is HCNode flowNode)
             {
-                if (flowNode.GetPort("next", null).GetEdges().Count() == 0)
+                if (GetNextNode(flowNode) == null)
                 {
                     // recursively process all previous nodes
                     ProcessNodeRecursive(flowNode);
@@ -89,9 +89,9 @@ public static class RuntimeGraphParser
             return;
         }
 
-        HCFlowNode currentNode;
+        HCNode currentNode;
 
-        Stack<HCFlowNode> flowStack = new Stack<HCFlowNode>();
+        Stack<HCFlowSplitNode> flowSplitStack = new Stack<HCFlowSplitNode>();
 
         var nodesFromStart = lastStartNode.GetOutputNodes().ToList();
         if (nodesFromStart.Count < 1)
@@ -99,7 +99,7 @@ public static class RuntimeGraphParser
             // stop, but don't necessarily alert the user as this isn't really an error
             return;
         }
-        HCFlowNode nextNode = (HCFlowNode)nodesFromStart[0];
+        HCNode nextNode = (HCNode)nodesFromStart[0];
 
         while (true)
         {
@@ -114,13 +114,13 @@ public static class RuntimeGraphParser
                 //Debug.Log("Parsing node with id " + currentNode.parseID);
 
                 // later slot in the entitymanager here
-                currentNode.AddCommand(entityManager);
+                currentNode.AddCommand(commandHost);
 
                 // check if currentNode is a split node
-                if (currentNode is HCFlowSplitNode)
+                if (currentNode is HCFlowSplitNode currentNodeFlowSplit)
                 {
                     // split! store the next node in the current flow in the flow stack
-                    flowStack.Push(GetNextNode(currentNode));
+                    flowSplitStack.Push(currentNodeFlowSplit);
 
                     // set nextNode to next node in flow offshoot chain
                     nextNode = GetNextNode(currentNode, "newFlow");
@@ -134,24 +134,29 @@ public static class RuntimeGraphParser
             else
             {
                 // if next node is null: 
-                //Debug.Log("next node is null");
-                if (flowStack.Count > 0)
+                if (flowSplitStack.Count > 0)
                 {
                     // if flow stack is not empty, continue from the last split point
 
-                    // later: call Back_META() on the EntityManager here to indicate we're going back to the previous stack before we continue
-                    if (entityManager != null)
+                    // set next node to the last split origin's next
+                    HCFlowSplitNode lastFlowSplitOrigin = flowSplitStack.Pop();
+                    nextNode = GetNextNode(lastFlowSplitOrigin);
+
+                    if (commandHost != null)
                     {
-                        entityManager.BackMeta();
+                        if (lastFlowSplitOrigin is LoopNode loopNode)
+                        {
+                            // make sure to add the endloop tag at the end of the loop branch
+                            commandHost.EndLoop();
+                        }
+
+                        commandHost.BackMeta();
+
                     }
 
-                    // set nextnode to the node on top of the flow stack
-                    //Debug.Log("Returning to node on top of flow stack");
-                    nextNode = flowStack.Pop();
                 } else
                 {
                     // if flow stack is empty, parsing is complete!
-                    //Debug.Log("Parsing complete!");
                     break;
                 }
             }
@@ -203,19 +208,23 @@ public static class RuntimeGraphParser
     }
 
 
-    private static HCFlowNode GetNextNode(HCFlowNode node, string portName = "next")
+    private static HCNode GetNextNode(HCNode node, string portName = "next")
     {
         // the next node in the current flow chain will always be the one connected to the first output
-        var edges = node.GetPort(portName, null).GetEdges();
-        
+        var port = node.GetPort(portName, null);
+
+        if (port == null) return null;
+
+        var edges = port.GetEdges();
+
         if (edges.Count < 1)
         {
             // no edges means next node is null
             return null;
         } else
         {
-            // we can safely cast because the 'next' output port is of type HCFlowNode
-            return (HCFlowNode) edges[0].inputNode;
+            // we can safely cast because the 'next' output port is of type
+            return (HCNode) edges[0].inputNode;
         }
 
     }

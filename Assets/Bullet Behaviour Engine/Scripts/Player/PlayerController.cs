@@ -447,7 +447,7 @@ public class PlayerController : HCPlayer
         }
 
         // stop parallels and send shotEntity to the new stack
-        shotManager.StopParallels(shotEntity);
+        shotManager.StopParallels(false, shotEntity);
         shotEntity.baseStackTraversal.GoToNewStack(shotManager.GetStackIndexById(targetStack), true);
 
     }

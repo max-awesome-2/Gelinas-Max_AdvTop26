@@ -3,7 +3,6 @@ using GraphProcessor.EdgeProcessing;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Linq;
 using System.Reflection;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -134,7 +133,7 @@ public class HCNode : HCCommandNode
                 {
                     // we actually don't need to get / use any types here! the implicit TypelessDynamicParam => DynamicParam<T> operator declared in DynamicParam
                     // takes care of the conversion automatically with the implicit operator detection code we have in GetComandInfo
-                    TypelessDynamicParam typelessDynamicParam = new TypelessDynamicParam(() => 
+                    TypelessDynamicParam typelessDynamicParam = new TypelessDynamicParam(() =>
                     {
                         // make sure to update all realtime branches of input's logic tree
                         // TODO: come up with a way to make sure this only gets called once per frame per node per entity (??!!?!)
@@ -143,7 +142,7 @@ public class HCNode : HCCommandNode
 
                         //Debug.Log("retrieving realtime value: " + val);
 
-                        return p.fieldInfo.GetValue(p.fieldOwner); 
+                        return p.fieldInfo.GetValue(p.fieldOwner);
                     });
 
                     //Debug.Log($"\tAdding typeless dynamic parameter for param {p.fieldName}");
@@ -155,6 +154,7 @@ public class HCNode : HCCommandNode
                 {
                     string fieldName = p.fieldName;
                     object value = p.fieldInfo.GetValue(p.fieldOwner);
+
                     parameters.Add(value);
 
                     //Debug.Log($"\tAdding value {value} for param {fieldName}");
@@ -189,7 +189,6 @@ public class HCNode : HCCommandNode
         {
 
             // perform implicit conversions first
-            // TODO: get rid of this ugly block once we get rid of DynamicParam once and for all
             object inParam = parameters[i];
 
             if (inParam == null) continue;
@@ -199,10 +198,20 @@ public class HCNode : HCCommandNode
 
             object convertedParam = inParam;
 
-            if (inParamType != expectedParamType && RuntimeReflectionUtils.TargetTypeHasImplicitConversion(inParamType, expectedParamType))
+            if (inParamType != expectedParamType)
             {
-                var converter = expectedParamType.GetMethod("op_Implicit", new[] { inParam.GetType() });
-                convertedParam = converter.Invoke(null, new[] { inParam });
+                //Debug.Log(GetType().ToString() + ": paramtype does not match expected");
+                if (RuntimeReflectionUtils.TargetTypeHasImplicitConversion(inParamType, expectedParamType))
+                {
+                    var converter = expectedParamType.GetMethod("op_Implicit", new[] { inParam.GetType() });
+                    convertedParam = converter.Invoke(null, new[] { inParam });
+                }
+                else
+                {
+                    var converted = inParam.ConvertTo(expectedParamType);
+
+                    if (converted != null) convertedParam = converted;
+                }
             }
 
             executionParams[i] = convertedParam;
@@ -477,14 +486,19 @@ public class BranchNode : HCFlowSplitNode
 
 }
 
-// Despawn is special because it has no next flow
-[HCNodeDescription("Despawns this entity.")]
-[System.Serializable, NodeMenuItem("Hyperchain/Despawn")]
-public class DespawnNode : HCFlowTerminationNode
+[System.Serializable, NodeMenuItem("Hyperchain/Loop")]
+[HCNodeDescription("This node repeats the behaviour defined in the offshoot flow branch <Iterations>times before continuing along the root flow branch.")]
+[HCPortTooltip("Iterations", "The number of times this loop should run before continuing along the root flow branch. Leave as 0 for an infinite loop.")]
+public class LoopNode : HCFlowSplitNode
 {
-    public override string commandName => "Despawn";
+    public override Color color => Color.gray;
 
-    public override string name => "Despawn";
+    public override string commandName => "Loop";
+
+    public override string name => "Loop";
+
+    [Input(name = "Iterations", showAsDrawer = true)]
+    public int loopTo;
 
 }
 
@@ -667,7 +681,7 @@ public class EqualsNode : HCLogicNode
 
     protected override void Process()
     {
-        result = a == b;
+        result = a.Equals(b);
     }
 }
 
@@ -730,7 +744,7 @@ public class XorNode : HCLogicNode
 
     protected override void Process()
     {
-        result = a || b && !(a&&b);
+        result = a || b && !(a && b);
     }
 }
 
@@ -766,7 +780,7 @@ public class GetSpawnIndexNode : HCLogicNode
 
     public override string name => "Get Spawn Index";
 
-    public override bool realtime =>  true;
+    public override bool realtime => true;
 
     protected override void Process()
     {
@@ -774,7 +788,98 @@ public class GetSpawnIndexNode : HCLogicNode
         {
             spawnIndex = HCCommandHost.activeCommandHost.activeEntityInstance.spawnIndex;
         }
-       
+
+    }
+
+}
+
+[System.Serializable, NodeMenuItem("Logic/Getters/Get Position")]
+[HCNodeDescription("Gets the position of the active entity.")]
+public class GetPositionNode : HCLogicNode
+{
+    [Output(name = "Position", allowMultiple = true)]
+    public Vector2 entityPosition;
+
+    public override string name => "Get Position";
+
+    public override bool realtime => true;
+
+    protected override void Process()
+    {
+        if (HCCommandHost.activeCommandHost != null)
+        {
+            entityPosition = HCCommandHost.activeCommandHost.activeEntityInstance.transform.position;
+        }
+    }
+}
+
+[System.Serializable, NodeMenuItem("Logic/Getters/Get Player Position")]
+[HCNodeDescription("Gets the position of the active player object.")]
+public class GetPlayerPositionNode : HCLogicNode
+{
+    [Output(name = "Position", allowMultiple = true)]
+    public Vector2 playerPosition;
+
+    public override string name => "Get Player Position";
+
+    public override bool realtime => true;
+
+    protected override void Process()
+    {
+        if (HCCommandHost.activeCommandHost != null)
+        {
+            playerPosition = HCCommandHost.activeCommandHost.hcManager.player.transform.position;
+        }
+    }
+}
+
+[System.Serializable, NodeMenuItem("Logic/Getters/Get Float Attribute Value")]
+[HCNodeDescription("Gets the value of the specified float attribute on the active entity.")]
+[HCPortTooltip("attribute", "The attribute whose value to retrieve.")]
+[HCPortTooltip("getBaseValue", "If true, this node will return the value unmodified by bindings & symmetry.")]
+
+public class GetFloatAttributeNode : HCLogicNode
+{
+    [Input(name = "Attribute", showAsDrawer = true)]
+    public EntityFloatAttribute attribute;
+
+    [Input(name = "Get Base Value", showAsDrawer = true)]
+    public bool getBaseValue = false;
+
+    [Output(name = "Value", allowMultiple = true)]
+    public float value;
+
+    public override string name => "Get Float Attribute Value";
+
+    public override bool realtime => true;
+
+    protected override void Process()
+    {
+        if (HCCommandHost.activeCommandHost != null)
+        {
+            value = HCCommandHost.activeCommandHost.activeEntityInstance.GetFloat(attribute, getBaseValue);
+        }
+    }
+}
+
+[System.Serializable, NodeMenuItem("Logic/Getters/Get Loop Iteration")]
+[HCNodeDescription("Returns the current iteration number of the innermost active loop (first iteration is 0).")]
+public class GetLoopIterationNode : HCLogicNode
+{
+    [Output(name = "Loop Iteration", allowMultiple = true)]
+    public int spawnIndex;
+
+    public override string name => "Get Loop Iteration";
+
+    public override bool realtime => true;
+
+    protected override void Process()
+    {
+        if (HCCommandHost.activeCommandHost != null)
+        {
+            spawnIndex = HCCommandHost.activeCommandHost.activeEntityInstance.GetCurrentLoopIteration();
+        }
+
     }
 
 }
@@ -944,7 +1049,41 @@ public class FloatNode : HCLogicNode
     {
         value = inValue;
     }
+}
 
+
+[System.Serializable, NodeMenuItem("Logic/Constants/String")]
+public class StringNode : HCLogicNode
+{
+    [Output(name = " ", allowMultiple = true)]
+    public string value;
+
+    [Input(name = " "), ShowAsDrawer]
+    public string inValue;
+
+
+    public override string name => "String Constant";
+    protected override void Process()
+    {
+        value = inValue;
+    }
+}
+
+[System.Serializable, NodeMenuItem("Logic/Constants/Bool")]
+public class BoolNode : HCLogicNode
+{
+    [Output(name = " ", allowMultiple = true)]
+    public string value;
+
+    [Input(name = " "), ShowAsDrawer]
+    public string inValue;
+
+
+    public override string name => "Bool Constant";
+    protected override void Process()
+    {
+        value = inValue;
+    }
 }
 
 #endregion
@@ -971,7 +1110,7 @@ public static class HCNodeHelperFunctions
         {
             if (n is HCLogicNode logicNode)
             {
-                ProcessRecursiveRealtime(logicNode);    
+                ProcessRecursiveRealtime(logicNode);
             }
         }
 

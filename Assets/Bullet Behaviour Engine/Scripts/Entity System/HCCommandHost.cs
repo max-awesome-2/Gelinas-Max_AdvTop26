@@ -92,6 +92,7 @@ public class HCCommandHost : MonoBehaviour
     /// <param name="parameters"></param>
     public HCCommandHost AddCommandToStack(string commandName, params object[] parameters)
     {
+        //print($"ADDING COMMAND {commandName} TO STACK {currentStackIndex} at index {stacks[currentStackIndex].Count}");
         stacks[currentStackIndex].Add(new BehaviourCommand(commandName, parameters));
 
         return this;
@@ -320,8 +321,8 @@ public class HCCommandHost : MonoBehaviour
     {
         if (inst != null)
         {
-            int countVal = count.GetParamValue(inst);
-            float directionOffsetVal = directionOffset.GetParamValue(inst);
+            int countVal = count.GetParamValue();
+            float directionOffsetVal = directionOffset.GetParamValue();
 
             if (countVal == 0)
             {
@@ -517,6 +518,8 @@ public class HCCommandHost : MonoBehaviour
     /// <summary>
     /// Despawns this entity (NOTE - this fades the entity out over a fraction of a second and plays particle effects. If you need to INSTANTLY delete an entity, use DespawnInstant).
     /// </summary>
+    [HcConstruction(HCNodeType.FlowTermination)]
+    [HCNodeDescription("Despawns this entity.")]
     public HCCommandHost Despawn(HCEntityInstance inst = null)
     {
 
@@ -571,7 +574,7 @@ public class HCCommandHost : MonoBehaviour
         // runtime
         else
         {
-            inst.SetFloat(attr, newVal.GetParamValue(inst));
+            inst.SetFloat(attr, newVal.GetParamValue());
 
             return null;
         }
@@ -592,7 +595,7 @@ public class HCCommandHost : MonoBehaviour
         // runtime
         else
         {
-            inst.basePosition = pos.GetParamValue(inst);
+            inst.basePosition = pos.GetParamValue();
             return null;
         }
     }
@@ -610,7 +613,7 @@ public class HCCommandHost : MonoBehaviour
         // runtime
         else
         {
-            inst.basePosition = new Vector2(x.GetParamValue(inst), y.GetParamValue(inst));
+            inst.basePosition = new Vector2(x.GetParamValue(), y.GetParamValue());
             return null;
         }
     }
@@ -632,7 +635,7 @@ public class HCCommandHost : MonoBehaviour
         // runtime
         else
         {
-            inst.SetVisible(visible.GetParamValue(inst));
+            inst.SetVisible(visible.GetParamValue());
             return null;
         }
     }
@@ -886,7 +889,7 @@ public class HCCommandHost : MonoBehaviour
 
 
             // create the tween
-            inst.activeAttributeTweens[attr] = LeanTween.value(inst.gameObject, inst.GetFloat(attr, true), targetValue.GetParamValue(inst), time.GetParamValue(inst)).setOnUpdate((float val) =>
+            inst.activeAttributeTweens[attr] = LeanTween.value(inst.gameObject, inst.GetFloat(attr, true), targetValue.GetParamValue(), time.GetParamValue()).setOnUpdate((float val) =>
             {
                 inst.SetFloat(attr, val);
             }).setOnComplete(() =>
@@ -937,40 +940,26 @@ public class HCCommandHost : MonoBehaviour
         else
         {
             // pretty cool how the new schema lets you do this
-            return TweenFloatAbsolute(attr, inst.GetFloat(attr) + offset.GetParamValue(inst), time.GetParamValue(inst), easeType, inst);
+            return TweenFloatAbsolute(attr, inst.GetFloat(attr) + offset.GetParamValue(), time.GetParamValue(), easeType, inst);
         }
     }
 
     [HcConstruction(HCNodeType.FlowSplit)]
-    /// <summary>
-    /// Indicates the beginning of a parallel behaviour.
-    /// </summary>
-    public HCCommandHost Parallel(string stackID, bool gotoNewStackmeta = true, int firstCommandIndex = 0)
+    [HCNodeDescription("This node creates a new parallel flow branch for this entity. The parallel branch is executed CONCURRENTLY with the root flow (like a coroutine). There is no limit to the number of parallel branches that a single entity can run at once.")]
+    [HCPortTooltip("branchId", "The unique Id that will be assigned to the new branch. This can be used with StopParallel to stop a specific parallel flow branch. If you don't need to use StopParallel, then you can leave this blank.")]
+    public HCCommandHost Parallel(DynamicParam<string> branchId)
     {
 
         // construction
 
-        int nextStackIndex = -1;
-        if (stackIDs.ContainsKey(stackID))
-        {
-            nextStackIndex = stackIDs[stackID];
-        }
-        else
-        {
-            nextStackIndex = stacks.Count;
+        int nextStackIndex = AddNewStack();
 
-            stacks.Add(new List<BehaviourCommand>());
-
-            stackIDs[stackID] = nextStackIndex;
-        }
 
         // this is definitely bad practice, but not really any other way to make construction + runtime versions with different signatures
-        AddCommandToStack("Parallel_RUNTIME", nextStackIndex, firstCommandIndex);
+        AddCommandToStack("Parallel_RUNTIME", nextStackIndex, branchId);
 
-        if (gotoNewStackmeta)
-        {
-            GoToStackMeta(nextStackIndex);
-        }
+        GoToStackMeta(nextStackIndex);
+        
 
         return this;
     }
@@ -978,11 +967,11 @@ public class HCCommandHost : MonoBehaviour
     /// <summary>
     /// This function is for INTERNAL use, DO NOT use it while writing hyperchain manually!
     /// </summary>
-    public void Parallel_RUNTIME(int nextStackIndex, int firstCommandIndex, HCEntityInstance inst)
+    public void Parallel_RUNTIME(int nextStackIndex, DynamicParam<string> branchId, HCEntityInstance inst)
     {
         if (inst != null)
         {
-            StackTraversal st = new StackTraversal(nextStackIndex, firstCommandIndex);
+            StackTraversal st = new StackTraversal(nextStackIndex, 0, branchId.GetParamValue());
             inst.stackTraversals.Add(st);
             HCEntityInstance.ExecuteUntilWait(st, inst.commandHost, inst.stackTraversals, inst, out inst.currentStackTraversal, inst.stackTraversals.Count - 1);
 
@@ -993,28 +982,73 @@ public class HCCommandHost : MonoBehaviour
         }
     }
 
+    [HcConstruction]
+    [HCNodeDescription("If an active parallel flow branch with the given branchId exists on this entity, it will be stopped instantly.")]
+    public HCCommandHost StopParallel(DynamicParam<string> branchId, HCEntityInstance inst = null)
+    {
+
+        // construction
+        if (inst == null)
+        {
+            return AddCommandToStack(MethodBase.GetCurrentMethod().Name, branchId);
+        }
+
+        // runtime
+        else
+        {
+            string branchIdVal = branchId.GetParamValue();
+
+            if (branchIdVal != "")
+            {
+                inst.RemoveTraversalById(branchIdVal);
+            }
+        }
+
+        return this;
+    }
+
     /// <summary>
     /// Stops all active parallel behaviours on this entity.
     /// </summary>
     /// <param name="inst"></param>
     /// <returns></returns>
     [HcConstruction]
-    public HCCommandHost StopParallels(HCEntityInstance inst = null)
+    [HCNodeDescription("This node stops all active parallel flow branches on this entity (created with the Parallel node). ")]
+    [HCPortTooltip("takeOverAsMainFlow", "By default, all parallel branches are stopped, but the root flow remains. If this is set to true," +
+        " whichever flow this node is in (even if it is a parallel flow branch) will take over as the root flow, and the old root flow branch" +
+        " will be discarded along with other parallel branches.")]
+    public HCCommandHost StopParallels(DynamicParam<bool> takeOverAsMainFlow, HCEntityInstance inst = null)
     {
 
         // construction
         if (inst == null)
         {
-            return AddCommandToStack(MethodBase.GetCurrentMethod().Name);
+            return AddCommandToStack(MethodBase.GetCurrentMethod().Name, takeOverAsMainFlow);
         }
 
         // runtime
         else
         {
-            // just get rid of all stack traversals except the first one
-            for (int i = inst.stackTraversals.Count - 1; i > 0; i--)
+            if (takeOverAsMainFlow.GetParamValue())
             {
-                inst.stackTraversals.RemoveAt(i);
+                // get rid of all traversals except the currently active one
+                for (int i = inst.stackTraversals.Count - 1; i >= 0; i--)
+                {
+                    var traversal = inst.stackTraversals[i];
+                    if (traversal != inst.currentStackTraversal)
+                    {
+                        inst.stackTraversals.RemoveAt(i);
+                    }
+                }
+
+            } else
+            {
+                // just get rid of all stack traversals except the first one
+                for (int i = inst.stackTraversals.Count - 1; i > 0; i--)
+                {
+                    inst.stackTraversals.RemoveAt(i);
+                }
+
             }
 
             return null;
@@ -1095,25 +1129,80 @@ public class HCCommandHost : MonoBehaviour
         }
         else
         {
-            GotoStack(inst.commandHost.GetStackIndexById(id.GetParamValue(inst)), inst);
+            GotoStack(inst.commandHost.GetStackIndexById(id.GetParamValue()), inst);
             return null;
         }
     }
 
-    [HcConstruction]
-    [HCNodeDescription("This node creates a loop between itself and the first defined EndLoop node.")]
-    [HCPortTooltip("loopTo", "The number of times this loop should run. Leave as 0 for an infinite loop.")]
     public HCCommandHost Loop(DynamicParam<int> loopTo)
     {
-        // construction
-        return AddCommandToStack($"{LOOP_INDICATOR}", loopTo.GetParamValue());
+        int newStackIndex = AddNewStack();
+
+        AddCommandToStack(nameof(Loop_RUNTIME), loopTo, newStackIndex);
+
+        GoToStackMeta(newStackIndex);
+
+        return this;
     }
 
-    [HcConstruction]
+    /// <summary>
+    /// This function is for INTERNAL use, DO NOT use it while writing hyperchain manually!
+    /// </summary>
+    public void Loop_RUNTIME(DynamicParam<int> loopTo, int newStackIndex, HCEntityInstance inst)
+    {
+        if (inst != null)
+        {
+
+            var traversal = inst.currentStackTraversal;
+            traversal.loopTraversals.Push(new LoopTraversal(loopTo.GetParamValue(), traversal.stackIndex, traversal.nextCommandIndex, newStackIndex));
+            traversal.GoToNewStack(newStackIndex);
+
+
+        }
+    }
+
     public HCCommandHost EndLoop(HCEntityInstance inst = null)
     {
 
         return AddMarker(LOOP_END_TAG, MARKER_INDICATOR);
+    }
+
+    [HcConstruction(HCNodeType.FlowTermination)]
+    [HCNodeDescription("Breaks out of the innermost active loop.")]
+    public HCCommandHost Break(HCEntityInstance inst = null)
+    {
+        // construction
+        if (inst == null)
+        {
+            AddCommandToStack(MethodBase.GetCurrentMethod().Name);
+        }
+
+        // runtime
+        else
+        {
+            HCEntityInstance.OnLoopBreak(inst.currentStackTraversal, this);
+        }
+
+        return this;
+    }
+
+    [HcConstruction(HCNodeType.FlowTermination)]
+    [HCNodeDescription("Continues to the next iteration of the innermost active loop.")]
+    public HCCommandHost Continue(HCEntityInstance inst = null)
+    {
+        // construction
+        if (inst == null)
+        {
+            AddCommandToStack(MethodBase.GetCurrentMethod().Name);
+        }
+
+        // runtime
+        else
+        {
+            HCEntityInstance.OnLoopContinue(inst.currentStackTraversal, this);
+        }
+
+        return this;
     }
 
 
@@ -1257,7 +1346,7 @@ public class HCCommandHost : MonoBehaviour
         // runtime
         else
         {
-            inst.SetFloat(EntityFloatAttribute.movementDirection, Utilities.VectorToAngle((location.GetParamValue(inst) - (Vector2)inst.transform.position).normalized) - inst.radialOffset);
+            inst.SetFloat(EntityFloatAttribute.movementDirection, Utilities.VectorToAngle((location.GetParamValue() - (Vector2)inst.transform.position).normalized) - inst.radialOffset);
 
             return null;
         }
@@ -1276,7 +1365,7 @@ public class HCCommandHost : MonoBehaviour
         // runtime
         else
         {
-            inst.SetFloat(attr, Random.Range(min.GetParamValue(inst), max.GetParamValue(inst)));
+            inst.SetFloat(attr, Random.Range(min.GetParamValue(), max.GetParamValue()));
 
             return null;
         }
@@ -1295,7 +1384,7 @@ public class HCCommandHost : MonoBehaviour
         // runtime
         else
         {
-            inst.SetFloat(attr, inst.GetFloat(attr, true) + Random.Range(min.GetParamValue(inst), max.GetParamValue(inst)));
+            inst.SetFloat(attr, inst.GetFloat(attr, true) + Random.Range(min.GetParamValue(), max.GetParamValue()));
 
             return null;
         }
@@ -1314,7 +1403,7 @@ public class HCCommandHost : MonoBehaviour
         // runtime
         else
         {
-            inst.SetFloat(attr, inst.GetFloat(attr, true) + offset.GetParamValue(inst));
+            inst.SetFloat(attr, inst.GetFloat(attr, true) + offset.GetParamValue());
 
             return null;
         }
@@ -1333,7 +1422,7 @@ public class HCCommandHost : MonoBehaviour
         // runtime
         else
         {
-            inst.SetFloat(attr, start.GetParamValue(inst) + incr.GetParamValue(inst) * inst.spawnIndex);
+            inst.SetFloat(attr, start.GetParamValue() + incr.GetParamValue() * inst.spawnIndex);
 
             return null;
         }
@@ -1352,7 +1441,7 @@ public class HCCommandHost : MonoBehaviour
         // runtime
         else
         {
-            inst.SetColor(c.GetParamValue(inst));
+            inst.SetColor(c.GetParamValue());
             return null;
         }
     }
@@ -1370,7 +1459,7 @@ public class HCCommandHost : MonoBehaviour
         // runtime
         else
         {
-            inst.SetSprite(spriteName.GetParamValue(inst));
+            inst.SetSprite(spriteName.GetParamValue());
             return null;
         }
     }
@@ -1392,7 +1481,7 @@ public class HCCommandHost : MonoBehaviour
             {
                 //Debug.LogWarning("MakeKillable was called on an Entity that is already killable.");
                 EnemyHealth eh = inst.gameObject.AddComponent<EnemyHealth>();
-                eh.SetHealth(hp.GetParamValue(inst));
+                eh.SetHealth(hp.GetParamValue());
             }
             else
             {
@@ -1402,7 +1491,7 @@ public class HCCommandHost : MonoBehaviour
 
                 EnemyHealth eh = inst.gameObject.AddComponent<EnemyHealth>();
                 eh.Init();
-                eh.SetHealth(hp.GetParamValue(inst));
+                eh.SetHealth(hp.GetParamValue());
             }
             return null;
         }
@@ -1453,7 +1542,7 @@ public class HCCommandHost : MonoBehaviour
 
         if (inst != null)
         {
-            string idValue = id.GetParamValue(inst);
+            string idValue = id.GetParamValue();
             if (!forceNewUpdate && inst.spawnInstances.ContainsKey(idValue))
             {
                 inst.activeSpawnInstance = inst.spawnInstances[idValue];
@@ -1528,7 +1617,7 @@ public class HCCommandHost : MonoBehaviour
                 return null;
             }
 
-            inst.SpawnCountFromInstance(count.GetParamValue(inst), inst.activeSpawnInstance);
+            inst.SpawnCountFromInstance(count.GetParamValue(), inst.activeSpawnInstance);
             return null;
         }
     }
@@ -1552,7 +1641,7 @@ public class HCCommandHost : MonoBehaviour
             }
 
             int c = inst.activeSpawnInstance.spawn.count;
-            int toSpawn = Mathf.FloorToInt(c * ratio.GetParamValue(inst));
+            int toSpawn = Mathf.FloorToInt(c * ratio.GetParamValue());
 
             inst.SpawnCountFromInstance(toSpawn, inst.activeSpawnInstance);
             return null;
@@ -1595,7 +1684,7 @@ public class HCCommandHost : MonoBehaviour
             inst.playOnEnd = goToAnim;
 
             // grab the anim from the resource loader
-            MicroAnim m = hcManager.resourceLoader.GetMicroAnim(animName.GetParamValue(inst));
+            MicroAnim m = hcManager.resourceLoader.GetMicroAnim(animName.GetParamValue());
 
             if (m != null)
             {
@@ -1619,7 +1708,7 @@ public class HCCommandHost : MonoBehaviour
         // runtime
         else
         {
-            inst.AddTag(tag.GetParamValue(inst));
+            inst.AddTag(tag.GetParamValue());
             return null;
         }
     }
@@ -1637,8 +1726,8 @@ public class HCCommandHost : MonoBehaviour
         // runtime
         else
         {
-            inst.tags.Remove(tag.GetParamValue(inst));
-            hcManager.OnTagRemoved(inst, tag.GetParamValue(inst));
+            inst.tags.Remove(tag.GetParamValue());
+            hcManager.OnTagRemoved(inst, tag.GetParamValue());
             return null;
         }
     }
@@ -1664,7 +1753,7 @@ public class HCCommandHost : MonoBehaviour
         // runtime
         else
         {
-            if (inst.tags.Contains(tag.GetParamValue(inst)))
+            if (inst.tags.Contains(tag.GetParamValue()))
             {
                 inst.currentStackTraversal.GoToNewStack(newStackIndex);
             }
@@ -1685,7 +1774,7 @@ public class HCCommandHost : MonoBehaviour
         // runtime
         else
         {
-            inst.destroyOnScreenExit = destroyOnScreenExit.GetParamValue(inst);
+            inst.destroyOnScreenExit = destroyOnScreenExit.GetParamValue();
             return null;
         }
     }
@@ -1703,7 +1792,7 @@ public class HCCommandHost : MonoBehaviour
         // runtime
         else
         {
-            inst.SetSortingOrder(sortingOrder.GetParamValue(inst));
+            inst.SetSortingOrder(sortingOrder.GetParamValue());
             return null;
         }
     }
@@ -1724,7 +1813,7 @@ public class HCCommandHost : MonoBehaviour
 
             if (inst.spawnedBy != null)
             {
-                inst.SetFloat(EntityFloatAttribute.movementDirection, Utilities.VectorToAngle((inst.transform.position - inst.spawnedBy.transform.position).normalized) + offset.GetParamValue(inst));
+                inst.SetFloat(EntityFloatAttribute.movementDirection, Utilities.VectorToAngle((inst.transform.position - inst.spawnedBy.transform.position).normalized) + offset.GetParamValue());
             }
             else
             {
@@ -1747,7 +1836,7 @@ public class HCCommandHost : MonoBehaviour
         // runtime
         else
         {
-            DialogueManager.instance.DoDialogue(dialogue.GetParamValue(inst), left.GetParamValue(inst), doPortrait.GetParamValue(inst));
+            DialogueManager.instance.DoDialogue(dialogue.GetParamValue(), left.GetParamValue(), doPortrait.GetParamValue());
 
             inst.currentStackTraversal.SetNextCommandTimer(DialogueManager.DIALOGUE_MAX_WAIT_TIME, true);
             return null;
@@ -1767,7 +1856,7 @@ public class HCCommandHost : MonoBehaviour
         // runtime
         else
         {
-            DialogueManager.instance.SetPortraitInfo(left.GetParamValue(inst), charName.GetParamValue(inst), charDescription.GetParamValue(inst), spriteName.GetParamValue(inst));
+            DialogueManager.instance.SetPortraitInfo(left.GetParamValue(), charName.GetParamValue(), charDescription.GetParamValue(), spriteName.GetParamValue());
 
             return null;
         }
@@ -1825,9 +1914,9 @@ public class HCCommandHost : MonoBehaviour
             // disable collider until the bullet has materialized fully
             inst.col.enabled = false;
 
-            bool inOrOut = fadeIn.GetParamValue(inst);
+            bool inOrOut = fadeIn.GetParamValue();
 
-            LeanTween.value(inst.gameObject, inOrOut ? 0 : 1, inOrOut ? 1 : 0, time.GetParamValue(inst)).setOnUpdate((float val) =>
+            LeanTween.value(inst.gameObject, inOrOut ? 0 : 1, inOrOut ? 1 : 0, time.GetParamValue()).setOnUpdate((float val) =>
             {
                 Color c = inst.spriteRen.color;
                 c.a = val;
@@ -1856,7 +1945,7 @@ public class HCCommandHost : MonoBehaviour
         // runtime
         else
         {
-            LeanTween.value(inst.gameObject, 0, size.GetParamValue(inst), time.GetParamValue(inst)).setOnUpdate((float val) =>
+            LeanTween.value(inst.gameObject, 0, size.GetParamValue(), time.GetParamValue()).setOnUpdate((float val) =>
             {
                 inst.SetFloat(EntityFloatAttribute.size, val);
             });
@@ -1895,7 +1984,7 @@ public class HCCommandHost : MonoBehaviour
         }
         else
         {
-            DoDrift(inst, targetPos.GetParamValue(inst), time.GetParamValue(inst), easeType);
+            DoDrift(inst, targetPos.GetParamValue(), time.GetParamValue(), easeType);
             return null;
         }
     }
@@ -1910,7 +1999,7 @@ public class HCCommandHost : MonoBehaviour
         }
         else
         {
-            DoDrift(inst, inst.basePosition + (Vector3)targetPos.GetParamValue(inst), time.GetParamValue(inst), easeType);
+            DoDrift(inst, inst.basePosition + (Vector3)targetPos.GetParamValue(), time.GetParamValue(), easeType);
             return null;
         }
     }
@@ -1957,7 +2046,7 @@ public class HCCommandHost : MonoBehaviour
         // runtime
         else
         {
-            bool p = parented.GetParamValue(inst);
+            bool p = parented.GetParamValue();
             if (p && inst.spawnedBy != null)
             {
                 inst.parentedToSpawner = true;
@@ -1988,7 +2077,7 @@ public class HCCommandHost : MonoBehaviour
         {
             if (inst.activeSpawnInstance != null)
             {
-                inst.activeSpawnInstance.additionalRadialOffset += offset.GetParamValue(inst);
+                inst.activeSpawnInstance.additionalRadialOffset += offset.GetParamValue();
             }
 
             return null;
@@ -2008,7 +2097,7 @@ public class HCCommandHost : MonoBehaviour
         // runtime
         else
         {
-            inst.SetVariable(variableName.GetParamValue(inst), value.GetParamValue(inst));
+            inst.SetVariable(variableName.GetParamValue(), value.GetParamValue());
 
             return null;
         }
@@ -2027,7 +2116,7 @@ public class HCCommandHost : MonoBehaviour
         // runtime
         else
         {
-            inst.SetVariable(variableName.GetParamValue(inst), value.GetParamValue(inst));
+            inst.SetVariable(variableName.GetParamValue(), value.GetParamValue());
 
             return null;
         }
@@ -2046,7 +2135,7 @@ public class HCCommandHost : MonoBehaviour
         // runtime
         else
         {
-            inst.SetVariable(variableName.GetParamValue(inst), value.GetParamValue(inst));
+            inst.SetVariable(variableName.GetParamValue(), value.GetParamValue());
 
             return null;
         }
@@ -2065,7 +2154,7 @@ public class HCCommandHost : MonoBehaviour
         // runtime
         else
         {
-            inst.SetVariable(variableName.GetParamValue(inst), value.GetParamValue(inst));
+            inst.SetVariable(variableName.GetParamValue(), value.GetParamValue());
 
             return null;
         }
@@ -2085,7 +2174,7 @@ public class HCCommandHost : MonoBehaviour
         // runtime
         else
         {
-            inst.col.enabled = colliderOn.GetParamValue(inst);
+            inst.col.enabled = colliderOn.GetParamValue();
 
             return null;
         }
@@ -2107,7 +2196,7 @@ public class HCCommandHost : MonoBehaviour
         else
         {
             if (value == null) return null;
-            print(inst.name + ": " + value.GetParamValue(inst).ToString());
+            print(inst.name + ": " + value.GetParamValue().ToString());
 
             return null;
         }
@@ -2213,7 +2302,7 @@ public class HCCommandHost : MonoBehaviour
     {
         if (inst != null)
         {
-            if (condition.GetParamValue(inst))
+            if (condition.GetParamValue())
             {
                 GotoStack(newStackIndex, inst);
             }
@@ -2234,7 +2323,7 @@ public class HCCommandHost : MonoBehaviour
         // runtime
         else
         {
-            inst.destroySpawnedEntitiesOnDeath = value.GetParamValue(inst);
+            inst.destroySpawnedEntitiesOnDeath = value.GetParamValue();
 
             return null;
         }
@@ -2254,7 +2343,7 @@ public class HCCommandHost : MonoBehaviour
         // runtime
         else
         {
-            inst.isPlayerProjectile = value.GetParamValue(inst);
+            inst.isPlayerProjectile = value.GetParamValue();
 
             return null;
         }
@@ -2274,7 +2363,7 @@ public class HCCommandHost : MonoBehaviour
         // runtime
         else
         {
-            inst.damage = value.GetParamValue(inst);
+            inst.damage = value.GetParamValue();
 
             return null;
         }
@@ -2294,7 +2383,7 @@ public class HCCommandHost : MonoBehaviour
         // runtime
         else
         {
-            inst.SetRotationMode(value.GetParamValue(inst));
+            inst.SetRotationMode(value.GetParamValue());
 
             return null;
         }
@@ -2314,7 +2403,7 @@ public class HCCommandHost : MonoBehaviour
         // runtime
         else
         {
-            inst.SetRotation(value.GetParamValue(inst), space.GetParamValue(inst));
+            inst.SetRotation(value.GetParamValue(), space.GetParamValue());
 
             return null;
         }
@@ -2334,7 +2423,7 @@ public class HCCommandHost : MonoBehaviour
         // runtime
         else
         {
-            if (AudioManager.instance != null) AudioManager.PlaySound(soundName.GetParamValue(inst));
+            if (AudioManager.instance != null) AudioManager.PlaySound(soundName.GetParamValue());
 
             return null;
         }
@@ -2398,7 +2487,7 @@ public class HCCommandHost : MonoBehaviour
         // runtime
         else
         {
-            inst.AddDrop(poolName.GetParamValue(inst), count.GetParamValue(inst));
+            inst.AddDrop(poolName.GetParamValue(), count.GetParamValue());
 
             return null;
         }
@@ -2418,7 +2507,7 @@ public class HCCommandHost : MonoBehaviour
         // runtime
         else
         {
-            inst.DoDrop(poolName.GetParamValue(inst), count.GetParamValue(inst));
+            inst.DoDrop(poolName.GetParamValue(), count.GetParamValue());
 
             return null;
         }
@@ -2476,7 +2565,7 @@ public class HCCommandHost : MonoBehaviour
                     rb.bodyType = RigidbodyType2D.Kinematic;
 
                     bh = inst.AddComponent<BossHealth>();
-                    bh.InitBossHealthBar(bossName.GetParamValue(inst), healthBarCount.GetParamValue(inst));
+                    bh.InitBossHealthBar(bossName.GetParamValue(), healthBarCount.GetParamValue());
                 }
             }
 
@@ -2485,7 +2574,6 @@ public class HCCommandHost : MonoBehaviour
     }
 
     // PROBLEM FUNCTION!!! ??
-    [HcConstruction]
     public HCCommandHost BossPhase(DynamicParam<string> phaseName, DynamicParam<float> hp, DynamicParam<float> maxTime, HCEntityInstance inst = null)
     {
         // construction
@@ -2501,7 +2589,7 @@ public class HCCommandHost : MonoBehaviour
 
             if (bh != null)
             {
-                bh.OnNewPhaseStart(hp.GetParamValue(inst), phaseName.GetParamValue(inst), maxTime.GetParamValue(inst), out float waitTime);
+                bh.OnNewPhaseStart(hp.GetParamValue(), phaseName.GetParamValue(), maxTime.GetParamValue(), out float waitTime);
 
                 inst.ApplyWait(waitTime);
             }
@@ -2511,7 +2599,7 @@ public class HCCommandHost : MonoBehaviour
             }
 
             // phases are just infinite loops
-            inst.currentStackTraversal.loopTraversals.Push(new LoopTraversal(-1, true));
+            //Loop_RUNTIME(0); warning for when I try to fix this: this line is NOT the original implementation
 
             return null;
         }
@@ -2620,7 +2708,7 @@ public class HCCommandHost : MonoBehaviour
         // runtime
         else
         {
-            inst.bombImmune = bombImmune.GetParamValue(inst);
+            inst.bombImmune = bombImmune.GetParamValue();
             return null;
         }
     }

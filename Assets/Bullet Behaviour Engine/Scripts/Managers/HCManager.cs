@@ -285,6 +285,7 @@ public class HCManager : MonoBehaviour
                 .PlaySound("boss_explode_buildup")
                 .Wait(0.2f)
                 .EndLoop()
+                .BackMeta()
             .PlaySound("boss_explode")
             .DoParticles(ParticleType.BossKilled)
             .DoBossDeathEffects()
