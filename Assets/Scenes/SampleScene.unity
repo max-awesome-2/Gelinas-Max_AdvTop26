@@ -7606,7 +7606,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 5
+  m_SortingOrder: -5
   m_MaskInteraction: 0
   m_Sprite: {fileID: -4360530552843628718, guid: 6811df9053d2a7c42bd272337ac7b475, type: 3}
   m_Color: {r: 0.28475437, g: 0.745283, b: 0.5242452, a: 1}
@@ -31917,7 +31917,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 297.59998, y: 0}
-  m_SizeDelta: {x: 1061.2716, y: 81}
+  m_SizeDelta: {x: 1061.2717, y: 81}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1212293160
 CanvasRenderer:
@@ -43277,7 +43277,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   spawner: {fileID: 1016024160}
-  playerStartingLives: 1
+  playerStartingLives: 0
   playerLivesLeft: 0
   gameOverMenu: {fileID: 11400000, guid: d41cff7e603758c4e92fe6a175a7c206, type: 2}
   delayBeforeGameOverScreen: 0.5

@@ -1460,6 +1460,8 @@ public class HCEntityInstance : Poolable, IUpdateable
 
         basePosition = Vector2.zero;
 
+        transform.position = Vector2.zero;
+
         #endregion
     }
 

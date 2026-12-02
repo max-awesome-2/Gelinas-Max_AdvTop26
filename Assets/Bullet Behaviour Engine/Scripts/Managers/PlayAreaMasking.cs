@@ -16,29 +16,29 @@ public class PlayAreaMasking : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private void OnValidate()
     {
-        {
-            playAreaBounds = playAreaSprite.bounds;
+        
+        playAreaBounds = playAreaSprite.bounds;
 
-            maskedTransform.SetParent(transform);
+        maskedTransform.SetParent(transform);
 
-            Vector2 centerPos = Camera.main.ViewportToScreenPoint(new Vector2(0.5f, 0.5f));
-            Vector2 topRight = Camera.main.WorldToScreenPoint(playAreaBounds.max);
-            Vector2 bottomLeft = Camera.main.WorldToScreenPoint(playAreaBounds.min);
+        Vector2 centerPos = Camera.main.ViewportToScreenPoint(new Vector2(0.5f, 0.5f));
+        Vector2 topRight = Camera.main.WorldToScreenPoint(playAreaBounds.max);
+        Vector2 bottomLeft = Camera.main.WorldToScreenPoint(playAreaBounds.min);
 
-            maskTransform.GetComponent<Image>().sprite = playAreaSprite.sprite;
+        maskTransform.GetComponent<Image>().sprite = playAreaSprite.sprite;
 
-            editModeBG.enabled = false;
-            maskedTransform.GetComponent<Image>().sprite = editModeBG.sprite;
+        editModeBG.enabled = false;
+        maskedTransform.GetComponent<Image>().sprite = editModeBG.sprite;
 
-            maskTransform.position = centerPos;
-            maskTransform.sizeDelta = new Vector2(topRight.x - bottomLeft.x, topRight.y - bottomLeft.y);
+        maskTransform.position = centerPos;
+        maskTransform.sizeDelta = new Vector2(topRight.x - bottomLeft.x, topRight.y - bottomLeft.y);
 
-            maskedTransform.SetParent(maskTransform);
+        maskedTransform.SetParent(maskTransform);
 
-            playAreaCenterIndicator.position = centerPos;
-            playAreaCenterIndicator.sizeDelta = new Vector2(topRight.x - bottomLeft.x, topRight.y - bottomLeft.y);
+        playAreaCenterIndicator.position = centerPos;
+        playAreaCenterIndicator.sizeDelta = new Vector2(topRight.x - bottomLeft.x, topRight.y - bottomLeft.y);
 
-        }
+        
     }
 
 }

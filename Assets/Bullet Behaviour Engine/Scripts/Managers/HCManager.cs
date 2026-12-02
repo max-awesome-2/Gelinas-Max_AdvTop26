@@ -78,6 +78,7 @@ public class HCManager : MonoBehaviour
 
     public void RestartGame(bool resetPlayer = true)
     {
+        print("RESTARTING GAME");
         LevelCleanup();
         spawner.OnGameReset();
         StartLevel(resetPlayer);
@@ -92,7 +93,7 @@ public class HCManager : MonoBehaviour
     {
         if (activeCommandHost != null)
         {
-            //Destroy(activeEntityManager.gameObject);
+            Destroy(activeCommandHost.gameObject);
         }
 
         for (int i = activeEntities.Count - 1; i >= 0; i--)
@@ -111,15 +112,12 @@ public class HCManager : MonoBehaviour
     /// </summary>
     void StartLevel(bool resetPlayer = true)
     {
-
         activeCommandHost = CreateCommandHost();
 
         activeCommandHost.SetVisible(false).SetCollideable(false);
 
-
         // parse the graph
         RuntimeGraphParser.ProcessGraph(graphToParse, activeCommandHost);
-
 
         // spawn a host entity for the entity manager
         parentInstance = SpawnEntity();

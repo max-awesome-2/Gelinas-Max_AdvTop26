@@ -35,12 +35,18 @@ public class GameObjectPool
             true,
             this.defaultSize,
             maxSize);
+
+        for (int i = 0; i < defaultSize; i++)
+        {
+            CreatePooledObject();
+        }
     }
 
     private GameObject CreatePooledObject()
     {
         
         GameObject newObject = GameObject.Instantiate(prefab);
+        newObject.SetActive(false);
         newObject.name = prefab.name + " " + objectsSpawned;
         newObject.transform.SetParent(parent);
 

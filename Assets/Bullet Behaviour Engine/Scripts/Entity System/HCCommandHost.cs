@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Reflection;
 using Unity.VisualScripting;
+using UnityEditorInternal.Profiling.Memory.Experimental.FileFormat;
 using UnityEngine;
 using static HCEntityInstance;
 
@@ -296,6 +297,10 @@ public class HCCommandHost : MonoBehaviour
         return this;
     }
 
+    /// <summary>
+    /// This version of CreateNewSpawn will wait until the command is reached at runtime in order to create the new spawn.
+    /// </summary>
+
     public HCCommandHost CreateNewSpawn(DynamicParam<EntityType> entityType, System.Action<HCEntitySpawn> modificationAction, DynamicParam<string> id, DynamicParam<int> count, DynamicParam<float> directionOffset, HCEntityInstance inst = null)
     {
         if (inst == null)
@@ -303,10 +308,32 @@ public class HCCommandHost : MonoBehaviour
             // TODO: check if node is realtime... somehow... if not, then do the old code (creating the spawn here, saving it, then adding a loadspawn command)
 
             // create a new stack for the spawn and go to it
-            // SET ITS ID TO MATCH THE SPAWN'S ID
             int newStackIndex = AddNewStack();
 
             AddCommandToStack(MethodBase.GetCurrentMethod().Name + "_RUNTIME", entityType, modificationAction, id, count, directionOffset, newStackIndex);
+
+            GoToStackMeta(newStackIndex);
+            SetStackIdentifer(id.GetParamValue());
+
+
+        }
+
+        return this;
+    }
+
+    /// <summary>
+    /// This version of CreateNewSpawn will create the spawn at parsetime. It assumes that there are no realtime value arguments.
+    /// </summary>
+    public HCCommandHost CreateNewSpawnAdvance(DynamicParam<EntityType> entityType, System.Action<HCEntitySpawn> modificationAction, DynamicParam<string> id, DynamicParam<int> count, DynamicParam<float> directionOffset, HCEntityInstance inst = null)
+    {
+        if (inst == null)
+        {
+
+            int newStackIndex = AddNewStack();
+
+            CreateEntitySpawn(entityType.GetParamValue(), count.GetParamValue(), directionOffset.GetParamValue(), newStackIndex, modificationAction, id.GetParamValue());
+
+            AddCommandToStack(nameof(LoadSpawn_RUNTIME), id, false);
 
             GoToStackMeta(newStackIndex);
             SetStackIdentifer(id.GetParamValue());
@@ -323,6 +350,7 @@ public class HCCommandHost : MonoBehaviour
         {
             int countVal = count.GetParamValue();
             float directionOffsetVal = directionOffset.GetParamValue();
+            string idVal = id.GetParamValue();
 
             if (countVal == 0)
             {
@@ -332,34 +360,38 @@ public class HCCommandHost : MonoBehaviour
             // TODO: get this command to somehow REPLACE itself
             //AddCommandToStack("LoadSpawn", id); -> this works if none of the input values are realtime!!!!!!
 
-            HCEntitySpawn e = new HCEntitySpawn(entityType.GetParamValue(), this, countVal, directionOffsetVal, newStackIndex);
+            CreateEntitySpawn(entityType.GetParamValue(), countVal, directionOffsetVal, newStackIndex, modificationAction, idVal);
 
-            // perform the modification lambda on our entity spawn
-            // this action will contain all the spawnmodifier calls
-            if (modificationAction != null)
-            {
-                modificationAction(e);
-            }
-
-            string idVal = id.GetParamValue();
-            if (idVal != "")
-            {
-                if (spawns.ContainsKey(idVal))
-                {
-                    //Debug.LogWarning($"another spawn already exists with the name {idVal} so we're just not gonna put it in the master list.");
-                    // overwrite it lol
-                    spawns[idVal] = e;
-                }
-                else
-                {
-                    spawns.Add(idVal, e);
-                }
-            }
-
-            LoadSpawn_RUNTIME(idVal, inst, true);
+            LoadSpawn_RUNTIME(idVal, true, inst);
         }
 
         return this;
+    }
+
+    private void CreateEntitySpawn(EntityType eType, int countVal, float directionOffsetVal, int newStackIndex, System.Action<HCEntitySpawn> modificationAction, string idVal)
+    {
+        HCEntitySpawn e = new HCEntitySpawn(eType, this, countVal, directionOffsetVal, newStackIndex);
+
+        // perform the modification lambda on our entity spawn
+        // this action will contain all the spawnmodifier calls
+        if (modificationAction != null)
+        {
+            modificationAction(e);
+        }
+
+        if (idVal != "")
+        {
+            if (spawns.ContainsKey(idVal))
+            {
+                //Debug.LogWarning($"another spawn already exists with the name {idVal} so we're just not gonna put it in the master list.");
+                // overwrite it lol
+                spawns[idVal] = e;
+            }
+            else
+            {
+                spawns.Add(idVal, e);
+            }
+        }
     }
 
     public HCEntitySpawn CreateNewSpawnArc_DOUBLE_INDENT(DynamicParam<EntityType> entityType, DynamicParam<string> id, int count, float directionOffset, float arcSizeDegs, float spawnDistance)
@@ -1537,7 +1569,7 @@ public class HCCommandHost : MonoBehaviour
         return this;
     }
 
-    public HCCommandHost LoadSpawn_RUNTIME(DynamicParam<string> id, HCEntityInstance inst = null, bool forceNewUpdate = false)
+    public HCCommandHost LoadSpawn_RUNTIME(DynamicParam<string> id, bool forceNewUpdate = false, HCEntityInstance inst = null)
     {
 
         if (inst != null)
@@ -1555,7 +1587,7 @@ public class HCCommandHost : MonoBehaviour
 
                 if (!inst.commandHost.spawns.ContainsKey(idValue))
                 {
-                    Debug.LogError($"No spawn group found for id {idValue}");
+                    Debug.LogError($"No spawn found for id {idValue}");
                     return null;
                 }
 

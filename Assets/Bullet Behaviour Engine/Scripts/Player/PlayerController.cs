@@ -113,7 +113,7 @@ public class PlayerController : HCPlayer
         shotManager
         .CreateNewStack()
             .SetStackIdentifer(ConstructPowerTierStackIdentifier(0)) // this line is what identifies the stack as a given tier's shot pattern
-            .CreateNewSpawn(EntityType.Circle, entitySpawn =>
+            .CreateNewSpawnAdvance(EntityType.Circle, entitySpawn =>
             {
                 entitySpawn.BindSpawnPositionToFunction((float val) =>
                   {
@@ -139,7 +139,7 @@ public class PlayerController : HCPlayer
         shotManager
         .CreateNewStack()
             .SetStackIdentifer(ConstructPowerTierStackIdentifier(1))
-            .CreateNewSpawn(EntityType.Circle, e =>
+            .CreateNewSpawnAdvance(EntityType.Circle, e =>
             {
                 e.BindSpawnPositionToFunction((float val) =>
                  {
