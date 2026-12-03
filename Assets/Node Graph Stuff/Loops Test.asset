@@ -23,9 +23,8 @@ MonoBehaviour:
   - rid: 5302609863664992376
   - rid: 5302609863664992378
   - rid: 5302609863664992379
-  - rid: 5302609863664992380
-  - rid: 5302609863664992381
-  - rid: 5302609863664992382
+  - rid: 6748988274556534788
+  - rid: 6748988274556534789
   edges:
   - _guid: 45741923-64e2-403a-9ea2-2e26fbd029c5
     owner: {fileID: 11400000}
@@ -99,28 +98,28 @@ MonoBehaviour:
     outputFieldName: next
     inputPortIdentifier: 
     outputPortIdentifier: 
-  - _guid: 6e1b43e8-8bba-44c1-acf9-6eb713d680b6
-    owner: {fileID: 11400000}
-    inputNodeGUID: 1a54b4a1-7c07-455a-8be6-b29410a6536a
-    outputNodeGUID: 9ea6faa8-8dc8-4dd4-8a35-897c192f4364
-    inputFieldName: a
-    outputFieldName: value
-    inputPortIdentifier: 
-    outputPortIdentifier: 
-  - _guid: 4e5efca2-26c4-4ebe-85d3-836ff116e80d
-    owner: {fileID: 11400000}
-    inputNodeGUID: 1a54b4a1-7c07-455a-8be6-b29410a6536a
-    outputNodeGUID: ecf8b5ad-88a1-458f-8f2a-1168e5fa88ef
-    inputFieldName: b
-    outputFieldName: value
-    inputPortIdentifier: 
-    outputPortIdentifier: 
   - _guid: 4afc5136-82d5-44b6-bd37-e26b4203bd7c
     owner: {fileID: 11400000}
     inputNodeGUID: 6c584e1b-d785-41eb-a9d9-3ccd8aa5b7bc
     outputNodeGUID: 1a54b4a1-7c07-455a-8be6-b29410a6536a
     inputFieldName: condition
     outputFieldName: result
+    inputPortIdentifier: 
+    outputPortIdentifier: 
+  - _guid: 5154e066-a6f7-47b5-a7f3-fe65a72e2c34
+    owner: {fileID: 11400000}
+    inputNodeGUID: f3e01f16-67b7-43a9-b32f-77635a62908e
+    outputNodeGUID: c5628381-78da-484a-ae6a-03447e6ef9e4
+    inputFieldName: prev
+    outputFieldName: next
+    inputPortIdentifier: 
+    outputPortIdentifier: 
+  - _guid: ba9e1df2-4d40-4f47-a0db-b701d10a6a0f
+    owner: {fileID: 11400000}
+    inputNodeGUID: e7efb0e3-9608-45e5-a21a-d7994c170026
+    outputNodeGUID: f3e01f16-67b7-43a9-b32f-77635a62908e
+    inputFieldName: prev
+    outputFieldName: next
     inputPortIdentifier: 
     outputPortIdentifier: 
   groups: []
@@ -130,7 +129,7 @@ MonoBehaviour:
   serializedParameterList: []
   stickyNotes: []
   nodeInspectorReference: {fileID: 0}
-  position: {x: -163, y: -50, z: 0}
+  position: {x: 84, y: -40, z: 0}
   scale: {x: 0.65751624, y: 0.65751624, z: 1}
   references:
     version: 2
@@ -188,8 +187,8 @@ MonoBehaviour:
         computeOrder: 6
         position:
           serializedVersion: 2
-          x: 922.3913
-          y: 489.00006
+          x: 737
+          y: 495
           width: 170
           height: 123
         initialPosition:
@@ -259,8 +258,8 @@ MonoBehaviour:
         computeOrder: 4
         position:
           serializedVersion: 2
-          x: 352
-          y: 641.65216
+          x: 324.62424
+          y: 803.21277
           width: 178
           height: 75
         initialPosition:
@@ -284,8 +283,8 @@ MonoBehaviour:
         computeOrder: 5
         position:
           serializedVersion: 2
-          x: 547
-          y: 513.1739
+          x: 519.62427
+          y: 674.21277
           width: 104
           height: 99
         initialPosition:
@@ -310,8 +309,8 @@ MonoBehaviour:
         computeOrder: 7
         position:
           serializedVersion: 2
-          x: 1131.4348
-          y: 536.5
+          x: 1006
+          y: 515
           width: 126
           height: 99
         initialPosition:
@@ -332,10 +331,10 @@ MonoBehaviour:
         computeOrder: 8
         position:
           serializedVersion: 2
-          x: 1328.6957
-          y: 586.087
-          width: 100
-          height: 100
+          x: 1203
+          y: 533
+          width: 122
+          height: 99
         initialPosition:
           serializedVersion: 2
           x: 1328.6957
@@ -347,75 +346,49 @@ MonoBehaviour:
         nodeLock: 0
         processed: 0
         time: 0
-    - rid: 5302609863664992380
-      type: {class: EqualsNode, ns: , asm: Assembly-CSharp}
+    - rid: 6748988274556534788
+      type: {class: SetSpeedNode, ns: , asm: Assembly-CSharp}
       data:
         nodeCustomName: 
-        _guid: 1a54b4a1-7c07-455a-8be6-b29410a6536a
-        computeOrder: 10
-        position:
-          serializedVersion: 2
-          x: 850.04346
-          y: 355.5
-          width: 114
-          height: 99
-        initialPosition:
-          serializedVersion: 2
-          x: 916.5218
-          y: 428.69568
-          width: 100
-          height: 100
-        expanded: 0
-        debug: 0
-        nodeLock: 0
-        processed: 0
-        calculatedRealtime: 0
-        result: 0
-    - rid: 5302609863664992381
-      type: {class: IntNode, ns: , asm: Assembly-CSharp}
-      data:
-        nodeCustomName: 
-        _guid: ecf8b5ad-88a1-458f-8f2a-1168e5fa88ef
+        _guid: f3e01f16-67b7-43a9-b32f-77635a62908e
         computeOrder: 9
         position:
           serializedVersion: 2
-          x: 615.1739
-          y: 437.99997
-          width: 112
-          height: 75
+          x: 935.6501
+          y: 302.25006
+          width: 125.99994
+          height: 99
         initialPosition:
           serializedVersion: 2
-          x: 843.4783
-          y: 487.8261
+          x: 923.105
+          y: 376.9125
           width: 100
           height: 100
         expanded: 0
         debug: 0
         nodeLock: 0
         processed: 0
-        calculatedRealtime: 0
         value: 0
-        inValue: 2
-    - rid: 5302609863664992382
-      type: {class: BranchNode, ns: , asm: Assembly-CSharp}
+    - rid: 6748988274556534789
+      type: {class: SetSpriteNode, ns: , asm: Assembly-CSharp}
       data:
         nodeCustomName: 
-        _guid: 6c584e1b-d785-41eb-a9d9-3ccd8aa5b7bc
-        computeOrder: 11
+        _guid: e7efb0e3-9608-45e5-a21a-d7994c170026
+        computeOrder: 10
         position:
           serializedVersion: 2
-          x: 1147.6086
-          y: 285
-          width: 149
-          height: 105
+          x: 1255.1002
+          y: 287.80005
+          width: 158
+          height: 99
         initialPosition:
           serializedVersion: 2
-          x: 1080
-          y: 393.0435
+          x: 1192.55
+          y: 342.70004
           width: 100
           height: 100
         expanded: 0
         debug: 0
         nodeLock: 0
         processed: 0
-        condition: 0
+        spriteName: 

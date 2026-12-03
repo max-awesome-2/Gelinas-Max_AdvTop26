@@ -1061,6 +1061,8 @@ public class RandomValueNode : HCLogicNode
 
     public override string name => "Random Range";
 
+    public override bool realtime =>  true;
+
     protected override void Process()
     {
         value = UnityEngine.Random.Range(min, max);

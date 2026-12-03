@@ -164,8 +164,8 @@ MonoBehaviour:
   pinnedElements:
   - position:
       serializedVersion: 2
-      x: 611
-      y: 79
+      x: 1283
+      y: 56
       width: 482
       height: 483
     opened: 1
@@ -176,8 +176,8 @@ MonoBehaviour:
   serializedParameterList: []
   stickyNotes: []
   nodeInspectorReference: {fileID: 0}
-  position: {x: -440, y: -144, z: 0}
-  scale: {x: 0.57175326, y: 0.57175326, z: 1}
+  position: {x: 44, y: 71, z: 0}
+  scale: {x: 0.375937, y: 0.375937, z: 1}
   references:
     version: 2
     RefIds:
@@ -425,10 +425,10 @@ MonoBehaviour:
         computeOrder: 1
         position:
           serializedVersion: 2
-          x: 315
-          y: 970
-          width: 178
-          height: 75
+          x: 399.56522
+          y: 849.9131
+          width: 177.99997
+          height: 74.99994
         initialPosition:
           serializedVersion: 2
           x: 734.85004
@@ -450,8 +450,8 @@ MonoBehaviour:
         computeOrder: 2
         position:
           serializedVersion: 2
-          x: 540.00006
-          y: 871.0001
+          x: 621.73914
+          y: 645.7826
           width: 104
           height: 99
         initialPosition:
@@ -521,9 +521,9 @@ MonoBehaviour:
         computeOrder: 4
         position:
           serializedVersion: 2
-          x: 466.5
-          y: 532
-          width: 147
+          x: 497.24576
+          y: 451.78302
+          width: 146.99997
           height: 105
         initialPosition:
           serializedVersion: 2

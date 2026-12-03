@@ -1096,6 +1096,7 @@ public class HCEntityInstance : Poolable, IUpdateable
 
         if (overlayFloatBindings.ContainsKey(attr) && (bindings = overlayFloatBindings[attr]) != null && (bindCount = bindings.Count) > 0)
         {
+
             float[] overlayBindingOutputs = new float[bindCount];
 
             BindingCombine[] combineTypes = new BindingCombine[bindCount];

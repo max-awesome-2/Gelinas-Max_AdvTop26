@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using UnityEngine;
-using static TMPro.SpriteAssetUtilities.TexturePacker_JsonArray;
 
 public class ResourceLoader : MonoBehaviour
 {
@@ -21,7 +20,7 @@ public class ResourceLoader : MonoBehaviour
         {
             string spriteName = s.name;
             // for now just trim the underscore segment
-            spriteName = spriteName.Split("_")[0];
+            // spriteName = spriteName.Split("_")[0];
             spriteDict.Add(spriteName, s);
         }
 
