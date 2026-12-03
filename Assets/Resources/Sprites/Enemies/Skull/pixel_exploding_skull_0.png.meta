@@ -1,0 +1,1781 @@
+fileFormatVersion: 2
+guid: 5ad2de7a95c0b624da7434cb7453fe4d
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8332222560215075615
+    second: pixel_exploding_skull_0_0
+  - first:
+      213: 6249798015445823881
+    second: pixel_exploding_skull_0_1
+  - first:
+      213: 4131054088464870989
+    second: pixel_exploding_skull_0_2
+  - first:
+      213: -8087988065214543146
+    second: pixel_exploding_skull_0_3
+  - first:
+      213: -3617459557546583633
+    second: pixel_exploding_skull_0_4
+  - first:
+      213: -5840850163664470199
+    second: pixel_exploding_skull_0_5
+  - first:
+      213: 8950628138986739365
+    second: pixel_exploding_skull_0_6
+  - first:
+      213: 6595708220440078798
+    second: pixel_exploding_skull_0_7
+  - first:
+      213: -4972550552739520913
+    second: pixel_exploding_skull_0_8
+  - first:
+      213: -5236003230203918714
+    second: pixel_exploding_skull_0_9
+  - first:
+      213: -7857667574779234192
+    second: pixel_exploding_skull_0_10
+  - first:
+      213: -770056892668084388
+    second: pixel_exploding_skull_0_11
+  - first:
+      213: -9051130530823781360
+    second: pixel_exploding_skull_0_12
+  - first:
+      213: -807814746304523054
+    second: pixel_exploding_skull_0_13
+  - first:
+      213: -8116164864080143177
+    second: pixel_exploding_skull_0_14
+  - first:
+      213: 479420093446951640
+    second: pixel_exploding_skull_0_15
+  - first:
+      213: -1645115694562878018
+    second: pixel_exploding_skull_0_16
+  - first:
+      213: 5037164782151578486
+    second: pixel_exploding_skull_0_17
+  - first:
+      213: -240752562593060932
+    second: pixel_exploding_skull_0_18
+  - first:
+      213: -326216358861180118
+    second: pixel_exploding_skull_0_19
+  - first:
+      213: -3492623925212544401
+    second: pixel_exploding_skull_0_20
+  - first:
+      213: 6080075001341450480
+    second: pixel_exploding_skull_0_21
+  - first:
+      213: -8817920751339439445
+    second: pixel_exploding_skull_0_22
+  - first:
+      213: 1753713282408755908
+    second: pixel_exploding_skull_0_23
+  - first:
+      213: -8184712574490116671
+    second: pixel_exploding_skull_0_24
+  - first:
+      213: -259204513904112298
+    second: pixel_exploding_skull_0_25
+  - first:
+      213: 8959703902195873733
+    second: pixel_exploding_skull_0_26
+  - first:
+      213: -8012003699078004945
+    second: pixel_exploding_skull_0_27
+  - first:
+      213: 9022679185376117214
+    second: pixel_exploding_skull_0_28
+  - first:
+      213: 604659609719944393
+    second: pixel_exploding_skull_0_29
+  - first:
+      213: 7494960275793525928
+    second: pixel_exploding_skull_0_30
+  - first:
+      213: -6961260342379407858
+    second: pixel_exploding_skull_0_31
+  - first:
+      213: -8612500059884225178
+    second: pixel_exploding_skull_0_32
+  - first:
+      213: -351099114891501704
+    second: pixel_exploding_skull_0_33
+  - first:
+      213: 3831810795444301400
+    second: pixel_exploding_skull_0_34
+  - first:
+      213: -4869340616983732877
+    second: pixel_exploding_skull_0_35
+  - first:
+      213: 1201932394568302950
+    second: pixel_exploding_skull_0_36
+  - first:
+      213: 9190882528541552118
+    second: pixel_exploding_skull_0_37
+  - first:
+      213: 9214161912175614556
+    second: pixel_exploding_skull_0_38
+  - first:
+      213: -3971047457759601650
+    second: pixel_exploding_skull_0_39
+  - first:
+      213: -4440191328386858370
+    second: pixel_exploding_skull_0_40
+  - first:
+      213: -1655831284813611453
+    second: pixel_exploding_skull_0_41
+  - first:
+      213: -1588878643463674163
+    second: pixel_exploding_skull_0_42
+  - first:
+      213: 7151405970272830578
+    second: pixel_exploding_skull_0_43
+  - first:
+      213: 2857651386094563033
+    second: pixel_exploding_skull_0_44
+  - first:
+      213: -913239415416478903
+    second: pixel_exploding_skull_0_45
+  - first:
+      213: -6024768477128194373
+    second: pixel_exploding_skull_0_46
+  - first:
+      213: 8632439166703628202
+    second: pixel_exploding_skull_0_47
+  - first:
+      213: -6485328030981916275
+    second: pixel_exploding_skull_0_48
+  - first:
+      213: -626743584857260844
+    second: pixel_exploding_skull_0_49
+  - first:
+      213: 8269977035867334454
+    second: pixel_exploding_skull_0_50
+  - first:
+      213: -627457840139524283
+    second: pixel_exploding_skull_0_51
+  - first:
+      213: 7081305134444070395
+    second: pixel_exploding_skull_0_52
+  - first:
+      213: -2989496837132045351
+    second: pixel_exploding_skull_0_53
+  - first:
+      213: -2834806161118406728
+    second: pixel_exploding_skull_0_54
+  - first:
+      213: -7577624254861978872
+    second: pixel_exploding_skull_0_55
+  - first:
+      213: 2707648966890284649
+    second: pixel_exploding_skull_0_56
+  - first:
+      213: -8896814697258943424
+    second: pixel_exploding_skull_0_57
+  - first:
+      213: 6789501552707974102
+    second: pixel_exploding_skull_0_58
+  - first:
+      213: -9146522342108105114
+    second: pixel_exploding_skull_0_59
+  - first:
+      213: 5188358691708167023
+    second: pixel_exploding_skull_0_60
+  - first:
+      213: -3360000143989720285
+    second: pixel_exploding_skull_0_61
+  - first:
+      213: -2359609433499473374
+    second: pixel_exploding_skull_0_62
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: pixel_exploding_skull_0_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 170
+        width: 98
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e472ec3abffd5c80800000000000000
+      internalID: -8332222560215075615
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_exploding_skull_0_1
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 238
+        width: 12
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 981f694ae2ebbb650800000000000000
+      internalID: 6249798015445823881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_exploding_skull_0_2
+      rect:
+        serializedVersion: 2
+        x: 93
+        y: 127
+        width: 157
+        height: 123
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4eafd26ec3745930800000000000000
+      internalID: 4131054088464870989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_exploding_skull_0_3
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 216
+        width: 23
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6dac949e4b1b1cf80800000000000000
+      internalID: -8087988065214543146
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_exploding_skull_0_4
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 230
+        width: 12
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa91813d2b33ccdc0800000000000000
+      internalID: -3617459557546583633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_exploding_skull_0_5
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 216
+        height: 203
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94f3f78e8b121fea0800000000000000
+      internalID: -5840850163664470199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_exploding_skull_0_6
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 200
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a69be4bed4073c70800000000000000
+      internalID: 8950628138986739365
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_exploding_skull_0_7
+      rect:
+        serializedVersion: 2
+        x: 205
+        y: 168
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec964715ea9a88b50800000000000000
+      internalID: 6595708220440078798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_exploding_skull_0_8
+      rect:
+        serializedVersion: 2
+        x: 227
+        y: 164
+        width: 8
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6ed9443e93fdfab0800000000000000
+      internalID: -4972550552739520913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_exploding_skull_0_9
+      rect:
+        serializedVersion: 2
+        x: 213
+        y: 159
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 686c5ecbdcaf557b0800000000000000
+      internalID: -5236003230203918714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_exploding_skull_0_10
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 153
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 078bd22f8f4f3f290800000000000000
+      internalID: -7857667574779234192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_exploding_skull_0_11
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 156
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5f7da706553055f0800000000000000
+      internalID: -770056892668084388
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_exploding_skull_0_12
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 134
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0144e86bcbce36280800000000000000
+      internalID: -9051130530823781360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_exploding_skull_0_13
+      rect:
+        serializedVersion: 2
+        x: 214
+        y: 145
+        width: 6
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d4523aa4c01ac4f0800000000000000
+      internalID: -807814746304523054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_exploding_skull_0_14
+      rect:
+        serializedVersion: 2
+        x: 221
+        y: 134
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7bc1ff1be079d5f80800000000000000
+      internalID: -8116164864080143177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_exploding_skull_0_15
+      rect:
+        serializedVersion: 2
+        x: 234
+        y: 137
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d21710f80e37a600800000000000000
+      internalID: 479420093446951640
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_exploding_skull_0_16
+      rect:
+        serializedVersion: 2
+        x: 201
+        y: 123
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebdd823fdff5b29e0800000000000000
+      internalID: -1645115694562878018
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_exploding_skull_0_17
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 131
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 673b04b6eaa97e540800000000000000
+      internalID: 5037164782151578486
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_exploding_skull_0_18
+      rect:
+        serializedVersion: 2
+        x: 215
+        y: 125
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb720e3e1dca8acf0800000000000000
+      internalID: -240752562593060932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_exploding_skull_0_19
+      rect:
+        serializedVersion: 2
+        x: 219
+        y: 114
+        width: 10
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a23782233fb097bf0800000000000000
+      internalID: -326216358861180118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_exploding_skull_0_20
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 119
+        width: 10
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f620da37b05b78fc0800000000000000
+      internalID: -3492623925212544401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_exploding_skull_0_21
+      rect:
+        serializedVersion: 2
+        x: 241
+        y: 125
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f890b60004c06450800000000000000
+      internalID: 6080075001341450480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_exploding_skull_0_22
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 101
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: baafdd6cbc370a580800000000000000
+      internalID: -8817920751339439445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_exploding_skull_0_23
+      rect:
+        serializedVersion: 2
+        x: 198
+        y: 96
+        width: 13
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c2bbd350f0765810800000000000000
+      internalID: 1753713282408755908
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_exploding_skull_0_24
+      rect:
+        serializedVersion: 2
+        x: 203
+        y: 112
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1cdf7d8274f0a6e80800000000000000
+      internalID: -8184712574490116671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_exploding_skull_0_25
+      rect:
+        serializedVersion: 2
+        x: 205
+        y: 94
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65d41903ede176cf0800000000000000
+      internalID: -259204513904112298
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_exploding_skull_0_26
+      rect:
+        serializedVersion: 2
+        x: 211
+        y: 101
+        width: 11
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c7f01f7a33475c70800000000000000
+      internalID: 8959703902195873733
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_exploding_skull_0_27
+      rect:
+        serializedVersion: 2
+        x: 218
+        y: 96
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2ff659c515afc090800000000000000
+      internalID: -8012003699078004945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_exploding_skull_0_28
+      rect:
+        serializedVersion: 2
+        x: 219
+        y: 101
+        width: 31
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed187a63aeef63d70800000000000000
+      internalID: 9022679185376117214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_exploding_skull_0_29
+      rect:
+        serializedVersion: 2
+        x: 226
+        y: 89
+        width: 14
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c4326f16be246800800000000000000
+      internalID: 604659609719944393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_exploding_skull_0_30
+      rect:
+        serializedVersion: 2
+        x: 235
+        y: 96
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ac365c29a2730860800000000000000
+      internalID: 7494960275793525928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_exploding_skull_0_31
+      rect:
+        serializedVersion: 2
+        x: 242
+        y: 94
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e061677d992a46f90800000000000000
+      internalID: -6961260342379407858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_exploding_skull_0_32
+      rect:
+        serializedVersion: 2
+        x: 193
+        y: 88
+        width: 20
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66df19693d04a7880800000000000000
+      internalID: -8612500059884225178
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_exploding_skull_0_33
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 67
+        width: 40
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87f10f71735a02bf0800000000000000
+      internalID: -351099114891501704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_exploding_skull_0_34
+      rect:
+        serializedVersion: 2
+        x: 213
+        y: 89
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85ee6fcdd935d2530800000000000000
+      internalID: 3831810795444301400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_exploding_skull_0_35
+      rect:
+        serializedVersion: 2
+        x: 220
+        y: 89
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37d9d4af180ac6cb0800000000000000
+      internalID: -4869340616983732877
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_exploding_skull_0_36
+      rect:
+        serializedVersion: 2
+        x: 235
+        y: 82
+        width: 15
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 661474e052f1ea010800000000000000
+      internalID: 1201932394568302950
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_exploding_skull_0_37
+      rect:
+        serializedVersion: 2
+        x: 239
+        y: 89
+        width: 11
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fd201ed6f29c8f70800000000000000
+      internalID: 9190882528541552118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_exploding_skull_0_38
+      rect:
+        serializedVersion: 2
+        x: 191
+        y: 75
+        width: 15
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5a592eb0774fdf70800000000000000
+      internalID: 9214161912175614556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_exploding_skull_0_39
+      rect:
+        serializedVersion: 2
+        x: 215
+        y: 56
+        width: 35
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0c550e606104e8c0800000000000000
+      internalID: -3971047457759601650
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_exploding_skull_0_40
+      rect:
+        serializedVersion: 2
+        x: 201
+        y: 55
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e724bb013854162c0800000000000000
+      internalID: -4440191328386858370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_exploding_skull_0_41
+      rect:
+        serializedVersion: 2
+        x: 204
+        y: 52
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34eb4bc283e4509e0800000000000000
+      internalID: -1655831284813611453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_exploding_skull_0_42
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 56
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc6a421ca4b23f9e0800000000000000
+      internalID: -1588878643463674163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_exploding_skull_0_43
+      rect:
+        serializedVersion: 2
+        x: 223
+        y: 57
+        width: 15
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27448b617d5ee3360800000000000000
+      internalID: 7151405970272830578
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_exploding_skull_0_44
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 44
+        width: 18
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9dea1109bca68a720800000000000000
+      internalID: 2857651386094563033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_exploding_skull_0_45
+      rect:
+        serializedVersion: 2
+        x: 245
+        y: 61
+        width: 5
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 943273917958353f0800000000000000
+      internalID: -913239415416478903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_exploding_skull_0_46
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 39
+        width: 69
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb68dca9df8b36ca0800000000000000
+      internalID: -6024768477128194373
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_exploding_skull_0_47
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 38
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aafe98c7fa59cc770800000000000000
+      internalID: 8632439166703628202
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_exploding_skull_0_48
+      rect:
+        serializedVersion: 2
+        x: 206
+        y: 37
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d89707d348c7ff5a0800000000000000
+      internalID: -6485328030981916275
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_exploding_skull_0_49
+      rect:
+        serializedVersion: 2
+        x: 212
+        y: 38
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4dcf35bb70c5d47f0800000000000000
+      internalID: -626743584857260844
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_exploding_skull_0_50
+      rect:
+        serializedVersion: 2
+        x: 213
+        y: 34
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 637a2834c4cd4c270800000000000000
+      internalID: 8269977035867334454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_exploding_skull_0_51
+      rect:
+        serializedVersion: 2
+        x: 217
+        y: 28
+        width: 29
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54723f63b62da47f0800000000000000
+      internalID: -627457840139524283
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_exploding_skull_0_52
+      rect:
+        serializedVersion: 2
+        x: 244
+        y: 28
+        width: 6
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf540bc5089d54260800000000000000
+      internalID: 7081305134444070395
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_exploding_skull_0_53
+      rect:
+        serializedVersion: 2
+        x: 193
+        y: 31
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d33795377c2386d0800000000000000
+      internalID: -2989496837132045351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_exploding_skull_0_54
+      rect:
+        serializedVersion: 2
+        x: 202
+        y: 10
+        width: 20
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b7d27fd0deb8a8d0800000000000000
+      internalID: -2834806161118406728
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_exploding_skull_0_55
+      rect:
+        serializedVersion: 2
+        x: 213
+        y: 5
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 803519f53eed6d690800000000000000
+      internalID: -7577624254861978872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_exploding_skull_0_56
+      rect:
+        serializedVersion: 2
+        x: 219
+        y: 16
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 966e2ffb360839520800000000000000
+      internalID: 2707648966890284649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_exploding_skull_0_57
+      rect:
+        serializedVersion: 2
+        x: 225
+        y: 0
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04cf7619b2a288480800000000000000
+      internalID: -8896814697258943424
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_exploding_skull_0_58
+      rect:
+        serializedVersion: 2
+        x: 233
+        y: 12
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d33f1b90b7293e50800000000000000
+      internalID: 6789501552707974102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_exploding_skull_0_59
+      rect:
+        serializedVersion: 2
+        x: 186
+        y: 0
+        width: 33
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 666f874e366011180800000000000000
+      internalID: -9146522342108105114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_exploding_skull_0_60
+      rect:
+        serializedVersion: 2
+        x: 219
+        y: 0
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f636392bdb0c00840800000000000000
+      internalID: 5188358691708167023
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_exploding_skull_0_61
+      rect:
+        serializedVersion: 2
+        x: 235
+        y: 0
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32b3b3ccba1ee51d0800000000000000
+      internalID: -3360000143989720285
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_exploding_skull_0_62
+      rect:
+        serializedVersion: 2
+        x: 245
+        y: 0
+        width: 5
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22a6a93d8bbf04fd0800000000000000
+      internalID: -2359609433499473374
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      pixel_exploding_skull_0_0: -8332222560215075615
+      pixel_exploding_skull_0_1: 6249798015445823881
+      pixel_exploding_skull_0_10: -7857667574779234192
+      pixel_exploding_skull_0_11: -770056892668084388
+      pixel_exploding_skull_0_12: -9051130530823781360
+      pixel_exploding_skull_0_13: -807814746304523054
+      pixel_exploding_skull_0_14: -8116164864080143177
+      pixel_exploding_skull_0_15: 479420093446951640
+      pixel_exploding_skull_0_16: -1645115694562878018
+      pixel_exploding_skull_0_17: 5037164782151578486
+      pixel_exploding_skull_0_18: -240752562593060932
+      pixel_exploding_skull_0_19: -326216358861180118
+      pixel_exploding_skull_0_2: 4131054088464870989
+      pixel_exploding_skull_0_20: -3492623925212544401
+      pixel_exploding_skull_0_21: 6080075001341450480
+      pixel_exploding_skull_0_22: -8817920751339439445
+      pixel_exploding_skull_0_23: 1753713282408755908
+      pixel_exploding_skull_0_24: -8184712574490116671
+      pixel_exploding_skull_0_25: -259204513904112298
+      pixel_exploding_skull_0_26: 8959703902195873733
+      pixel_exploding_skull_0_27: -8012003699078004945
+      pixel_exploding_skull_0_28: 9022679185376117214
+      pixel_exploding_skull_0_29: 604659609719944393
+      pixel_exploding_skull_0_3: -8087988065214543146
+      pixel_exploding_skull_0_30: 7494960275793525928
+      pixel_exploding_skull_0_31: -6961260342379407858
+      pixel_exploding_skull_0_32: -8612500059884225178
+      pixel_exploding_skull_0_33: -351099114891501704
+      pixel_exploding_skull_0_34: 3831810795444301400
+      pixel_exploding_skull_0_35: -4869340616983732877
+      pixel_exploding_skull_0_36: 1201932394568302950
+      pixel_exploding_skull_0_37: 9190882528541552118
+      pixel_exploding_skull_0_38: 9214161912175614556
+      pixel_exploding_skull_0_39: -3971047457759601650
+      pixel_exploding_skull_0_4: -3617459557546583633
+      pixel_exploding_skull_0_40: -4440191328386858370
+      pixel_exploding_skull_0_41: -1655831284813611453
+      pixel_exploding_skull_0_42: -1588878643463674163
+      pixel_exploding_skull_0_43: 7151405970272830578
+      pixel_exploding_skull_0_44: 2857651386094563033
+      pixel_exploding_skull_0_45: -913239415416478903
+      pixel_exploding_skull_0_46: -6024768477128194373
+      pixel_exploding_skull_0_47: 8632439166703628202
+      pixel_exploding_skull_0_48: -6485328030981916275
+      pixel_exploding_skull_0_49: -626743584857260844
+      pixel_exploding_skull_0_5: -5840850163664470199
+      pixel_exploding_skull_0_50: 8269977035867334454
+      pixel_exploding_skull_0_51: -627457840139524283
+      pixel_exploding_skull_0_52: 7081305134444070395
+      pixel_exploding_skull_0_53: -2989496837132045351
+      pixel_exploding_skull_0_54: -2834806161118406728
+      pixel_exploding_skull_0_55: -7577624254861978872
+      pixel_exploding_skull_0_56: 2707648966890284649
+      pixel_exploding_skull_0_57: -8896814697258943424
+      pixel_exploding_skull_0_58: 6789501552707974102
+      pixel_exploding_skull_0_59: -9146522342108105114
+      pixel_exploding_skull_0_6: 8950628138986739365
+      pixel_exploding_skull_0_60: 5188358691708167023
+      pixel_exploding_skull_0_61: -3360000143989720285
+      pixel_exploding_skull_0_62: -2359609433499473374
+      pixel_exploding_skull_0_7: 6595708220440078798
+      pixel_exploding_skull_0_8: -4972550552739520913
+      pixel_exploding_skull_0_9: -5236003230203918714
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
