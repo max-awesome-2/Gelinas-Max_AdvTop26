@@ -18,6 +18,8 @@ public class HCCommandHost : MonoBehaviour
     public static string LOOP_END_TAG = "EndLoop";
     public static string PHASE_END_TAG = "EndPhase";
 
+    public static string FUNCTION_NAME_TAG = "*FUNCTION* ";
+
     #endregion
 
     #region Persistent Variables
@@ -2767,13 +2769,12 @@ public class HCCommandHost : MonoBehaviour
         }
     }
 
-    [HcConstruction]
-    public HCCommandHost SetSpriteFlippedX(DynamicParam<bool> flippedX, HCEntityInstance inst = null)
+    public HCCommandHost ExecuteFlowFunction(DynamicParam<string> functionName, HCEntityInstance inst = null)
     {
         // construction
         if (inst == null)
         {
-            AddCommandToStack(MethodBase.GetCurrentMethod().Name, flippedX);
+            AddCommandToStack(MethodBase.GetCurrentMethod().Name, functionName);
 
             return this;
         }
@@ -2781,27 +2782,17 @@ public class HCCommandHost : MonoBehaviour
         // runtime
         else
         {
-            inst.spriteRen.flipX = flippedX.GetParamValue();
+            string functionNameVal = functionName.GetParamValue();
 
-            return null;
-        }
-    }
+            int targetStackIndex = GetStackIndexById(FUNCTION_NAME_TAG + functionNameVal);
 
-    [HcConstruction]
-    public HCCommandHost SetSpriteFlippedY(DynamicParam<bool> flippedY, HCEntityInstance inst = null)
-    {
-        // construction
-        if (inst == null)
-        {
-            AddCommandToStack(MethodBase.GetCurrentMethod().Name, flippedY);
-
-            return this;
-        }
-
-        // runtime
-        else
-        {
-            inst.spriteRen.flipY = flippedY.GetParamValue();
+            if (targetStackIndex == -1)
+            {
+                Debug.LogError($"No flow function is defined with the name '{functionNameVal}'! Are you sure there is a Define Flow Function node with this function name?" );
+            } else
+            {
+                GotoStack(targetStackIndex);
+            }
 
             return null;
         }

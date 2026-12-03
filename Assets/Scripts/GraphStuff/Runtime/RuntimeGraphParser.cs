@@ -2,6 +2,7 @@ using GraphProcessor;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using UnityEditor;
 using UnityEngine;
 
 public static class RuntimeGraphParser
@@ -89,9 +90,32 @@ public static class RuntimeGraphParser
             return;
         }
 
-        HCNode currentNode;
+        // parse each of the function definition nodes first
+        foreach (HCBaseNode node in hcNodes)
+        {
+            if (node is HCDefineFlowFunctionNode defineFlowFunctionNode)
+            {
+                var firstNodes = defineFlowFunctionNode.GetOutputNodes().ToList();
 
-        Stack<HCFlowSplitNode> flowSplitStack = new Stack<HCFlowSplitNode>();
+                // first, create the new stack 
+                commandHost.CreateNewStack();
+
+                Debug.Log("Defining function: " + defineFlowFunctionNode.functionName);
+                commandHost.SetStackIdentifer(HCCommandHost.FUNCTION_NAME_TAG + defineFlowFunctionNode.functionName);
+
+                // now parse as normal from here
+                if (firstNodes.Count > 0)
+                {
+                    Parse(commandHost, (HCNode)firstNodes[0]);
+                }
+
+                // then add a gotopreviousstack instruction 
+                commandHost.GotoPrevStack();
+                commandHost.BackMeta();
+            }
+        }
+
+
 
         var nodesFromStart = lastStartNode.GetOutputNodes().ToList();
         if (nodesFromStart.Count < 1)
@@ -99,16 +123,27 @@ public static class RuntimeGraphParser
             // stop, but don't necessarily alert the user as this isn't really an error
             return;
         }
-        HCNode nextNode = (HCNode)nodesFromStart[0];
+
+        Parse(commandHost, (HCNode) nodesFromStart[0]);      
+
+    }
+
+    private static void Parse(HCCommandHost commandHost, HCNode firstNode, bool isFlowFunction = false)
+    {
+
+        Stack<HCFlowSplitNode> flowSplitStack = new Stack<HCFlowSplitNode>();
+
+        HCNode nextNode = firstNode;
+        HCNode currentNode;
 
         while (true)
         {
-        
+
             if (nextNode != null)
             {
                 // set currentnode to nextnode
                 currentNode = nextNode;
-                
+
                 // now, call the corresponding HC command on the EntityManager
                 // (for now, just print out its ID)
                 //Debug.Log("Parsing node with id " + currentNode.parseID);
@@ -154,15 +189,14 @@ public static class RuntimeGraphParser
 
                     }
 
-                } else
+                }
+                else
                 {
                     // if flow stack is empty, parsing is complete!
                     break;
                 }
             }
         }
-      
-
     }
 
     private static void ProcessNodeRecursive(HCBaseNode node)

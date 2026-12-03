@@ -269,11 +269,10 @@ public static class RuntimeReflectionUtils
 /// </summary>
 //[System.Serializable, NodeMenuItem("Hyperchain/Start")]
 [System.Serializable]
+[HCNodeDescription("This node marks the start of the behaviour.")]
 [HCPortTooltipAttribute("flowStart", "Execution flow starts from this port.")]
-public class HCStartNode : HCBaseNode
+public class HCStartNode : HCFlowOutputOnly
 {
-    [Output(name = "Flow Start", allowMultiple = false)]
-    public HCFlowNode flowStart;
 
     protected override NodeRenamePolicy DefaultRenamePolicy => NodeRenamePolicy.DISABLED;
     public override bool deletable => false;
@@ -283,6 +282,59 @@ public class HCStartNode : HCBaseNode
     public override string name => "Start";
 
 }
+
+public class HCFlowOutputOnly : HCBaseNode
+{
+    [Output(name = "Flow Start", allowMultiple = false)]
+    public HCFlowNode flowStart;
+}
+
+/// <summary>
+/// Lets you define a reusable flow function branch.
+/// </summary>
+[System.Serializable, NodeMenuItem("Flow Functions/Define Flow Function")]
+[HCNodeDescription("This node represents a reusable flow function. Enter this flow branch from anywhere with the 'Execute Flow Function' node.")]
+[HCPortTooltip("flowStart", "The flow function begins from this port.")]
+[HCPortTooltip("functionName", "This is the name of your function. It should be unique.")]
+public class HCDefineFlowFunctionNode : HCFlowOutputOnly
+{
+    public override string name => "Define Flow Function";
+
+    public override Color color => Color.green;
+
+    [Input(name = "Function Name", showAsDrawer = true)]
+    public string functionName;
+
+}
+
+[System.Serializable, NodeMenuItem("Flow Functions/Execute Flow Function")]
+[HCNodeDescription("This node executes the flow function specified by the given function name (this function must be defined in the same graph with a Define Flow Function node).")]
+[HCPortTooltip("functionName", "The name of the flow function to execute. This should correspond to an existing Define Flow Function node's Function Name.")]
+
+public class HCExecuteFlowFunction : HCFlowNode
+{
+    public override string name => "Execute Flow Function";
+    public override Color color => Color.green;
+
+    [Input(name = "Function Name", showAsDrawer = true)]
+    public string functionName;
+
+    public override string commandName => "ExecuteFlowFunction";
+
+}
+
+[System.Serializable, NodeMenuItem("Flow Functions/Add Graph As Dependency")]
+[HCNodeDescription("This function allows you to access flow functions defined in another HCGraph.")]
+public class HCGraphDependencyNode : HCNode
+{
+    public override string name => "Add Graph As Dependency";
+    public override Color color => Color.green;
+
+    [Input(name = "Graph", showAsDrawer = true)]
+    public HCGraph dependencyGraph;
+}
+
+
 
 /// <summary>
 /// A node class representing spawn modifier functions.
