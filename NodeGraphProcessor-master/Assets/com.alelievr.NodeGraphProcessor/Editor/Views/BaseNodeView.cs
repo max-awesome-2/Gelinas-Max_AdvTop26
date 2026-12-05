@@ -186,6 +186,8 @@ namespace GraphProcessor
             this.Insert(0, topPortContainer);
 
             bottomPortContainer = new VisualElement { name = "BottomPortContainer" };
+
+
             this.Add(bottomPortContainer);
 
             if (nodeTarget.showControlsOnHover)
@@ -455,6 +457,16 @@ namespace GraphProcessor
             });
         }
 
+        private void AddToBottomPortContainer(VisualElement e)
+        {
+            bottomPortContainer.Add(e);
+
+            if (bottomPortContainer.childCount > 0)
+            {
+                bottomPortContainer.style.paddingTop = 26;
+                bottomPortContainer.style.paddingBottom = 5;
+            }
+        }
 
         public PortView AddPort(MemberInfo fieldInfo, Direction direction, BaseEdgeConnectorListener listener, PortData portData)
         {
@@ -474,7 +486,9 @@ namespace GraphProcessor
                 outputPortViews.Add(p);
 
                 if (portData.vertical)
-                    bottomPortContainer.Add(p);
+                {
+                    AddToBottomPortContainer(p);
+                }
                 else
                     outputContainer.Add(p);
             }

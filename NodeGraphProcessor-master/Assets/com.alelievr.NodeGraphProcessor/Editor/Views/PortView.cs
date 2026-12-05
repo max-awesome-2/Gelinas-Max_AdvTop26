@@ -70,9 +70,13 @@ namespace GraphProcessor
                 portLabel.style.flexGrow = 1;
             }
 
-            // hide label when the port is vertical
+            // hide label when the port is vertical - NOT!
             if (portData.vertical && portLabel != null)
-                portLabel.style.display = DisplayStyle.None;
+            {
+                //portLabel.style.display = DisplayStyle.None;
+                pv.style.flexDirection = FlexDirection.ColumnReverse;
+                pv.Q("type").style.paddingBottom = 8;
+            }
 
             // Fixup picking mode for vertical top ports
             if (portData.vertical)
@@ -93,6 +97,9 @@ namespace GraphProcessor
             connector.style.height = size;
             cap.style.width = size - 4;
             cap.style.height = size - 4;
+
+            // this keeps bottom port connector from collapsing in the flex column
+            connector.style.minHeight = 8;
 
             // Update connected edge sizes:
             edges.ForEach(e => e.UpdateEdgeSize());
@@ -165,7 +172,7 @@ namespace GraphProcessor
             {
                 if (data.vertical)
                 {
-                    portLabel.style.display = DisplayStyle.None;
+                    //portLabel.style.display = DisplayStyle.None;
                     this.AddToClassList(VerticalClass);
 
                     // Allows the port to pick up mouse events
