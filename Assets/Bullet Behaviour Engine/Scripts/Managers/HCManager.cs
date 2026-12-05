@@ -309,6 +309,14 @@ public class HCManager : MonoBehaviour
         return targetStack;
     }
 
+    public void EmitUniversalSignal(string signal, object signalData)
+    {
+        foreach (HCEntityInstance inst in activeEntities)
+        {
+            inst.ReceiveSignal(HCCommandHost.SignalEmissionMode.All, signal, signalData);
+        }
+    }
+
     // don't actually ever call this function, just using it to store old test code we may need to reference later
     private void StuffForReference()
     {

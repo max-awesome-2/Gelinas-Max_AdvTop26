@@ -180,7 +180,6 @@ public class HCNodeClassGeneration
                     // TODO: maybe come up with a list of forbidden types (e.g. nested generics) and run some validation logic here
 
                     // for now, if the argument is a DynamicParam<>, we need to extract the generic type and use that instead
-                    // TODO: delete DynamicParam from the project once we've replaced its functionality with live node parsing
                     if (paramType.IsGenericType)
                     {
                         paramType = paramType.GenericTypeArguments[0];
@@ -192,7 +191,7 @@ public class HCNodeClassGeneration
                     // add the variable declaration
                     // Referenced https://stackoverflow.com/questions/907882/cast-a-property-to-its-actual-type-dynamically-using-reflection for converting default values - doesn't really work though - TODO figure out a better solution
                     //await streamWriter.WriteLineAsync(namespaceTab + "\t" + $"public {paramType.ToString()} {param.Name}{ ((param.HasDefaultValue && param.DefaultValue != null) ? (" = " + Convert.ChangeType(param.DefaultValue, paramType)).ToString() : "") };");
-                    await streamWriter.WriteAsync(namespaceTab + "\t" + $"public {paramType.ToString()} {param.Name}");
+                    await streamWriter.WriteAsync(namespaceTab + "\t" + $"public {paramType.ToString().Replace('+', '.')} {param.Name}");
 
                     // handle default value
                     // there are only a handful of types that we can be sure will convert back into a string parseable by C#:
@@ -233,7 +232,7 @@ public class HCNodeClassGeneration
                             defaultValueString = defaultValue.ToString() + "f";
                         } else if (paramType.IsEnum)
                         {
-                            defaultValueString = $"{paramType.ToString()}.{defaultValue.ToString()}";
+                            defaultValueString = $"{paramType.ToString().Replace('+', '.')}.{defaultValue.ToString()}";
                         }
                         else if (paramType == typeof(string))
                         {

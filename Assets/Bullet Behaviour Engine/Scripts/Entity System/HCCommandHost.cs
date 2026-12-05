@@ -2230,6 +2230,7 @@ public class HCCommandHost : MonoBehaviour
         else
         {
             if (value == null) return null;
+
             print(inst.name + ": " + value.GetParamValue().ToString());
 
             return null;
@@ -2835,6 +2836,60 @@ public class HCCommandHost : MonoBehaviour
             inst.spriteRen.flipY = flippedY.GetParamValue();
 
             return null;
+        }
+    }
+
+    public HCCommandHost AwaitSignal(DynamicParam<string> signalName, AwaitSignalNode originalNode, HCEntityInstance inst = null)
+    {
+        // construction
+        if (inst == null)
+        {
+            AddCommandToStack(MethodBase.GetCurrentMethod().Name, signalName, originalNode);
+
+            return this;
+        }
+
+        // runtime
+        else
+        {
+            inst.currentStackTraversal.OnAwaitSignal(signalName.GetParamValue(), originalNode);
+
+            return null;
+        }
+    }
+
+    public enum SignalEmissionMode
+    {
+        All, Parents, Children
+    }
+
+    [HcConstruction]
+    [HCNodeDescription("Emits a signal with the given name.")]
+    [HCPortTooltip("emissionMode", "All will emit the signal to all bullet instances spawned by this graph. Parents will recursively emit the signal upwards to the bullet that spawned this entity, and Children will recursively emit the signal downwards to the bullets spawned by this entity.")]
+    public HCCommandHost EmitSignal(DynamicParam<SignalEmissionMode> emissionMode, DynamicParam<string> signalName, DynamicParam<object> signalData, HCEntityInstance inst = null)
+    {
+        // construction
+        if (inst == null)
+        {
+            AddCommandToStack(MethodBase.GetCurrentMethod().Name, emissionMode, signalName, signalData);
+
+            return this;
+        }
+
+        // runtime
+        else
+        {
+            var emissionModeValue = emissionMode.GetParamValue();
+
+            if (emissionModeValue == SignalEmissionMode.All)
+            {
+                hcManager.EmitUniversalSignal(signalName.GetParamValue(), signalData.GetParamValue());
+            } else
+            {
+                inst.EmitSignal(emissionModeValue, signalName.GetParamValue(), signalData.GetParamValue());
+            }
+
+                return null;
         }
     }
 

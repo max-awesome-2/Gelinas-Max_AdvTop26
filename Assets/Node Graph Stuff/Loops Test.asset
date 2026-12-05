@@ -98,14 +98,6 @@ MonoBehaviour:
     outputFieldName: next
     inputPortIdentifier: 
     outputPortIdentifier: 
-  - _guid: 4afc5136-82d5-44b6-bd37-e26b4203bd7c
-    owner: {fileID: 11400000}
-    inputNodeGUID: 6c584e1b-d785-41eb-a9d9-3ccd8aa5b7bc
-    outputNodeGUID: 1a54b4a1-7c07-455a-8be6-b29410a6536a
-    inputFieldName: condition
-    outputFieldName: result
-    inputPortIdentifier: 
-    outputPortIdentifier: 
   - _guid: 5154e066-a6f7-47b5-a7f3-fe65a72e2c34
     owner: {fileID: 11400000}
     inputNodeGUID: f3e01f16-67b7-43a9-b32f-77635a62908e
@@ -129,8 +121,8 @@ MonoBehaviour:
   serializedParameterList: []
   stickyNotes: []
   nodeInspectorReference: {fileID: 0}
-  position: {x: 84, y: -40, z: 0}
-  scale: {x: 0.65751624, y: 0.65751624, z: 1}
+  position: {x: -1402, y: -477, z: 0}
+  scale: {x: 1.3225, y: 1.3225, z: 1}
   references:
     version: 2
     RefIds:

@@ -2,8 +2,6 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Reflection;
 using UnityEngine;
-using NUnit.Framework;
-
 
 #if UNITY_EDITOR
 using UnityEditor;
@@ -62,6 +60,12 @@ public class HCEntityInstance : Poolable, IUpdateable
         public bool executing = true;
 
         public string branchId;
+
+        /// <summary>
+        /// If this is not null, then this traversal is currently on an AwaitSignal node.
+        /// When it receives the specified signal, it will continue.
+        /// </summary>
+        private SignalTrap activeSignalTrap;
 
         public StackTraversal(int stackIndex, int nextCommandIndex = 0, string branchId = "", bool printStuff = false)
         {
@@ -135,6 +139,32 @@ public class HCEntityInstance : Poolable, IUpdateable
         {
             previousStackIndices.Pop();
             previousStackCommandIndices.Pop();
+        }
+
+        private class SignalTrap
+        {
+            public string awaitedSignal;
+            public AwaitSignalNode originalNode;
+        }
+
+        public void OnAwaitSignal(string signal, AwaitSignalNode originalNode)
+        {
+            nextCommandTimer = Mathf.Infinity;
+            activeSignalTrap = new SignalTrap() { awaitedSignal = signal, originalNode = originalNode };
+        }
+
+        public void OnReceiveSignal(string signal, object signalData)
+        {
+            if (activeSignalTrap != null && activeSignalTrap.awaitedSignal == signal)
+            {
+                // pass signaldata to original node
+                activeSignalTrap.originalNode.signalData = signalData;
+                activeSignalTrap.originalNode.outputPorts.PushDatas();
+
+                // clear signal trap and set next command timer to zero
+                activeSignalTrap = null;
+                nextCommandTimer = 0;
+            }
         }
     }
 
@@ -2024,6 +2054,35 @@ public class HCEntityInstance : Poolable, IUpdateable
         }
     }
 
+    public void ReceiveSignal(HCCommandHost.SignalEmissionMode emissionMode, string signal, object signalData)
+    {
+        EmitSignal(emissionMode, signal, signalData);
+
+        foreach (StackTraversal s in stackTraversals)
+        {
+            s.OnReceiveSignal(signal, signalData);
+        }
+    }
+
+    public void EmitSignal(HCCommandHost.SignalEmissionMode emissionMode, string signal, object signalData)
+    {
+        if (emissionMode == HCCommandHost.SignalEmissionMode.Children)
+        {
+           foreach (HCEntityInstance child in spawnedEntities)
+            {
+                child.ReceiveSignal(emissionMode, signal, signalData);
+            }
+        }
+        else if (emissionMode == HCCommandHost.SignalEmissionMode.Parents)
+        {
+            if (spawnedBy != null)
+            {
+                spawnedBy.ReceiveSignal(emissionMode, signal, signalData);
+            }
+        }
+
+
+    }
 }
 
 public enum DespawnMode

@@ -227,10 +227,13 @@ public static class RuntimeGraphParser
             else
             {
                 // if any previous nodes have calculatedRealtime set to true, set our calculatedRealtime flag to true as well
-                if (prevNodes.Any(node => node is HCLogicNode prevLogicNode && prevLogicNode.calculatedRealtime))
+                // also, if we take input from any HCNodes, automatically set realtime to true
+                if (prevNodes.Any(node => node is HCLogicNode prevLogicNode && prevLogicNode.calculatedRealtime) || prevNodes.Any(node => node is HCNode))
                 {
                     logicNode.calculatedRealtime = true;
                 }
+
+                
             }
 
         }

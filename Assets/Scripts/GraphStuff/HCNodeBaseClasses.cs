@@ -554,6 +554,34 @@ public class LoopNode : HCFlowSplitNode
 
 }
 
+[System.Serializable, NodeMenuItem("Hyperchain/Await Signal")]
+public class AwaitSignalNode : HCFlowNode
+{
+    public override string commandName => "AwaitSignal";
+
+    public override void AddCommand(HCCommandHost manager)
+    {
+        MethodInfo m = GetCommandInfo(out object[] executionParams);
+
+        if (manager == null) return;
+
+        // also pass the node itself as an argument
+        var finalParams = executionParams.ToList();
+        finalParams.Insert(executionParams.Length - 1, this);
+
+        m.Invoke(manager, finalParams.ToArray());
+    }
+
+    [Input(name = "Signal Name", showAsDrawer = true)]
+    public string signalName;
+
+    /// <summary>
+    /// The value of this port is set in HCEntityInstance when the signal is received.
+    /// </summary>
+    [Output(name = "Signal Data", allowMultiple = true)]
+    public object signalData;
+}
+
 #endregion
 
 #region Logic Nodes
@@ -1070,6 +1098,81 @@ public class RandomValueNode : HCLogicNode
 }
 #endregion
 
+#region Casting
+
+[System.Serializable, NodeMenuItem("Logic/Casting/Cast as String")]
+public class CastStringNode : HCLogicNode
+{
+
+    [Input(name = "Value"), ShowAsDrawer]
+    public object value;
+
+    [Output(name = "Casted", allowMultiple = true)]
+    public string converted;
+
+    public override string name => "Cast as String";
+
+    protected override void Process()
+    {
+        converted = (string)value;
+    }
+}
+
+[System.Serializable, NodeMenuItem("Logic/Casting/Cast as Int")]
+public class CastIntNode : HCLogicNode
+{
+
+    [Input(name = "Value"), ShowAsDrawer]
+    public object value;
+
+    [Output(name = "Casted", allowMultiple = true)]
+    public int converted;
+
+    public override string name => "Cast as Int";
+
+    protected override void Process()
+    {
+        converted = (int)value;
+    }
+}
+
+[System.Serializable, NodeMenuItem("Logic/Casting/Cast as Float")]
+public class CastFloatNode : HCLogicNode
+{
+
+    [Input(name = "Value"), ShowAsDrawer]
+    public object value;
+
+    [Output(name = "Casted", allowMultiple = true)]
+    public float converted;
+
+    public override string name => "Cast as Float";
+
+    protected override void Process()
+    {
+        converted = (float)value;
+    }
+}
+
+[System.Serializable, NodeMenuItem("Logic/Casting/Cast as Bool")]
+public class CastBoolNode : HCLogicNode
+{
+
+    [Input(name = "Value"), ShowAsDrawer]
+    public object value;
+
+    [Output(name = "Casted", allowMultiple = true)]
+    public bool converted;
+
+    public override string name => "Cast as Bool";
+
+    protected override void Process()
+    {
+        converted = (bool)value;
+    }
+}
+#endregion
+
 #endregion
 
 #region Getter Nodes
@@ -1394,7 +1497,7 @@ public class BoolNode : HCLogicNode
 public static class HCNodeHelperFunctions
 {
     /// <summary>
-    /// Recursive processing that stops ONLY re-computes realtime branches.
+    /// Recursive processing that ONLY re-computes realtime branches.
     /// </summary>
     /// <param name="node"></param>
     public static void ProcessRecursiveRealtime(HCLogicNode node)
