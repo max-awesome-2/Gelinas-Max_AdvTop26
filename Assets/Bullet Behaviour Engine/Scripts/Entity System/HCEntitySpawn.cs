@@ -188,7 +188,7 @@ public class HCEntitySpawn
     /// <param name="minTime"></param>
     /// <param name="maxTime"></param>
     /// <returns></returns>
-    public HCEntitySpawn Stagger(float staggerTime, float staggerAccel = 0, float minTime = 0, float maxTime = 1)
+    public HCEntitySpawn SetStagger(float staggerTime, float staggerAccel = 0, float minTime = 0, float maxTime = 1)
     {
         baseStaggerTime = staggerTime;
         staggerTimeAccel = staggerAccel;

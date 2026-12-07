@@ -433,12 +433,12 @@ public class FaceTowardsPlayerNode : HCFlowNode
 
 }
 
-[System.Serializable, NodeMenuItem("Hyperchain/SpawnModifiers/Stagger")]
-public class StaggerNode : HCSpawnModifierNode
+[System.Serializable, NodeMenuItem("Hyperchain/SpawnModifiers/SetStagger")]
+public class SetStaggerNode : HCSpawnModifierNode
 {
-	public override string commandName => "Stagger";
+	public override string commandName => "SetStagger";
 
-	public override string name => "Stagger";
+	public override string name => "SetStagger";
 
 	[Input(name = "maxTime", showAsDrawer = true)]
 	public System.Single maxTime = 1f;
