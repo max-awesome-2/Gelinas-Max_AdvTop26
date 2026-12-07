@@ -58,6 +58,8 @@ public class HCEntitySpawn
 
     private float radialSymmetryRadius = 360;
 
+    public SpawnLoopMode loopMode = SpawnLoopMode.Repeat;
+
     public HCEntitySpawn(EntityType entityType, HCCommandHost commandHost, int count, float directionOffset, int stackIndex)
     {
         this.eType = entityType;
@@ -349,6 +351,13 @@ public class HCEntitySpawn
         return this;
     }
 
+    [HcConstruction(HCNodeType.SpawnModifier)]
+    public HCEntitySpawn SetLoopMode(SpawnLoopMode loopMode)
+    {
+        this.loopMode = loopMode;
+        return this;
+    }
+
 }
 
 public enum FuncTimeType
@@ -418,4 +427,9 @@ public enum MirrorSource
 public enum MirrorSpawnMode
 {
     All, OppositeOnly, AllButOpposite
+}
+
+public enum SpawnLoopMode
+{
+    Repeat, Reverse, PingPong
 }

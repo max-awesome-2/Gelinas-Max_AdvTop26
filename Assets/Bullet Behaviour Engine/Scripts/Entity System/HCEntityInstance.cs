@@ -236,11 +236,18 @@ public class HCEntityInstance : Poolable, IUpdateable
         // compounds on top of the entityspawn radius
         public float additionalRadialOffset = 0;
 
+        private bool reversed = false;
+
         public HCEntitySpawnInstance(HCEntitySpawn spawn, HCEntityInstance spawner)
         {
             this.spawn = spawn;
             this.spawner = spawner;
             currentStaggerTime = spawn.baseStaggerTime;
+
+            if (spawn.loopMode == SpawnLoopMode.Reverse)
+            {
+                spawnIndex = spawn.count;
+            }
         }
 
         public void SpawnOne(int spawnIndex)
@@ -264,9 +271,33 @@ public class HCEntityInstance : Poolable, IUpdateable
 
         public void IncSpawnIndex()
         {
-            spawnIndex++;
+            if (spawn.loopMode == SpawnLoopMode.Reverse)
+            {
+                spawnIndex--;
 
-            spawnIndex %= spawn.count;
+                if (spawnIndex < 0)
+                {
+                    spawnIndex = spawn.count - 1;
+                }
+            }
+            else if (spawn.loopMode == SpawnLoopMode.Repeat)
+            {
+                spawnIndex++;
+
+                if (spawnIndex >= spawn.count)
+                {
+                    spawnIndex %= spawn.count;
+                }
+            }
+            else if (spawn.loopMode == SpawnLoopMode.PingPong)
+            {
+                spawnIndex += reversed ? -1 : 1;
+
+                if ((reversed && spawnIndex < 0) || (!reversed && spawnIndex >= spawn.count))
+                {
+                    reversed = !reversed;
+                }
+            }
         }
     }
 
@@ -1688,6 +1719,7 @@ public class HCEntityInstance : Poolable, IUpdateable
     /// <param name="spawnInstance">SpawnInstance to spawn bullets from.</param>
     public void SpawnCountFromInstance(int count, HCEntitySpawnInstance spawnInstance)
     {
+        print("spawning count: " + count);
         if (spawnInstance.spawn.baseStaggerTime > 0 || spawnInstance.spawn.staggerTimeAccel != 0)
         {
             StartCoroutine(SpawnCountCoroutine(count, spawnInstance));
@@ -1712,6 +1744,7 @@ public class HCEntityInstance : Poolable, IUpdateable
     {
         for (int i = 0; i < count; i++)
         {
+            print("spawning: " + i);
             SpawnOne(spawnInstance);
 
             spawnInstance.currentStaggerTime = spawnInstance.spawn.GetUpdatedStaggerTime(spawnInstance.spawnIndex);
