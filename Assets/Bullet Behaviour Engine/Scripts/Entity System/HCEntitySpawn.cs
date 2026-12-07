@@ -199,9 +199,10 @@ public class HCEntitySpawn
     }
 
     [HcConstruction(HCNodeType.SpawnModifier)]
-    public HCEntitySpawn PointAtPlayer(bool p)
+    [HCPortTooltip("facingPlayer", "If true, spawn pattern will be centered on player.")]
+    public HCEntitySpawn SetFacingPlayer(bool facingPlayer = true)
     {
-        pointAtPlayer = p;
+        pointAtPlayer = facingPlayer;
 
         return this;
     }

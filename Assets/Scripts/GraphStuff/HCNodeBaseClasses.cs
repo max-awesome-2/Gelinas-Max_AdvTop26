@@ -772,6 +772,27 @@ public class MultiplyNode : HCLogicNode
     }
 }
 
+[System.Serializable, NodeMenuItem("Logic/Math/Divide")]
+public class DivideNode : HCLogicNode
+{
+
+    [Input(name = "A"), ShowAsDrawer]
+    public float a;
+
+    [Input(name = "B"), ShowAsDrawer]
+    public float b;
+
+    [Output(name = "Result", allowMultiple = true)]
+    public float result;
+
+    public override string name => "Divide";
+
+    protected override void Process()
+    {
+        result = a / b;
+    }
+}
+
 [System.Serializable, NodeMenuItem("Logic/Math/Modulus")]
 public class ModulusNode : HCLogicNode
 {
@@ -966,6 +987,41 @@ public class VectorSubtractNode : HCLogicNode
     protected override void Process()
     {
         result = a - b;
+    }
+}
+
+[HCNodeDescription("Given the central angle, total count of divisions, and desired index, this node outputs the target angle.")]
+[HCPortTooltip("Central Angle", "The central angle of the arc, in degrees. Put 360 for a full circle.")]
+[System.Serializable, NodeMenuItem("Logic/Math/Arc Angle")]
+public class ArcAngleNode : HCLogicNode
+{
+
+    [Input(name = "Central Angle"), ShowAsDrawer]
+    public float centralAngle;
+
+    [Input(name = "Index"), ShowAsDrawer]
+    public int index;
+
+    [Input(name = "Count"), ShowAsDrawer]
+    public int count;
+
+    [Output(name = "Angle", allowMultiple = true)]
+    public float angle;
+
+    public override string name => "Arc Angle";
+
+    protected override void Process()
+    {
+
+        bool fullCircle = Mathf.Abs(centralAngle - 360f) < 0.01f;
+        int copyCount = fullCircle ? count : count - 1;
+        copyCount = Mathf.Max(copyCount, 1);
+        float radialOffsetIncrement = centralAngle / copyCount;
+
+        float arcStartOffset = fullCircle ? 0 : -centralAngle / 2;
+        if (count == 1) arcStartOffset = 0;
+
+        angle = arcStartOffset + radialOffsetIncrement * index;
     }
 }
 

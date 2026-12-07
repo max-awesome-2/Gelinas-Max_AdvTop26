@@ -620,15 +620,16 @@ public class SetRotationModeNode : HCFlowNode
 
 }
 
-[System.Serializable, NodeMenuItem("Hyperchain/SpawnModifiers/PointAtPlayer")]
-public class PointAtPlayerNode : HCSpawnModifierNode
+[System.Serializable, NodeMenuItem("Hyperchain/SpawnModifiers/SetFacingPlayer")]
+[HCPortTooltip("facingPlayer", "If true, spawn pattern will be centered on player.")]
+public class SetFacingPlayerNode : HCSpawnModifierNode
 {
-	public override string commandName => "PointAtPlayer";
+	public override string commandName => "SetFacingPlayer";
 
-	public override string name => "PointAtPlayer";
+	public override string name => "SetFacingPlayer";
 
-	[Input(name = "p", showAsDrawer = true)]
-	public System.Boolean p;
+	[Input(name = "facingPlayer", showAsDrawer = true)]
+	public System.Boolean facingPlayer = true;
 
 }
 
