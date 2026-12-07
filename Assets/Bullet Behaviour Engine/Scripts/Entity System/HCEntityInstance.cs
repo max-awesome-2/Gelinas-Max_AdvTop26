@@ -275,9 +275,9 @@ public class HCEntityInstance : Poolable, IUpdateable
             {
                 spawnIndex--;
 
-                if (spawnIndex < 0)
+                if (spawnIndex <= 0)
                 {
-                    spawnIndex = spawn.count - 1;
+                    spawnIndex = spawn.count;
                 }
             }
             else if (spawn.loopMode == SpawnLoopMode.Repeat)
@@ -293,7 +293,7 @@ public class HCEntityInstance : Poolable, IUpdateable
             {
                 spawnIndex += reversed ? -1 : 1;
 
-                if ((reversed && spawnIndex < 0) || (!reversed && spawnIndex >= spawn.count))
+                if ((reversed && spawnIndex <= 0) || (!reversed && spawnIndex >= spawn.count))
                 {
                     reversed = !reversed;
                 }
@@ -1719,7 +1719,6 @@ public class HCEntityInstance : Poolable, IUpdateable
     /// <param name="spawnInstance">SpawnInstance to spawn bullets from.</param>
     public void SpawnCountFromInstance(int count, HCEntitySpawnInstance spawnInstance)
     {
-        print("spawning count: " + count);
         if (spawnInstance.spawn.baseStaggerTime > 0 || spawnInstance.spawn.staggerTimeAccel != 0)
         {
             StartCoroutine(SpawnCountCoroutine(count, spawnInstance));
@@ -1744,7 +1743,6 @@ public class HCEntityInstance : Poolable, IUpdateable
     {
         for (int i = 0; i < count; i++)
         {
-            print("spawning: " + i);
             SpawnOne(spawnInstance);
 
             spawnInstance.currentStaggerTime = spawnInstance.spawn.GetUpdatedStaggerTime(spawnInstance.spawnIndex);
