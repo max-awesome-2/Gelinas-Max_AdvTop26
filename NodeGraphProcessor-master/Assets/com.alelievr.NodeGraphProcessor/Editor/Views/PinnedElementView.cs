@@ -99,6 +99,19 @@ namespace GraphProcessor
 
             hierarchy.Add(new Resizer(() => onResized?.Invoke()));
 
+            // make it so the window can't cover the toolbar
+            RegisterCallback<MouseMoveEvent>(e =>
+            {
+                Rect r = GetPosition();
+                if (r.position.y < toolbarHeight)
+                {
+                    r.y = toolbarHeight;
+                    SetPosition(r);
+                }
+
+                UpdatePinnedElementPosition();
+            });
+            
             RegisterCallback<DragUpdatedEvent>(e =>
             {
                 e.StopPropagation();
@@ -139,6 +152,13 @@ namespace GraphProcessor
 		protected virtual void Destroy() {}
 
         #region Additional Methods
+        public void SetToolbarHeight(float tb)
+        {
+            toolbarHeight = tb;
+        }
+
+        private float toolbarHeight;
+
         public virtual void DoCleanup()
         {
             if (pinnedElement != null)
@@ -156,6 +176,12 @@ namespace GraphProcessor
         {
 
         }
+
+        public void UpdatePinnedElementPosition()
+        {
+            if (pinnedElement != null) pinnedElement.position = GetPosition();
+        }
         #endregion
     }
 }
+

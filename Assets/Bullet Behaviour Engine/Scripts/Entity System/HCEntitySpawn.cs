@@ -56,6 +56,8 @@ public class HCEntitySpawn
 
     private HCPlayer player;
 
+    private float radialSymmetryRadius = 360;
+
     public HCEntitySpawn(EntityType entityType, HCCommandHost commandHost, int count, float directionOffset, int stackIndex)
     {
         this.eType = entityType;
@@ -72,12 +74,18 @@ public class HCEntitySpawn
 
     public void SpawnOne(int index, HCEntityInstance spawner, float additionalRadialOffset)
     {
-        float radialOffsetIncrement = 360f / radialSymmetryCopyCount;
+        // change copy count based on whether the radial symmetry is a complete circle or just an arc
+        bool fullCircle = Mathf.Abs(radialSymmetryRadius - 360f) < 0.01f;
+        int copyCount = fullCircle ? radialSymmetryCopyCount : radialSymmetryCopyCount - 1;
+        copyCount = Mathf.Max(copyCount, 1);
+        float radialOffsetIncrement = radialSymmetryRadius / copyCount;
+
+        float arcOffset = fullCircle ? 0 : -radialSymmetryRadius / 2;
 
         float playerFacingOffset = pointAtPlayer ? Utilities.VectorToAngle((player.transform.position - spawner.transform.position).normalized) : 0;
 
         // the 'base offset' refers the the angle which will make up the main symmetry axis for any bullets spawned from this spawn
-        float baseOffset = playerFacingOffset + directionOffset + additionalRadialOffset; // TODO: evaluate whether additional radial offset should be included here... i think so?
+        float baseOffset = playerFacingOffset + directionOffset + additionalRadialOffset + arcOffset; // TODO: evaluate whether additional radial offset should be included here... i think so?
 
         Vector3 symmetryAxis = (mirrorSource == MirrorSource.World || mirrorMode == MirrorMode.None) ? Vector3.down : Quaternion.AngleAxis(baseOffset, Vector3.forward) * Vector3.down;
 
@@ -309,9 +317,12 @@ public class HCEntitySpawn
     }
 
     [HcConstruction(HCNodeType.SpawnModifier)]
-    public HCEntitySpawn SetRadialSymmetry(int copies)
+    public HCEntitySpawn SetRadialSymmetry(int copies = 1, float radius = 360)
     {
-        this.radialSymmetryCopyCount = copies;
+        radialSymmetryCopyCount = copies;
+
+        radialSymmetryRadius = radius;
+
         return this;
     }
 
@@ -336,6 +347,7 @@ public class HCEntitySpawn
         playerSafeguard = value;
         return this;
     }
+
 }
 
 public enum FuncTimeType
@@ -361,7 +373,7 @@ public enum FuncTimeType
     SpawnIndexRatioArc
 }
 
-
+/*
 public class EntitySpawnArc : HCEntitySpawn
 {
 
@@ -391,6 +403,7 @@ public class EntitySpawnArc : HCEntitySpawn
     }
 
 }
+*/
 
 public enum MirrorMode {
     None, yAxis, xAxis, bothAxes

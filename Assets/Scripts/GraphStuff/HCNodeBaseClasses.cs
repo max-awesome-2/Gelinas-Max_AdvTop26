@@ -368,8 +368,6 @@ public class HCSpawnModifierNode : HCNode
                 string fieldName = p.fieldName;
                 object value = p.fieldInfo.GetValue(p.fieldOwner);
                 parameters.Add(value);
-
-                //Debug.Log($"\tAdding value {value} for param {fieldName}");
             }
             else
             {
@@ -378,6 +376,11 @@ public class HCSpawnModifierNode : HCNode
         }
 
         return parameters;
+    }
+
+    protected override void Process()
+    {
+        modifier = this;
     }
 }
 
@@ -449,7 +452,7 @@ public class DefineEntitySpawn : HCFlowSplitNode
     /// This port can accept any number of connections from HCSpawnModifierNodes.
     /// </summary>
     [MultiEdgeInput("Spawn Modifiers")]
-    public HCSpawnModifierNode modifiers;
+    public HCSpawnModifierNode[] modifiers;
 
     [Input(name = "Direction Offset"), ShowAsDrawer]
     public float directionOffset;

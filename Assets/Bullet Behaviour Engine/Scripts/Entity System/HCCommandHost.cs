@@ -396,6 +396,7 @@ public class HCCommandHost : MonoBehaviour
         }
     }
 
+    /*
     public HCEntitySpawn CreateNewSpawnArc_DOUBLE_INDENT(DynamicParam<EntityType> entityType, DynamicParam<string> id, int count, float directionOffset, float arcSizeDegs, float spawnDistance)
     {
         AddCommandToStack("LoadSpawn", id);
@@ -427,7 +428,7 @@ public class HCCommandHost : MonoBehaviour
 
         return e;
     }
-
+    */
 
     #endregion
 

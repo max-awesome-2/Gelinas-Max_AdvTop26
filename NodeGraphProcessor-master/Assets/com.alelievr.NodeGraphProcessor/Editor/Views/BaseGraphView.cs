@@ -1396,10 +1396,15 @@ namespace GraphProcessor
                 view = Activator.CreateInstance(type) as PinnedElementView;
                 if (view == null)
                     return;
+
                 pinnedElements[type] = view;
                 view.InitializeGraphView(elem, this);
             }
             view = pinnedElements[type];
+
+            // I ADDED THIS so that pinnedelementview can clamp its own movement so it can't be dragged over the toolbar
+            view.SetToolbarHeight(toolbarHeight);
+            //
 
             if (!Contains(view))
                 Add(view);
@@ -1519,6 +1524,9 @@ namespace GraphProcessor
         #endregion
 
         #region Additional Methods
+
+        public float toolbarHeight = 0;
+
         /// <summary>
         /// Called when the parent view is closed. Any cleanup should be handled here.
         /// </summary>
@@ -1536,6 +1544,60 @@ namespace GraphProcessor
             pinnedElements.TryGetValue(type, out view);
 
             return view;
+        }
+
+        public void OnWindowResized(Rect windowRect)
+        {
+            // clamp all pinned elements within the bounds of the window
+            foreach (var key in pinnedElements.Keys)
+            {
+                var elmnt = pinnedElements[key];
+
+                var rect = elmnt.GetPosition();
+
+                // clamp to window bounds
+
+                float newX = rect.position.x, newY = rect.position.y, newWidth = rect.width, newHeight = rect.height;
+
+                // step 1: move position x and y to keep bounds within right / bottom edges of window
+                if (rect.position.x + rect.width > windowRect.width)
+                {
+                    float overflow = (rect.position.x + rect.width) - windowRect.width;
+
+                    newX -= overflow;
+
+                }
+                if (rect.position.y + rect.height > windowRect.height)
+                {
+                    float overflow = (rect.position.y + rect.height) - windowRect.height;
+
+                    newY -= overflow;
+                }
+                
+                // step 2: if newX or newY are negative, move them back to zero
+                if (newX < 0)
+                {
+                    newX = 0;
+                }
+                if (newY < toolbarHeight)
+                {
+                    newY = toolbarHeight;
+                }
+
+                // step 3: if newwidth or newheight are bigger than the screen, clamp them
+                if (newWidth > windowRect.width)
+                {
+                    newWidth = windowRect.width;
+                }
+                if (newHeight > windowRect.height - toolbarHeight)
+                {
+                    newHeight = windowRect.height - toolbarHeight;
+                }
+
+                rect.Set(newX, newY, newWidth, newHeight);
+                elmnt.SetPosition(rect);
+                elmnt.UpdatePinnedElementPosition();
+            }
         }
         #endregion
     }

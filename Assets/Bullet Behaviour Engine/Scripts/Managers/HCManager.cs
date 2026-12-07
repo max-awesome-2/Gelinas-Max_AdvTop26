@@ -78,7 +78,6 @@ public class HCManager : MonoBehaviour
 
     public void RestartGame(bool resetPlayer = true)
     {
-        print("RESTARTING GAME");
         LevelCleanup();
         spawner.OnGameReset();
         StartLevel(resetPlayer);

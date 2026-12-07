@@ -9,6 +9,7 @@ using static Codice.CM.WorkspaceServer.WorkspaceTreeDataStore;
 // Code taken from https://github.com/alelievr/NodeGraphProcessor/wiki/Graph-Window-API
 public class HCGraphWindow : BaseGraphWindow
 {
+    public static float TOOLBAR_HEIGHT_PIXELS = 22;
 
     private bool unloadedFlag = false;
 
@@ -53,7 +54,7 @@ public class HCGraphWindow : BaseGraphWindow
     /// Registers keyup / keydown callbacks to this window. Events are passed down to the PinnedPreview.
     /// </summary>
     /// <param name="graphWindow"></param>
-    private static void RegisterKeypressCallbacks(HCGraphWindow graphWindow)
+    private static void RegisterCallbacks(HCGraphWindow graphWindow)
     {
         // https://discussions.unity.com/t/listen-to-keyboard-events-on-editorwindow/139180
         graphWindow.rootVisualElement.RegisterCallback<KeyDownEvent>(evt =>
@@ -72,6 +73,11 @@ public class HCGraphWindow : BaseGraphWindow
             {
                 graphWindow.toolbarViewRef.OnKeyUp(evt);
             }
+        });
+
+        graphWindow.rootVisualElement.RegisterCallback<GeometryChangedEvent>(evt =>
+        {
+            graphWindow.graphView.OnWindowResized(evt.newRect);
         });
     }
 
@@ -101,7 +107,7 @@ public class HCGraphWindow : BaseGraphWindow
 
     protected override void InitializeWindow(BaseGraph graph)
     {
-        RegisterKeypressCallbacks(this);
+        RegisterCallbacks(this);
 
         // Set the window title
         titleContent = new GUIContent(graph.name);
@@ -109,6 +115,8 @@ public class HCGraphWindow : BaseGraphWindow
         // add custom toolbar view
        
         graphView = new HCGraphToolbarGraphView(this); // not sure what the role of a custom toolbar graph view might be as it's empty in the example
+        graphView.toolbarHeight = TOOLBAR_HEIGHT_PIXELS;
+
         toolbarViewRef = new HCGraphToolbarView(graphView);
         graphView.Add(toolbarViewRef);
 
