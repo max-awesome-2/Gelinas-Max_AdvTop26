@@ -352,6 +352,10 @@ public class HCSpawnModifierNode : HCNode
 
     public override List<object> GetParameters()
     {
+
+        // update realtiminess?
+        HCNodeHelperFunctions.ProcessRecursiveRealtime(this);
+
         List<object> parameters = new List<object>();
 
         NodePort[] ports = GetAllPorts().ToArray();
@@ -519,6 +523,80 @@ public class DefineEntitySpawn : HCFlowSplitNode
 
         // INSERT the modification action at index 1
         parameters.Insert(1, spawnModificationAction);
+
+        return parameters;
+    }
+
+}
+
+[System.Serializable, NodeMenuItem("Hyperchain/Modify Loaded Spawn")]
+public class ModifyLoadedSpawnNode : HCFlowNode
+{
+    public override Color color => Color.lawnGreen;
+
+    public override string name => "Modify Loaded Spawn";
+
+    public override string commandName => "ModifyLoadedSpawn";
+
+    /// <summary>
+    /// This port can accept any number of connections from HCSpawnModifierNodes.
+    /// </summary>
+    [MultiEdgeInput("Spawn Modifiers")]
+    public HCSpawnModifierNode[] modifiers;
+
+    public override List<object> GetParameters()
+    {
+        List<object> parameters = new List<object>();
+
+        NodePort[] ports = GetAllPorts().ToArray();
+
+        #region Construct Spawn Modifier Action
+        // call all our spawn modifiers on the returned spawn descriptor object
+        var modifierPort = GetPort("modifiers", null);
+
+        var edges = modifierPort.GetEdges();
+
+        // this action will be saved and used to modify the entitySpawn created in CreateNewSpawn
+        Action<HCEntitySpawn> spawnModificationAction = entitySpawn =>
+        {
+            foreach (var edge in edges)
+            {
+                // only HCSpawnModifierNodes can connect to that port, so we can safely cast
+                HCSpawnModifierNode modifierNode = (HCSpawnModifierNode)edge.outputNode;
+
+                // get the method represented by the node
+                MethodInfo modifierMethod = typeof(HCEntitySpawn).GetMethod(modifierNode.commandName);
+                List<object> modifierParemeters = modifierNode.GetParameters();
+                modifierMethod.Invoke(entitySpawn, modifierParemeters.ToArray());
+            }
+        };
+        #endregion
+
+        
+        // it should be safe to loop to the second last port since the last one will always be the flow output
+        for (int i = 0; i < ports.Length - 1; i++)
+        {
+            var p = ports[i];
+            var nextPort = ports[i + 1];
+
+            // assuming one connected node - TODO, handle the SpawnModifiers port (which can take multiple inputs)
+            if (p.IsInput && nextPort.IsInput)
+            {
+                string fieldName = p.fieldName;
+                if (fieldName == "modifiers") continue; // skip the modifiers input here
+                object value = p.fieldInfo.GetValue(p.fieldOwner);
+                parameters.Add(value);
+                //Debug.Log($"\tAdding value {value} for param {fieldName}");
+            }
+            else
+            {
+                // if the next port is the output, then break, because that must mean this port is our prev flow node and we don't want to add that as an argument
+                break;
+            }
+        }
+        
+
+        parameters.Add(spawnModificationAction);
 
         return parameters;
     }
@@ -1510,6 +1588,25 @@ public static class HCNodeHelperFunctions
         {
             return;
         }
+
+        // recursively process all nodes leading up, so that math nodes and such can get their correct values
+        var prevNodes = node.GetInputNodes().ToList();
+
+        foreach (BaseNode n in prevNodes)
+        {
+            if (n is HCLogicNode logicNode)
+            {
+                ProcessRecursiveRealtime(logicNode);
+            }
+        }
+
+        // once all previous nodes are processed, process this node
+        node.OnProcess();
+
+    }
+
+    public static void ProcessRecursiveRealtime(HCNode node)
+    {
 
         // recursively process all nodes leading up, so that math nodes and such can get their correct values
         var prevNodes = node.GetInputNodes().ToList();

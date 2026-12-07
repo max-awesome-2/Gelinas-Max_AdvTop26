@@ -81,6 +81,7 @@ public class HCEntitySpawn
         float radialOffsetIncrement = radialSymmetryRadius / copyCount;
 
         float arcOffset = fullCircle ? 0 : -radialSymmetryRadius / 2;
+        if (radialSymmetryCopyCount == 1) arcOffset = 0;
 
         float playerFacingOffset = pointAtPlayer ? Utilities.VectorToAngle((player.transform.position - spawner.transform.position).normalized) : 0;
 

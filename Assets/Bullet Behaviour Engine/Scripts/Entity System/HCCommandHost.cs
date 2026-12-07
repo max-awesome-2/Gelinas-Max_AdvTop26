@@ -370,6 +370,32 @@ public class HCCommandHost : MonoBehaviour
         return this;
     }
 
+    public HCCommandHost ModifyLoadedSpawn(System.Action<HCEntitySpawn> modificationAction, HCEntityInstance inst = null)
+    {
+        if (inst == null)
+        {
+            AddCommandToStack(MethodBase.GetCurrentMethod().Name + "_RUNTIME", modificationAction);
+        }
+
+        return this;
+    }
+
+    public HCCommandHost ModifyLoadedSpawn_RUNTIME(System.Action<HCEntitySpawn> modificationAction, HCEntityInstance inst = null)
+    {
+        if (inst != null)
+        {
+            if (inst.activeSpawnInstance != null)
+            {
+                modificationAction(inst.activeSpawnInstance.spawn);
+            } else
+            {
+                Debug.LogError("ModifyLoadedSpawn called with no loaded spawn!");
+            }
+        }
+
+        return this;
+    }
+
     private void CreateEntitySpawn(EntityType eType, int countVal, float directionOffsetVal, int newStackIndex, System.Action<HCEntitySpawn> modificationAction, string idVal)
     {
         HCEntitySpawn e = new HCEntitySpawn(eType, this, countVal, directionOffsetVal, newStackIndex);
@@ -1634,6 +1660,7 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
+    [HCDefaultParamValue("count", 1)]
     public HCCommandHost SpawnCount(DynamicParam<int> count, HCEntityInstance inst = null)
     {
 
@@ -2893,6 +2920,7 @@ public class HCCommandHost : MonoBehaviour
                 return null;
         }
     }
+
 
     #endregion
 
