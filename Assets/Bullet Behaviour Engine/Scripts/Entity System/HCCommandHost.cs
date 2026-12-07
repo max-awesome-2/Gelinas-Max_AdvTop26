@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using System.Reflection;
 using Unity.VisualScripting;
-using UnityEditorInternal.Profiling.Memory.Experimental.FileFormat;
 using UnityEngine;
 using static HCEntityInstance;
 
@@ -491,7 +490,7 @@ public class HCCommandHost : MonoBehaviour
     /// Spawn a single entity. This is mostly a shorthand command - if you're spawning more than one bullet, you should use CreateNewSpawn. 
     /// </summary>
     [HcConstruction(HCNodeType.FlowSplit)]
-    public HCCommandHost SpawnOne(EntityType entityType = EntityType.Circle, HCEntityInstance inst = null)
+    public HCCommandHost SpawnEntity(EntityType entityType = EntityType.Circle, HCEntityInstance inst = null)
     {
         // construction
         if (inst == null)
@@ -500,7 +499,7 @@ public class HCCommandHost : MonoBehaviour
             int newStackIndex = AddNewStack();
 
             // pass the new stack index along with other params
-            AddCommandToStack(MethodBase.GetCurrentMethod().Name + "_RUNTIME", entityType, newStackIndex);
+            AddCommandToStack(nameof(SpawnEntity_RUNTIME), entityType, newStackIndex);
 
             GoToStackMeta(newStackIndex);
 
@@ -517,7 +516,7 @@ public class HCCommandHost : MonoBehaviour
     /// <param name="in_newStackIndex"></param>
     /// <param name="inst"></param>
     /// <returns></returns>
-    public HCCommandHost SpawnOne_RUNTIME(EntityType eType = EntityType.Circle, int in_newStackIndex = 0, HCEntityInstance inst = null)
+    public HCCommandHost SpawnEntity_RUNTIME(EntityType eType = EntityType.Circle, int in_newStackIndex = 0, HCEntityInstance inst = null)
     {
         if (inst != null)
         {

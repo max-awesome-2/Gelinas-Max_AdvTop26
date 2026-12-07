@@ -1230,12 +1230,12 @@ public class FaceAwayFromParentNode : HCFlowNode
 
 }
 
-[System.Serializable, NodeMenuItem("Hyperchain/SpawnOne")]
-public class SpawnOneNode : HCFlowSplitNode
+[System.Serializable, NodeMenuItem("Hyperchain/SpawnEntity")]
+public class SpawnEntityNode : HCFlowSplitNode
 {
-	public override string commandName => "SpawnOne";
+	public override string commandName => "SpawnEntity";
 
-	public override string name => "SpawnOne";
+	public override string name => "SpawnEntity";
 
 	[Input(name = "entityType", showAsDrawer = true)]
 	public EntityType entityType = EntityType.Circle;
