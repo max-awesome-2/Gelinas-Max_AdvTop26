@@ -33,7 +33,7 @@ public class HCManager : MonoBehaviour
     public HCCommandHost activeCommandHost;
 
     // the base instance that is executing all the base level stuff for the entity manager
-    private HCEntityInstance parentInstance;
+    private HCEntityInstance rootInstance;
 
     [SerializeField] bool enableDebugHotkeys = true;
 
@@ -119,10 +119,11 @@ public class HCManager : MonoBehaviour
         RuntimeGraphParser.ProcessGraph(graphToParse, activeCommandHost);
 
         // spawn a host entity for the entity manager
-        parentInstance = SpawnEntity();
-        parentInstance.gameObject.name = "PARENT INSTANCE";
-        parentInstance.InitEntity(activeCommandHost, 0, 0, 0);
-        parentInstance.AddTag(SPAWNER_TAG);
+        rootInstance = SpawnEntity();
+        activeCommandHost.SetRootInstance(rootInstance);
+        rootInstance.gameObject.name = "ROOT INSTANCE";
+        rootInstance.InitEntity(activeCommandHost, 0, 0, 0);
+        rootInstance.AddTag(SPAWNER_TAG);
 
         if (resetPlayer)
         {
@@ -154,9 +155,9 @@ public class HCManager : MonoBehaviour
                     Debug.LogError("No active entity manager exists!");
                 }
 
-                if (parentInstance != null)
+                if (rootInstance != null)
                 {
-                    parentInstance.PrintStackInfo();
+                    rootInstance.PrintStackInfo();
                 } else
                 {
                     Debug.LogError("No parent instance exists!");

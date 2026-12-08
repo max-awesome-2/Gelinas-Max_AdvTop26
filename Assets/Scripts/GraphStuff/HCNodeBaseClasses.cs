@@ -1128,6 +1128,48 @@ public class EqualsNode : HCLogicNode
     }
 }
 
+[System.Serializable, NodeMenuItem("Logic/Boolean/Greater Than")]
+public class GreaterThanNode : HCLogicNode
+{
+
+    [Input(name = "A"), ShowAsDrawer]
+    public float a;
+
+    [Input(name = "B"), ShowAsDrawer]
+    public float b;
+
+    [Output(name = "Result", allowMultiple = true)]
+    public bool result;
+
+    public override string name => "Greater Than";
+
+    protected override void Process()
+    {
+        result = a > b;
+    }
+}
+
+[System.Serializable, NodeMenuItem("Logic/Boolean/Less Than")]
+public class LessThanNode : HCLogicNode
+{
+
+    [Input(name = "A"), ShowAsDrawer]
+    public float a;
+
+    [Input(name = "B"), ShowAsDrawer]
+    public float b;
+
+    [Output(name = "Result", allowMultiple = true)]
+    public bool result;
+
+    public override string name => "Less Than";
+
+    protected override void Process()
+    {
+        result = a < b;
+    }
+}
+
 [System.Serializable, NodeMenuItem("Logic/Boolean/Boolean AND")]
 public class AndNode : HCLogicNode
 {
@@ -1615,10 +1657,10 @@ public class StringNode : HCLogicNode
 public class BoolNode : HCLogicNode
 {
     [Output(name = " ", allowMultiple = true)]
-    public string value;
+    public bool value;
 
     [Input(name = " "), ShowAsDrawer]
-    public string inValue;
+    public bool inValue;
 
 
     public override string name => "Bool Constant";

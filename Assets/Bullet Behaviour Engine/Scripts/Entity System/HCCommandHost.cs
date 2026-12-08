@@ -42,6 +42,11 @@ public class HCCommandHost : MonoBehaviour
     public HCEntityInstance activeEntityInstance;
 
     /// <summary>
+    /// The root instance. This is used as a reference for the game time.
+    /// </summary>
+    public HCEntityInstance rootInstance;
+
+    /// <summary>
     /// A reference to this guy is also necessary for calculating binding time.
     /// </summary>
     public HCEntityInstance.BindingInstance activeBindingInstance;
@@ -2916,10 +2921,32 @@ public class HCCommandHost : MonoBehaviour
                 inst.EmitSignal(emissionModeValue, signalName.GetParamValue(), signalData.GetParamValue());
             }
 
-                return null;
+            return null;
         }
     }
 
+    [HcConstruction]
+    [HCNodeDescription("This node waits until the given condition is true before proceeding.")]
+    [HCDefaultParamValue("checkInterval", 0.1f)]
+    [HCPortTooltip("checkInterval", "The interval (in seconds) on which the condition will be checked. A lower number will be more responsive, but harder on the processor.")]
+    public HCCommandHost AwaitCondition(DynamicParam<bool> condition, DynamicParam<float> checkInterval, HCEntityInstance inst = null)
+    {
+        // construction
+        if (inst == null)
+        {
+            AddCommandToStack(MethodBase.GetCurrentMethod().Name, condition, checkInterval);
+
+            return this;
+        }
+
+        // runtime
+        else
+        {
+            inst.currentStackTraversal.OnAwaitCondition(condition, checkInterval.GetParamValue());
+
+            return null;
+        }
+    }
 
     #endregion
 
@@ -2941,8 +2968,7 @@ public class HCCommandHost : MonoBehaviour
         }
         else
         {
-            // TODO: if this is a preview instance, return editor time instead of time.time
-            return Time.time;
+            return rootInstance.timeSinceSpawn;
         }
     }
 
@@ -2962,6 +2988,11 @@ public class HCCommandHost : MonoBehaviour
     public void ClearActiveEntityInstance()
     {
         activeEntityInstance = null;
+    }
+
+    public void SetRootInstance(HCEntityInstance instance)
+    {
+        rootInstance = instance;
     }
 
     /// <summary>
