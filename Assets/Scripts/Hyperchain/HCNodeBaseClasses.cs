@@ -1032,10 +1032,10 @@ public class ArcAngleNode : HCLogicNode
 public class Vector2Node : HCLogicNode
 {
 
-    [Input(name = "x"), ShowAsDrawer]
+    [Input(name = "X"), ShowAsDrawer]
     public float x;
 
-    [Input(name = "y"), ShowAsDrawer]
+    [Input(name = "Y"), ShowAsDrawer]
     public float y;
 
     [Output(name = "Vector", allowMultiple = true)]
@@ -1046,6 +1046,28 @@ public class Vector2Node : HCLogicNode
     protected override void Process()
     {
         vector = new Vector2(x, y);
+    }
+}
+
+[System.Serializable, NodeMenuItem("Constants/Split Vector2")]
+public class SplitVector2Node : HCLogicNode
+{
+
+    [Output(name = "X", allowMultiple = true)]
+    public float x;
+
+    [Output(name = "Y", allowMultiple = true)]
+    public float y;
+
+    [Input(name = "Vector"), ShowAsDrawer]
+    public Vector2 vector;
+
+    public override string name => "Vector";
+
+    protected override void Process()
+    {
+        x = vector.x;
+        y = vector.y;
     }
 }
 
@@ -1560,6 +1582,26 @@ public class GetBoolVariableNode : HCLogicNode
     }
 }
 
+[System.Serializable, NodeMenuItem("Logic/Getters/Get Time Since Spawn")]
+public class GetTimeSinceSpawnNode : HCLogicNode
+{
+    [Output(name = "Time Since Spawn", allowMultiple = true)]
+    public float timeSinceSpawn;
+
+    public override string name => "Get Time Since Spawn";
+
+    public override bool realtime => true;
+
+    protected override void Process()
+    {
+        if (HCCommandHost.activeCommandHost != null)
+        {
+            timeSinceSpawn = HCCommandHost.activeCommandHost.activeEntityInstance.timeSinceSpawn;
+        }
+
+    }
+
+}
 
 #endregion
 

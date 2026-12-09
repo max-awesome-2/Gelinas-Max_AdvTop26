@@ -14,17 +14,35 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HCGraph
   serializedNodes: []
   nodes:
-  - rid: 5363776346615185494
-  edges: []
+  - rid: 5363776346615185498
+  - rid: 5363776347895496704
+  - rid: 5363776347895496705
+  edges:
+  - _guid: ee243f20-8ac4-44b2-a750-f53fa77c2da4
+    owner: {fileID: 11400000}
+    inputNodeGUID: 6281cb4d-7eec-4466-bb81-572afef181c1
+    outputNodeGUID: 83edc3d4-39b8-4c30-9b0b-fe61f30c08bb
+    inputFieldName: prev
+    outputFieldName: flowStart
+    inputPortIdentifier: 
+    outputPortIdentifier: 
+  - _guid: 56e135b4-d97f-4481-8608-8d3923fc2676
+    owner: {fileID: 11400000}
+    inputNodeGUID: ef670121-b3c5-4542-8123-82669df96417
+    outputNodeGUID: 6281cb4d-7eec-4466-bb81-572afef181c1
+    inputFieldName: prev
+    outputFieldName: newFlow
+    inputPortIdentifier: 
+    outputPortIdentifier: 
   groups: []
   stackNodes: []
   pinnedElements:
   - position:
       serializedVersion: 2
-      x: 0
+      x: 442
       y: 22
-      width: 150
-      height: 200
+      width: 673
+      height: 540
     opened: 1
     editorType:
       serializedType: PinnedPreviewView, Assembly-CSharp-Editor, Version=0.0.0.0,
@@ -33,21 +51,21 @@ MonoBehaviour:
   serializedParameterList: []
   stickyNotes: []
   nodeInspectorReference: {fileID: 0}
-  position: {x: -16, y: 0, z: 0}
-  scale: {x: 1, y: 1, z: 1}
+  position: {x: 420, y: 62, z: 0}
+  scale: {x: 1.3225, y: 1.3225, z: 1}
   references:
     version: 2
     RefIds:
-    - rid: 5363776346615185494
+    - rid: 5363776346615185498
       type: {class: HCStartNode, ns: , asm: Assembly-CSharp}
       data:
         nodeCustomName: 
-        _guid: c537c310-f03b-4c28-87a5-a7b72edb2e77
+        _guid: 83edc3d4-39b8-4c30-9b0b-fe61f30c08bb
         computeOrder: 0
         position:
           serializedVersion: 2
-          x: 218
-          y: 225
+          x: -138.44418
+          y: 230.85422
           width: 94
           height: 75
         initialPosition:
@@ -60,3 +78,49 @@ MonoBehaviour:
         debug: 0
         nodeLock: 0
         processed: 0
+    - rid: 5363776347895496704
+      type: {class: SpawnEntityNode, ns: , asm: Assembly-CSharp}
+      data:
+        nodeCustomName: 
+        _guid: 6281cb4d-7eec-4466-bb81-572afef181c1
+        computeOrder: 1
+        position:
+          serializedVersion: 2
+          x: 65.34249
+          y: 214.49544
+          width: 153
+          height: 136
+        initialPosition:
+          serializedVersion: 2
+          x: 65.75163
+          y: 297.85486
+          width: 100
+          height: 100
+        expanded: 0
+        debug: 0
+        nodeLock: 0
+        processed: 0
+        entityType: 0
+    - rid: 5363776347895496705
+      type: {class: MakeKillableNode, ns: , asm: Assembly-CSharp}
+      data:
+        nodeCustomName: 
+        _guid: ef670121-b3c5-4542-8123-82669df96417
+        computeOrder: 2
+        position:
+          serializedVersion: 2
+          x: 232.49336
+          y: 397.3875
+          width: 122
+          height: 99
+        initialPosition:
+          serializedVersion: 2
+          x: 141.39886
+          y: 441.58792
+          width: 100
+          height: 100
+        expanded: 0
+        debug: 0
+        nodeLock: 0
+        processed: 0
+        hp: 20
