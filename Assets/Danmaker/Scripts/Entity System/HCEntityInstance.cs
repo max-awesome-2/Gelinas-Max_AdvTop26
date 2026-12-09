@@ -67,12 +67,6 @@ public class HCEntityInstance : Poolable, IUpdateable
         /// </summary>
         private SignalTrap activeSignalTrap;
 
-        /// <summary>
-        /// If these are not null, then this traversal is currently on an AwaitCondition node.
-        /// When the specified trapCondition evaluates to true, it will continue.
-        /// </summary>
-        private ConditionTrap activeConditionTrap;
-
         public StackTraversal(int stackIndex, int nextCommandIndex = 0, string branchId = "", bool printStuff = false)
         {
             this.stackIndex = stackIndex;
@@ -153,28 +147,10 @@ public class HCEntityInstance : Poolable, IUpdateable
             public AwaitSignalNode originalNode;
         }
 
-        private class ConditionTrap
-        {
-            public DynamicParam<bool> trapCondition;
-            public float lastCheckTime;
-            public float checkInterval;
-        }
-
         public void OnAwaitSignal(string signal, AwaitSignalNode originalNode)
         {
             nextCommandTimer = Mathf.Infinity;
             activeSignalTrap = new SignalTrap() { awaitedSignal = signal, originalNode = originalNode };
-        }
-
-        public void OnAwaitCondition(DynamicParam<bool> condition, float checkInterval)
-        {
-            if (!condition.GetParamValue())
-            {
-                nextCommandTimer = Mathf.Infinity;
-
-                activeConditionTrap = new ConditionTrap() { trapCondition = condition, lastCheckTime = t, checkInterval = checkInterval };
-            }
-           
         }
 
         public void OnReceiveSignal(string signal, object signalData)
@@ -189,28 +165,6 @@ public class HCEntityInstance : Poolable, IUpdateable
                 activeSignalTrap = null;
                 nextCommandTimer = 0;
             }
-        }
-
-        public bool CheckConditionTrap()
-        {
-            if (activeConditionTrap == null) return true;
-
-            if (t > activeConditionTrap.lastCheckTime + activeConditionTrap.checkInterval)
-            {
-                activeConditionTrap.lastCheckTime = t;
-                
-                bool condition = activeConditionTrap.trapCondition.GetParamValue();
-
-                if (condition)
-                {
-                    activeConditionTrap = null;
-                    nextCommandTimer = t;
-                }
-
-                return condition;
-            }
-
-            return false;
         }
     }
 
@@ -282,18 +236,11 @@ public class HCEntityInstance : Poolable, IUpdateable
         // compounds on top of the entityspawn radius
         public float additionalRadialOffset = 0;
 
-        private bool reversed = false;
-
         public HCEntitySpawnInstance(HCEntitySpawn spawn, HCEntityInstance spawner)
         {
             this.spawn = spawn;
             this.spawner = spawner;
             currentStaggerTime = spawn.baseStaggerTime;
-
-            if (spawn.loopMode == SpawnLoopMode.Reverse)
-            {
-                spawnIndex = spawn.count;
-            }
         }
 
         public void SpawnOne(int spawnIndex)
@@ -317,33 +264,9 @@ public class HCEntityInstance : Poolable, IUpdateable
 
         public void IncSpawnIndex()
         {
-            if (spawn.loopMode == SpawnLoopMode.Reverse)
-            {
-                spawnIndex--;
+            spawnIndex++;
 
-                if (spawnIndex <= 0)
-                {
-                    spawnIndex = spawn.count;
-                }
-            }
-            else if (spawn.loopMode == SpawnLoopMode.Repeat)
-            {
-                spawnIndex++;
-
-                if (spawnIndex >= spawn.count)
-                {
-                    spawnIndex %= spawn.count;
-                }
-            }
-            else if (spawn.loopMode == SpawnLoopMode.PingPong)
-            {
-                spawnIndex += reversed ? -1 : 1;
-
-                if ((reversed && spawnIndex <= 0) || (!reversed && spawnIndex >= spawn.count))
-                {
-                    reversed = !reversed;
-                }
-            }
+            spawnIndex %= spawn.count;
         }
     }
 
@@ -895,7 +818,6 @@ public class HCEntityInstance : Poolable, IUpdateable
     public void UpdateTraversals(bool timeOnly = false)
     {
         StackTraversal t;
-
         for (int i = stackTraversals.Count - 1; i >= 0; i--)
         {
             // this can happen if StopParallels is called on a parallel, and then the flow branch ends in the same frame.
@@ -908,9 +830,6 @@ public class HCEntityInstance : Poolable, IUpdateable
 
             // if timeOnly is true, don't execute - just increment the time variable
             if (timeOnly) continue;
-
-            // check condition trap
-            t.CheckConditionTrap();
 
             // once command timer is done:
             if (t.t > t.nextCommandTimer)
@@ -1035,15 +954,11 @@ public class HCEntityInstance : Poolable, IUpdateable
     /// </summary>
     public static void ExecuteUntilWait(StackTraversal t, HCCommandHost commandHost, List<StackTraversal> stackTraversals, HCEntityInstance inst, out StackTraversal currentStackTraversal, int indexInStacksList)
     {
-        currentStackTraversal = t;
 
         // inform the manager that we're starting execution
         commandHost.SetActiveEntityInstance(inst);
 
-        if (t.printStuff)
-        {
-            print($"traversal index {indexInStacksList} commencing execution");
-        }
+        currentStackTraversal = t;
 
         BehaviourCommand nextComm = commandHost.GetCommand(t.nextCommandIndex, t.stackIndex);
 
@@ -1051,15 +966,11 @@ public class HCEntityInstance : Poolable, IUpdateable
 
         while (!(t.nextCommandTimer > t.t) && nextComm != null && !t.cancelled)
         {
-
             if (t.printStuff)
             {
-
-                print($"traversal index {indexInStacksList}: nextCommandIndex: {t.nextCommandIndex} (stackindex {t.stackIndex})");
+                print($"nextCommandIndex: {t.nextCommandIndex} (stackindex {t.stackIndex})");
             }
-
-            currentStackTraversal = t;
-
+            
             commandHost.SetActiveEntityInstance(inst);
             nextComm = commandHost.GetCommand(t.nextCommandIndex, t.stackIndex);
 
@@ -2169,8 +2080,13 @@ public class HCEntityInstance : Poolable, IUpdateable
                 spawnedBy.ReceiveSignal(emissionMode, signal, signalData);
             }
         }
+    }
 
+    public void SetBasePosition(Vector3 newPos) {
+        basePosition = newPos;
 
+        ComputePosition();
+        
     }
 }
 
