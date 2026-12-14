@@ -91,15 +91,15 @@ public class PlayerController : HCPlayer
 
         // define stack for basic player shot definition (so we don't have to repeat this a bunch of times later)
         shotManager
-        .CreateNewStack()
-            .SetStackIdentifer("player_shot_definition_basic")
+        .CreateNewSublist()
+            .SetSublistIdentifier("player_shot_definition_basic")
             .SetBombImmune(true)
             .SetIsPlayerProjectile(true)
             .SetDamage(1)
             .SetMovementDirection(180)
             .SetSpeed(20)
             .SetSize(0.25f)
-            .GotoPrevStack()
+            .GotoPrevList()
         ;
 
 
@@ -111,8 +111,8 @@ public class PlayerController : HCPlayer
 
         // define power tier 0 shot pattern
         shotManager
-        .CreateNewStack()
-            .SetStackIdentifer(ConstructPowerTierStackIdentifier(0)) // this line is what identifies the stack as a given tier's shot pattern
+        .CreateNewSublist()
+            .SetSublistIdentifier(ConstructPowerTierStackIdentifier(0)) // this line is what identifies the stack as a given tier's shot pattern
             .CreateNewSpawnAdvance(EntityType.Circle, entitySpawn =>
             {
                 entitySpawn.BindSpawnPositionToFunction((float val) =>
@@ -137,8 +137,8 @@ public class PlayerController : HCPlayer
 
         // define power tier 1 shot pattern
         shotManager
-        .CreateNewStack()
-            .SetStackIdentifer(ConstructPowerTierStackIdentifier(1))
+        .CreateNewSublist()
+            .SetSublistIdentifier(ConstructPowerTierStackIdentifier(1))
             .CreateNewSpawnAdvance(EntityType.Circle, e =>
             {
                 e.BindSpawnPositionToFunction((float val) =>
@@ -162,9 +162,9 @@ public class PlayerController : HCPlayer
 
         // bomb stack
         shotManager
-            .CreateNewStack()
-                .SetStackIdentifer(BOMB_STACK_ID)
-                .DespawnAllBullets(true)
+            .CreateNewSublist()
+                .SetSublistIdentifier(BOMB_STACK_ID)
+                .DespawnAllEntities(true)
                 .PlaySound("bomb")
             ;
 
@@ -172,7 +172,7 @@ public class PlayerController : HCPlayer
         // now that stacks are defined, we create the shot entity and bomb entity
      
         shotEntity = hcManager.SpawnEntity();
-        shotEntity.InitEntity(shotManager, shotManager.GetStackIndexById(ConstructPowerTierStackIdentifier(0)), 0, 0, false); // start on power tier 0
+        shotEntity.InitEntity(shotManager, shotManager.GetSublistIndexById(ConstructPowerTierStackIdentifier(0)), 0, 0, false); // start on power tier 0
         CommandeerEntity(shotEntity);
 
         bombEntity = hcManager.SpawnEntity();
@@ -395,7 +395,7 @@ public class PlayerController : HCPlayer
             invulnTimer = Time.time + bombInvulnTime;
             invuln = true;
 
-            bombEntity.baseStackTraversal.GoToNewStack(shotManager.GetStackIndexById(BOMB_STACK_ID), true);
+            bombEntity.baseStackTraversal.GoToNewStack(shotManager.GetSublistIndexById(BOMB_STACK_ID), true);
 
         } else
         {
@@ -421,7 +421,7 @@ public class PlayerController : HCPlayer
         for (int i = tier; i >= 0; i--)
         {
             string tierStackID = ConstructPowerTierStackIdentifier(i);
-            if (shotManager.GetStackIndexById(tierStackID) >= 0)
+            if (shotManager.GetSublistIndexById(tierStackID) >= 0)
             {
                 if (tier != i)
                 {
@@ -448,7 +448,7 @@ public class PlayerController : HCPlayer
 
         // stop parallels and send shotEntity to the new stack
         shotManager.StopParallels(false, shotEntity);
-        shotEntity.baseStackTraversal.GoToNewStack(shotManager.GetStackIndexById(targetStack), true);
+        shotEntity.baseStackTraversal.GoToNewStack(shotManager.GetSublistIndexById(targetStack), true);
 
     }
 

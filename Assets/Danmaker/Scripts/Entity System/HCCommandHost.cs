@@ -27,7 +27,7 @@ public class HCCommandHost : MonoBehaviour
      */
 
 
-    public List<List<BehaviourCommand>> stacks = new List<List<BehaviourCommand>>();
+    public List<List<BehaviourCommand>> instructionSublists = new List<List<BehaviourCommand>>();
 
     #endregion
 
@@ -69,17 +69,17 @@ public class HCCommandHost : MonoBehaviour
      */
 
     // index of the current stack that behaviours are being added to
-    public int currentStackIndex = 0;
+    public int currentSublistIndex = 0;
 
     // index in the current stack of the insert marker
     private int insertMarker = 0;
 
-    public Dictionary<string, int> stackIDs = new Dictionary<string, int>();
+    public Dictionary<string, int> sublistIds = new Dictionary<string, int>();
 
     /// <summary>
     /// Holds a reference to the index of the stack we were just previously editing
     /// </summary>
-    private Stack<int> prevStackIndexStack = new Stack<int>();
+    private Stack<int> prevSublistIndexStack = new Stack<int>();
 
     public Dictionary<string, HCEntitySpawn> spawns = new Dictionary<string, HCEntitySpawn>();
 
@@ -88,8 +88,8 @@ public class HCCommandHost : MonoBehaviour
     public HCCommandHost()
     {
         // add first stack
-        stacks.Add(new List<BehaviourCommand>());
-        prevStackIndexStack.Push(0);
+        instructionSublists.Add(new List<BehaviourCommand>());
+        prevSublistIndexStack.Push(0);
     }
 
     /// <summary>
@@ -97,30 +97,24 @@ public class HCCommandHost : MonoBehaviour
     /// </summary>
     /// <param name="commandName"></param>
     /// <param name="parameters"></param>
-    public HCCommandHost AddCommandToStack(string commandName, params object[] parameters)
+    public HCCommandHost AddCommandToSublist(string commandName, params object[] parameters)
     {
         //print($"ADDING COMMAND {commandName} TO STACK {currentStackIndex} at index {stacks[currentStackIndex].Count}");
-        stacks[currentStackIndex].Add(new BehaviourCommand(commandName, parameters));
-
-        return this;
-    }
-    public HCCommandHost AddCommandToStackParamsPrePacked(string commandName, object[] parameters)
-    {
-        stacks[currentStackIndex].Add(new BehaviourCommand(commandName, parameters));
+        instructionSublists[currentSublistIndex].Add(new BehaviourCommand(commandName, parameters));
 
         return this;
     }
 
-    public HCCommandHost AddGenericCommandToStack(string commandName, System.Type genericType, params object[] parameters)
+    public HCCommandHost AddGenericCommandToSublist(string commandName, System.Type genericType, params object[] parameters)
     {
-        stacks[currentStackIndex].Add(new BehaviourCommand(commandName, parameters).SetGenericType(genericType));
+        instructionSublists[currentSublistIndex].Add(new BehaviourCommand(commandName, parameters).SetGenericType(genericType));
 
         return this;
     }
 
-    public void InsertCommandIntoStack(string commandName, params object[] parameters)
+    public void InsertCommandIntoSublist(string commandName, params object[] parameters)
     {
-        stacks[currentStackIndex].Insert(insertMarker, new BehaviourCommand(commandName, parameters));
+        instructionSublists[currentSublistIndex].Insert(insertMarker, new BehaviourCommand(commandName, parameters));
     }
 
     /// <summary>
@@ -128,22 +122,22 @@ public class HCCommandHost : MonoBehaviour
     /// </summary>
     /// <param name="index">Index of the command.</param>
     /// <returns>Null if the index is out of bounds of the stack; otherwise returns the command at the given index in the stack.</returns>
-    public BehaviourCommand GetCommand(int commandIndex, int stackIndex)
+    public BehaviourCommand GetCommand(int commandIndex, int sublistIndex)
     {
         #region Error Warnings
-        if (stacks == null)
+        if (instructionSublists == null)
         {
             Debug.LogWarning("Stacks does not exist.");
             return null;
         }
-        else if (stacks.Count <= stackIndex)
+        else if (instructionSublists.Count <= sublistIndex)
         {
             Debug.LogWarning("stackIndex is out of bounds.");
             return null;
         }
         #endregion
 
-        List<BehaviourCommand> stack = stacks[stackIndex];
+        List<BehaviourCommand> sublist = instructionSublists[sublistIndex];
 
         /*
         print("stackindex: " + stackIndex);
@@ -152,7 +146,7 @@ public class HCCommandHost : MonoBehaviour
         print("count in target stack: " + stacks[stackIndex].Count);
         */
 
-        return commandIndex >= stack.Count ? null : stack[commandIndex];
+        return commandIndex >= sublist.Count ? null : sublist[commandIndex];
     }
 
     #region Debugging
@@ -162,8 +156,8 @@ public class HCCommandHost : MonoBehaviour
     /// </summary>
     public void PrintCurrentStackInfo()
     {
-        print("current stack index: " + currentStackIndex);
-        print("current stack ID: " + GetStackIdByIndex(currentStackIndex));
+        print("current stack index: " + currentSublistIndex);
+        print("current stack ID: " + GetSublistIdByIndex(currentSublistIndex));
     }
 
     #endregion
@@ -195,43 +189,43 @@ public class HCCommandHost : MonoBehaviour
     /// <summary>
     /// Adds a new stack and returns its index.
     /// </summary>
-    private int AddNewStack()
+    private int AddNewSublist()
     {
-        List<BehaviourCommand> newStack = new List<BehaviourCommand>();
-        int newStackIndex = stacks.Count;
-        stacks.Add(newStack);
-        return newStackIndex;
+        List<BehaviourCommand> newSublist = new List<BehaviourCommand>();
+        int newSublistIndex = instructionSublists.Count;
+        instructionSublists.Add(newSublist);
+        return newSublistIndex;
     }
 
-    public HCCommandHost CreateNewStack()
+    public HCCommandHost CreateNewSublist()
     {
-        int newStackIndex = AddNewStack();
+        int newSublistIndex = AddNewSublist();
 
-        GoToStackMeta(newStackIndex);
+        GotoSublistMeta(newSublistIndex);
 
         return this;
     }
 
-    public int GetStackIndexById(string id)
+    public int GetSublistIndexById(string id)
     {
-        int stackId = stackIDs.ContainsKey(id) ? stackIDs[id] : -1;
+        int sublistId = sublistIds.ContainsKey(id) ? sublistIds[id] : -1;
 
-        if (stackId == -1)
+        if (sublistId == -1)
         {
-            Debug.LogError("No stack found with ID: " + id);
+            Debug.LogError("No sublist found with ID: " + id);
         }
 
-        return stackId;
+        return sublistId;
     }
 
-    public string GetStackIdByIndex(int index)
+    public string GetSublistIdByIndex(int index)
     {
 
         string id = "NO ID ASSIGNED";
 
-        foreach (string key in stackIDs.Keys)
+        foreach (string key in sublistIds.Keys)
         {
-            if (stackIDs[key] == index)
+            if (sublistIds[key] == index)
             {
                 id = key;
                 break;
@@ -241,33 +235,33 @@ public class HCCommandHost : MonoBehaviour
         return id;
     }
 
-    public HCCommandHost SetStackIdentifer(string id, int index = -1)
+    public HCCommandHost SetSublistIdentifier(string id, int index = -1)
     {
-        stackIDs[id] = index == -1 ? currentStackIndex : index;
+        sublistIds[id] = index == -1 ? currentSublistIndex : index;
         return this;
     }
 
-    public HCCommandHost GoToStackMeta(int index)
+    public HCCommandHost GotoSublistMeta(int index)
     {
-        currentStackIndex = index;
-        prevStackIndexStack.Push(index);
-
-        return this;
-    }
-
-    public HCCommandHost GoToStackMeta(string id)
-    {
-        currentStackIndex = stackIDs[id];
-        prevStackIndexStack.Push(stackIDs[id]);
+        currentSublistIndex = index;
+        prevSublistIndexStack.Push(index);
 
         return this;
     }
 
-    public HCCommandHost GotoNextStackMeta()
+    public HCCommandHost GotoSublistMeta(string id)
     {
-        if (currentStackIndex < stacks.Count - 1)
+        currentSublistIndex = sublistIds[id];
+        prevSublistIndexStack.Push(sublistIds[id]);
+
+        return this;
+    }
+
+    public HCCommandHost GotoNextSublistMeta()
+    {
+        if (currentSublistIndex < instructionSublists.Count - 1)
         {
-            currentStackIndex++;
+            currentSublistIndex++;
         }
         else
         {
@@ -285,15 +279,15 @@ public class HCCommandHost : MonoBehaviour
 
     private HCCommandHost AddMarker(string markerName, string symbol)
     {
-        return AddCommandToStack($"{symbol}{markerName}");
+        return AddCommandToSublist($"{symbol}{markerName}");
     }
 
     public HCCommandHost BackMeta()
     {
-        if (prevStackIndexStack.Count > 1)
+        if (prevSublistIndexStack.Count > 1)
         {
-            prevStackIndexStack.Pop();
-            currentStackIndex = prevStackIndexStack.Peek();
+            prevSublistIndexStack.Pop();
+            currentSublistIndex = prevSublistIndexStack.Peek();
         }
         else
         {
@@ -314,12 +308,12 @@ public class HCCommandHost : MonoBehaviour
             // TODO: check if node is realtime... somehow... if not, then do the old code (creating the spawn here, saving it, then adding a loadspawn command)
 
             // create a new stack for the spawn and go to it
-            int newStackIndex = AddNewStack();
+            int newSublistIndex = AddNewSublist();
 
-            AddCommandToStack(MethodBase.GetCurrentMethod().Name + "_RUNTIME", entityType, modificationAction, id, count, directionOffset, newStackIndex);
+            AddCommandToSublist(MethodBase.GetCurrentMethod().Name + "_RUNTIME", entityType, modificationAction, id, count, directionOffset, newSublistIndex);
 
-            GoToStackMeta(newStackIndex);
-            SetStackIdentifer(id.GetParamValue());
+            GotoSublistMeta(newSublistIndex);
+            SetSublistIdentifier(id.GetParamValue());
 
 
         }
@@ -335,14 +329,14 @@ public class HCCommandHost : MonoBehaviour
         if (inst == null)
         {
 
-            int newStackIndex = AddNewStack();
+            int newSublistIndex = AddNewSublist();
 
-            CreateEntitySpawn(entityType.GetParamValue(), count.GetParamValue(), directionOffset.GetParamValue(), newStackIndex, modificationAction, id.GetParamValue());
+            CreateEntitySpawn(entityType.GetParamValue(), count.GetParamValue(), directionOffset.GetParamValue(), newSublistIndex, modificationAction, id.GetParamValue());
 
-            AddCommandToStack(nameof(LoadSpawn_RUNTIME), id, false);
+            AddCommandToSublist(nameof(LoadSpawn_RUNTIME), id, false);
 
-            GoToStackMeta(newStackIndex);
-            SetStackIdentifer(id.GetParamValue());
+            GotoSublistMeta(newSublistIndex);
+            SetSublistIdentifier(id.GetParamValue());
 
 
         }
@@ -378,7 +372,7 @@ public class HCCommandHost : MonoBehaviour
     {
         if (inst == null)
         {
-            AddCommandToStack(MethodBase.GetCurrentMethod().Name + "_RUNTIME", modificationAction);
+            AddCommandToSublist(MethodBase.GetCurrentMethod().Name + "_RUNTIME", modificationAction);
         }
 
         return this;
@@ -473,21 +467,20 @@ public class HCCommandHost : MonoBehaviour
     /// <param name="time"></param>
     /// <returns></returns>
     [HcConstruction]
-    [HCNodeDescription("Pauses execution for the given amount of time.")]
+    [HCNodeDescription("Pauses for the given amount of time before moving on to the next instruction.")]
     [HCPortTooltip("time", "The number of seconds to pause for.")]
     public HCCommandHost Wait(DynamicParam<float> time)
     {
-        return AddCommandToStack(MethodBase.GetCurrentMethod().Name, time);
+        return AddCommandToSublist(MethodBase.GetCurrentMethod().Name, time);
     }
 
-    /// <summary>
-    ///  Wait a random amount of time between the two specified values before continuing down the stack.
-    /// </summary>
-    /// <returns></returns>
     [HcConstruction]
+    [HCNodeDescription("Waits a random amount of time between the two specified values before continuing to the next instruction.")]
+    [HCPortTooltip("min", "Minimum amount of time to wait (seconds).")]
+    [HCPortTooltip("max", "Maximum amount of time to wait (seconds).")]
     public HCCommandHost WaitRandom(DynamicParam<float> min, DynamicParam<float> max)
     {
-        return AddCommandToStack(MethodBase.GetCurrentMethod().Name, min, max);
+        return AddCommandToSublist(MethodBase.GetCurrentMethod().Name, min, max);
     }
 
 
@@ -495,18 +488,20 @@ public class HCCommandHost : MonoBehaviour
     /// Spawn a single entity. This is mostly a shorthand command - if you're spawning more than one bullet, you should use CreateNewSpawn. 
     /// </summary>
     [HcConstruction(HCNodeType.FlowSplit)]
+    [HCNodeDescription("Spawns a single entity at the position of the current active entity. The spawned entity will be assigned to the New Flow Branch.")]
+    [HCPortTooltip("entityType", "The type of entity to spawn. These are loaded from the active Spawner's pool configuration.")]
     public HCCommandHost SpawnEntity(EntityType entityType = EntityType.Circle, HCEntityInstance inst = null)
     {
         // construction
         if (inst == null)
         {
             // create a new stack for the newly spawned guys
-            int newStackIndex = AddNewStack();
+            int newStackIndex = AddNewSublist();
 
             // pass the new stack index along with other params
-            AddCommandToStack(nameof(SpawnEntity_RUNTIME), entityType, newStackIndex);
+            AddCommandToSublist(nameof(SpawnEntity_RUNTIME), entityType, newStackIndex);
 
-            GoToStackMeta(newStackIndex);
+            GotoSublistMeta(newStackIndex);
 
             return this;
         }
@@ -591,7 +586,7 @@ public class HCCommandHost : MonoBehaviour
         // construction 
         if (inst == null)
         {
-            return AddCommandToStack(MethodBase.GetCurrentMethod().Name);
+            return AddCommandToSublist(MethodBase.GetCurrentMethod().Name);
         }
 
         // runtime
@@ -613,7 +608,7 @@ public class HCCommandHost : MonoBehaviour
         // construction 
         if (inst == null)
         {
-            return AddCommandToStack(MethodBase.GetCurrentMethod().Name);
+            return AddCommandToSublist(MethodBase.GetCurrentMethod().Name);
         }
 
         // runtime
@@ -627,13 +622,12 @@ public class HCCommandHost : MonoBehaviour
     /// <summary>
     /// Sets the given float attribute to the given value. Note that there are shorthands (SetSize, SetSpeed) for pretty much all the attributes that matter.
     /// </summary>
-    [HcConstruction]
     public HCCommandHost SetFloatAttribute(EntityFloatAttribute attr, DynamicParam<float> newVal, HCEntityInstance inst = null)
     {
         // construction
         if (inst == null)
         {
-            return AddCommandToStack(MethodBase.GetCurrentMethod().Name, attr, newVal);
+            return AddCommandToSublist(MethodBase.GetCurrentMethod().Name, attr, newVal);
         }
 
         // runtime
@@ -649,12 +643,13 @@ public class HCCommandHost : MonoBehaviour
     /// Sets the position of the entity.
     /// </summary>
     [HcConstruction]
+    [HCNodeDescription("Same as SetPosition, but takes a Vector2 instead of the individual x and y components.")]
     public HCCommandHost SetPositionVector(DynamicParam<Vector2> pos, HCEntityInstance inst = null)
     {
         // construction
         if (inst == null)
         {
-            return AddCommandToStack(MethodBase.GetCurrentMethod().Name, pos);
+            return AddCommandToSublist(MethodBase.GetCurrentMethod().Name, pos);
         }
 
         // runtime
@@ -667,12 +662,13 @@ public class HCCommandHost : MonoBehaviour
 
     // shorthand for above
     [HcConstruction]
+    [HCNodeDescription("Sets the position of the active entity.")]
     public HCCommandHost SetPosition(DynamicParam<float> x, DynamicParam<float> y, HCEntityInstance inst = null)
     {
         // construction
         if (inst == null)
         {
-            return AddCommandToStack(MethodBase.GetCurrentMethod().Name, x, y);
+            return AddCommandToSublist(MethodBase.GetCurrentMethod().Name, x, y);
         }
 
         // runtime
@@ -683,8 +679,8 @@ public class HCCommandHost : MonoBehaviour
         }
     }
 
-    [HCDefaultParamValue("visible", true)]
     [HcConstruction]
+    [HCDefaultParamValue("visible", true)]
     [HCNodeDescription("This node sets the visibility of this entity's SpriteRenderer.")]
     [HCPortTooltip("visible", "Visibility of the SpriteRenderer.")]
     public HCCommandHost SetVisible(DynamicParam<bool> visible, HCEntityInstance inst = null)
@@ -693,7 +689,7 @@ public class HCCommandHost : MonoBehaviour
         // construction
         if (inst == null)
         {
-            return AddCommandToStack(MethodBase.GetCurrentMethod().Name, visible);
+            return AddCommandToSublist(MethodBase.GetCurrentMethod().Name, visible);
 
         }
 
@@ -709,14 +705,16 @@ public class HCCommandHost : MonoBehaviour
     /// Binds the base value of an attribute to the given function.
     /// </summary>
     [HcConstruction]
-    [HCPortTooltip("attr", "The attribute to attach the binding to.")]
-    public HCCommandHost SetBaseBinding(EntityFloatAttribute attr, DynamicParam<float> binding, BindingCombine combineType, HCEntityInstance inst = null)
+    [HCNodeDescription("Binds the base value of an attribute on the active entity to the given float.")]
+    [HCPortTooltip("attribute", "The attribute to bind.")]
+    [HCPortTooltip("binding", "The binding to apply. This could be a constant value or a dynamic value that changes over time.")]
+    public HCCommandHost SetBaseBinding(EntityFloatAttribute attribute, DynamicParam<float> binding, HCEntityInstance inst = null)
     {
 
         // construction
         if (inst == null)
         {
-            return AddCommandToStack(MethodBase.GetCurrentMethod().Name, attr, binding);
+            return AddCommandToSublist(MethodBase.GetCurrentMethod().Name, attribute, binding);
 
         }
 
@@ -724,7 +722,7 @@ public class HCCommandHost : MonoBehaviour
         else
         {
 
-            inst.baseFloatBindings[attr] = new HCEntityInstance.FloatBindingInstance(binding, inst.timeSinceSpawn, combineType);
+            inst.baseFloatBindings[attribute] = new HCEntityInstance.FloatBindingInstance(binding, inst.timeSinceSpawn, BindingCombine.Add);
 
             return null;
         }
@@ -734,26 +732,29 @@ public class HCCommandHost : MonoBehaviour
     /// Overlays the output of the given function onto the given attribute.
     /// </summary>
     [HcConstruction]
-    public HCCommandHost AddOverlayBinding(EntityFloatAttribute attr, DynamicParam<float> binding, BindingCombine combineType, HCEntityInstance inst = null)
+    [HCNodeDescription("Overlays the given float onto the specified attribute of the active entity.")]
+    [HCPortTooltip("attribute", "The attribute to modify.")]
+    [HCPortTooltip("binding", "The binding to apply. This could be a constant value or a dynamic value that changes over time.")]
+    public HCCommandHost AddOverlayBinding(EntityFloatAttribute attribute, DynamicParam<float> binding, BindingCombine combineType, HCEntityInstance inst = null)
     {
 
         // construction
         if (inst == null)
         {
-            return AddCommandToStack(MethodBase.GetCurrentMethod().Name, attr, binding, combineType);
+            return AddCommandToSublist(MethodBase.GetCurrentMethod().Name, attribute, binding, combineType);
         }
 
         // runtime
         else
         {
 
-            if (inst.overlayFloatBindings.ContainsKey(attr))
+            if (inst.overlayFloatBindings.ContainsKey(attribute))
             {
-                inst.overlayFloatBindings[attr].Add(new HCEntityInstance.FloatBindingInstance(binding, inst.timeSinceSpawn, combineType));
+                inst.overlayFloatBindings[attribute].Add(new HCEntityInstance.FloatBindingInstance(binding, inst.timeSinceSpawn, combineType));
             }
             else
             {
-                inst.overlayFloatBindings[attr] = new List<FloatBindingInstance>() { new HCEntityInstance.FloatBindingInstance(binding, inst.timeSinceSpawn, combineType) };
+                inst.overlayFloatBindings[attribute] = new List<FloatBindingInstance>() { new HCEntityInstance.FloatBindingInstance(binding, inst.timeSinceSpawn, combineType) };
             }
             return null;
         }
@@ -763,34 +764,40 @@ public class HCCommandHost : MonoBehaviour
     /// Binds this entity's base position to the given function.
     /// </summary>
     [HcConstruction]
-    public HCCommandHost SetBasePositionBinding(DynamicParam<Vector2> binding, VecBindingRotationMode rotationMode, BindingCombine combineType, HCEntityInstance inst = null)
+    [HCNodeDescription("Binds the active entity's base position to the given value.")]
+    [HCPortTooltip("binding", "The binding to apply. This could be a constant value or a dynamic value that changes over time.")]
+    [HCPortTooltip("rotationMode", "If set to Relative, the output of the binding will be aligned with the active entity's movement direction.")]
+    public HCCommandHost SetBasePositionBinding(DynamicParam<Vector2> binding, DynamicParam<VecBindingRotationMode> rotationMode, HCEntityInstance inst = null)
     {
 
         // construction
         if (inst == null)
         {
-            return AddCommandToStack(MethodBase.GetCurrentMethod().Name, binding, rotationMode, combineType);
+            return AddCommandToSublist(MethodBase.GetCurrentMethod().Name, binding, rotationMode);
         }
 
         // runtime
         else
         {
-            inst.basePositionBinding = new HCEntityInstance.Vec2BindingInstance(binding, inst.timeSinceSpawn, combineType, rotationMode);
+            inst.basePositionBinding = new HCEntityInstance.Vec2BindingInstance(binding, inst.timeSinceSpawn, BindingCombine.Add, rotationMode.GetParamValue());
             return null;
         }
     }
 
     /// <summary>
-    /// Overlays the output of the given function onto the given attribute.
+    /// Overlays the output of the given function onto the entity's base position.
     /// </summary>
     [HcConstruction]
+    [HCNodeDescription("Overlays the given binding over the active entity's base position.")]
+    [HCPortTooltip("binding", "The binding to apply. This could be a constant value or a dynamic value that changes over time.")]
+    [HCPortTooltip("rotationMode", "If set to Relative, the output of the binding will be aligned with the active entity's movement direction.")]
     public HCCommandHost AddOverlayPositionBinding(DynamicParam<Vector2> binding, VecBindingRotationMode rotationMode, BindingCombine combineType, HCEntityInstance inst = null)
     {
 
         // construction
         if (inst == null)
         {
-            return AddCommandToStack(MethodBase.GetCurrentMethod().Name, binding, rotationMode, combineType);
+            return AddCommandToSublist(MethodBase.GetCurrentMethod().Name, binding, rotationMode, combineType);
         }
 
         // runtime
@@ -814,13 +821,14 @@ public class HCCommandHost : MonoBehaviour
     /// Clears the base binding of a given attribute.
     /// </summary>
     [HcConstruction]
-    public HCCommandHost ClearBaseBinding(EntityFloatAttribute attr, HCEntityInstance inst = null)
+    [HCNodeDescription("Clears the base binding from the given attribute on the active entity.")]
+    public HCCommandHost ClearBaseBinding(EntityFloatAttribute attribute, HCEntityInstance inst = null)
     {
 
         // construction
         if (inst == null)
         {
-            return AddCommandToStack(MethodBase.GetCurrentMethod().Name, attr);
+            return AddCommandToSublist(MethodBase.GetCurrentMethod().Name, attribute);
         }
 
         // runtime
@@ -828,13 +836,9 @@ public class HCCommandHost : MonoBehaviour
         {
             // apply to base is always true here, since the base binding was consistently setting the base attribute value.
 
-            if (inst.baseFloatBindings.ContainsKey(attr))
+            if (inst.baseFloatBindings.ContainsKey(attribute))
             {
-                inst.baseFloatBindings.Remove(attr);
-            }
-            else
-            {
-                //Debug.LogError($"Tried to remove base binding for attribute {attr.ToString()}, but no such base binding exists!");
+                inst.baseFloatBindings.Remove(attribute);
             }
 
             return null;
@@ -846,26 +850,26 @@ public class HCCommandHost : MonoBehaviour
     /// Clears all overlay bindings on the given attribute.
     /// </summary>
     [HcConstruction]
-    public HCCommandHost ClearOverlayBindings(EntityFloatAttribute attr, bool applyToBase = true, HCEntityInstance inst = null)
+    [HCNodeDescription("Clears all overlay bindings from the specified attribute on the active entity.")]
+    public HCCommandHost ClearOverlayBindings(EntityFloatAttribute attribute, HCEntityInstance inst = null)
     {
 
         // construction
         if (inst == null)
         {
-            return AddCommandToStack(MethodBase.GetCurrentMethod().Name, attr, applyToBase);
+            return AddCommandToSublist(MethodBase.GetCurrentMethod().Name, attribute);
         }
 
         // runtime
         else
         {
-            if (applyToBase)
-            {
-                inst.SetFloat(attr, inst.ParseFinalAttributeValue(attr));
-            }
 
-            if (inst.overlayFloatBindings.ContainsKey(attr))
+            // save the parsed value to the base value (test later to see if this clashes with
+            inst.SetFloat(attribute, inst.ParseFinalAttributeValue(attribute));
+
+            if (inst.overlayFloatBindings.ContainsKey(attribute))
             {
-                inst.overlayFloatBindings[attr].Clear();
+                inst.overlayFloatBindings[attribute].Clear();
             }
 
             return null;
@@ -877,13 +881,14 @@ public class HCCommandHost : MonoBehaviour
     /// Clears this entity's base position binding.
     /// </summary>
     [HcConstruction]
+    [HCNodeDescription("Clears the base position binding on the active entity.")]
     public HCCommandHost ClearBasePositionBinding(HCEntityInstance inst = null)
     {
 
         // construction
         if (inst == null)
         {
-            return AddCommandToStack(MethodBase.GetCurrentMethod().Name);
+            return AddCommandToSublist(MethodBase.GetCurrentMethod().Name);
         }
 
         // runtime
@@ -901,13 +906,14 @@ public class HCCommandHost : MonoBehaviour
     /// Clear all overlay position bindings on this entity.
     /// </summary>
     [HcConstruction]
+    [HCNodeDescription("Clears all overlay position bindings on the active entity.")]
     public HCCommandHost ClearOverlayPositionBindings(bool applyToBase = true, HCEntityInstance inst = null)
     {
 
         // construction
         if (inst == null)
         {
-            return AddCommandToStack(MethodBase.GetCurrentMethod().Name, applyToBase);
+            return AddCommandToSublist(MethodBase.GetCurrentMethod().Name, applyToBase);
         }
 
         // runtime
@@ -920,7 +926,7 @@ public class HCCommandHost : MonoBehaviour
                 // if we have a base position binding, it'll return something messed up, but it'll also immediately reset basePosition in the next update loop
                 // TODO: make sure that the baseposition binding is updated AFTER executeuntilwait() occurs, that way we don't have any single-frame
                 // blinking
-                inst.basePosition = inst.ParseFinalPositionValue();
+                inst.SetBasePosition(inst.ParseFinalPositionValue());
             }
 
             inst.overlayPositionBindings = null;
@@ -934,34 +940,53 @@ public class HCCommandHost : MonoBehaviour
     /// Tween the given attribute from its current value to the given <paramref name="targetValue"/> over <paramref name="time"/>. The specified <paramref name="easeType"/> is applied to the tween.
     /// </summary>
     [HcConstruction]
-    public HCCommandHost TweenFloatAbsolute(EntityFloatAttribute attr, DynamicParam<float> targetValue, DynamicParam<float> time, LeanTweenType easeType = LeanTweenType.notUsed, HCEntityInstance inst = null)
+    [HCNodeDescription("Tweens the given attribute from its current value to the given target value over the specified amount of time.")]
+    [HCPortTooltip("attribute", "The attribute to tween. Any pre-existing tweens that are currently acting on this attribute will be cancelled.")]
+    [HCPortTooltip("targetValue", "The value to tween the target attribute to.")]
+    [HCPortTooltip("time", "The amount of time (seconds) over which the tween will be performed.")]
+    [HCPortTooltip("relative", "If true, targetValue will be treated as an offset instead of an absolute target. For example, tweening to a target value of 2 will instead tween the attribute to whatever its initial value was + 2.")]
+    [HCPortTooltip("awaitCompletion", "If true, the active entity will wait until the tween is complete to move onto the next instruction. If false, it will move onto the next instruction immediately.")]
+    [HCPortTooltip("easeType", "The easing to be applied to the tween. If left as Not Used, the tween will be linear.")]
+    [HCDefaultParamValue("awaitCompletion", true)]
+    public HCCommandHost TweenFloat(EntityFloatAttribute attribute, DynamicParam<float> targetValue, DynamicParam<float> time, DynamicParam<bool> relative, DynamicParam<bool> awaitCompletion, LeanTweenType easeType = LeanTweenType.notUsed, HCEntityInstance inst = null)
     {
 
         // construction
         if (inst == null)
         {
-            return AddCommandToStack(MethodBase.GetCurrentMethod().Name, attr, targetValue, time, easeType);
+            return AddCommandToSublist(MethodBase.GetCurrentMethod().Name, attribute, targetValue, time, relative, awaitCompletion, easeType);
         }
 
         // runtime
         else
         {
             // if the selected attribute already has a tween going, cancel it
-            if (inst.activeAttributeTweens.ContainsKey(attr))
+            if (inst.activeAttributeTweens.ContainsKey(attribute))
             {
-                LeanTween.cancel(inst.gameObject, inst.activeAttributeTweens[attr].id);
+                LeanTween.cancel(inst.gameObject, inst.activeAttributeTweens[attribute].id);
             }
 
+            float timeValue = time.GetParamValue();
+
+            float origin = inst.GetFloat(attribute, true);
+            float target = targetValue.GetParamValue();
+            if (relative.GetParamValue()) target += origin;
 
             // create the tween
-            inst.activeAttributeTweens[attr] = LeanTween.value(inst.gameObject, inst.GetFloat(attr, true), targetValue.GetParamValue(), time.GetParamValue()).setOnUpdate((float val) =>
+            inst.activeAttributeTweens[attribute] = LeanTween.value(inst.gameObject, origin, target, timeValue).setOnUpdate((float val) =>
             {
-                inst.SetFloat(attr, val);
+                inst.SetFloat(attribute, val);
             }).setOnComplete(() =>
             {
                 // remove the tween on complete
-                inst.activeAttributeTweens.Remove(attr);
+                inst.activeAttributeTweens.Remove(attribute);
             }).setEase(easeType); // apply ease
+
+            // if await completion is set to true, set next command timer
+            if (awaitCompletion.GetParamValue())
+            {
+                inst.currentStackTraversal.SetNextCommandTimer(timeValue);
+            }
 
             return null;
         }
@@ -971,41 +996,28 @@ public class HCCommandHost : MonoBehaviour
     /// Shorthand for TweenFloatAbsolute with speed.
     /// </summary>
     [HcConstruction]
-    public HCCommandHost TweenSpeed(DynamicParam<float> targetValue, DynamicParam<float> time, LeanTweenType easeType = LeanTweenType.easeInOutQuad, HCEntityInstance inst = null)
+    [HCNodeDescription("Tweens the active entity's speed from its current value to the given target value over the specified amount of time.")]
+    [HCPortTooltip("targetValue", "The value to tween the target attribute to.")]
+    [HCPortTooltip("time", "The amount of time (seconds) over which the tween will be performed.")]
+    [HCPortTooltip("relative", "If true, targetValue will be treated as an offset instead of an absolute target. For example, tweening to a target value of 2 will instead tween the attribute to whatever its initial value was + 2.")]
+    [HCPortTooltip("awaitCompletion", "If true, the active entity will wait until the tween is complete to move onto the next instruction. If false, it will move onto the next instruction immediately.")]
+    [HCPortTooltip("easeType", "The easing to be applied to the tween.")]
+    [HCDefaultParamValue("awaitCompletion", true)]
+    public HCCommandHost TweenSpeed(DynamicParam<float> targetValue, DynamicParam<float> time, DynamicParam<bool> relative, DynamicParam<bool> awaitCompletion, LeanTweenType easeType = LeanTweenType.easeInOutQuad, HCEntityInstance inst = null)
     {
 
         // construction
         if (inst == null)
         {
-            return AddCommandToStack(MethodBase.GetCurrentMethod().Name, targetValue, time, easeType);
+            return AddCommandToSublist(MethodBase.GetCurrentMethod().Name, targetValue, time, relative, awaitCompletion, easeType);
         }
 
         // runtime
         else
         {
-            TweenFloatAbsolute(EntityFloatAttribute.speed, targetValue, time, easeType, inst);
+            TweenFloat(EntityFloatAttribute.speed, targetValue, time, relative, awaitCompletion, easeType, inst);
 
             return null;
-        }
-    }
-
-    /// <summary>
-    /// Tween the given attribute from its initial value to that initial value plus the specified <paramref name="offset"/> over <paramref name="time"/>. The specified <paramref name="easeType"/> is applied to the tween.
-    /// </summary>
-    [HcConstruction]
-    public HCCommandHost TweenFloatRelative(EntityFloatAttribute attr, DynamicParam<float> offset, DynamicParam<float> time, LeanTweenType easeType = LeanTweenType.notUsed, HCEntityInstance inst = null)
-    {
-        // construction
-        if (inst == null)
-        {
-            return AddCommandToStack(MethodBase.GetCurrentMethod().Name, attr, offset, time, easeType);
-        }
-
-        // runtime
-        else
-        {
-            // pretty cool how the new schema lets you do this
-            return TweenFloatAbsolute(attr, inst.GetFloat(attr) + offset.GetParamValue(), time.GetParamValue(), easeType, inst);
         }
     }
 
@@ -1017,13 +1029,13 @@ public class HCCommandHost : MonoBehaviour
 
         // construction
 
-        int nextStackIndex = AddNewStack();
+        int nextStackIndex = AddNewSublist();
 
 
         // this is definitely bad practice, but not really any other way to make construction + runtime versions with different signatures
-        AddCommandToStack("Parallel_RUNTIME", nextStackIndex, branchId);
+        AddCommandToSublist("Parallel_RUNTIME", nextStackIndex, branchId);
 
-        GoToStackMeta(nextStackIndex);
+        GotoSublistMeta(nextStackIndex);
         
 
         return this;
@@ -1055,7 +1067,7 @@ public class HCCommandHost : MonoBehaviour
         // construction
         if (inst == null)
         {
-            return AddCommandToStack(MethodBase.GetCurrentMethod().Name, branchId);
+            return AddCommandToSublist(MethodBase.GetCurrentMethod().Name, branchId);
         }
 
         // runtime
@@ -1088,7 +1100,7 @@ public class HCCommandHost : MonoBehaviour
         // construction
         if (inst == null)
         {
-            return AddCommandToStack(MethodBase.GetCurrentMethod().Name, takeOverAsMainFlow);
+            return AddCommandToSublist(MethodBase.GetCurrentMethod().Name, takeOverAsMainFlow);
         }
 
         // runtime
@@ -1120,6 +1132,8 @@ public class HCCommandHost : MonoBehaviour
         }
     }
 
+    /*
+    bad practice I think
     /// <summary>
     /// Forces this entity's active stack traversal to go to the location of the marker specified by the given <paramref name="markerName"/>. If the marker cannot be located, nothing happens.
     /// </summary>
@@ -1141,18 +1155,20 @@ public class HCCommandHost : MonoBehaviour
             return null;
         }
     }
+    */
 
     /// <summary>
     /// Forces this entity's active stack traversal to go to index 0 of the specified stack.
     /// </summary>
     [HcConstruction]
-    public HCCommandHost GotoStack(int index, HCEntityInstance inst = null)
+    [HCNodeDescription("Forces the active entity's instruction traversal to go the first instruction in the instruction sublist at the specified index of the master instruction list.")]
+    public HCCommandHost GotoList(int index, HCEntityInstance inst = null)
     {
 
         // construction
         if (inst == null)
         {
-            return AddCommandToStack(MethodBase.GetCurrentMethod().Name, index);
+            return AddCommandToSublist(MethodBase.GetCurrentMethod().Name, index);
         }
 
         // runtime
@@ -1166,13 +1182,14 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
-    public HCCommandHost GotoPrevStack(HCEntityInstance inst = null)
+    [HCNodeDescription("Forces the active entity's instruction traversal to return the first instruction in the previous instruction sublist in its traversal stack.")]
+    public HCCommandHost GotoPrevList(HCEntityInstance inst = null)
     {
 
         // construction
         if (inst == null)
         {
-            return AddCommandToStack(MethodBase.GetCurrentMethod().Name);
+            return AddCommandToSublist(MethodBase.GetCurrentMethod().Name);
         }
 
         // runtime
@@ -1186,26 +1203,28 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
+    [HCNodeDescription("Forces the active entity's instruction traversal to go the first instruction in the instruction sublist with the specified ID.")]
+
     public HCCommandHost GotoStackByID(DynamicParam<string> id, HCEntityInstance inst = null)
     {
         if (inst == null)
         {
-            return AddCommandToStack(MethodBase.GetCurrentMethod().Name, id);
+            return AddCommandToSublist(MethodBase.GetCurrentMethod().Name, id);
         }
         else
         {
-            GotoStack(inst.commandHost.GetStackIndexById(id.GetParamValue()), inst);
+            GotoList(inst.commandHost.GetSublistIndexById(id.GetParamValue()), inst);
             return null;
         }
     }
 
     public HCCommandHost Loop(DynamicParam<int> loopTo)
     {
-        int newStackIndex = AddNewStack();
+        int newStackIndex = AddNewSublist();
 
-        AddCommandToStack(nameof(Loop_RUNTIME), loopTo, newStackIndex);
+        AddCommandToSublist(nameof(Loop_RUNTIME), loopTo, newStackIndex);
 
-        GoToStackMeta(newStackIndex);
+        GotoSublistMeta(newStackIndex);
 
         return this;
     }
@@ -1228,9 +1247,9 @@ public class HCCommandHost : MonoBehaviour
 
     public HCCommandHost EndLoop(HCEntityInstance inst = null)
     {
-
         return AddMarker(LOOP_END_TAG, MARKER_INDICATOR);
     }
+
 
     [HcConstruction(HCNodeType.FlowTermination)]
     [HCNodeDescription("Breaks out of the innermost active loop.")]
@@ -1239,7 +1258,7 @@ public class HCCommandHost : MonoBehaviour
         // construction
         if (inst == null)
         {
-            AddCommandToStack(MethodBase.GetCurrentMethod().Name);
+            AddCommandToSublist(MethodBase.GetCurrentMethod().Name);
         }
 
         // runtime
@@ -1258,7 +1277,7 @@ public class HCCommandHost : MonoBehaviour
         // construction
         if (inst == null)
         {
-            AddCommandToStack(MethodBase.GetCurrentMethod().Name);
+            AddCommandToSublist(MethodBase.GetCurrentMethod().Name);
         }
 
         // runtime
@@ -1329,6 +1348,7 @@ public class HCCommandHost : MonoBehaviour
     */
 
     // PROBLEM FUNCTION!!!
+    /*
     public HCCommandHost PickByIndex(System.Func<int, bool> pickFunction, string targetStackID = "", int newStackIndex = -1, HCEntityInstance inst = null)
     {
 
@@ -1378,15 +1398,17 @@ public class HCCommandHost : MonoBehaviour
             return null;
         }
     }
+    */
 
     [HcConstruction]
+    [HCNodeDescription("Sets the active entity's movement direction to face towards the player object.")]
     public HCCommandHost FaceTowardsPlayer(HCEntityInstance inst = null)
     {
 
         // construction
         if (inst == null)
         {
-            return AddCommandToStack(MethodBase.GetCurrentMethod().Name);
+            return AddCommandToSublist(MethodBase.GetCurrentMethod().Name);
         }
 
         // runtime
@@ -1399,13 +1421,14 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
+    [HCNodeDescription("Sets the active entity's movement direction to face towards the specified location.")]
     public HCCommandHost FaceTowardsLocation(DynamicParam<Vector2> location, HCEntityInstance inst = null)
     {
 
         // construction
         if (inst == null)
         {
-            return AddCommandToStack(MethodBase.GetCurrentMethod().Name, location);
+            return AddCommandToSublist(MethodBase.GetCurrentMethod().Name, location);
         }
 
         // runtime
@@ -1417,108 +1440,35 @@ public class HCCommandHost : MonoBehaviour
         }
     }
 
+
     [HcConstruction]
-    public HCCommandHost RandomizeFloatIndividual(EntityFloatAttribute attr, DynamicParam<float> min, DynamicParam<float> max, HCEntityInstance inst = null)
+    [HCNodeDescription("Sets the color of the active entity. This will be applied directly to the entity's attached SpriteRenderer.")]
+    public HCCommandHost SetColor(DynamicParam<Color> color, HCEntityInstance inst = null)
     {
 
         // construction
         if (inst == null)
         {
-            return AddCommandToStack(MethodBase.GetCurrentMethod().Name, attr, min, max);
+            return AddCommandToSublist(MethodBase.GetCurrentMethod().Name, color);
         }
 
         // runtime
         else
         {
-            inst.SetFloat(attr, Random.Range(min.GetParamValue(), max.GetParamValue()));
-
+            inst.SetColor(color.GetParamValue());
             return null;
         }
     }
 
     [HcConstruction]
-    public HCCommandHost VaryFloatBy(EntityFloatAttribute attr, DynamicParam<float> min, DynamicParam<float> max, HCEntityInstance inst = null)
-    {
-
-        // construction
-        if (inst == null)
-        {
-            return AddCommandToStack(MethodBase.GetCurrentMethod().Name, attr, min, max);
-        }
-
-        // runtime
-        else
-        {
-            inst.SetFloat(attr, inst.GetFloat(attr, true) + Random.Range(min.GetParamValue(), max.GetParamValue()));
-
-            return null;
-        }
-    }
-
-    [HcConstruction]
-    public HCCommandHost OffsetFloatBy(EntityFloatAttribute attr, DynamicParam<float> offset, HCEntityInstance inst = null)
-    {
-
-        // construction
-        if (inst == null)
-        {
-            return AddCommandToStack(MethodBase.GetCurrentMethod().Name, attr, offset);
-        }
-
-        // runtime
-        else
-        {
-            inst.SetFloat(attr, inst.GetFloat(attr, true) + offset.GetParamValue());
-
-            return null;
-        }
-    }
-
-    [HcConstruction]
-    public HCCommandHost DistributeFloatByIndex(EntityFloatAttribute attr, DynamicParam<float> start, DynamicParam<float> incr, HCEntityInstance inst = null)
-    {
-
-        // construction
-        if (inst == null)
-        {
-            return AddCommandToStack(MethodBase.GetCurrentMethod().Name, attr, start, incr);
-        }
-
-        // runtime
-        else
-        {
-            inst.SetFloat(attr, start.GetParamValue() + incr.GetParamValue() * inst.spawnIndex);
-
-            return null;
-        }
-    }
-
-    [HcConstruction]
-    public HCCommandHost SetColor(DynamicParam<Color> c, HCEntityInstance inst = null)
-    {
-
-        // construction
-        if (inst == null)
-        {
-            return AddCommandToStack(MethodBase.GetCurrentMethod().Name, c);
-        }
-
-        // runtime
-        else
-        {
-            inst.SetColor(c.GetParamValue());
-            return null;
-        }
-    }
-
-    [HcConstruction]
+    [HCNodeDescription("Sets the active entity's sprite. This will be applied directly to the entity's attached SpriteRenderer.")]
     public HCCommandHost SetSprite(DynamicParam<string> spriteName, HCEntityInstance inst = null)
     {
 
         // construction
         if (inst == null)
         {
-            return AddCommandToStack(MethodBase.GetCurrentMethod().Name, spriteName);
+            return AddCommandToSublist(MethodBase.GetCurrentMethod().Name, spriteName);
         }
 
         // runtime
@@ -1530,13 +1480,15 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
-    public HCCommandHost MakeKillable(DynamicParam<float> hp, HCEntityInstance inst = null)
+    [HCNodeDescription("Turns the active entity into a killable entity by giving them an EnemyHealth component. It will take damage when colliding with other entity instances tagged with the PlayerProjectile tag.")]
+    [HCPortTooltip("maxHealth", "The health that the enemy will start off with. Once it reaches zero health, it dies.")]
+    public HCCommandHost MakeKillable(DynamicParam<float> maxHealth, HCEntityInstance inst = null)
     {
 
         // construction
         if (inst == null)
         {
-            return AddCommandToStack(MethodBase.GetCurrentMethod().Name, hp);
+            return AddCommandToSublist(MethodBase.GetCurrentMethod().Name, maxHealth);
         }
 
         // runtime
@@ -1546,7 +1498,7 @@ public class HCCommandHost : MonoBehaviour
             {
                 //Debug.LogWarning("MakeKillable was called on an Entity that is already killable.");
                 EnemyHealth eh = inst.gameObject.AddComponent<EnemyHealth>();
-                eh.SetHealth(hp.GetParamValue());
+                eh.SetHealth(maxHealth.GetParamValue());
             }
             else
             {
@@ -1556,20 +1508,21 @@ public class HCCommandHost : MonoBehaviour
 
                 EnemyHealth eh = inst.gameObject.AddComponent<EnemyHealth>();
                 eh.Init();
-                eh.SetHealth(hp.GetParamValue());
+                eh.SetHealth(maxHealth.GetParamValue());
             }
             return null;
         }
     }
 
     [HcConstruction]
+    [HCNodeDescription("If a MakeKillable node was previously executed by the active entity, this node will turn it back into a regular non-killable entity.")]
     public HCCommandHost RemoveKillable(HCEntityInstance inst = null)
     {
 
         // construction
         if (inst == null)
         {
-            return AddCommandToStack(MethodBase.GetCurrentMethod().Name);
+            return AddCommandToSublist(MethodBase.GetCurrentMethod().Name);
         }
 
         // runtime
@@ -1589,14 +1542,14 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
-    [HCNodeDescription("Loads a defined Entity Spawn from the provided Id.")]
+    [HCNodeDescription("Loads the defined entity spawn with the provided Id. For this to work, an entity spawn with the provided Id must already be defined with a CreateEntitySpawn node.")]
     public HCCommandHost LoadSpawn(DynamicParam<string> id, HCEntityInstance inst = null)
     {
 
         // construction
         if (inst == null)
         {
-            return AddCommandToStack(MethodBase.GetCurrentMethod().Name + "_RUNTIME", id, false);
+            return AddCommandToSublist(MethodBase.GetCurrentMethod().Name + "_RUNTIME", id, false);
         }
 
         return this;
@@ -1639,13 +1592,14 @@ public class HCCommandHost : MonoBehaviour
     /// <summary>
     /// Resets the currently loaded spawn.
     /// </summary>
+    [HCNodeDescription("Resets the next spawn index to 0 on the currently loaded spawn.")]
     public HCCommandHost ResetSpawn(HCEntityInstance inst = null)
     {
 
         // construction
         if (inst == null)
         {
-            return AddCommandToStack(MethodBase.GetCurrentMethod().Name);
+            return AddCommandToSublist(MethodBase.GetCurrentMethod().Name);
         }
 
         // runtime
@@ -1665,13 +1619,15 @@ public class HCCommandHost : MonoBehaviour
 
     [HcConstruction]
     [HCDefaultParamValue("count", 1)]
+    [HCNodeDescription("Spawns a number of entities from the loaded spawn instance.")]
+    [HCPortTooltip("count", "The number of entities to spawn.")]
     public HCCommandHost SpawnCount(DynamicParam<int> count, HCEntityInstance inst = null)
     {
 
         // construction
         if (inst == null)
         {
-            return AddCommandToStack(MethodBase.GetCurrentMethod().Name, count);
+            return AddCommandToSublist(MethodBase.GetCurrentMethod().Name, count);
         }
 
         // runtime
@@ -1689,12 +1645,14 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
+    [HCNodeDescription("Spawns a number of entities from the loaded spawn instance.")]
+    [HCPortTooltip("ratio", "This value is used along with the loaded spawn's count to calculate the actual number of entities spawned. If ratio is 1, then [count] entities will be spawned. If ratio is 0.5, 0.5 * [count] entities will be spawned.")]
     public HCCommandHost SpawnRatio(DynamicParam<float> ratio, HCEntityInstance inst = null)
     {
         // construction
         if (inst == null)
         {
-            return AddCommandToStack(MethodBase.GetCurrentMethod().Name, ratio);
+            return AddCommandToSublist(MethodBase.GetCurrentMethod().Name, ratio);
         }
 
         // runtime
@@ -1721,7 +1679,7 @@ public class HCCommandHost : MonoBehaviour
         // construction
         if (inst == null)
         {
-            return AddCommandToStack(MethodBase.GetCurrentMethod().Name, func);
+            return AddCommandToSublist(MethodBase.GetCurrentMethod().Name, func);
         }
 
         // runtime
@@ -1734,20 +1692,22 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
-    public HCCommandHost SetAnim(DynamicParam<string> animName, string goToAnim = "", HCEntityInstance inst = null)
+    [HCNodeDescription("Searches the resources folder for a MicroAnim with the given name.")]
+    [HCPortTooltip("playOnEnd", "If this is not empty, the MicroAnim with this name will automatically be played after the animation specified by animName is complete.")]
+    public HCCommandHost SetAnim(DynamicParam<string> animName, DynamicParam<string> playOnEnd, HCEntityInstance inst = null)
     {
 
         // construction
         if (inst == null)
         {
-            return AddCommandToStack(MethodBase.GetCurrentMethod().Name, animName, goToAnim);
+            return AddCommandToSublist(MethodBase.GetCurrentMethod().Name, animName, playOnEnd);
         }
 
         // runtime
         else
         {
 
-            inst.playOnEnd = goToAnim;
+            inst.playOnEnd = playOnEnd.GetParamValue();
 
             // grab the anim from the resource loader
             MicroAnim m = hcManager.resourceLoader.GetMicroAnim(animName.GetParamValue());
@@ -1762,13 +1722,14 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
+    [HCNodeDescription("Adds the given tag to the active entity.")]
     public HCCommandHost AddTag(DynamicParam<string> tag, HCEntityInstance inst = null)
     {
 
         // construction
         if (inst == null)
         {
-            return AddCommandToStack(MethodBase.GetCurrentMethod().Name, tag);
+            return AddCommandToSublist(MethodBase.GetCurrentMethod().Name, tag);
         }
 
         // runtime
@@ -1780,13 +1741,14 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
+    [HCNodeDescription("Removes the given tag from the active entity.")]
     public HCCommandHost RemoveTag(DynamicParam<string> tag, HCEntityInstance inst = null)
     {
 
         // construction
         if (inst == null)
         {
-            return AddCommandToStack(MethodBase.GetCurrentMethod().Name, tag);
+            return AddCommandToSublist(MethodBase.GetCurrentMethod().Name, tag);
         }
 
         // runtime
@@ -1799,42 +1761,15 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
-    public HCCommandHost PickByTag(DynamicParam<string> tag, string newStackID = "", int newStackIndex = -1, HCEntityInstance inst = null)
-    {
-
-
-        // construction
-        if (inst == null)
-        {
-            newStackIndex = AddNewStack();
-
-            if (newStackID != "")
-            {
-                SetStackIdentifer(newStackID, newStackIndex);
-            }
-
-            return AddCommandToStack(MethodBase.GetCurrentMethod().Name, tag, newStackID, newStackIndex);
-        }
-
-        // runtime
-        else
-        {
-            if (inst.tags.Contains(tag.GetParamValue()))
-            {
-                inst.currentStackTraversal.GoToNewStack(newStackIndex);
-            }
-            return null;
-        }
-    }
-
-    [HcConstruction]
+    [HCNodeDescription("Sets the active entity's DestroyOnScreenExit property.")]
+    [HCPortTooltip("destroyOnScreenExit", "If true, the active entity will automatically be despawned upon exiting the boundaries of the play area.")]
     public HCCommandHost SetDestroyOnScreenExit(DynamicParam<bool> destroyOnScreenExit, HCEntityInstance inst = null)
     {
 
         // construction
         if (inst == null)
         {
-            return AddCommandToStack(MethodBase.GetCurrentMethod().Name, destroyOnScreenExit);
+            return AddCommandToSublist(MethodBase.GetCurrentMethod().Name, destroyOnScreenExit);
         }
 
         // runtime
@@ -1846,13 +1781,14 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
+    [HCNodeDescription("Sets the sorting order on the active entity's SpriteRenderer.")]
     public HCCommandHost SetSortingOrder(DynamicParam<int> sortingOrder, HCEntityInstance inst = null)
     {
 
         // construction
         if (inst == null)
         {
-            return AddCommandToStack(MethodBase.GetCurrentMethod().Name, sortingOrder);
+            return AddCommandToSublist(MethodBase.GetCurrentMethod().Name, sortingOrder);
         }
 
         // runtime
@@ -1864,13 +1800,14 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
-    public HCCommandHost FaceAwayFromParent(DynamicParam<float> offset, HCEntityInstance inst = null)
+    [HCNodeDescription("Sets the active entity's movement direction to face away from the entity that spawned it.")]
+    public HCCommandHost FaceAwayFromSpawner(DynamicParam<float> offset, HCEntityInstance inst = null)
     {
 
         // construction
         if (inst == null)
         {
-            return AddCommandToStack(MethodBase.GetCurrentMethod().Name, offset);
+            return AddCommandToSublist(MethodBase.GetCurrentMethod().Name, offset);
         }
 
         // runtime
@@ -1890,13 +1827,14 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
+    [HCNodeDescription("Begins a dialogue.")]
     public HCCommandHost DoDialogue(DynamicParam<string> dialogue, DynamicParam<bool> left, DynamicParam<bool> doPortrait, HCEntityInstance inst = null)
     {
 
         // construction
         if (inst == null)
         {
-            return AddCommandToStack(MethodBase.GetCurrentMethod().Name, dialogue, left, doPortrait);
+            return AddCommandToSublist(MethodBase.GetCurrentMethod().Name, dialogue, left, doPortrait);
         }
 
         // runtime
@@ -1910,13 +1848,14 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
+    [HCNodeDescription("Sets the name, description and sprite of a dialogue portrait.")]
     public HCCommandHost SetPortraitInfo(DynamicParam<bool> left, DynamicParam<string> charName, DynamicParam<string> charDescription, DynamicParam<string> spriteName, HCEntityInstance inst = null)
     {
 
         // construction
         if (inst == null)
         {
-            return AddCommandToStack(MethodBase.GetCurrentMethod().Name, left, charName, charDescription, spriteName);
+            return AddCommandToSublist(MethodBase.GetCurrentMethod().Name, left, charName, charDescription, spriteName);
         }
 
         // runtime
@@ -1929,13 +1868,14 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
-    public HCCommandHost DespawnAllBullets(bool bomb = false, HCEntityInstance inst = null)
+    [HCNodeDescription("Despawns all entities on the screen.")]
+    public HCCommandHost DespawnAllEntities(bool bomb = false, HCEntityInstance inst = null)
     {
 
         // construction
         if (inst == null)
         {
-            return AddCommandToStack(MethodBase.GetCurrentMethod().Name, bomb);
+            return AddCommandToSublist(MethodBase.GetCurrentMethod().Name, bomb);
         }
 
         // runtime
@@ -1948,12 +1888,13 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
+    [HCNodeDescription("Ends the active dialogue.")]
     public HCCommandHost EndDialogue(HCEntityInstance inst = null)
     {
         // construction
         if (inst == null)
         {
-            return AddCommandToStack(MethodBase.GetCurrentMethod().Name);
+            return AddCommandToSublist(MethodBase.GetCurrentMethod().Name);
         }
 
         // runtime
@@ -1965,13 +1906,14 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
+    [HCNodeDescription("Fades the active entity's sprite in or out over the given time.")]
     public HCCommandHost Fade(DynamicParam<bool> fadeIn, DynamicParam<float> time, LeanTweenType easeType = LeanTweenType.easeInSine, HCEntityInstance inst = null)
     {
 
         // construction
         if (inst == null)
         {
-            return AddCommandToStack(MethodBase.GetCurrentMethod().Name, fadeIn, time, easeType);
+            return AddCommandToSublist(MethodBase.GetCurrentMethod().Name, fadeIn, time, easeType);
         }
 
         // runtime
@@ -1999,13 +1941,14 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
+    [HCNodeDescription("Tweens the active entity's size from 0 to the specified size over the specified time.")]
     public HCCommandHost GrowIn(DynamicParam<float> size, DynamicParam<float> time, HCEntityInstance inst = null)
     {
 
         // construction
         if (inst == null)
         {
-            return AddCommandToStack(MethodBase.GetCurrentMethod().Name, size, time);
+            return AddCommandToSublist(MethodBase.GetCurrentMethod().Name, size, time);
         }
 
         // runtime
@@ -2028,7 +1971,7 @@ public class HCCommandHost : MonoBehaviour
         // construction
         if (inst == null)
         {
-            return AddCommandToStack(MethodBase.GetCurrentMethod().Name, command);
+            return AddCommandToSublist(MethodBase.GetCurrentMethod().Name, command);
         }
 
         // runtime
@@ -2041,11 +1984,12 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
+    [HCNodeDescription("Tweens the active entity's position to the specified target position over the specified amount of time.")]
     public HCCommandHost DriftTo(DynamicParam<Vector2> targetPos, DynamicParam<float> time, LeanTweenType easeType = LeanTweenType.easeInOutQuad, HCEntityInstance inst = null)
     {
         if (inst == null)
         {
-            return AddCommandToStack(MethodBase.GetCurrentMethod().Name, targetPos, time, easeType);
+            return AddCommandToSublist(MethodBase.GetCurrentMethod().Name, targetPos, time, easeType);
 
         }
         else
@@ -2056,16 +2000,17 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
-    public HCCommandHost DriftRelative(DynamicParam<Vector2> targetPos, DynamicParam<float> time, LeanTweenType easeType = LeanTweenType.easeInOutQuad, HCEntityInstance inst = null)
+    [HCNodeDescription("Tweens the active entity's position to a position offset from its current position by the target amount over the specified amount of time.")]
+    public HCCommandHost DriftRelative(DynamicParam<Vector2> offset, DynamicParam<float> time, LeanTweenType easeType = LeanTweenType.easeInOutQuad, HCEntityInstance inst = null)
     {
         if (inst == null)
         {
-            return AddCommandToStack(MethodBase.GetCurrentMethod().Name, targetPos, time, easeType);
+            return AddCommandToSublist(MethodBase.GetCurrentMethod().Name, offset, time, easeType);
 
         }
         else
         {
-            DoDrift(inst, inst.basePosition + (Vector3)targetPos.GetParamValue(), time.GetParamValue(), easeType);
+            DoDrift(inst, inst.basePosition + (Vector3)offset.GetParamValue(), time.GetParamValue(), easeType);
             return null;
         }
     }
@@ -2100,13 +2045,14 @@ public class HCCommandHost : MonoBehaviour
     /// <param name="parented"></param>
     /// <param name="inst"></param>
     /// <returns></returns>
+    [HCNodeDescription("Parents the active entity to the entity that spawns it. A child entity follows the position and rotation of its parent.")]
     public HCCommandHost SetParentedToSpawner(DynamicParam<bool> parented, HCEntityInstance inst = null)
     {
 
         // construction
         if (inst == null)
         {
-            return AddCommandToStack(MethodBase.GetCurrentMethod().Name, parented);
+            return AddCommandToSublist(MethodBase.GetCurrentMethod().Name, parented);
         }
 
         // runtime
@@ -2134,7 +2080,7 @@ public class HCCommandHost : MonoBehaviour
         // construction
         if (inst == null)
         {
-            return AddCommandToStack(MethodBase.GetCurrentMethod().Name, offset);
+            return AddCommandToSublist(MethodBase.GetCurrentMethod().Name, offset);
 
         }
 
@@ -2151,12 +2097,13 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
+    [HCNodeDescription("Sets the value of the specified float variable. If no variable exists yet with that name, one is created.")]
     public HCCommandHost SetFloatVariable(DynamicParam<string> variableName, DynamicParam<float> value, HCEntityInstance inst = null)
     {
         // construction
         if (inst == null)
         {
-            return AddCommandToStack(MethodBase.GetCurrentMethod().Name, variableName, value);
+            return AddCommandToSublist(MethodBase.GetCurrentMethod().Name, variableName, value);
 
         }
 
@@ -2170,12 +2117,13 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
+    [HCNodeDescription("Sets the value of the specified int variable. If no variable exists yet with that name, one is created.")]
     public HCCommandHost SetIntVariable(DynamicParam<string> variableName, DynamicParam<int> value, HCEntityInstance inst = null)
     {
         // construction
         if (inst == null)
         {
-            return AddCommandToStack(MethodBase.GetCurrentMethod().Name, variableName, value);
+            return AddCommandToSublist(MethodBase.GetCurrentMethod().Name, variableName, value);
 
         }
 
@@ -2189,12 +2137,13 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
+    [HCNodeDescription("Sets the value of the specified string variable. If no variable exists yet with that name, one is created.")]
     public HCCommandHost SetStringVariable(DynamicParam<string> variableName, DynamicParam<string> value, HCEntityInstance inst = null)
     {
         // construction
         if (inst == null)
         {
-            return AddCommandToStack(MethodBase.GetCurrentMethod().Name, variableName, value);
+            return AddCommandToSublist(MethodBase.GetCurrentMethod().Name, variableName, value);
 
         }
 
@@ -2208,12 +2157,13 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
+    [HCNodeDescription("Sets the value of the specified bool variable. If no variable exists yet with that name, one is created.")]
     public HCCommandHost SetBoolVariable(DynamicParam<string> variableName, DynamicParam<bool> value, HCEntityInstance inst = null)
     {
         // construction
         if (inst == null)
         {
-            return AddCommandToStack(MethodBase.GetCurrentMethod().Name, variableName, value);
+            return AddCommandToSublist(MethodBase.GetCurrentMethod().Name, variableName, value);
 
         }
 
@@ -2228,19 +2178,20 @@ public class HCCommandHost : MonoBehaviour
 
 
     [HcConstruction]
-    public HCCommandHost SetCollideable(DynamicParam<bool> colliderOn, HCEntityInstance inst = null)
+    [HCNodeDescription("Enables or disables the active entity's collider.")]
+    public HCCommandHost SetCollideable(DynamicParam<bool> collideable, HCEntityInstance inst = null)
     {
         // construction
         if (inst == null)
         {
-            return AddCommandToStack(MethodBase.GetCurrentMethod().Name, colliderOn);
+            return AddCommandToSublist(MethodBase.GetCurrentMethod().Name, collideable);
 
         }
 
         // runtime
         else
         {
-            inst.col.enabled = colliderOn.GetParamValue();
+            inst.col.enabled = collideable.GetParamValue();
 
             return null;
         }
@@ -2254,7 +2205,7 @@ public class HCCommandHost : MonoBehaviour
         // construction
         if (inst == null)
         {
-            return AddCommandToStack(MethodBase.GetCurrentMethod().Name, value);
+            return AddCommandToSublist(MethodBase.GetCurrentMethod().Name, value);
 
         }
 
@@ -2270,12 +2221,13 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
+    [HCNodeDescription("Removes all symmetry from the active entity.")]
     public HCCommandHost ClearSymmetry(HCEntityInstance inst = null)
     {
         // construction
         if (inst == null)
         {
-            return AddCommandToStack(MethodBase.GetCurrentMethod().Name);
+            return AddCommandToSublist(MethodBase.GetCurrentMethod().Name);
 
         }
 
@@ -2286,7 +2238,7 @@ public class HCCommandHost : MonoBehaviour
 
             ClearBaseBinding(EntityFloatAttribute.movementDirection, inst);
             ClearBasePositionBinding(inst);
-            ClearOverlayBindings(EntityFloatAttribute.movementDirection, false, inst);
+            ClearOverlayBindings(EntityFloatAttribute.movementDirection, inst); // this used to have applyToBase set to false.
             ClearOverlayPositionBindings(false, inst);
 
 
@@ -2300,43 +2252,48 @@ public class HCCommandHost : MonoBehaviour
             //inst.SetFloat(FloatAttribute.facingDirection, newFacingDirec);
 
             inst.transform.localPosition = pos;
-            inst.basePosition = pos;
+            inst.SetBasePosition(pos);
 
             return null;
         }
     }
 
     [HcConstruction]
+    [HCNodeDescription("Sets the speed of the active entity to the given value.")]
     public HCCommandHost SetSpeed(DynamicParam<float> value, HCEntityInstance inst = null)
     {
         return SetFloatAttribute(EntityFloatAttribute.speed, value, inst);
     }
 
     [HcConstruction]
+    [HCNodeDescription("Sets the size of the active entity to the given value.")]
     public HCCommandHost SetSize(DynamicParam<float> value, HCEntityInstance inst = null)
     {
         return SetFloatAttribute(EntityFloatAttribute.size, value, inst);
     }
 
     [HcConstruction]
+    [HCNodeDescription("Sets the movement direction of the active entity to the given value.")]
     public HCCommandHost SetMovementDirection(DynamicParam<float> value, HCEntityInstance inst = null)
     {
         return SetFloatAttribute(EntityFloatAttribute.movementDirection, value, inst);
     }
 
     [HcConstruction]
+    [HCNodeDescription("Sets the facing direction of the active entity to the given value.")]
     public HCCommandHost SetFacingDirection(DynamicParam<float> value, HCEntityInstance inst = null)
     {
         return SetFloatAttribute(EntityFloatAttribute.facingDirection, value);
     }
 
     [HcConstruction]
+    [HCNodeDescription("Despawns all entities that were spawned by the active entity.")]
     public HCCommandHost DespawnAllSpawned(HCEntityInstance inst = null)
     {
         // construction
         if (inst == null)
         {
-            return AddCommandToStack(MethodBase.GetCurrentMethod().Name);
+            return AddCommandToSublist(MethodBase.GetCurrentMethod().Name);
         }
 
         // runtime
@@ -2353,11 +2310,11 @@ public class HCCommandHost : MonoBehaviour
 
     public HCCommandHost Branch(DynamicParam<bool> condition, HCEntityInstance inst = null)
     {
-        int newStackIndex = AddNewStack();
+        int newStackIndex = AddNewSublist();
 
-        AddCommandToStack(MethodBase.GetCurrentMethod().Name + "_RUNTIME", condition, newStackIndex);
+        AddCommandToSublist(MethodBase.GetCurrentMethod().Name + "_RUNTIME", condition, newStackIndex);
 
-        GoToStackMeta(newStackIndex);
+        GotoSublistMeta(newStackIndex);
 
         return this;
     }
@@ -2371,18 +2328,20 @@ public class HCCommandHost : MonoBehaviour
         {
             if (condition.GetParamValue())
             {
-                GotoStack(newStackIndex, inst);
+                GotoList(newStackIndex, inst);
             }
         }
     }
 
     [HcConstruction]
+    [HCNodeDescription("Sets the destroySpawnedEntitiesOnDeath property of the active entity." +
+        " If this property is true, then when the active entity is despawned or killed, it will also despawn all the entities that it spawned.")]
     public HCCommandHost SetDestroySpawnedEntitiesOnDeath(DynamicParam<bool> value, HCEntityInstance inst = null)
     {
         // construction
         if (inst == null)
         {
-            AddCommandToStack(MethodBase.GetCurrentMethod().Name, value);
+            AddCommandToSublist(MethodBase.GetCurrentMethod().Name, value);
 
             return this;
         }
@@ -2402,7 +2361,7 @@ public class HCCommandHost : MonoBehaviour
         // construction
         if (inst == null)
         {
-            AddCommandToStack(MethodBase.GetCurrentMethod().Name, value);
+            AddCommandToSublist(MethodBase.GetCurrentMethod().Name, value);
 
             return this;
         }
@@ -2422,7 +2381,7 @@ public class HCCommandHost : MonoBehaviour
         // construction
         if (inst == null)
         {
-            AddCommandToStack(MethodBase.GetCurrentMethod().Name, value);
+            AddCommandToSublist(MethodBase.GetCurrentMethod().Name, value);
 
             return this;
         }
@@ -2442,7 +2401,7 @@ public class HCCommandHost : MonoBehaviour
         // construction
         if (inst == null)
         {
-            AddCommandToStack(MethodBase.GetCurrentMethod().Name, value);
+            AddCommandToSublist(MethodBase.GetCurrentMethod().Name, value);
 
             return this;
         }
@@ -2462,7 +2421,7 @@ public class HCCommandHost : MonoBehaviour
         // construction
         if (inst == null)
         {
-            AddCommandToStack(MethodBase.GetCurrentMethod().Name, value, space);
+            AddCommandToSublist(MethodBase.GetCurrentMethod().Name, value, space);
 
             return this;
         }
@@ -2482,7 +2441,7 @@ public class HCCommandHost : MonoBehaviour
         // construction
         if (inst == null)
         {
-            AddCommandToStack(MethodBase.GetCurrentMethod().Name, soundName);
+            AddCommandToSublist(MethodBase.GetCurrentMethod().Name, soundName);
 
             return this;
         }
@@ -2502,11 +2461,11 @@ public class HCCommandHost : MonoBehaviour
         // construction
         if (inst == null)
         {
-            onDeathStack = AddNewStack();
+            onDeathStack = AddNewSublist();
 
-            AddCommandToStack(MethodBase.GetCurrentMethod().Name, onDeathStack);
+            AddCommandToSublist(MethodBase.GetCurrentMethod().Name, onDeathStack);
 
-            GoToStackMeta(onDeathStack);
+            GotoSublistMeta(onDeathStack);
 
             return this;
         }
@@ -2526,7 +2485,7 @@ public class HCCommandHost : MonoBehaviour
         // construction
         if (inst == null)
         {
-            AddCommandToStack(MethodBase.GetCurrentMethod().Name, dropPickups);
+            AddCommandToSublist(MethodBase.GetCurrentMethod().Name, dropPickups);
 
             return this;
         }
@@ -2546,7 +2505,7 @@ public class HCCommandHost : MonoBehaviour
         // construction
         if (inst == null)
         {
-            AddCommandToStack(MethodBase.GetCurrentMethod().Name, poolName, count);
+            AddCommandToSublist(MethodBase.GetCurrentMethod().Name, poolName, count);
 
             return this;
         }
@@ -2566,7 +2525,7 @@ public class HCCommandHost : MonoBehaviour
         // construction
         if (inst == null)
         {
-            AddCommandToStack(MethodBase.GetCurrentMethod().Name, poolName, count);
+            AddCommandToSublist(MethodBase.GetCurrentMethod().Name, poolName, count);
 
             return this;
         }
@@ -2586,7 +2545,7 @@ public class HCCommandHost : MonoBehaviour
         // construction
         if (inst == null)
         {
-            AddCommandToStack(MethodBase.GetCurrentMethod().Name);
+            AddCommandToSublist(MethodBase.GetCurrentMethod().Name);
 
             return this;
         }
@@ -2606,7 +2565,7 @@ public class HCCommandHost : MonoBehaviour
         // construction
         if (inst == null)
         {
-            AddCommandToStack(MethodBase.GetCurrentMethod().Name, bossName, healthBarCount);
+            AddCommandToSublist(MethodBase.GetCurrentMethod().Name, bossName, healthBarCount);
 
             return this;
         }
@@ -2646,7 +2605,7 @@ public class HCCommandHost : MonoBehaviour
         // construction
         if (inst == null)
         {
-            return AddCommandToStack(MethodBase.GetCurrentMethod().Name, phaseName, hp, maxTime);
+            return AddCommandToSublist(MethodBase.GetCurrentMethod().Name, phaseName, hp, maxTime);
         }
 
         // runtime
@@ -2672,7 +2631,7 @@ public class HCCommandHost : MonoBehaviour
         }
     }
 
-    [HcConstruction]
+    //[HcConstruction]
     public HCCommandHost EndBossPhase()
     {
         // construction only
@@ -2680,12 +2639,13 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
+    [HCNodeDescription("Spawns a particle effect at the location of the active entity entity.")]
     public HCCommandHost DoParticles(ParticleType particleType, HCEntityInstance inst = null)
     {
         // construction
         if (inst == null)
         {
-            AddCommandToStack(MethodBase.GetCurrentMethod().Name, particleType);
+            AddCommandToSublist(MethodBase.GetCurrentMethod().Name, particleType);
 
             return this;
         }
@@ -2700,12 +2660,13 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
+    [HCNodeDescription("Sets speed to zero and clears all bindings on position & speed.")]
     public HCCommandHost FreezeMovement(HCEntityInstance inst = null)
     {
         // construction
         if (inst == null)
         {
-            AddCommandToStack(MethodBase.GetCurrentMethod().Name);
+            AddCommandToSublist(MethodBase.GetCurrentMethod().Name);
 
             return this;
         }
@@ -2715,7 +2676,7 @@ public class HCCommandHost : MonoBehaviour
         {
             SetSpeed(0, inst);
             ClearBaseBinding(EntityFloatAttribute.speed, inst);
-            ClearOverlayBindings(EntityFloatAttribute.speed, true, inst);
+            ClearOverlayBindings(EntityFloatAttribute.speed, inst);
             ClearBasePositionBinding(inst);
             ClearOverlayPositionBindings(true, inst);
 
@@ -2729,7 +2690,7 @@ public class HCCommandHost : MonoBehaviour
         // construction
         if (inst == null)
         {
-            AddCommandToStack(MethodBase.GetCurrentMethod().Name);
+            AddCommandToSublist(MethodBase.GetCurrentMethod().Name);
 
             return this;
         }
@@ -2748,7 +2709,7 @@ public class HCCommandHost : MonoBehaviour
         // construction
         if (inst == null)
         {
-            AddCommandToStack(MethodBase.GetCurrentMethod().Name);
+            AddCommandToSublist(MethodBase.GetCurrentMethod().Name);
 
             return this;
         }
@@ -2767,7 +2728,7 @@ public class HCCommandHost : MonoBehaviour
         // construction
         if (inst == null)
         {
-            AddCommandToStack(MethodBase.GetCurrentMethod().Name, bombImmune);
+            AddCommandToSublist(MethodBase.GetCurrentMethod().Name, bombImmune);
 
             return this;
         }
@@ -2786,7 +2747,7 @@ public class HCCommandHost : MonoBehaviour
         // construction
         if (inst == null)
         {
-            AddCommandToStack(MethodBase.GetCurrentMethod().Name, floatName, floatValue);
+            AddCommandToSublist(MethodBase.GetCurrentMethod().Name, floatName, floatValue);
 
             return this;
         }
@@ -2807,7 +2768,7 @@ public class HCCommandHost : MonoBehaviour
         // construction
         if (inst == null)
         {
-            AddCommandToStack(MethodBase.GetCurrentMethod().Name, functionName);
+            AddCommandToSublist(MethodBase.GetCurrentMethod().Name, functionName);
 
             return this;
         }
@@ -2817,14 +2778,14 @@ public class HCCommandHost : MonoBehaviour
         {
             string functionNameVal = functionName.GetParamValue();
 
-            int targetStackIndex = GetStackIndexById(FUNCTION_NAME_TAG + functionNameVal);
+            int targetStackIndex = GetSublistIndexById(FUNCTION_NAME_TAG + functionNameVal);
 
             if (targetStackIndex == -1)
             {
                 Debug.LogError($"No flow function is defined with the name '{functionNameVal}'! Are you sure there is a Define Flow Function node with this function name?" );
             } else
             {
-                GotoStack(targetStackIndex);
+                GotoList(targetStackIndex);
             }
 
             return null;
@@ -2837,7 +2798,7 @@ public class HCCommandHost : MonoBehaviour
         // construction
         if (inst == null)
         {
-            AddCommandToStack(MethodBase.GetCurrentMethod().Name, flippedX);
+            AddCommandToSublist(MethodBase.GetCurrentMethod().Name, flippedX);
 
             return this;
         }
@@ -2857,7 +2818,7 @@ public class HCCommandHost : MonoBehaviour
         // construction
         if (inst == null)
         {
-            AddCommandToStack(MethodBase.GetCurrentMethod().Name, flippedY);
+            AddCommandToSublist(MethodBase.GetCurrentMethod().Name, flippedY);
 
             return this;
         }
@@ -2876,7 +2837,7 @@ public class HCCommandHost : MonoBehaviour
         // construction
         if (inst == null)
         {
-            AddCommandToStack(MethodBase.GetCurrentMethod().Name, signalName, originalNode);
+            AddCommandToSublist(MethodBase.GetCurrentMethod().Name, signalName, originalNode);
 
             return this;
         }
@@ -2903,7 +2864,7 @@ public class HCCommandHost : MonoBehaviour
         // construction
         if (inst == null)
         {
-            AddCommandToStack(MethodBase.GetCurrentMethod().Name, emissionMode, signalName, signalData);
+            AddCommandToSublist(MethodBase.GetCurrentMethod().Name, emissionMode, signalName, signalData);
 
             return this;
         }
@@ -2934,7 +2895,7 @@ public class HCCommandHost : MonoBehaviour
         // construction
         if (inst == null)
         {
-            AddCommandToStack(MethodBase.GetCurrentMethod().Name, condition, checkInterval);
+            AddCommandToSublist(MethodBase.GetCurrentMethod().Name, condition, checkInterval);
 
             return this;
         }

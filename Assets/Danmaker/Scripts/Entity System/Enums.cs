@@ -16,12 +16,13 @@ public enum BindingCombine
 public enum VecBindingRotationMode
 {
     /// <summary>
-    /// Doesn't take movementDirection into account.
-    /// </summary>
-    Absolute,
-
-    /// <summary>
     /// Rotates binding output by movementDirection before applying to position.
     /// </summary>
-    Relative
+    Relative,
+
+    /// <summary>
+    /// Doesn't take movementDirection into account.
+    /// </summary>
+    Absolute
+
 }

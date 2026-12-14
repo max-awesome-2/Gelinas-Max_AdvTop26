@@ -1345,7 +1345,7 @@ public class HCEntityInstance : Poolable, IUpdateable
 
 
 
-        GotoStackInterrupt(commandHost.GetStackIndexById(HCManager.GetDespawnStack(despawnMode)));
+        GotoStackInterrupt(commandHost.GetSublistIndexById(HCManager.GetDespawnStack(despawnMode)));
     }
 
     /// <summary>
@@ -1369,7 +1369,7 @@ public class HCEntityInstance : Poolable, IUpdateable
 
     private void GotoStackInterrupt(string stackID)
     {
-        GotoStackInterrupt(commandHost.GetStackIndexById(stackID));
+        GotoStackInterrupt(commandHost.GetSublistIndexById(stackID));
     }
 
     private void CleanBaseTraversal()
@@ -1687,7 +1687,7 @@ public class HCEntityInstance : Poolable, IUpdateable
 
     public void GotoAnyMarker(string name)
     {
-        List<BehaviourCommand> stack = commandHost.stacks[currentStackTraversal.stackIndex];
+        List<BehaviourCommand> stack = commandHost.instructionSublists[currentStackTraversal.stackIndex];
 
         for (int i = 0; i < stack.Count; i++)
         {
@@ -2099,7 +2099,7 @@ public class HCEntityInstance : Poolable, IUpdateable
 
         bool phaseFound = false;
 
-        List<BehaviourCommand> stack = commandHost.stacks[currentStackTraversal.stackIndex];
+        List<BehaviourCommand> stack = commandHost.instructionSublists[currentStackTraversal.stackIndex];
         for (int i = currentStackTraversal.nextCommandIndex; i < stack.Count; i++)
         {
             if (stack[i].command.Equals(HCCommandHost.MARKER_INDICATOR + HCCommandHost.PHASE_END_TAG))

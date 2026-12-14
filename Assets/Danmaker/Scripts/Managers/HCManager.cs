@@ -244,8 +244,8 @@ public class HCManager : MonoBehaviour
     {
         HCCommandHost e = GetNewEntityManager();
 
-        e.CreateNewStack()
-            .SetStackIdentifer(HCEntityInstance.DESPAWN_STACK_IDENTIFIER)
+        e.CreateNewSublist()
+            .SetSublistIdentifier(HCEntityInstance.DESPAWN_STACK_IDENTIFIER)
             //.SetFloatAttribute(FloatAttribute.speed, 0)
             .SetCollideable(false)
             .RemoveKillable()
@@ -256,8 +256,8 @@ public class HCManager : MonoBehaviour
             .BackMeta();
 
         // despawn sweep
-        e.CreateNewStack()
-            .SetStackIdentifer(HCEntityInstance.DESPAWN_SWEEP_STACK_IDENTIFIER)
+        e.CreateNewSublist()
+            .SetSublistIdentifier(HCEntityInstance.DESPAWN_SWEEP_STACK_IDENTIFIER)
             .Wait((System.Func<float>)(() => { /*return Utilities.Map(ct.myY, -ct.playAreaHeight / 2, ct.playAreaHeight / 2, 0.3f, 0f);*/
                 return Utilities.Map(Vector2.Distance(GameContextUtilities.myPos, GameContextUtilities.playerPos), 0, Mathf.Max(playAreaManager.width, playAreaManager.height), 0.5f, 0); // take longer to despawn the closer we are to the player
             }))
@@ -265,16 +265,16 @@ public class HCManager : MonoBehaviour
             .BackMeta();
 
         // despawn bomb (from player outwards)
-        e.CreateNewStack()
-            .SetStackIdentifer(HCEntityInstance.DESPAWN_BOMB_IDENTIFIER)
+        e.CreateNewSublist()
+            .SetSublistIdentifier(HCEntityInstance.DESPAWN_BOMB_IDENTIFIER)
             .Wait((System.Func< float>)(() => { /*return Utilities.Map(ct.myY, -ct.playAreaHeight / 2, ct.playAreaHeight / 2, 0.3f, 0f);*/
                 return Utilities.Map(Vector2.Distance(GameContextUtilities.myPos, GameContextUtilities.playerPos), 0, Mathf.Max(playAreaManager.width, playAreaManager.height), 0, 0.5f); // take longer to despawn the further we are from the player
             }))
             .GotoStackByID(HCEntityInstance.DESPAWN_STACK_IDENTIFIER)
             .BackMeta();
 
-        e.CreateNewStack()
-            .SetStackIdentifer(HCEntityInstance.BOSS_DEATH_STACK_IDENTIFIER)
+        e.CreateNewSublist()
+            .SetSublistIdentifier(HCEntityInstance.BOSS_DEATH_STACK_IDENTIFIER)
             .DespawnAllSpawned()
             .DoParticles(ParticleType.BossDeathBuildup)
             .SetCollideable(false)

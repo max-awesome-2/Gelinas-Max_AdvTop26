@@ -98,10 +98,10 @@ public static class RuntimeGraphParser
                 var firstNodes = defineFlowFunctionNode.GetOutputNodes().ToList();
 
                 // first, create the new stack 
-                commandHost.CreateNewStack();
+                commandHost.CreateNewSublist();
 
                 Debug.Log("Defining function: " + defineFlowFunctionNode.functionName);
-                commandHost.SetStackIdentifer(HCCommandHost.FUNCTION_NAME_TAG + defineFlowFunctionNode.functionName);
+                commandHost.SetSublistIdentifier(HCCommandHost.FUNCTION_NAME_TAG + defineFlowFunctionNode.functionName);
 
                 // now parse as normal from here
                 if (firstNodes.Count > 0)
@@ -110,7 +110,7 @@ public static class RuntimeGraphParser
                 }
 
                 // then add a gotopreviousstack instruction 
-                commandHost.GotoPrevStack();
+                commandHost.GotoPrevList();
                 commandHost.BackMeta();
             }
         }
