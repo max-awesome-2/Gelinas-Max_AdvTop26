@@ -115,13 +115,11 @@ public class HCNode : HCCommandNode
 
         NodePort[] ports = GetAllPorts().ToArray();
 
-        // it should be safe to loop to the second last port since the last one will always be the flow output
-        for (int i = 0; i < ports.Length - 1; i++)
+        for (int i = 0; i < ports.Length; i++)
         {
             NodePort p = ports[i];
             NodePort nextPort = ports[i + 1];
 
-            // assuming one connected node - TODO, handle the SpawnModifiers port (which can take multiple inputs)
             if (p.IsInput && nextPort.IsInput)
             {
                 // if the connecting node is a realtime node, that means we need to recalculate it every time this node's command is called at runtime
@@ -171,14 +169,13 @@ public class HCNode : HCCommandNode
         return parameters;
     }
 
-    protected virtual MethodInfo GetCommandInfo(out object[] executionParams)
+    /// <summary>
+    /// Constructs the MethodInfo and parameter list that will be used to invoke the function on HCCommandHost that this node corresponds to.
+    /// </summary>
+    protected virtual MethodInfo GetInstructionInfo(out object[] executionParams)
     {
-        //Debug.Log($"adding command: {commandName}");
-
         List<object> parameters = GetParameters();
 
-        // This code is duplicated from StackTraversal in EntityManager.
-        // TODO: make a function for this so it's not duplicated
         MethodInfo m = typeof(HCCommandHost).GetMethod(commandName);
 
         executionParams = new object[parameters.Count];
@@ -187,12 +184,11 @@ public class HCNode : HCCommandNode
 
         for (int i = 0; i < parameters.Count; i++)
         {
-
-            // perform implicit conversions first
             object inParam = parameters[i];
 
             if (inParam == null) continue;
 
+            // check if the type of the parameter matches the type expected in the signature of the function we're going to invoke
             Type inParamType = inParam.GetType();
             Type expectedParamType = expectedParams[i].ParameterType;
 
@@ -200,7 +196,10 @@ public class HCNode : HCCommandNode
 
             if (inParamType != expectedParamType)
             {
-                //Debug.Log(GetType().ToString() + ": paramtype does not match expected");
+                // if the type of the parameter that we got doesn't match the expected type, search for any
+                // defined implicit conversion operators and use them to convert it to the expected type
+                // (this is especially important because an object of any type T can be converted to DynamicParam<T>
+                // through the implicit conversion operator)
                 if (RuntimeReflectionUtils.TargetTypeHasImplicitConversion(inParamType, expectedParamType))
                 {
                     var converter = expectedParamType.GetMethod("op_Implicit", new[] { inParam.GetType() });
@@ -208,6 +207,7 @@ public class HCNode : HCCommandNode
                 }
                 else
                 {
+                    // otherwise just try to forcefully convert it
                     var converted = inParam.ConvertTo(expectedParamType);
 
                     if (converted != null) convertedParam = converted;
@@ -217,7 +217,7 @@ public class HCNode : HCCommandNode
             executionParams[i] = convertedParam;
         }
 
-        // TODO: revisit this when we revisit SetVariable
+        // TODO: revisit this if we ever try to make SetVariable generic
         /*
         if (m.IsGenericMethod)
         {
@@ -239,7 +239,7 @@ public class HCNode : HCCommandNode
 
     public virtual void AddCommand(HCCommandHost manager)
     {
-        MethodInfo m = GetCommandInfo(out object[] executionParams);
+        MethodInfo m = GetInstructionInfo(out object[] executionParams);
 
         if (manager == null) return;
 
@@ -642,7 +642,7 @@ public class AwaitSignalNode : HCFlowNode
 
     public override void AddCommand(HCCommandHost manager)
     {
-        MethodInfo m = GetCommandInfo(out object[] executionParams);
+        MethodInfo m = GetInstructionInfo(out object[] executionParams);
 
         if (manager == null) return;
 

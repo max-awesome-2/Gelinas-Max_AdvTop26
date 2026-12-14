@@ -456,7 +456,7 @@ public class HCCommandHost : MonoBehaviour
 
     #endregion
 
-    #region Stack Runtime Commands
+    #region Stack Runtime Instructions
     /*
      * Commands that will need to be saved in the stack and replicated at runtime.
      */
@@ -675,6 +675,24 @@ public class HCCommandHost : MonoBehaviour
         else
         {
             inst.SetBasePosition(new Vector2(x.GetParamValue(), y.GetParamValue()));
+            return null;
+        }
+    }
+
+    [HcConstruction]
+    [HCNodeDescription("Offsets the position of the active entity by the given value.")]
+    public HCCommandHost OffsetPosition(DynamicParam<Vector2> offset, HCEntityInstance inst = null)
+    {
+        // construction
+        if (inst == null)
+        {
+            return AddCommandToSublist(MethodBase.GetCurrentMethod().Name, offset);
+        }
+
+        // runtime
+        else
+        {
+            inst.SetBasePosition(inst.basePosition + (Vector3)offset.GetParamValue());
             return null;
         }
     }
@@ -2469,7 +2487,7 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
-    [HCNodeDescription("When the active entity is killed (see MakeKillable node), send it to the instruction sublist at the specified index before despawning.")]
+    [HCNodeDescription("When the active entity is killed (see MakeKillable node), send it to the instruction sublist at the specified index instead of despawning.")]
     public HCCommandHost PerformOnDeath(int onDeathSublistIndex = -1, HCEntityInstance inst = null)
     {
         // construction
@@ -2706,6 +2724,7 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
+    [HCNodeDescription("Performs the screen shake effect on boss death.")]
     public HCCommandHost DoBossDeathEffects(HCEntityInstance inst = null)
     {
         // construction
@@ -2725,25 +2744,7 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
-    public HCCommandHost WaitForHealthBarDelay(HCEntityInstance inst = null)
-    {
-        // construction
-        if (inst == null)
-        {
-            AddCommandToSublist(MethodBase.GetCurrentMethod().Name);
-
-            return this;
-        }
-
-        // runtime
-        else
-        {
-            EffectsManager.instance.DoBossDeathShake();
-            return null;
-        }
-    }
-
-    [HcConstruction]
+    [HCNodeDescription("Sets the BombImmune property on the active entity. If this is true, the active entity will not be destroyed when the user uses a bomb.")]
     public HCCommandHost SetBombImmune(DynamicParam<bool> bombImmune, HCEntityInstance inst = null)
     {
         // construction
@@ -2763,6 +2764,7 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
+    [HCNodeDescription("Sets the value of a float parameter on the active entity's SpriteRenderer's material.")]
     public HCCommandHost SetMaterialFloat(DynamicParam<string> floatName, DynamicParam<float> floatValue, HCEntityInstance inst = null)
     {
         // construction
@@ -2814,6 +2816,7 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
+    [HCNodeDescription("Sets the flipX bool on the active entity's SpriteRenderer.")]
     public HCCommandHost SetSpriteFlippedX(DynamicParam<bool> flippedX, HCEntityInstance inst = null)
     {
         // construction
@@ -2834,6 +2837,7 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
+    [HCNodeDescription("Sets the flipY bool on the active entity's SpriteRenderer.")]
     public HCCommandHost SetSpriteFlippedY(DynamicParam<bool> flippedY, HCEntityInstance inst = null)
     {
         // construction
@@ -2879,7 +2883,10 @@ public class HCCommandHost : MonoBehaviour
 
     [HcConstruction]
     [HCNodeDescription("Emits a signal with the given name.")]
-    [HCPortTooltip("emissionMode", "All will emit the signal to all bullet instances spawned by this graph. Parents will recursively emit the signal upwards to the bullet that spawned this entity, and Children will recursively emit the signal downwards to the bullets spawned by this entity.")]
+    [HCPortTooltip("emissionMode", "Determines how the signal propagates to other nodes." +
+        "\nAll: The signal will be emitted to all bullet instances spawned by this graph. " +
+        "\nParents: The signal will be propagated recursively upwards through the entity that spawned this entity (if it still exists)." +
+        "\nChildren: The signal will be will recursively propagated downwards through the entities spawned by this entity.")]
     public HCCommandHost EmitSignal(DynamicParam<SignalEmissionMode> emissionMode, DynamicParam<string> signalName, DynamicParam<object> signalData, HCEntityInstance inst = null)
     {
         // construction

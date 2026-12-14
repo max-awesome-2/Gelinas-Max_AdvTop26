@@ -29,7 +29,6 @@ public class HCEntitySpawn
 
     private Func<float, Vector2> activeSpawnPosBinding;
 
-    private FuncTimeType spawnPosBindingTimeType = FuncTimeType.SpawnIndex;
 
     private Vector3 spawnPosOffset;
 
@@ -38,7 +37,7 @@ public class HCEntitySpawn
 
     // mirroring and symmetry
     private MirrorMode mirrorMode = MirrorMode.None;
-    private MirrorSource mirrorSource = MirrorSource.FacingAngle; 
+    private MirrorSource mirrorSource = MirrorSource.FacingDirection; 
     private MirrorSpawnMode mirrorSpawnMode = MirrorSpawnMode.All;
 
     // radial symmetry uses the spawner's position as origin by default
@@ -188,6 +187,12 @@ public class HCEntitySpawn
     /// <param name="minTime"></param>
     /// <param name="maxTime"></param>
     /// <returns></returns>
+    [HCNodeDescription("Sets stagger variables of the target entity spawn.")]
+    [HCPortTooltip("staggerTime", "The base time delay between each shot.")]
+    [HCPortTooltip("staggerAccel", "The amount by which the stagger delay will increase each shot.")]
+    [HCPortTooltip("minTime", "The minimum lower bound for the stagger time (staggerAccel will not bring it below this amount).")]
+    [HCPortTooltip("maxTime", "The maximum upper bound for the stagger time (staggerAccel will not bring it above this amount).")]
+
     public HCEntitySpawn SetStagger(float staggerTime, float staggerAccel = 0, float minTime = 0, float maxTime = 1)
     {
         baseStaggerTime = staggerTime;
@@ -208,33 +213,29 @@ public class HCEntitySpawn
     }
 
     [HcConstruction(HCNodeType.SpawnModifier)]
-    public HCEntitySpawn SetPlayShootSound(bool p)
+    [HCPortTooltip("playShootSound", "If true, the shoot sound will be played whenever an entity is spawned from the target entity spawn.")]
+    public HCEntitySpawn SetPlayShootSound(bool playShootSound)
     {
-        playShootSound = p;
-
-        return this;
-    }
-
-    public HCEntitySpawn BindFloatToFunction(string attrName, Func<float, float> func, FuncTimeType timeType)
-    {
-        // NOTE - FuncTimeType is not implemented - for now, just use index
-        activeFloatBindings[attrName] = func;
+        this.playShootSound = playShootSound;
 
         return this;
     }
 
     [HcConstruction(HCNodeType.SpawnModifier)]
-    public HCEntitySpawn SetSpawnPositionOffset(Vector3 offs)
+    [HCNodeDescription("Sets the spawn position offset.")]
+    [HCPortTooltip("offset", "Entities spawned by the target entity spawn will be spawned this many units away from the spawning entity.")]
+    public HCEntitySpawn SetSpawnPositionOffset(Vector3 offset)
     {
-        spawnPosOffset = offs;
+        spawnPosOffset = offset;
 
         return this;
     }
 
     [HcConstruction(HCNodeType.SpawnModifier)]
-    public HCEntitySpawn SetSpawnPositionAbsolute(Vector3 pos)
+    [HCPortTooltip("position", "Entities spawned from the target entity spawn will be spawned at this position.")]
+    public HCEntitySpawn SetSpawnPositionAbsolute(Vector3 position)
     {
-        spawnPosAbsolute = pos;
+        spawnPosAbsolute = position;
 
         spawnAtSpawner = false;
 
@@ -243,19 +244,6 @@ public class HCEntitySpawn
 
     #endregion
 
-
-    [HcConstruction(HCNodeType.SpawnModifier)]
-    public HCEntitySpawn BindSpawnPositionToFunction(Func<float, Vector2> func, FuncTimeType timeType = FuncTimeType.SpawnIndex)
-    {
-        activeSpawnPosBinding = func;
-
-        spawnPosBindingTimeType = timeType;
-
-        return this;
-    }
-
-
-
     /// <summary>
     /// Returns the Vector3 offset that this bullet should be spawned at from its parent given its spawn index and the spawn position binding (if one is assigned).
     /// </summary>
@@ -263,29 +251,7 @@ public class HCEntitySpawn
     /// <returns></returns>
     public Vector3 GetSpawnPositionOffset(int spawnIndex)
     {
-        if (activeSpawnPosBinding == null)
-        {
-            return Vector3.zero;
-        } else
-        {
-
-            float spawnPosBindingInput = 0;
-
-            if (spawnPosBindingTimeType == FuncTimeType.SpawnIndex)
-            {
-                spawnPosBindingInput = spawnIndex;
-            }
-            else if (spawnPosBindingTimeType == FuncTimeType.SpawnIndexRatioCircle)
-            {
-                spawnPosBindingInput = (float) spawnIndex / count;
-            }
-            else if (spawnPosBindingTimeType == FuncTimeType.SpawnIndexRatioArc)
-            {
-                spawnPosBindingInput = (float)spawnIndex / (count - 1);
-            }
-
-            return activeSpawnPosBinding(spawnPosBindingInput);
-        }
+        return spawnPosOffset;
     }
 
     public float GetUpdatedStaggerTime(int spawnIndex)
@@ -300,27 +266,43 @@ public class HCEntitySpawn
     }
 
     [HcConstruction(HCNodeType.SpawnModifier)]
-    public HCEntitySpawn SetMirrorMode(MirrorMode mode)
+    [HCNodeDescription("Sets the mirror mode of the target entity spawn.")]
+    [HCPortTooltip("mirrorMode", "None: Default. No copies are spawned." +
+        "\nxAxis: The spawn is mirrored on the X axis (i.e. vertically mirrored)." +
+        "\nyAxis: The spawn is mirrored on the Y axis (i.e. horizontally mirrored)." +
+        "\nBothAxes: The spawn is mirrored on both axes.")]
+    public HCEntitySpawn SetMirrorMode(MirrorMode mirrorMode)
     {
-        this.mirrorMode = mode;
+        this.mirrorMode = mirrorMode;
         return this;
     }
 
     [HcConstruction(HCNodeType.SpawnModifier)]
-    public HCEntitySpawn SetMirrorSource(MirrorSource source)
+    [HCNodeDescription("Sets the mirror source of the target entity spawn.")]
+    [HCPortTooltip("mirrorSource", "World: The global down vector is used as the base mirror axis." +
+        "\nFacingDirection: The spawner's facing direction is used as the base mirror axis.")]
+    public HCEntitySpawn SetMirrorSource(MirrorSource mirrorSource)
     {
-        this.mirrorSource = source;
+        this.mirrorSource = mirrorSource;
         return this;
     }
 
     [HcConstruction(HCNodeType.SpawnModifier)]
-    public HCEntitySpawn SetMirrorSpawnMode(MirrorSpawnMode mode)
+    [HCNodeDescription("Sets the mirror spawn mode of the target entity spawn. Only relevant if the mirror mode is set to Both Axes.")]
+    [HCPortTooltip("mirrorSpawnMode","All: Default. All four copies are spawned." +
+        "\nOppositeOnly: Only the original and the opposite copy are spawned." +
+        "\nAllButOpposite: Only the original and the two adjacent copies are spawned.")]
+    public HCEntitySpawn SetMirrorSpawnMode(MirrorSpawnMode mirrorSpawnMode)
     {
-        this.mirrorSpawnMode = mode;
+        this.mirrorSpawnMode = mirrorSpawnMode;
         return this;
     }
 
+    
     [HcConstruction(HCNodeType.SpawnModifier)]
+    [HCNodeDescription("Sets radial symmetry variables on the target entity spawn.")]
+    [HCPortTooltip("copies", "The number of radial symmetry axes, i.e. the number of copies that will be made, evenly distributed across the provided radius.")]
+    [HCPortTooltip("radius", "Copies will be distributed evenly along this radius.")]
     public HCEntitySpawn SetRadialSymmetry(int copies = 1, float radius = 360)
     {
         radialSymmetryCopyCount = copies;
@@ -331,14 +313,12 @@ public class HCEntitySpawn
     }
 
 
-    [HcConstruction(HCNodeType.SpawnModifier)]
     public HCEntitySpawn SetRadialOffset(float offset)
     {
         this.radialOffset = offset;
         return this;
     }
 
-    [HcConstruction(HCNodeType.SpawnModifier)]
     public HCEntitySpawn IncrementRadialOffset(float offset)
     {
         this.radialOffset += offset;
@@ -346,13 +326,18 @@ public class HCEntitySpawn
     }
 
     [HcConstruction(HCNodeType.SpawnModifier)]
-    public HCEntitySpawn SetPlayerSafeguard(bool value)
+    [HCPortTooltip("playerSafeguard", "If true, entities spawned from the target entity spawn will not register collisions with the player.")]
+    public HCEntitySpawn SetPlayerSafeguard(bool playerSafeguard)
     {
-        playerSafeguard = value;
+        this.playerSafeguard = playerSafeguard;
         return this;
     }
 
     [HcConstruction(HCNodeType.SpawnModifier)]
+    [HCNodeDescription("Sets the LoopMode of the target entity spawn, which handles the way spawnIndex increments as entities are spawned.")]
+    [HCPortTooltip("loopMode", "Repeat: Default. Every time an entity is spawned, spawnIndex increases. Once it reaches the maximum, it loops back around to zero." +
+        "\nReverse: Every time an entity is spawned, spawnIndex decreases. When it reaches zero, it loops back around to the maximum." +
+        "\nPingPong: Starts in Repeat mode. Once spawnIndex reaches the maximum, switches to Reverse mode. Swaps back to Repeat mode once spawnIndex hits zero.")]
     public HCEntitySpawn SetLoopMode(SpawnLoopMode loopMode)
     {
         this.loopMode = loopMode;
@@ -361,68 +346,13 @@ public class HCEntitySpawn
 
 }
 
-public enum FuncTimeType
-{
-    /// <summary>
-    /// Passes the bullet's spawn index directly.
-    /// The function will be given an int value from 0 to {count}.
-    /// This should be used when you want the bounds of the pattern to scale based on the number of bullets. For example, a line that extends based on how large {count} is.
-    /// You would use the Ratio types if you wanted, say, all your bullets to be squeezed into a line of a given size, no matter the size of {count}.
-    /// </summary>
-    SpawnIndex, 
-    /// <summary>
-    /// Passes the bullet's spawn index divided by {total number of bullets in the spawn}. 
-    /// The function will be given a decimal value from 0 to {count / (count - 1)}.
-    /// This should be used when the pattern forms a complete loop, where you want the final bullet not to overlap with the first one (think of a circle - if the first bullet was passed with 0, and the last bullet passed with 1, then they would overlap)
-    /// </summary>
-    SpawnIndexRatioCircle,
-    /// <summary>
-    /// Passes the bullet's spawn index divided by {total number of bullets in the spawn MINUS ONE}. 
-    /// The function will be given a decimal value from 0 to 1.
-    /// This should be used when the pattern does not form a loop.
-    /// </summary>
-    SpawnIndexRatioArc
-}
-
-/*
-public class EntitySpawnArc : HCEntitySpawn
-{
-
-    // Arc spawn variables
-    public float arcSize;
-    public float spawnDistance;
-
-    private float arcSegment;
-
-    public EntitySpawnArc(EntityType entityType, HCCommandHost p, int stackIndex, int count, float directionOffset, float arcSize, float spawnDistance) : base(entityType, p, count, directionOffset, stackIndex)
-    {
-        this.arcSize = arcSize;
-        this.spawnDistance = spawnDistance;
-
-        arcSegment = arcSize == 360 ? (arcSize / count) : arcSize / (count - 1);
-    }
-
-    public override void SpawnOneReal(HCEntityInstance inst, int index, HCEntityInstance spawner, float radialOffset, bool mirroredHorizontal, bool mirroredVertical, Vector3 symmetryAxis, int radialSymmetryAxis)
-    {
-        base.SpawnOneReal(inst, index, spawner, radialOffset, mirroredHorizontal, mirroredVertical, symmetryAxis, radialSymmetryAxis);
-
-        float directionOffset = arcSegment * index;
-
-        inst.SetFloat(EntityFloatAttribute.movementDirection, inst.GetFloat(EntityFloatAttribute.movementDirection) + directionOffset - arcSize / 2f);
-
-        inst.transform.position += (Vector3)Utilities.AngleToVector(inst.GetFloat(EntityFloatAttribute.movementDirection)) * spawnDistance;
-    }
-
-}
-*/
-
 public enum MirrorMode {
     None, yAxis, xAxis, bothAxes
 }
 
 public enum MirrorSource
 {
-    World, FacingAngle
+    World, FacingDirection
 }
 
 public enum MirrorSpawnMode

@@ -115,10 +115,7 @@ public class PlayerController : HCPlayer
             .SetSublistIdentifier(ConstructPowerTierStackIdentifier(0)) // this line is what identifies the stack as a given tier's shot pattern
             .CreateNewSpawnAdvance(EntityType.Circle, entitySpawn =>
             {
-                entitySpawn.BindSpawnPositionToFunction((float val) =>
-                  {
-                      return new Vector2(-0.2f, 0.3f);
-                  }, FuncTimeType.SpawnIndex)
+                entitySpawn
                .SetMirrorMode(MirrorMode.yAxis)
                .SetPlayerSafeguard(false)
                .SetPlayShootSound(false);
@@ -127,6 +124,7 @@ public class PlayerController : HCPlayer
               
                 .GotoStackByID("player_shot_definition_basic")
                 .SetColor(Color.yellow)
+                .OffsetPosition(new Vector2(-0.2f, 0.3f))
                 .BackMeta()
             .Loop(-1)
             .SpawnRatio(1)
@@ -141,10 +139,7 @@ public class PlayerController : HCPlayer
             .SetSublistIdentifier(ConstructPowerTierStackIdentifier(1))
             .CreateNewSpawnAdvance(EntityType.Circle, e =>
             {
-                e.BindSpawnPositionToFunction((float val) =>
-                 {
-                     return new Vector2(-0.2f, 0.3f);
-                 }, FuncTimeType.SpawnIndex)
+                e
                 .SetMirrorMode(MirrorMode.yAxis)
                 .SetPlayerSafeguard(false)
                 .SetPlayShootSound(false);
@@ -152,6 +147,7 @@ public class PlayerController : HCPlayer
             "pl_t1_1", 1, 0)
                 .GotoStackByID("player_shot_definition_basic")
                 .SetColor(Color.yellow)
+                .OffsetPosition(new Vector2(-0.2f, 0.3f))
                 .BackMeta()
             .Loop(-1)
             .SpawnRatio(1)
