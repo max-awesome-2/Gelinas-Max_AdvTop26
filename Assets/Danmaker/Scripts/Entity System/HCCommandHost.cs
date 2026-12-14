@@ -660,7 +660,7 @@ public class HCCommandHost : MonoBehaviour
         // runtime
         else
         {
-            inst.basePosition = pos.GetParamValue();
+            inst.SetBasePosition(pos.GetParamValue());
             return null;
         }
     }
@@ -678,7 +678,7 @@ public class HCCommandHost : MonoBehaviour
         // runtime
         else
         {
-            inst.basePosition = new Vector2(x.GetParamValue(), y.GetParamValue());
+            inst.SetBasePosition(new Vector2(x.GetParamValue(), y.GetParamValue()));
             return null;
         }
     }

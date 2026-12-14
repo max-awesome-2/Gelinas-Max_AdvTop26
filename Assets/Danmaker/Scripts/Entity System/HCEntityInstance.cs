@@ -67,6 +67,12 @@ public class HCEntityInstance : Poolable, IUpdateable
         /// </summary>
         private SignalTrap activeSignalTrap;
 
+        /// <summary>
+        /// If these are not null, then this traversal is currently on an AwaitCondition node.
+        /// When the specified trapCondition evaluates to true, it will continue.
+        /// </summary>
+        private ConditionTrap activeConditionTrap;
+
         public StackTraversal(int stackIndex, int nextCommandIndex = 0, string branchId = "", bool printStuff = false)
         {
             this.stackIndex = stackIndex;
@@ -82,7 +88,7 @@ public class HCEntityInstance : Poolable, IUpdateable
             previousStackCommandIndices.Push(nextCommandIndex);
 
             stackIndex = targetStackIndex;
-            
+
             SetNextCommandTimer(-1, false);
 
             // usually we start at -1 because, if this was called in executeuntilwait, index will be incremented immediately after this command is executed
@@ -104,7 +110,8 @@ public class HCEntityInstance : Poolable, IUpdateable
 
                 stackIndex = prevIndex;
                 nextCommandIndex = prevCommandIndex;
-            } else
+            }
+            else
             {
                 Debug.LogError("Tried to call GoToPreviousStack on an entity with no previous stacks!");
             }
@@ -147,10 +154,28 @@ public class HCEntityInstance : Poolable, IUpdateable
             public AwaitSignalNode originalNode;
         }
 
+        private class ConditionTrap
+        {
+            public DynamicParam<bool> trapCondition;
+            public float lastCheckTime;
+            public float checkInterval;
+        }
+
         public void OnAwaitSignal(string signal, AwaitSignalNode originalNode)
         {
             nextCommandTimer = Mathf.Infinity;
             activeSignalTrap = new SignalTrap() { awaitedSignal = signal, originalNode = originalNode };
+        }
+
+        public void OnAwaitCondition(DynamicParam<bool> condition, float checkInterval)
+        {
+            if (!condition.GetParamValue())
+            {
+                nextCommandTimer = Mathf.Infinity;
+
+                activeConditionTrap = new ConditionTrap() { trapCondition = condition, lastCheckTime = t, checkInterval = checkInterval };
+            }
+
         }
 
         public void OnReceiveSignal(string signal, object signalData)
@@ -165,6 +190,28 @@ public class HCEntityInstance : Poolable, IUpdateable
                 activeSignalTrap = null;
                 nextCommandTimer = 0;
             }
+        }
+
+        public bool CheckConditionTrap()
+        {
+            if (activeConditionTrap == null) return true;
+
+            if (t > activeConditionTrap.lastCheckTime + activeConditionTrap.checkInterval)
+            {
+                activeConditionTrap.lastCheckTime = t;
+
+                bool condition = activeConditionTrap.trapCondition.GetParamValue();
+
+                if (condition)
+                {
+                    activeConditionTrap = null;
+                    nextCommandTimer = t;
+                }
+
+                return condition;
+            }
+
+            return false;
         }
     }
 
@@ -236,11 +283,18 @@ public class HCEntityInstance : Poolable, IUpdateable
         // compounds on top of the entityspawn radius
         public float additionalRadialOffset = 0;
 
+        private bool reversed = false;
+
         public HCEntitySpawnInstance(HCEntitySpawn spawn, HCEntityInstance spawner)
         {
             this.spawn = spawn;
             this.spawner = spawner;
             currentStaggerTime = spawn.baseStaggerTime;
+
+            if (spawn.loopMode == SpawnLoopMode.Reverse)
+            {
+                spawnIndex = spawn.count;
+            }
         }
 
         public void SpawnOne(int spawnIndex)
@@ -264,9 +318,33 @@ public class HCEntityInstance : Poolable, IUpdateable
 
         public void IncSpawnIndex()
         {
-            spawnIndex++;
+            if (spawn.loopMode == SpawnLoopMode.Reverse)
+            {
+                spawnIndex--;
 
-            spawnIndex %= spawn.count;
+                if (spawnIndex <= 0)
+                {
+                    spawnIndex = spawn.count;
+                }
+            }
+            else if (spawn.loopMode == SpawnLoopMode.Repeat)
+            {
+                spawnIndex++;
+
+                if (spawnIndex >= spawn.count)
+                {
+                    spawnIndex %= spawn.count;
+                }
+            }
+            else if (spawn.loopMode == SpawnLoopMode.PingPong)
+            {
+                spawnIndex += reversed ? -1 : 1;
+
+                if ((reversed && spawnIndex <= 0) || (!reversed && spawnIndex >= spawn.count))
+                {
+                    reversed = !reversed;
+                }
+            }
         }
     }
 
@@ -506,7 +584,7 @@ public class HCEntityInstance : Poolable, IUpdateable
             direction = Utilities.ReflectPoint(direction, symmetryAxis);
         }
 
-        transform.localRotation = Quaternion.LookRotation(Vector3.forward, Quaternion.AngleAxis(radialOffset * (((mirrorHorizontally || mirrorVertically)&&!(mirrorHorizontally && mirrorVertically)) ? -1 : 1), Vector3.forward) * direction);
+        transform.localRotation = Quaternion.LookRotation(Vector3.forward, Quaternion.AngleAxis(radialOffset * (((mirrorHorizontally || mirrorVertically) && !(mirrorHorizontally && mirrorVertically)) ? -1 : 1), Vector3.forward) * direction);
     }
 
     /// <summary>
@@ -615,7 +693,8 @@ public class HCEntityInstance : Poolable, IUpdateable
             if (value)
             {
                 gameObject.tag = PLAYER_PROJECTILE_TAG;
-            } else
+            }
+            else
             {
                 gameObject.tag = DEFAULT_TAG;
             }
@@ -703,9 +782,9 @@ public class HCEntityInstance : Poolable, IUpdateable
         if (doAutomaticSTUpdate)
         {
             // execute all commands up until next wait 
-            ExecuteUntilWait(stackTraversals[0], this.commandHost, stackTraversals, this, out currentStackTraversal , 0);
+            ExecuteUntilWait(stackTraversals[0], this.commandHost, stackTraversals, this, out currentStackTraversal, 0);
         }
-        
+
     }
 
 
@@ -736,7 +815,7 @@ public class HCEntityInstance : Poolable, IUpdateable
         timeSinceStart = timer == null ? Time.time : timer.time;
 
         if (!spawned) return;
-         
+
         if (activeAnim != null && timeSinceSpawn > nextAnimFrameTimer)
         {
             DisplayFrame(activeAnim, animFrameIndex + 1);
@@ -789,7 +868,8 @@ public class HCEntityInstance : Poolable, IUpdateable
         if (rotationMode == EntityRotationMode.FacingDirection)
         {
             FaceDirectionLocal(facingVector);
-        } else if (rotationMode == EntityRotationMode.MovementDirection)
+        }
+        else if (rotationMode == EntityRotationMode.MovementDirection)
         {
             FaceDirectionLocal(movementVector);
         }
@@ -800,7 +880,8 @@ public class HCEntityInstance : Poolable, IUpdateable
             if (direc.magnitude > 0) FaceDirection(direc);
 
             posLastFrame = transform.position;
-        } else
+        }
+        else
         {
 
         }
@@ -818,6 +899,7 @@ public class HCEntityInstance : Poolable, IUpdateable
     public void UpdateTraversals(bool timeOnly = false)
     {
         StackTraversal t;
+
         for (int i = stackTraversals.Count - 1; i >= 0; i--)
         {
             // this can happen if StopParallels is called on a parallel, and then the flow branch ends in the same frame.
@@ -830,6 +912,9 @@ public class HCEntityInstance : Poolable, IUpdateable
 
             // if timeOnly is true, don't execute - just increment the time variable
             if (timeOnly) continue;
+
+            // check condition trap
+            t.CheckConditionTrap();
 
             // once command timer is done:
             if (t.t > t.nextCommandTimer)
@@ -954,11 +1039,15 @@ public class HCEntityInstance : Poolable, IUpdateable
     /// </summary>
     public static void ExecuteUntilWait(StackTraversal t, HCCommandHost commandHost, List<StackTraversal> stackTraversals, HCEntityInstance inst, out StackTraversal currentStackTraversal, int indexInStacksList)
     {
+        currentStackTraversal = t;
 
         // inform the manager that we're starting execution
         commandHost.SetActiveEntityInstance(inst);
 
-        currentStackTraversal = t;
+        if (t.printStuff)
+        {
+            print($"traversal index {indexInStacksList} commencing execution");
+        }
 
         BehaviourCommand nextComm = commandHost.GetCommand(t.nextCommandIndex, t.stackIndex);
 
@@ -966,11 +1055,15 @@ public class HCEntityInstance : Poolable, IUpdateable
 
         while (!(t.nextCommandTimer > t.t) && nextComm != null && !t.cancelled)
         {
+
             if (t.printStuff)
             {
-                print($"nextCommandIndex: {t.nextCommandIndex} (stackindex {t.stackIndex})");
+
+                print($"traversal index {indexInStacksList}: nextCommandIndex: {t.nextCommandIndex} (stackindex {t.stackIndex})");
             }
-            
+
+            currentStackTraversal = t;
+
             commandHost.SetActiveEntityInstance(inst);
             nextComm = commandHost.GetCommand(t.nextCommandIndex, t.stackIndex);
 
@@ -1013,9 +1106,9 @@ public class HCEntityInstance : Poolable, IUpdateable
             }
 
             // TODO: figure out a way to check whether a command will go to next, or GOTO somewhere else in the stack
-           
+
             t.TraverseNext();
-            
+
 
         }
 
@@ -1024,7 +1117,8 @@ public class HCEntityInstance : Poolable, IUpdateable
             if (indexInStacksList > 0)
             {
                 stackTraversals.Remove(t); // only remove from the stackTraversals list if the list exists AND this is not the base traversal
-            } else
+            }
+            else
             {
                 t.executing = false; // if there is no stackTraversals list OR this is the base traversal, just set executing to false
             }
@@ -1056,7 +1150,7 @@ public class HCEntityInstance : Poolable, IUpdateable
             return false;
             //return true;
         }
-        
+
 
         // use reflection to relocate the method on the active entity manager and call it
 
@@ -1091,7 +1185,8 @@ public class HCEntityInstance : Poolable, IUpdateable
             m.Invoke(manager, paramsWithInst);
 
 
-        } else
+        }
+        else
         {
             Debug.LogError("Somehow an EntityInstance is trying to call functions without an active EntityManager?");
         }
@@ -1143,7 +1238,8 @@ public class HCEntityInstance : Poolable, IUpdateable
                 if (b.combineType == BindingCombine.Add)
                 {
                     outValue += funcOutput;
-                } else if (b.combineType == BindingCombine.Subtract)
+                }
+                else if (b.combineType == BindingCombine.Subtract)
                 {
                     outValue -= funcOutput;
                 }
@@ -1164,7 +1260,7 @@ public class HCEntityInstance : Poolable, IUpdateable
 
         }
 
-       
+
 
         return outValue;
     }
@@ -1247,7 +1343,7 @@ public class HCEntityInstance : Poolable, IUpdateable
             spawnedBy.spawnedEntities.Remove(this);
         }
 
-        
+
 
         GotoStackInterrupt(commandHost.GetStackIndexById(HCManager.GetDespawnStack(despawnMode)));
     }
@@ -1304,7 +1400,8 @@ public class HCEntityInstance : Poolable, IUpdateable
         if (onDeathStack == -1)
         {
             DespawnInstant();
-        } else
+        }
+        else
         {
             GotoStackInterrupt(onDeathStack);
         }
@@ -1323,8 +1420,9 @@ public class HCEntityInstance : Poolable, IUpdateable
         }
     }
 
-    public void OnDeathBoss() {
-        
+    public void OnDeathBoss()
+    {
+
         GotoStackInterrupt(BOSS_DEATH_STACK_IDENTIFIER);
     }
 
@@ -1429,7 +1527,8 @@ public class HCEntityInstance : Poolable, IUpdateable
 
         EnemyHealth e = GetComponent<EnemyHealth>();
 
-        if (e != null) {
+        if (e != null)
+        {
             Destroy(e);
             Destroy(GetComponent<Rigidbody2D>());
         }
@@ -1542,7 +1641,8 @@ public class HCEntityInstance : Poolable, IUpdateable
                 if (setBaseValue)
                 {
                     baseSpeed = val;
-                } else
+                }
+                else
                 {
                     speed = val;
                 }
@@ -1661,7 +1761,8 @@ public class HCEntityInstance : Poolable, IUpdateable
                 index = 0;
                 activeAnim = commandHost.hcManager.resourceLoader.GetMicroAnim(playOnEnd);
                 playOnEnd = "";
-            } else
+            }
+            else
             {
                 index = m.loopToIndex;
             }
@@ -1734,7 +1835,7 @@ public class HCEntityInstance : Poolable, IUpdateable
     {
         spriteRen.sortingOrder = sortingOrder;
     }
-    
+
 
     private void OnDrawGizmos()
     {
@@ -1777,7 +1878,8 @@ public class HCEntityInstance : Poolable, IUpdateable
         if (currentStackTraversal != null && currentStackTraversal.loopTraversals.Count > 0)
         {
             return currentStackTraversal.loopTraversals.Peek().i;
-        }  else
+        }
+        else
         {
             return 0;
         }
@@ -1786,7 +1888,8 @@ public class HCEntityInstance : Poolable, IUpdateable
     public float TryGetHP()
     {
         EnemyHealth hp;
-        if ((hp = GetComponent<EnemyHealth>()) != null) {
+        if ((hp = GetComponent<EnemyHealth>()) != null)
+        {
             return hp.currentHP;
         }
         return 0;
@@ -1810,11 +1913,12 @@ public class HCEntityInstance : Poolable, IUpdateable
         }
 
         System.Type varType = typeof(T);
-        
+
         if (varDict.ContainsKey(varType))
         {
             varDict[varType][variableName] = value;
-        } else
+        }
+        else
         {
             varDict[varType] = new Dictionary<string, object>() { { variableName, value } };
         }
@@ -1862,7 +1966,8 @@ public class HCEntityInstance : Poolable, IUpdateable
         if (spawnedBy == null)
         {
             return default(T);
-        } else
+        }
+        else
         {
             return spawnedBy.SeekVariable<T>(variableName, out success);
         }
@@ -1890,7 +1995,7 @@ public class HCEntityInstance : Poolable, IUpdateable
         // because our link to any parents-of-parents is getting cut off, we need to save ALL the variables in our spawn lineage
         SaveVariablesRecursive(spawnedBy);
 
-        spawnedBy = null; 
+        spawnedBy = null;
     }
 
     private void SaveVariablesRecursive(HCEntityInstance parent, int iterations = 0)
@@ -1907,7 +2012,7 @@ public class HCEntityInstance : Poolable, IUpdateable
         }
 
         Dictionary<System.Type, Dictionary<string, object>> varDictToCopy = parent.varDict;
-        
+
         // var dict is left as null until the first variable is defined so make sure to check for that possibility
         if (parent.varDict == null)
         {
@@ -1977,15 +2082,16 @@ public class HCEntityInstance : Poolable, IUpdateable
     public void BreakCurrentPhase()
     {
         // stop parallels, clear loop traversals, and skip to phase end marker
-         commandHost.StopParallels(false);
+        commandHost.StopParallels(false);
 
         currentStackTraversal.loopTraversals.Clear();
 
         currentStackTraversal.SetNextCommandTimer(-Mathf.Infinity, false);
-        
+
         // pop loop traversals up until + including the first one that is a phase loop
         bool foundPhaseLoop = false;
-        while (!foundPhaseLoop && currentStackTraversal.loopTraversals.Count > 0) {
+        while (!foundPhaseLoop && currentStackTraversal.loopTraversals.Count > 0)
+        {
             LoopTraversal lt = currentStackTraversal.loopTraversals.Pop();
 
             foundPhaseLoop = lt.isPhase;
@@ -2068,7 +2174,7 @@ public class HCEntityInstance : Poolable, IUpdateable
     {
         if (emissionMode == HCCommandHost.SignalEmissionMode.Children)
         {
-           foreach (HCEntityInstance child in spawnedEntities)
+            foreach (HCEntityInstance child in spawnedEntities)
             {
                 child.ReceiveSignal(emissionMode, signal, signalData);
             }
@@ -2080,13 +2186,16 @@ public class HCEntityInstance : Poolable, IUpdateable
                 spawnedBy.ReceiveSignal(emissionMode, signal, signalData);
             }
         }
+
+
     }
 
-    public void SetBasePosition(Vector3 newPos) {
+    public void SetBasePosition(Vector3 newPos)
+    {
         basePosition = newPos;
 
         ComputePosition();
-        
+
     }
 }
 
@@ -2095,11 +2204,11 @@ public enum DespawnMode
     /// <summary>
     /// Default option  despawns instantly.
     /// </summary>
-    Standard, 
+    Standard,
     /// <summary>
     /// Entities further from the player despawn first.
     /// </summary>
-    Sweep, 
+    Sweep,
 
     /// <summary>
     /// Entities closer to the player despawn first.
