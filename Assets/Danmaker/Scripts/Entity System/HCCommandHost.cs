@@ -2356,6 +2356,7 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
+    [HCNodeDescription("Tags the active entity as a player projectile.")]
     public HCCommandHost SetIsPlayerProjectile(DynamicParam<bool> value, HCEntityInstance inst = null)
     {
         // construction
@@ -2376,6 +2377,8 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
+    [HCNodeDescription("Sets the damage that the active entity deals on contact with an enemy (only relevant if a SetIsPlayerProjectile node was used previously).")]
+
     public HCCommandHost SetDamage(DynamicParam<float> value, HCEntityInstance inst = null)
     {
         // construction
@@ -2396,12 +2399,18 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
-    public HCCommandHost SetRotationMode(DynamicParam<EntityRotationMode> value, HCEntityInstance inst = null)
+    [HCNodeDescription("Sets the rotation mode of the active entity.")]
+    [HCPortTooltip("rotationMode", "The target rotation mode. " +
+        "\nFacingDirection: The active entity will rotate to match its FacingDirection attribute. " +
+        "\nMovementDirection: The active entity will rotate to face its MovementDirection. " +
+        "\nStaticRotation: The active entity will not rotate automatically; it will only change its rotation if the SetRotation node is used." +
+        "\nActualMovement: The active entity will rotate to face the direction of its actual movement. This is calculated using the actual position of the entity over the last two frames.")]
+    public HCCommandHost SetRotationMode(DynamicParam<EntityRotationMode> rotationMode, HCEntityInstance inst = null)
     {
         // construction
         if (inst == null)
         {
-            AddCommandToSublist(MethodBase.GetCurrentMethod().Name, value);
+            AddCommandToSublist(MethodBase.GetCurrentMethod().Name, rotationMode);
 
             return this;
         }
@@ -2409,19 +2418,22 @@ public class HCCommandHost : MonoBehaviour
         // runtime
         else
         {
-            inst.SetRotationMode(value.GetParamValue());
+            inst.SetRotationMode(rotationMode.GetParamValue());
 
             return null;
         }
     }
 
     [HcConstruction]
-    public HCCommandHost SetRotation(DynamicParam<float> value, DynamicParam<Space> space, HCEntityInstance inst = null)
+    [HCNodeDescription("Sets the rotation of the active entity. Should only be used with an entity whose rotation mode is set to StaticRotation (see the SetRotationMode node).")]
+    [HCPortTooltip("rotation", "The target rotation (degrees).")]
+    [HCPortTooltip("space", "Indicates whether the given rotation should be interpreted in local or world space.")]
+    public HCCommandHost SetRotation(DynamicParam<float> rotation, DynamicParam<Space> space, HCEntityInstance inst = null)
     {
         // construction
         if (inst == null)
         {
-            AddCommandToSublist(MethodBase.GetCurrentMethod().Name, value, space);
+            AddCommandToSublist(MethodBase.GetCurrentMethod().Name, rotation, space);
 
             return this;
         }
@@ -2429,13 +2441,14 @@ public class HCCommandHost : MonoBehaviour
         // runtime
         else
         {
-            inst.SetRotation(value.GetParamValue(), space.GetParamValue());
+            inst.SetRotation(rotation.GetParamValue(), space.GetParamValue());
 
             return null;
         }
     }
 
     [HcConstruction]
+    [HCNodeDescription("Plays the sound with the given name.")]
     public HCCommandHost PlaySound(DynamicParam<string> soundName, HCEntityInstance inst = null)
     {
         // construction
@@ -2456,16 +2469,17 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
-    public HCCommandHost PerformOnDeath(int onDeathStack = -1, HCEntityInstance inst = null)
+    [HCNodeDescription("When the active entity is killed (see MakeKillable node), send it to the instruction sublist at the specified index before despawning.")]
+    public HCCommandHost PerformOnDeath(int onDeathSublistIndex = -1, HCEntityInstance inst = null)
     {
         // construction
         if (inst == null)
         {
-            onDeathStack = AddNewSublist();
+            onDeathSublistIndex = AddNewSublist();
 
-            AddCommandToSublist(MethodBase.GetCurrentMethod().Name, onDeathStack);
+            AddCommandToSublist(MethodBase.GetCurrentMethod().Name, onDeathSublistIndex);
 
-            GotoSublistMeta(onDeathStack);
+            GotoSublistMeta(onDeathSublistIndex);
 
             return this;
         }
@@ -2473,13 +2487,14 @@ public class HCCommandHost : MonoBehaviour
         // runtime
         else
         {
-            inst.onDeathStack = onDeathStack;
+            inst.onDeathStack = onDeathSublistIndex;
 
             return null;
         }
     }
 
     [HcConstruction]
+    [HCNodeDescription("Instantly kills the active entity (see the MakeKillable node).")]
     public HCCommandHost Die(bool dropPickups = true, HCEntityInstance inst = null)
     {
         // construction
@@ -2500,6 +2515,8 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
+    [HCNodeDescription("Makes the active entity spawn the given number of the specified object on death (see MakeKillable node).")]
+    [HCPortTooltip("poolName", "The pool from which the object will be spawned (see the Spawner object).")]
     public HCCommandHost DropOnDeath(DynamicParam<string> poolName, DynamicParam<int> count, HCEntityInstance inst = null)
     {
         // construction
@@ -2520,6 +2537,8 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
+    [HCNodeDescription("Makes the active entity spawn the given number of the specified object instantly.")]
+    [HCPortTooltip("poolName", "The pool from which the object will be spawned (see the Spawner object).")]
     public HCCommandHost DropInstant(DynamicParam<string> poolName, DynamicParam<int> count, HCEntityInstance inst = null)
     {
         // construction
@@ -2540,6 +2559,7 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
+    [HCNodeDescription("Performs the boss death sequence on the active entity.")]
     public HCCommandHost DieBoss(HCEntityInstance inst = null)
     {
         // construction
@@ -2560,6 +2580,7 @@ public class HCCommandHost : MonoBehaviour
     }
 
     [HcConstruction]
+    [HCNodeDescription("Initiates a boss combat.")]
     public HCCommandHost StartBossCombat(DynamicParam<string> bossName, DynamicParam<int> healthBarCount, HCEntityInstance inst = null)
     {
         // construction
@@ -3005,10 +3026,6 @@ public enum EntityFloatAttribute
 public enum EntityRotationMode
 {
     /// <summary>
-    /// The entity will not automatically rotate. It will keep its starting rotation unless its rotation is changed with SetRotation.
-    /// </summary>
-    StaticRotation,
-    /// <summary>
     /// The entity will face its facing direction, which is an attribute that can be set independently of movement direction. Use this if you want, for example, a spinning sawblade projectile.
     /// </summary>
     FacingDirection,
@@ -3016,6 +3033,10 @@ public enum EntityRotationMode
     /// The entity will face its movementDirection. Be warned that, if you're using position bindings, this will not make the entity face in the exact direction of its movement.
     /// </summary>
     MovementDirection,
+    /// <summary>
+    /// The entity will not automatically rotate. It will keep its starting rotation unless its rotation is changed with SetRotation.
+    /// </summary>
+    StaticRotation,
     /// <summary>
     /// The entity will face the actual direction of its movement. This is done by tracking the entity's actual transform position between frames.
     /// </summary>
