@@ -3,9 +3,9 @@ using Unity.Cinemachine;
 using System.Collections.Generic;
 using UnityEngine.InputSystem;
 
-public class PlayerController : HCPlayer
+public class HCSamplePlayerController : HCPlayer
 {
-    public static PlayerController instance;
+    public static HCSamplePlayerController instance;
 
     private void Awake()
     {

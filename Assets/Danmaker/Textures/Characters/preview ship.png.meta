@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: f9bbdabc35799bf4e858433a4c2e4678
+guid: 719b43dd0eb5dd542980ab8ce32b81ae
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -4197584304847533884
-    second: player_left_placeholder_0
+      213: -4360530552843628718
+    second: ship_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -51,7 +51,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 128
+  spritePixelsToUnits: 512
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -126,13 +126,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: player_left_placeholder_0
+      name: ship_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 128
-        height: 128
+        width: 512
+        height: 512
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -141,8 +141,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 4c8cec2805f2fb5c0800000000000000
-      internalID: -4197584304847533884
+      spriteID: 25f8485b0984c73c0800000000000000
+      internalID: -4360530552843628718
       vertices: []
       indices: 
       edges: []
@@ -161,7 +161,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      player_left_placeholder_0: -4197584304847533884
+      ship_0: -4360530552843628718
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -111,7 +111,7 @@ public class PlayerResourcesManager : MonoBehaviour
         {
             GameObject powerLevelPickupInst = spawner.GetFromPool(powerLevelPickupPoolName);
 
-            powerLevelPickupInst.transform.position = PlayerController.instance.transform.position;
+            powerLevelPickupInst.transform.position = HCSamplePlayerController.instance.transform.position;
             powerLevelPickupInst.GetComponent<Pickup>().InitPickup();
         }
 
@@ -200,7 +200,7 @@ public class PlayerResourcesManager : MonoBehaviour
         lastTierThreshold = newTier > 0 ? powerTiers[newTier - 1].powerThreshold : -1;
         nextTierThreshold = newTier == powerTiers.Length - 1 ? int.MaxValue : powerTiers[newTier + 1].powerThreshold; 
 
-        PlayerController.instance.OnPowerTierChanged(newTier);
+        HCSamplePlayerController.instance.OnPowerTierChanged(newTier);
     }
 
     /// <summary>

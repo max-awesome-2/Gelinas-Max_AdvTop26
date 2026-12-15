@@ -63,7 +63,7 @@ public class Pickup : Poolable
 
         launchTimer = Time.time + Random.Range(launchTimeRange.x, launchTimeRange.y);
 
-        player = PlayerController.instance.transform;
+        player = HCSamplePlayerController.instance.transform;
     }
 
     private void Update()
@@ -74,7 +74,7 @@ public class Pickup : Poolable
         }
 
         float playerDist = Vector3.Distance(transform.position, player.position);
-        if (!PlayerController.instance.dead && playerDist <= magnetRange)
+        if (!HCSamplePlayerController.instance.dead && playerDist <= magnetRange)
         {
             transform.position += (player.position - transform.position).normalized * magnetStrength * Time.deltaTime;
 
@@ -91,7 +91,7 @@ public class Pickup : Poolable
             }
         }
 
-        if (PlayerController.instance.dead || playerDist > magnetRange)
+        if (HCSamplePlayerController.instance.dead || playerDist > magnetRange)
         {
             currentScale = Mathf.Lerp(currentScale, maxScale, scaleLerpSpeed * Time.deltaTime);
             transform.localScale = Vector3.one * currentScale;

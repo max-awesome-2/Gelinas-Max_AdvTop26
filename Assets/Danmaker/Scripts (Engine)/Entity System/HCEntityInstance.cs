@@ -1641,6 +1641,8 @@ public class HCEntityInstance : Poolable, IUpdateable
                 if (setBaseValue)
                 {
                     baseSpeed = val;
+
+                    speed = ParseFinalAttributeValue(EntityFloatAttribute.speed);
                 }
                 else
                 {
@@ -1652,6 +1654,9 @@ public class HCEntityInstance : Poolable, IUpdateable
                 if (setBaseValue)
                 {
                     baseMovementDirection = val;
+
+                    movementDirection = ParseFinalAttributeValue(EntityFloatAttribute.movementDirection);
+
                 }
                 else
                 {
@@ -1664,6 +1669,8 @@ public class HCEntityInstance : Poolable, IUpdateable
                 if (setBaseValue)
                 {
                     baseFacingDirection = val;
+
+                    facingDirection = ParseFinalAttributeValue(EntityFloatAttribute.facingDirection);
                 }
                 else
                 {
@@ -1676,6 +1683,9 @@ public class HCEntityInstance : Poolable, IUpdateable
                 if (setBaseValue)
                 {
                     baseSize = val;
+
+                    // apply size immediately
+                    size = ParseFinalAttributeValue(EntityFloatAttribute.size);
                 }
                 else
                 {

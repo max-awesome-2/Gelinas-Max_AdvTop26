@@ -476,7 +476,7 @@ public class MenuManager : MonoBehaviour
 
                     // uhh?
                     PlayerResourcesManager.instance.OnUseContinue();
-                    PlayerController.instance.OnUseContinue();
+                    HCSamplePlayerController.instance.OnUseContinue();
                     OnUnpauseGame(false);
 
                     break;
