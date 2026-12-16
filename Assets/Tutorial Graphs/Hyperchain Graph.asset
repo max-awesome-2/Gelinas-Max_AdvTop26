@@ -85,34 +85,10 @@ MonoBehaviour:
     outputFieldName: modifier
     inputPortIdentifier: 
     outputPortIdentifier: 
-  - _guid: ddb19bae-222b-41f7-bb02-2fdb72e19a55
-    owner: {fileID: 11400000}
-    inputNodeGUID: a59da49d-385e-4480-aeea-8a7112607ab4
-    outputNodeGUID: 68f34ff3-49dd-4267-a211-98ad8fcdaec4
-    inputFieldName: prev
-    outputFieldName: next
-    inputPortIdentifier: 
-    outputPortIdentifier: 
   - _guid: f13d18e3-0727-4fab-adba-ff5ac1e4133f
     owner: {fileID: 11400000}
     inputNodeGUID: ded90a23-68bd-4e4a-9545-6117b3661afa
     outputNodeGUID: 2ec72118-f06c-4187-984c-5f9a480d969d
-    inputFieldName: prev
-    outputFieldName: next
-    inputPortIdentifier: 
-    outputPortIdentifier: 
-  - _guid: 1818b170-f395-4087-a7cd-54ae4b856b58
-    owner: {fileID: 11400000}
-    inputNodeGUID: a59da49d-385e-4480-aeea-8a7112607ab4
-    outputNodeGUID: d3128939-cffc-42a3-980b-dd95a204e58c
-    inputFieldName: prev
-    outputFieldName: next
-    inputPortIdentifier: 
-    outputPortIdentifier: 
-  - _guid: dccbf752-bc00-431c-930e-c2d2559fc6d7
-    owner: {fileID: 11400000}
-    inputNodeGUID: ee3ddb35-039e-47d1-8a10-6330c211871f
-    outputNodeGUID: bf451c74-9751-4102-b2ce-b65d4dc660a6
     inputFieldName: prev
     outputFieldName: next
     inputPortIdentifier: 
@@ -157,6 +133,14 @@ MonoBehaviour:
     outputFieldName: value
     inputPortIdentifier: 
     outputPortIdentifier: 
+  - _guid: f900c59a-98d0-42f0-8c13-46b9211a4ad6
+    owner: {fileID: 11400000}
+    inputNodeGUID: 810c8edf-91d3-49b9-a99b-a9df5e99225d
+    outputNodeGUID: 83edc3d4-39b8-4c30-9b0b-fe61f30c08bb
+    inputFieldName: prev
+    outputFieldName: flowStart
+    inputPortIdentifier: 
+    outputPortIdentifier: 
   groups: []
   stackNodes: []
   pinnedElements:
@@ -174,8 +158,8 @@ MonoBehaviour:
   serializedParameterList: []
   stickyNotes: []
   nodeInspectorReference: {fileID: 0}
-  position: {x: 69, y: -243, z: 0}
-  scale: {x: 0.65751624, y: 0.65751624, z: 1}
+  position: {x: 239, y: -15, z: 0}
+  scale: {x: 0.43232757, y: 0.43232757, z: 1}
   references:
     version: 2
     RefIds:

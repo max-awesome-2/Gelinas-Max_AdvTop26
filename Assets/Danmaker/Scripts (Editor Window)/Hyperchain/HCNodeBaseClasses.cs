@@ -1123,6 +1123,7 @@ public class ColorHSVNode : HCLogicNode
     {
         outputColor = Color.HSVToRGB(h, s, v);
         outputColor.a = a;
+        Debug.Log("COLOR: " + outputColor);
     }
 }
 

@@ -1473,6 +1473,7 @@ public class HCCommandHost : MonoBehaviour
         // runtime
         else
         {
+            print("color: " + color.GetParamValue());
             inst.SetColor(color.GetParamValue());
             return null;
         }
