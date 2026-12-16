@@ -391,7 +391,7 @@ public class HCSamplePlayerController : HCPlayer
             invulnTimer = Time.time + bombInvulnTime;
             invuln = true;
 
-            bombEntity.baseStackTraversal.GoToNewStack(shotManager.GetSublistIndexById(BOMB_STACK_ID), true);
+            bombEntity.baseStackTraversal.GoToNewSublist(shotManager.GetSublistIndexById(BOMB_STACK_ID), true);
 
         } else
         {
@@ -444,7 +444,7 @@ public class HCSamplePlayerController : HCPlayer
 
         // stop parallels and send shotEntity to the new stack
         shotManager.StopParallels(false, shotEntity);
-        shotEntity.baseStackTraversal.GoToNewStack(shotManager.GetSublistIndexById(targetStack), true);
+        shotEntity.baseStackTraversal.GoToNewSublist(shotManager.GetSublistIndexById(targetStack), true);
 
     }
 

@@ -12,9 +12,6 @@ public class HCEditorPlayer : HCPlayer, IUpdateable
     public override void PlayerSetup()
     {
         base.PlayerSetup();
-
-        print("enabeld: " + GetComponentInChildren<SpriteRenderer>().enabled);
-        print("sprite: " + GetComponentInChildren<SpriteRenderer>().sprite);
     }
 
     public void DoUpdateBehaviour(EditorUpdateUtility time)

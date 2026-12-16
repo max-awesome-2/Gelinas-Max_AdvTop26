@@ -100,7 +100,7 @@ public static class RuntimeGraphParser
                 // first, create the new stack 
                 commandHost.CreateNewSublist();
 
-                Debug.Log("Defining function: " + defineFlowFunctionNode.functionName);
+         
                 commandHost.SetSublistIdentifier(HCCommandHost.FUNCTION_NAME_TAG + defineFlowFunctionNode.functionName);
 
                 // now parse as normal from here
