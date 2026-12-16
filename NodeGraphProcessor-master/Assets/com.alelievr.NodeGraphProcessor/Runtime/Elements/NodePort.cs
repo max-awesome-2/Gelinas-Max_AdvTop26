@@ -334,11 +334,15 @@ namespace GraphProcessor
                 }
 #endif
 
+                Debug.Log(inputField.Name);
                 Expression inputParamField = Expression.PropertyOrField(Expression.Constant(edge.inputPort.fieldOwner), inputField.Name);
                 Expression outputParamField = Expression.PropertyOrField(Expression.Constant(edge.outputPort.fieldOwner), outputField.Name);
 
                 inType = edge.inputPort.portData.DisplayType ?? inputField.GetUnderlyingType();
                 outType = edge.outputPort.portData.DisplayType ?? outputField.GetUnderlyingType();
+
+                Debug.Log("OUTTYPE: " + outType);
+                Debug.Log("INTYPE: " + inType);
 
                 // If there is a user defined conversion function, then we call it
                 if (TypeAdapter.AreAssignable(outType, inType))
@@ -353,7 +357,9 @@ namespace GraphProcessor
                 else // otherwise we cast
                     outputParamField = Expression.Convert(outputParamField, inputField.GetUnderlyingType());
 
+                Debug.Log("is writeable: " + IsWriteable(inputParamField) + ", "  + IsWriteable(outputParamField));
                 BinaryExpression assign = Expression.Assign(inputParamField, outputParamField);
+
                 return Expression.Lambda<PushDataDelegate>(assign).Compile();
             }
             catch (Exception e)
@@ -361,6 +367,47 @@ namespace GraphProcessor
                 Debug.LogError(e);
                 return null;
             }
+        }
+
+        private static bool IsWriteable(Expression expression)
+        {
+            switch (expression.NodeType)
+            {
+                case ExpressionType.Index:
+                    Debug.Log("index");
+                    PropertyInfo indexer = ((IndexExpression)expression).Indexer;
+                    if (indexer == null || indexer.CanWrite)
+                    {
+                        return true;
+                    }
+                    break;
+                case ExpressionType.MemberAccess:
+                    Debug.Log("member access");
+                    MemberInfo member = ((MemberExpression)expression).Member;
+                    PropertyInfo prop = member as PropertyInfo;
+                    if (prop != null)
+                    {
+                        if (prop.CanWrite)
+                        {
+                            return true;
+                        }
+                        Debug.Log("prop can't write");
+                    }
+                    else
+                    {
+                        Debug.Assert(member is FieldInfo);
+                        FieldInfo field = (FieldInfo)member;
+                        if (!(field.IsInitOnly || field.IsLiteral))
+                        {
+                            return true;
+                        }
+
+                        Debug.Log("prop null and field isinitonly or field isliteral");
+
+                    }
+                    break;
+            }
+            return false;
         }
 
         PushDataDelegate CreatePushDataDelegateForMultiEdgeInput(IList<SerializableEdge> edges)

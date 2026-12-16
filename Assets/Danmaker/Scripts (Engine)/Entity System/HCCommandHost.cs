@@ -1498,7 +1498,7 @@ public class HCCommandHost : MonoBehaviour
 
     [HcConstruction]
     [HCNodeDescription("Sets the color of the active entity. This will be applied directly to the entity's attached SpriteRenderer.")]
-    public HCCommandHost SetColor(DynamicParam<Color> color, HCEntityInstance inst = null)
+    public HCCommandHost SetColor(Color color, HCEntityInstance inst = null)
     {
 
         // construction
@@ -1510,8 +1510,8 @@ public class HCCommandHost : MonoBehaviour
         // runtime
         else
         {
-            print("color: " + color.GetParamValue());
-            inst.SetColor(color.GetParamValue());
+            print("color: " + color);
+            inst.SetColor(color);
             return null;
         }
     }
