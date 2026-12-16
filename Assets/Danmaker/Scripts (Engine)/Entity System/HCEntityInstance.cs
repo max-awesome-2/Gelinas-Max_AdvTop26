@@ -81,7 +81,7 @@ public class HCEntityInstance : Poolable, IUpdateable
             this.printStuff = printStuff;
         }
 
-        public void GoToNewStack(int targetStackIndex, bool isExternalCommand = false)
+        public void GoToNewSublist(int targetStackIndex, bool isExternalCommand = false)
         {
             executing = true; // if this traversal is done executing, wake it back up
             previousStackIndices.Push(stackIndex);
@@ -383,7 +383,7 @@ public class HCEntityInstance : Poolable, IUpdateable
     /// The traversal that is currently being executed.
     /// This is stored so that behaviour commands can reference the current traversal without each of them having to take it as a parameter.
     /// </summary>
-    public StackTraversal currentStackTraversal;
+    public StackTraversal currentSublistTraversal;
 
     public StackTraversal baseStackTraversal
     {
@@ -782,7 +782,7 @@ public class HCEntityInstance : Poolable, IUpdateable
         if (doAutomaticSTUpdate)
         {
             // execute all commands up until next wait 
-            ExecuteUntilWait(stackTraversals[0], this.commandHost, stackTraversals, this, out currentStackTraversal, 0);
+            ExecuteUntilWait(stackTraversals[0], this.commandHost, stackTraversals, this, out currentSublistTraversal, 0);
         }
 
     }
@@ -920,7 +920,7 @@ public class HCEntityInstance : Poolable, IUpdateable
             if (t.t > t.nextCommandTimer)
             {
                 // execute all commands up until next wait
-                ExecuteUntilWait(t, commandHost, stackTraversals, this, out currentStackTraversal, i);
+                ExecuteUntilWait(t, commandHost, stackTraversals, this, out currentSublistTraversal, i);
             }
             else
             {
@@ -929,7 +929,7 @@ public class HCEntityInstance : Poolable, IUpdateable
                 {
                     t.nextCommandTimer = 0;
                     t.playerCanInterruptWait = false;
-                    ExecuteUntilWait(t, commandHost, stackTraversals, this, out currentStackTraversal, i);
+                    ExecuteUntilWait(t, commandHost, stackTraversals, this, out currentSublistTraversal, i);
 
                 }
             }
@@ -1046,7 +1046,7 @@ public class HCEntityInstance : Poolable, IUpdateable
 
         if (t.printStuff)
         {
-            print($"traversal index {indexInStacksList} commencing execution");
+            print($"{inst.gameObject.name}: traversal index {indexInStacksList} commencing execution");
         }
 
         BehaviourCommand nextComm = commandHost.GetCommand(t.nextCommandIndex, t.stackIndex);
@@ -1359,11 +1359,11 @@ public class HCEntityInstance : Poolable, IUpdateable
         // TODO: also stop all tweens on this object, but first make sure that none of those tweens are important
 
         // create new base traversal (necessary to start clean), send to despawn stack
-        currentStackTraversal.cancelled = true;
-        currentStackTraversal = new StackTraversal(stackIndex);
-        stackTraversals = new List<StackTraversal>() { currentStackTraversal };
-        currentStackTraversal.nextCommandIndex = 0;
-        ExecuteUntilWait(currentStackTraversal, commandHost, stackTraversals, this, out currentStackTraversal, 0);
+        currentSublistTraversal.cancelled = true;
+        currentSublistTraversal = new StackTraversal(stackIndex);
+        stackTraversals = new List<StackTraversal>() { currentSublistTraversal };
+        currentSublistTraversal.nextCommandIndex = 0;
+        ExecuteUntilWait(currentSublistTraversal, commandHost, stackTraversals, this, out currentSublistTraversal, 0);
 
     }
 
@@ -1376,8 +1376,8 @@ public class HCEntityInstance : Poolable, IUpdateable
     {
         // clear all parallels
         commandHost.StopParallels(false, this);
-        currentStackTraversal.loopTraversals.Clear();
-        currentStackTraversal.SetNextCommandTimer(-Mathf.Infinity, false);
+        currentSublistTraversal.loopTraversals.Clear();
+        currentSublistTraversal.SetNextCommandTimer(-Mathf.Infinity, false);
     }
 
     public void OnDeath(bool dropPickups = true)
@@ -1536,7 +1536,7 @@ public class HCEntityInstance : Poolable, IUpdateable
         // set values back to defaults
         SetVisible(true);
         stackTraversals.Clear();
-        currentStackTraversal = null;
+        currentSublistTraversal = null;
 
         // microanims
         activeAnim = null;
@@ -1697,13 +1697,13 @@ public class HCEntityInstance : Poolable, IUpdateable
 
     public void GotoAnyMarker(string name)
     {
-        List<BehaviourCommand> stack = commandHost.instructionSublists[currentStackTraversal.stackIndex];
+        List<BehaviourCommand> stack = commandHost.instructionSublists[currentSublistTraversal.stackIndex];
 
         for (int i = 0; i < stack.Count; i++)
         {
             if (stack[i].command.Equals(name))
             {
-                currentStackTraversal.nextCommandIndex = i;
+                currentSublistTraversal.nextCommandIndex = i;
                 break;
             }
         }
@@ -1885,9 +1885,9 @@ public class HCEntityInstance : Poolable, IUpdateable
 
     public int GetCurrentLoopIteration()
     {
-        if (currentStackTraversal != null && currentStackTraversal.loopTraversals.Count > 0)
+        if (currentSublistTraversal != null && currentSublistTraversal.loopTraversals.Count > 0)
         {
-            return currentStackTraversal.loopTraversals.Peek().i;
+            return currentSublistTraversal.loopTraversals.Peek().i;
         }
         else
         {
@@ -2094,28 +2094,28 @@ public class HCEntityInstance : Poolable, IUpdateable
         // stop parallels, clear loop traversals, and skip to phase end marker
         commandHost.StopParallels(false);
 
-        currentStackTraversal.loopTraversals.Clear();
+        currentSublistTraversal.loopTraversals.Clear();
 
-        currentStackTraversal.SetNextCommandTimer(-Mathf.Infinity, false);
+        currentSublistTraversal.SetNextCommandTimer(-Mathf.Infinity, false);
 
         // pop loop traversals up until + including the first one that is a phase loop
         bool foundPhaseLoop = false;
-        while (!foundPhaseLoop && currentStackTraversal.loopTraversals.Count > 0)
+        while (!foundPhaseLoop && currentSublistTraversal.loopTraversals.Count > 0)
         {
-            LoopTraversal lt = currentStackTraversal.loopTraversals.Pop();
+            LoopTraversal lt = currentSublistTraversal.loopTraversals.Pop();
 
             foundPhaseLoop = lt.isPhase;
         }
 
         bool phaseFound = false;
 
-        List<BehaviourCommand> stack = commandHost.instructionSublists[currentStackTraversal.stackIndex];
-        for (int i = currentStackTraversal.nextCommandIndex; i < stack.Count; i++)
+        List<BehaviourCommand> stack = commandHost.instructionSublists[currentSublistTraversal.stackIndex];
+        for (int i = currentSublistTraversal.nextCommandIndex; i < stack.Count; i++)
         {
             if (stack[i].command.Equals(HCCommandHost.MARKER_INDICATOR + HCCommandHost.PHASE_END_TAG))
             {
                 phaseFound = true;
-                currentStackTraversal.nextCommandIndex = i + 1;
+                currentSublistTraversal.nextCommandIndex = i + 1;
                 break;
             }
         }
@@ -2133,7 +2133,7 @@ public class HCEntityInstance : Poolable, IUpdateable
     /// </summary>
     public void ApplyWait(float time)
     {
-        currentStackTraversal.nextCommandTimer = currentStackTraversal.t + time;
+        currentSublistTraversal.nextCommandTimer = currentSublistTraversal.t + time;
     }
 
     /// <summary>
@@ -2151,10 +2151,10 @@ public class HCEntityInstance : Poolable, IUpdateable
 
     public void PrintStackInfo()
     {
-        currentStackTraversal.PrintInfo();
+        currentSublistTraversal.PrintInfo();
 
         print("manager: " + commandHost);
-        var c = commandHost.GetCommand(currentStackTraversal.nextCommandIndex, currentStackTraversal.stackIndex);
+        var c = commandHost.GetCommand(currentSublistTraversal.nextCommandIndex, currentSublistTraversal.stackIndex);
         print("command: " + c);
         print("command text: " + c.command);
     }

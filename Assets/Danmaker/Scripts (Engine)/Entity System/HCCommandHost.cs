@@ -660,6 +660,42 @@ public class HCCommandHost : MonoBehaviour
         }
     }
 
+    [HcConstruction]
+    [HCNodeDescription("Sets the X axis position of the active entity.")]
+    public HCCommandHost SetX(DynamicParam<float> x, HCEntityInstance inst = null)
+    {
+        // construction
+        if (inst == null)
+        {
+            return AddCommandToSublist(MethodBase.GetCurrentMethod().Name, x);
+        }
+
+        // runtime
+        else
+        {
+            inst.SetBasePosition(new Vector2(x.GetParamValue(), inst.basePosition.y));
+            return null;
+        }
+    }
+
+    [HcConstruction]
+    [HCNodeDescription("Sets the Y axis position of the active entity.")]
+    public HCCommandHost SetY(DynamicParam<float> y, HCEntityInstance inst = null)
+    {
+        // construction
+        if (inst == null)
+        {
+            return AddCommandToSublist(MethodBase.GetCurrentMethod().Name, y);
+        }
+
+        // runtime
+        else
+        {
+            inst.SetBasePosition(new Vector2(inst.basePosition.x, y.GetParamValue()));
+            return null;
+        }
+    }
+
     // shorthand for above
     [HcConstruction]
     [HCNodeDescription("Sets the position of the active entity.")]
@@ -675,6 +711,7 @@ public class HCCommandHost : MonoBehaviour
         else
         {
             inst.SetBasePosition(new Vector2(x.GetParamValue(), y.GetParamValue()));
+
             return null;
         }
     }
@@ -1003,7 +1040,7 @@ public class HCCommandHost : MonoBehaviour
             // if await completion is set to true, set next command timer
             if (awaitCompletion.GetParamValue())
             {
-                inst.currentStackTraversal.SetNextCommandTimer(timeValue);
+                inst.currentSublistTraversal.SetNextCommandTimer(timeValue);
             }
 
             return null;
@@ -1068,7 +1105,7 @@ public class HCCommandHost : MonoBehaviour
         {
             StackTraversal st = new StackTraversal(nextStackIndex, 0, branchId.GetParamValue());
             inst.stackTraversals.Add(st);
-            HCEntityInstance.ExecuteUntilWait(st, inst.commandHost, inst.stackTraversals, inst, out inst.currentStackTraversal, inst.stackTraversals.Count - 1);
+            HCEntityInstance.ExecuteUntilWait(st, inst.commandHost, inst.stackTraversals, inst, out inst.currentSublistTraversal, inst.stackTraversals.Count - 1);
 
         }
         else
@@ -1130,7 +1167,7 @@ public class HCCommandHost : MonoBehaviour
                 for (int i = inst.stackTraversals.Count - 1; i >= 0; i--)
                 {
                     var traversal = inst.stackTraversals[i];
-                    if (traversal != inst.currentStackTraversal)
+                    if (traversal != inst.currentSublistTraversal)
                     {
                         inst.stackTraversals.RemoveAt(i);
                     }
@@ -1193,7 +1230,7 @@ public class HCCommandHost : MonoBehaviour
         else
         {
             // no need to do a null check here since there's always an active traversal
-            inst.currentStackTraversal.GoToNewStack(index);
+            inst.currentSublistTraversal.GoToNewSublist(index);
 
             return null;
         }
@@ -1214,7 +1251,7 @@ public class HCCommandHost : MonoBehaviour
         else
         {
             // no need to do a null check here since there's always an active traversal
-            inst.currentStackTraversal.GoToPreviousStack();
+            inst.currentSublistTraversal.GoToPreviousStack();
 
             return null;
         }
@@ -1255,9 +1292,9 @@ public class HCCommandHost : MonoBehaviour
         if (inst != null)
         {
 
-            var traversal = inst.currentStackTraversal;
+            var traversal = inst.currentSublistTraversal;
             traversal.loopTraversals.Push(new LoopTraversal(loopTo.GetParamValue(), traversal.stackIndex, traversal.nextCommandIndex, newStackIndex));
-            traversal.GoToNewStack(newStackIndex);
+            traversal.GoToNewSublist(newStackIndex);
 
 
         }
@@ -1282,7 +1319,7 @@ public class HCCommandHost : MonoBehaviour
         // runtime
         else
         {
-            HCEntityInstance.OnLoopBreak(inst.currentStackTraversal, this);
+            HCEntityInstance.OnLoopBreak(inst.currentSublistTraversal, this);
         }
 
         return this;
@@ -1301,7 +1338,7 @@ public class HCCommandHost : MonoBehaviour
         // runtime
         else
         {
-            HCEntityInstance.OnLoopContinue(inst.currentStackTraversal, this);
+            HCEntityInstance.OnLoopContinue(inst.currentSublistTraversal, this);
         }
 
         return this;
@@ -1861,7 +1898,7 @@ public class HCCommandHost : MonoBehaviour
         {
             DialogueManager.instance.DoDialogue(dialogue.GetParamValue(), left.GetParamValue(), doPortrait.GetParamValue());
 
-            inst.currentStackTraversal.SetNextCommandTimer(DialogueManager.DIALOGUE_MAX_WAIT_TIME, true);
+            inst.currentSublistTraversal.SetNextCommandTimer(DialogueManager.DIALOGUE_MAX_WAIT_TIME, true);
             return null;
         }
     }
@@ -2809,7 +2846,7 @@ public class HCCommandHost : MonoBehaviour
                 Debug.LogError($"No flow function is defined with the name '{functionNameVal}'! Are you sure there is a Define Flow Function node with this function name?" );
             } else
             {
-                GotoList(targetStackIndex);
+                GotoList(targetStackIndex, inst);
             }
 
             return null;
@@ -2871,7 +2908,7 @@ public class HCCommandHost : MonoBehaviour
         // runtime
         else
         {
-            inst.currentStackTraversal.OnAwaitSignal(signalName.GetParamValue(), originalNode);
+            inst.currentSublistTraversal.OnAwaitSignal(signalName.GetParamValue(), originalNode);
 
             return null;
         }
@@ -2932,7 +2969,7 @@ public class HCCommandHost : MonoBehaviour
         // runtime
         else
         {
-            inst.currentStackTraversal.OnAwaitCondition(condition, checkInterval.GetParamValue());
+            inst.currentSublistTraversal.OnAwaitCondition(condition, checkInterval.GetParamValue());
 
             return null;
         }
